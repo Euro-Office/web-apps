@@ -41,6 +41,10 @@ jobs:
         working-directory: build
         run: npm run test:scripts
 
+      - name: Run mobile unit tests
+        working-directory: build
+        run: npm run test:mobile
+
   locale-check:
     runs-on: ubuntu-latest
     permissions:
