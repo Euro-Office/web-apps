@@ -220,6 +220,7 @@
     </script>
 
     <inline src="../../common/main/resources/img/header/icons.svg" />
+    <inline src="resources/img/toolbar/icons.svg" />
 
     <div id="viewport"></div>
 
