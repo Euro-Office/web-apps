@@ -42,6 +42,7 @@ jobs:
         run: npm run test:scripts
 
       - name: Run mobile unit tests
+        if: ${{ !cancelled() }}
         working-directory: build
         run: npm run test:mobile
 
