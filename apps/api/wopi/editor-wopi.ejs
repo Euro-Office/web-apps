@@ -623,6 +623,11 @@ div {
 			//https://stackoverflow.com/a/34749873
 			if (isObject(target) && isObject(source)) {
 				for (const key in source) {
+					// source comes from the docs_api_config request field; never let it
+					// reach Object.prototype through "__proto__" or a constructor chain
+					if (!Object.prototype.hasOwnProperty.call(source, key) ||
+						key === '__proto__' || key === 'constructor' || key === 'prototype')
+						continue;
 					if (isObject(source[key])) {
 						if (!target[key]) Object.assign(target, { [key]: {} });
 						mergeDeep(target[key], source[key]);
