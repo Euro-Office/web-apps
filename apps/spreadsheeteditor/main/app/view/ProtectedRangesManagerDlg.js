@@ -301,7 +301,7 @@ define([
                 var me = this;
                 me._isWarningVisible = true;
                 Common.UI.warning({
-                    msg: rec.length>1 ? me.warnDeleteRanges : Common.Utils.String.format(me.warnDelete, rec[0].get('name')),
+                    msg: rec.length>1 ? me.warnDeleteRanges : Common.Utils.String.format(me.warnDelete, Common.Utils.String.htmlEncode(rec[0].get('name'))),
                     maxwidth: 500,
                     buttons: ['ok', 'cancel'],
                     callback: function(btn) {

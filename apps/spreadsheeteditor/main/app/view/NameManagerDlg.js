@@ -329,7 +329,7 @@ define([
                 var me = this;
                 me._isWarningVisible = true;
                 Common.UI.warning({
-                    msg: Common.Utils.String.format(me.warnDelete, rec.get('name')),
+                    msg: Common.Utils.String.format(me.warnDelete, Common.Utils.String.htmlEncode(rec.get('name'))),
                     buttons: ['ok', 'cancel'],
                     callback: function(btn) {
                         if (btn == 'ok') {
