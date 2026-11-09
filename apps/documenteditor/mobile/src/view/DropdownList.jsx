@@ -37,6 +37,8 @@ const PageDropdownList = props => {
     const { t } = useTranslation();
 
     const openDlgCustomOption = () => {
+        // the dialog content is HTML, so encode the text for the value attribute
+        const safeValue = String(enteredValue || '').replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
         f7.dialog.create({
             title: t('Edit.textYourOption'),
             content: `
@@ -47,7 +49,7 @@ const PageDropdownList = props => {
                                 <div class="item-content item-input">
                                     <div class="item-inner">
                                         <div class="item-input-wrap">
-                                            <input type="text" id="custom-option-field" placeholder='${t('Edit.textPlaceholder')}' value='${enteredValue}'>
+                                            <input type="text" id="custom-option-field" placeholder='${t('Edit.textPlaceholder')}' value='${safeValue}'>
                                         </div>
                                     </div>
                                 </div>
