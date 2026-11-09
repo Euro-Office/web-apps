@@ -1053,7 +1053,7 @@ DE.ApplicationController = new(function(){
     function onOpenLinkPdfForm(sURI, onAllow, onCancel) {
         common.controller.modals.showWarning({
             title: me.notcriticalErrorTitle,
-            message: me.txtSecurityWarningLinkOk.replace('%1', sURI || ''),
+            message: me.txtSecurityWarningLinkOk.replace('%1', common.utils.htmlEncode(sURI || '')),
             buttons: [me.textOk, me.textCancel],
             callback: function(btn) {
                 if (btn == me.textOk) {
