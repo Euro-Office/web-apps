@@ -508,7 +508,7 @@ const ErrorController = inject('storeAppOptions','storeSpreadsheetInfo')(({store
                 break;
 
             case Asc.c_oAscError.ID.MacroUnavailableWarning:
-                config.msg = t('Error.errorMacroUnavailableWarning').replace('%1', errData ? "'" + errData + "'" : '');
+                config.msg = t('Error.errorMacroUnavailableWarning').replace('%1', errData ? "'" + Common.Utils.String.htmlEncode(errData) + "'" : '');
                 break;
 
             case Asc.c_oAscError.ID.CopyDisabled:

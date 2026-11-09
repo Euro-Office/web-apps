@@ -1022,9 +1022,11 @@ class MainController extends Component {
         } else {
             const { t } = this.props;
             const _t = t('Controller.Main', {returnObjects:true});
+            // the dialog text is HTML, so show the requested address as plain text
+            const safeUrl = String(url).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
             f7.dialog.create({
                 title: _t.notcriticalErrorTitle,
-                text: _t.textRequestMacros.replace('%1', url),
+                text: _t.textRequestMacros.replace('%1', () => safeUrl),
                 cssClass: 'dlg-macros-request',
                 content: `<div class="checkbox-in-modal">
                       <label class="checkbox">
