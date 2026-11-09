@@ -3264,7 +3264,7 @@ define([
                     this.onMacrosPermissionRequest();
                 } else {
                     Common.UI.warning({
-                        msg: this.textRequestMacros.replace('%1', url),
+                        msg: this.textRequestMacros.replace('%1', Common.Utils.String.htmlEncode(url)),
                         buttons: ['yes', 'no'],
                         primary: 'yes',
                         dontshow: true,
