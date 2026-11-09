@@ -2290,7 +2290,7 @@ define([
                         break;
 
                     case Asc.c_oAscError.ID.MacroUnavailableWarning:
-                        config.msg = this.errorMacroUnavailableWarning.replace('%1', errData ? "'" + Common.Utils.String.htmlEncode(errData) + "'" : '');
+                        config.msg = this.errorMacroUnavailableWarning.replace('%1', function() { return errData ? "'" + Common.Utils.String.htmlEncode(errData) + "'" : ''; });
                         config.maxwidth = 600;
                         break;
 
@@ -3488,7 +3488,7 @@ define([
                     this.onMacrosPermissionRequest();
                 } else {
                     Common.UI.warning({
-                        msg: this.textRequestMacros.replace('%1', Common.Utils.String.htmlEncode(url)),
+                        msg: this.textRequestMacros.replace('%1', function() { return Common.Utils.String.htmlEncode(url); }),
                         buttons: ['yes', 'no'],
                         primary: 'yes',
                         dontshow: true,

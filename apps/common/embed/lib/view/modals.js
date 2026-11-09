@@ -138,7 +138,9 @@ common.view.modals = new(function() {
     
                 _$dlg = $(tplDialog
                     .replace(/{title}/g, (config && config.title))
-                    .replace(/{body}/g, _tplbody_warning.replace(/{message}/g, (config && config.message)))
+                    .replace(/{body}/g, function() {
+                        return _tplbody_warning.replace(/{message}/g, function() { return (config && config.message); });
+                    })
                     .replace(/{footer}/g, footerBtns))
                         .appendTo(parent)
                         .attr('id', 'dlg-warning');
