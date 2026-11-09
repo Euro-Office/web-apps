@@ -737,12 +737,12 @@ define([
                             if (sort == Asc.c_oAscSortOptions.ByColorFill || sort==Asc.c_oAscSortOptions.ByColorFont) {
                                 var colorcheck = levelcheck.cmbColor.getSelectedRecord();
                                 if (color && colorcheck && color.value == colorcheck.value) {
-                                    rec = levelProp.cmbColumn.getSelectedRecord().displayValue;
+                                    rec = Common.Utils.String.htmlEncode(levelProp.cmbColumn.getSelectedRecord().displayValue);
                                     rec = this.errorSameColumnColor.replace('%1', rec);
                                     break;
                                 }
                             } else {
-                                rec = levelProp.cmbColumn.getSelectedRecord().displayValue;
+                                rec = Common.Utils.String.htmlEncode(levelProp.cmbColumn.getSelectedRecord().displayValue);
                                 rec = this.errorSameColumnValue.replace('%1', rec);
                                 break;
                             }
