@@ -670,7 +670,7 @@ VE.ApplicationController = new(function(){
             WarningShown = true; 
             common.controller.modals.showWarning({
                     title: me.notcriticalErrorTitle,
-                    message: me.txtOpenWarning.replace('%1', common.utils.htmlEncode(url || '')),
+                    message: me.txtOpenWarning.replace('%1', function() { return common.utils.htmlEncode(url || ''); }),
                     buttons: [me.txtNo, me.txtYes],
                     primary: me.txtNo,
                     callback: function (btn) {
