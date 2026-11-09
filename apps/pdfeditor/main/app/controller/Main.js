@@ -2021,7 +2021,7 @@ define([
                         title: this.notcriticalErrorTitle,
                         iconCls: 'warn',
                         buttons: ['ok', 'cancel'],
-                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, sURI || ''),
+                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, Common.Utils.String.htmlEncode(sURI || '')),
                         maxwidth: 600,
                         callback: _.bind(function(btn){
                             if (btn == 'ok') {
@@ -2066,17 +2066,19 @@ define([
                         buttons: ['ok']
                     };
 
+                var encode = Common.Utils.String.htmlEncode,
+                    name = encode(oInfo["target"]["api"]["name"]);
                 if (oInfo["greater"] != null && oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, oInfo["target"]["api"]["name"], oInfo["greater"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, name, encode(oInfo["greater"]), encode(oInfo["less"]));
                 }
                 else if (oInfo["greater"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, oInfo["target"]["api"]["name"], oInfo["greater"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, name, encode(oInfo["greater"]));
                 }
                 else if (oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidLess, oInfo["target"]["api"]["name"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidLess, name, encode(oInfo["less"]));
                 }
                 else {
-                    config.msg = Common.Utils.String.format(this.txtInvalidValue, oInfo["target"]["api"]["name"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidValue, name);
                 }
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
@@ -2092,9 +2094,9 @@ define([
                         buttons: ['ok']
                     };
 
-                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, oInfo["target"]["api"]["name"]);
+                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, Common.Utils.String.htmlEncode(oInfo["target"]["api"]["name"]));
                 if (oInfo["format"])
-                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, oInfo["format"]);
+                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, Common.Utils.String.htmlEncode(oInfo["format"]));
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
                     Common.UI.alert(config).$window.attr('data-value', id);
