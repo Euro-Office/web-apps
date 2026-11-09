@@ -215,9 +215,11 @@ class ContextMenu extends ContextMenuController {
             } else {
                 const { t } = this.props;
                 const _t = t("ContextMenu", { returnObjects: true });
+                // the dialog text is HTML, so show the link target as plain text
+                const safeUrl = url.replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
                 f7.dialog.create({
                     title: _t.notcriticalErrorTitle,
-                    text  : _t.txtWarnUrl.replaceAll('{0}', url),
+                    text  : _t.txtWarnUrl.replaceAll('{0}', () => safeUrl),
                     buttons: [
                         { text: _t.menuCancel, bold: true },
                         {
