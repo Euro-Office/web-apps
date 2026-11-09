@@ -250,12 +250,14 @@ const Statusbar = inject('storeWorksheets', 'storeAppOptions', 'users', 'storeSp
             }
 
             let current = api.asc_getWorksheetName(api.asc_getActiveWorksheetIndex());
+            // the dialog content is HTML, so encode the name for the value attribute
+            const safeName = String(current).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
 
             f7.dialog.create({
                 title: _t.textSheetName,
                 content: Device.ios ?
-                    '<div class="input-field"><input type="text" name="modal-sheet-name" maxlength="31" value="' + current + '" placeholder="' + _t.textSheetName + '" class="modal-text-input"></div>' : 
-                    '<div class="item-content item-input" style="margin-top: 15px; position: relative; padding-bottom: 10px;"><div class="item-inner"><div class="item-input-wrap" style="min-height: initial; width: 100%;"><input type="text" style="width: 100%;" name="modal-sheet-name" value="' + current + '" maxlength="31" placeholder="' + _t.textSheetName + '" /></div></div></div>',
+                    '<div class="input-field"><input type="text" name="modal-sheet-name" maxlength="31" value="' + safeName + '" placeholder="' + _t.textSheetName + '" class="modal-text-input"></div>' : 
+                    '<div class="item-content item-input" style="margin-top: 15px; position: relative; padding-bottom: 10px;"><div class="item-inner"><div class="item-input-wrap" style="min-height: initial; width: 100%;"><input type="text" style="width: 100%;" name="modal-sheet-name" value="' + safeName + '" maxlength="31" placeholder="' + _t.textSheetName + '" /></div></div></div>',
                 buttons: [
                     {
                         text: _t.textOk,
