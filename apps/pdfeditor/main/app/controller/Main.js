@@ -2005,6 +2005,12 @@ define([
             },
 
             onOpenLinkPdfForm: function(sURI, onAllow, onCancel) {
+                // onAllow passes the address to window.open, so offer only web and mail addresses.
+                if (!/^(https?|mailto):/i.test(sURI || '')) {
+                    onCancel();
+                    return;
+                }
+
                 var id = 'pdf-link',
                     config = {
                         closable: true,

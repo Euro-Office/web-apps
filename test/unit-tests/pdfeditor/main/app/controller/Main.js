@@ -53,8 +53,27 @@ define([
         });
 
         it('encodes the link address', function () {
-            controller.onOpenLinkPdfForm(payload, function () {}, function () {});
-            assert.equal(messages[0], 'link ' + encoded);
+            controller.onOpenLinkPdfForm('http://a.test/' + payload, function () {}, function () {});
+            assert.equal(messages[0], 'link http://a.test/' + encoded);
+        });
+
+        it('offers to open web and mail addresses only', function () {
+            var allowed = 0, cancelled = 0,
+                onAllow = function () { allowed++; },
+                onCancel = function () { cancelled++; };
+            ['javascript:alert(1)', 'JavaScript:alert(1)', ' javascript:alert(1)', 'javascript:alert(1)//mailto:',
+                'data:text/html,<b>x</b>', 'vbscript:x', 'file:///etc/passwd', 'x', ''
+            ].forEach(function (uri) {
+                controller.onOpenLinkPdfForm(uri, onAllow, onCancel);
+            });
+            assert.deepEqual(messages, []);
+            assert.equal(cancelled, 9);
+            ['https://a.test/', 'HTTP://a.test/', 'mailto:a@a.test'].forEach(function (uri) {
+                controller.onOpenLinkPdfForm(uri, onAllow, onCancel);
+            });
+            assert.deepEqual(messages, ['link https://a.test/', 'link HTTP://a.test/', 'link mailto:a@a.test']);
+            assert.equal(allowed, 0);
+            assert.equal(cancelled, 9);
         });
 
         it('encodes the field name and the range limits', function () {
