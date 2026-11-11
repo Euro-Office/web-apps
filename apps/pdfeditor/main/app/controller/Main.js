@@ -2063,7 +2063,8 @@ define([
                     };
 
                 var encode = Common.Utils.String.htmlEncode,
-                    name = encode(oInfo["target"]["api"]["name"]);
+                    target = oInfo["target"],
+                    name = encode(target && target["api"] ? target["api"]["name"] : '');
                 if (oInfo["greater"] != null && oInfo["less"] != null) {
                     config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, name, encode(oInfo["greater"]), encode(oInfo["less"]));
                 }
@@ -2090,7 +2091,8 @@ define([
                         buttons: ['ok']
                     };
 
-                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, Common.Utils.String.htmlEncode(oInfo["target"]["api"]["name"]));
+                var target = oInfo["target"];
+                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, Common.Utils.String.htmlEncode(target && target["api"] ? target["api"]["name"] : ''));
                 if (oInfo["format"])
                     config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, Common.Utils.String.htmlEncode(oInfo["format"]));
 
