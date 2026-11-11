@@ -35,15 +35,17 @@ function extractFunction(source, name) {
 const template = fs.readFileSync(TEMPLATE, 'utf8');
 const helpers = extractFunction(template, 'isObject') + '\n' + extractFunction(template, 'mergeDeep');
 
-// Merges `json` (parsed inside the context, as the page does) into `config`
-// and reports the result, any properties that ended up on Object.prototype,
-// and whether the result still has Object.prototype as its prototype. The
-// result leaves the context as JSON, which drops prototypes, so that last
-// check has to run inside it.
-function merge(config, json) {
-    const context = vm.createContext({ config, json });
+// Runs the page's two merges: `json` (parsed inside the context, as the page
+// does) into `config`, then the host's `trusted` settings on top. Reports the
+// result, any properties that ended up on Object.prototype, and whether the
+// result still has Object.prototype as its prototype. The result leaves the
+// context as JSON, which drops prototypes, so that last check has to run
+// inside it.
+function merge(config, json, trusted = {}) {
+    const context = vm.createContext({ config, json, trusted: JSON.stringify(trusted) });
     return JSON.parse(vm.runInContext(`${helpers}
         var result = mergeDeep(JSON.parse(JSON.stringify(config)), JSON.parse(json));
+        result = mergeDeep(result, JSON.parse(trusted));
         JSON.stringify({
             result: result,
             inherited: Object.keys(Object.prototype),
@@ -83,6 +85,27 @@ test('docs_api_config cannot replace the prototype of the config', () => {
         assert.equal(plainPrototype, true, json);
         assert.deepEqual(inherited, [], json);
         assert.deepEqual(result, defaults, json);
+    }
+});
+
+test('host settings merged after docs_api_config still apply', () => {
+    // Stands in for the host's second merge; the page also passes handlers
+    // under "events", which JSON cannot carry, so a string marks the slot.
+    const trusted = {
+        document: { permissions: { copy: false, print: false } },
+        events: { onRequestClose: 'handler' },
+    };
+    const cases = [
+        '{"document":{"permissions":[]}}',
+        '{"document":{"permissions":true}}',
+        '{"document":{"permissions":1}}',
+        '{"document":[]}',
+        '{"events":true}',
+    ];
+    for (const json of cases) {
+        const { result } = merge(defaults, json, trusted);
+        assert.deepEqual(result.document, trusted.document, json);
+        assert.deepEqual(result.events, trusted.events, json);
     }
 });
 
