@@ -629,7 +629,7 @@ div {
 						key === '__proto__' || key === 'constructor' || key === 'prototype')
 						continue;
 					if (isObject(source[key])) {
-						if (!target[key]) Object.assign(target, { [key]: {} });
+						if (!isObject(target[key])) Object.assign(target, { [key]: {} });
 						mergeDeep(target[key], source[key]);
 					} else {
 						Object.assign(target, { [key]: source[key] });
