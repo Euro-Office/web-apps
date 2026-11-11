@@ -90,6 +90,13 @@ define([
             ]);
         });
 
+        it('shows the messages when the field is not known', function () {
+            controller.onValidateErrorPdfForm({target: undefined, greater: 1, less: 2});
+            controller.onValidateErrorPdfForm({target: {}});
+            controller.onFormatErrorPdfForm({target: undefined, format: '99'});
+            assert.deepEqual(messages, ['range  1 2', 'value ', 'format <br>expected 99']);
+        });
+
         it('encodes the field name and the expected format', function () {
             controller.onFormatErrorPdfForm({target: {api: {name: payload}}, format: payload});
             assert.equal(messages[0], 'format ' + encoded + '<br>expected ' + encoded);
