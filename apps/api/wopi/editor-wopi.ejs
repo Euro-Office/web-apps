@@ -359,7 +359,8 @@ div {
             var userAuth = JSON.parse(document.getElementById('userAuthJsonData').getAttribute('data-json'));
             var token = "<%= token %>";
             var queryParams = JSON.parse(document.getElementById('queryParamsJsonData').getAttribute('data-json'));
-            var docs_api_config = JSON.parse(document.getElementById('docsApiConfigJsonData').getAttribute('data-json'));
+            // drop "__proto__" keys at every depth, also inside arrays that mergeDeep copies as they are
+            var docs_api_config = JSON.parse(document.getElementById('docsApiConfigJsonData').getAttribute('data-json'), function (k, v) { return k === '__proto__' ? undefined : v; });
 
             if (!fileInfo.BaseFileName) {
                 showError();
