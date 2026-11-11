@@ -54,6 +54,15 @@ function merge(config, json, trusted = {}) {
     `, context));
 }
 
+// Runs the page's own `var docs_api_config = JSON.parse(...)` line with the
+// data attribute set to `json` and returns the parsed value as JSON text.
+function parseLikeThePage(json) {
+    const match = template.match(/var docs_api_config = (JSON\.parse\(.*\));\n/);
+    assert.ok(match, 'docs_api_config parse not found in editor-wopi.ejs');
+    const document = { getElementById: () => ({ getAttribute: () => json }) };
+    return vm.runInContext(`JSON.stringify(${match[1]})`, vm.createContext({ document }));
+}
+
 const defaults = {
     width: '100%',
     editorConfig: { customization: { about: true }, coEditing: { change: false } },
@@ -130,4 +139,13 @@ test('docs_api_config still merges nested settings into the defaults', () => {
             plugins: { autostart: ['a', 'b'] },
         },
     });
+});
+
+test('docs_api_config drops "__proto__" keys when it is parsed', () => {
+    // mergeDeep copies arrays as they are, so a key inside one is only
+    // caught here.
+    const parsed = parseLikeThePage('{"editorConfig":{"lang":"de","__proto__":{"y":1},' +
+        '"recent":[{"title":"a","__proto__":{"x":1}}]}}');
+    assert.equal(parsed.includes('__proto__'), false, parsed);
+    assert.deepEqual(JSON.parse(parsed), { editorConfig: { lang: 'de', recent: [{ title: 'a' }] } });
 });
