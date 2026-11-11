@@ -36,12 +36,19 @@ const template = fs.readFileSync(TEMPLATE, 'utf8');
 const helpers = extractFunction(template, 'isObject') + '\n' + extractFunction(template, 'mergeDeep');
 
 // Merges `json` (parsed inside the context, as the page does) into `config`
-// and reports the result and any properties that ended up on Object.prototype.
+// and reports the result, any properties that ended up on Object.prototype,
+// and whether the result still has Object.prototype as its prototype. The
+// result leaves the context as JSON, which drops prototypes, so that last
+// check has to run inside it.
 function merge(config, json) {
     const context = vm.createContext({ config, json });
     return JSON.parse(vm.runInContext(`${helpers}
         var result = mergeDeep(JSON.parse(JSON.stringify(config)), JSON.parse(json));
-        JSON.stringify({ result: result, inherited: Object.keys(Object.prototype) });
+        JSON.stringify({
+            result: result,
+            inherited: Object.keys(Object.prototype),
+            plainPrototype: Object.getPrototypeOf(result) === Object.prototype,
+        });
     `, context));
 }
 
@@ -59,14 +66,28 @@ test('docs_api_config keys cannot reach Object.prototype', () => {
         '{"editorConfig":{"constructor":{"prototype":{"marker5":"x"}}}}',
     ];
     for (const json of cases) {
-        const { result, inherited } = merge(defaults, json);
+        const { result, inherited, plainPrototype } = merge(defaults, json);
+        assert.deepEqual(inherited, [], json);
+        assert.deepEqual(result, defaults, json);
+        assert.equal(plainPrototype, true, json);
+    }
+});
+
+test('docs_api_config cannot replace the prototype of the config', () => {
+    const cases = [
+        '{"__proto__":null}',
+        '{"__proto__":[1]}',
+    ];
+    for (const json of cases) {
+        const { result, inherited, plainPrototype } = merge(defaults, json);
+        assert.equal(plainPrototype, true, json);
         assert.deepEqual(inherited, [], json);
         assert.deepEqual(result, defaults, json);
     }
 });
 
 test('docs_api_config still merges nested settings into the defaults', () => {
-    const { result, inherited } = merge(defaults, JSON.stringify({
+    const { result, inherited, plainPrototype } = merge(defaults, JSON.stringify({
         type: 'desktop',
         editorConfig: {
             lang: 'de',
@@ -75,6 +96,7 @@ test('docs_api_config still merges nested settings into the defaults', () => {
         },
     }));
     assert.deepEqual(inherited, []);
+    assert.equal(plainPrototype, true);
     assert.deepEqual(result, {
         width: '100%',
         type: 'desktop',
