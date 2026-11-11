@@ -1041,6 +1041,12 @@ DE.ApplicationController = new(function(){
     }
 
     function onOpenLinkPdfForm(sURI, onAllow, onCancel) {
+        // onAllow passes the address to window.open, so offer only web and mail addresses.
+        if (!/^(https?|mailto):/i.test(sURI || '')) {
+            onCancel();
+            return;
+        }
+
         common.controller.modals.showWarning({
             title: me.notcriticalErrorTitle,
             message: me.txtSecurityWarningLinkOk.replace('%1', function() { return common.utils.htmlEncode(sURI || ''); }),
