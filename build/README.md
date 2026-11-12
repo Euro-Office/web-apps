@@ -94,8 +94,8 @@ table with per-step timing at end.
 ### `deploy-common.js`
 Copies SDK assets (sdkjs), api.js (with
 `{{PRODUCT_VERSION}}` token replacement), apps-common (HTML, SVGs, images),
-and vendor scripts (jQuery, socket.io, xregexp, underscore, iscroll, fetch,
-es6-promise, requirejs-terser, common-embed, monaco).
+and vendor scripts (jQuery, socket.io, xregexp, underscore, iscroll,
+requirejs-terser, common-embed, monaco).
 
 Vendor libraries published on npm are pinned in `package.json` and copied from
 `node_modules` (see `vendor.manifest.mjs`), so Renovate tracks them. The
