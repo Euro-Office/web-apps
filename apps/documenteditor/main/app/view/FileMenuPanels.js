@@ -442,6 +442,10 @@ define([], function () {
                     '<td><label><%= scope.strUnit %></label></td>',
                     '<td><span id="fms-cmb-unit"></span></td>',
                 '</tr>',
+                '<tr class="edit">',
+                    '<td></td>',
+                    '<td><div id="fms-chb-spacing-pt"></div></td>',
+                '</tr>',
                 '<tr>',
                     '<td><label><%= scope.strZoom %></label></td>',
                     '<td><div id="fms-cmb-zoom" class="input-group-nr"></div></td>',
@@ -766,6 +770,14 @@ define([], function () {
                 dataHintOffset: 'big'
             });
 
+            this.chSpacingPt = new Common.UI.CheckBox({
+                el: $markup.findById('#fms-chb-spacing-pt'),
+                labelText: this.txtSpacingInPt,
+                dataHint: '2',
+                dataHintDirection: 'left',
+                dataHintOffset: 'small'
+            });
+
             this.cmbMacros = new Common.UI.ComboBox({
                 el          : $markup.findById('#fms-cmb-macros'),
                 style       : 'width: 160px;',
@@ -1038,6 +1050,8 @@ define([], function () {
             item = this.cmbUnit.store.findWhere({value: value});
             this.cmbUnit.setValue(item ? parseInt(item.get('value')) : Common.Utils.Metric.getDefaultMetric());
             this._oldUnits = this.cmbUnit.getValue();
+            this.chSpacingPt.setValue(!!Common.Utils.InternalSettings.get("de-settings-spacing-pt"));
+            this._oldSpacingPt = this.chSpacingPt.isChecked();
 
             value = Common.Utils.InternalSettings.get("de-settings-autosave");
             this.chAutosave.setValue(value == 1);
@@ -1120,6 +1134,7 @@ define([], function () {
             var item = this.cmbFontRender.store.findWhere({value: 'custom'});
             Common.localStorage.setItem("de-settings-cachemode", item && !item.get('checked') ? 0 : 1);
             Common.localStorage.setItem("de-settings-unit", this.cmbUnit.getValue());
+            Common.localStorage.setItem("de-settings-spacing-pt", this.chSpacingPt.isChecked() ? 1 : 0);
             if (this.mode.isEdit && (this.mode.canChangeCoAuthoring || !Common.Utils.InternalSettings.get("de-settings-coauthmode")))
                 Common.localStorage.setItem("de-settings-autosave", this.chAutosave.isChecked() ? 1 : 0);
             if (this.mode.canForcesave)
@@ -1170,7 +1185,7 @@ define([], function () {
             if (this.menu) {
                 this.menu.fireEvent('settings:apply', [this.menu]);
 
-                if (this._oldUnits !== this.cmbUnit.getValue())
+                if (this._oldUnits !== this.cmbUnit.getValue() || this._oldSpacingPt !== this.chSpacingPt.isChecked())
                     Common.NotificationCenter.trigger('settings:unitschanged', this);
             }
         },
@@ -1245,6 +1260,7 @@ define([], function () {
         txtNative: 'Native',
         strFontRender: 'Font Hinting',
         strUnit: 'Unit of Measurement',
+        txtSpacingInPt: 'Show paragraph spacing before and after in points',
         txtCm: 'Centimeter',
         txtPt: 'Point',
         textAutoSave: 'Autosave',
