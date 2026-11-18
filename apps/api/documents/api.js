@@ -318,7 +318,8 @@
                         visible: false, // hide "Suggest a Feature", also its link in the Solver dialog of the spreadsheet editor
                         url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme suggest url is used; if invalid, the entry is hidden
                     },
-                    suggestFeature: true/false // shorthand for { visible: true/false }
+                    suggestFeature: true/false, // shorthand for { visible: true/false }
+                    pdfOpenInViewMode: false // true - a PDF that opens in commenting mode switches to viewing once it is loaded (pdf editor only, not for forms)
                 },
                  coEditing: {
                      mode: 'fast', // <coauthoring mode>, 'fast' or 'strict'. if 'fast' and 'customization.autosave'=false -> set 'customization.autosave'=true. 'fast' - default for editor
