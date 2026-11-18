@@ -185,6 +185,7 @@
                 <div class="group">
                     <span class="btn-slot text x-huge" id="slot-btn-comment-prev"></span>
                     <span class="btn-slot text x-huge" id="slot-btn-comment-next"></span>
+                    <span class="btn-slot text x-huge" id="slot-btn-signature"></span>
                 </div>
                 <div class="separator long"></div>
                 <div class="group small">
