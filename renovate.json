@@ -12,7 +12,6 @@
     "vendor/fetch/**",
     "vendor/less/**",
     "vendor/monaco/**",
-    "vendor/perfect-scrollbar/**",
     "vendor/svg-injector/**",
     "vendor/xregexp/**",
     "**/examples/**",
