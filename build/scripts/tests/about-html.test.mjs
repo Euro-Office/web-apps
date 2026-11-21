@@ -20,7 +20,9 @@ test('the About carries the 9.4 term 3 notices', () => {
     assert.match(html, /<p>Euro-Office is based on the original ONLYOFFICE software developed by Ascensio System SIA\. Euro-Office is not affiliated with/);
     assert.doesNotMatch(html, /modified version of ONLYOFFICE|originally developed by/);
     assert.match(html, /between <span>2025-11-20<\/span> and <span>2026-11-21<\/span>/);
-    assert.match(html, /ships with this program as MODIFICATIONS\.txt/);
+    // Only release builds carry the full dated record; other builds ship the note
+    assert.match(html, /release builds carry the full dated record with commit references, other builds point to the git history/);
+    assert.doesNotMatch(html, /ships with this program as MODIFICATIONS\.txt/);
     assert.doesNotMatch(html, /is included with this program/);
     assert.match(html, /\(AGPL-3\.0-only\) with the additional terms under its Section 7/);
     assert.match(html, /href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"/);
