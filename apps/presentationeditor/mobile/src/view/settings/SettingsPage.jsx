@@ -102,10 +102,6 @@ const SettingsPage = inject('storeAppOptions', 'storeToolbarSettings', 'storePre
         _canDownloadOrigin = appOptions.canDownloadOrigin;
         _canPrint = appOptions.canPrint;
 
-        if (appOptions.customization && appOptions.canBrandingExt) {
-            _canAbout = appOptions.customization.about !== false;
-        }
-
         if (appOptions.customization) {
             _canHelp = appOptions.customization.help !== false;
             _canFeedback = (
