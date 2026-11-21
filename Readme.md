@@ -182,9 +182,9 @@ theme/euro-office/
 
 #### config.json
 
-Single source of truth for brand values used by **both desktop and mobile** editors. Contains company/publisher strings, logo filenames, help/support URLs, and the attribution line shown in the About dialog. Values flow into the built output two ways, depending on target:
+Single source of truth for brand values used by **both desktop and mobile** editors. Contains company/publisher strings, logo filenames and help/support URLs. The About dialog text, including the ONLYOFFICE attribution, lives in `meta/about.json`. Values flow into the built output two ways, depending on target:
 
-- **Desktop (webpack pipeline):** `build/theme.config.mjs` reads `config.json` into `themeMeta` and exposes values via `themeReplacements()` (token substitution of `{{PLACEHOLDER}}` strings e.g. `{{PUBLISHER_NAME}}`, `{{ATTRIBUTION}}`) and `themeDefines()` (webpack `DefinePlugin` constants).
+- **Desktop (webpack pipeline):** `build/theme.config.mjs` reads `config.json` into `themeMeta` and exposes values via `themeReplacements()` (token substitution of `{{PLACEHOLDER}}` strings e.g. `{{PUBLISHER_NAME}}`) and `themeDefines()` (webpack `DefinePlugin` constants).
 - **Mobile (webpack):** `build/theme.config.mjs` reads the file directly and exposes values as LESS `globalVars` (logo paths) and `DefinePlugin` constants (e.g. `__PUBLISHER_NAME__`) for the mobile webpack builds.
 
 Resolution priority for every field is: **environment variable > config.json > hardcoded default**. Unset or empty string values fall back to the default (desktop) or cause the row to be hidden in templates that guard on empty strings (e.g. the About dialog).
@@ -201,7 +201,6 @@ Resolution priority for every field is: **environment variable > config.json > h
   "support_url": "https://github.com/Euro-Office",
   "help_url": "https://github.com/Euro-Office",
   "app_title": "Euro Office",
-  "attribution": "Euro-Office was based on ONLYOFFICE by Ascensio System SIA",
   "mobile_logo_light": "eo_logo_light.svg",
   "mobile_logo_dark": "eo_logo_dark.svg",
   "forms_logo_light": "eo_logo_dark.svg",
