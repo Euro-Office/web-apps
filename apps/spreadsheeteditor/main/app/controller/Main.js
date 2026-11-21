@@ -2523,9 +2523,9 @@ define([
                 if (!this._state.customizationDone) {
                     this._state.customizationDone = true;
                     if (this.appOptions.customization) {
-                        if (this.appOptions.isDesktopApp)
+                        if (Common.Controllers.Desktop.isActive())
                             this.appOptions.customization.about = false;
-                        else if (!this.appOptions.canBrandingExt)
+                        else
                             this.appOptions.customization.about = true;
                     }
                     Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationElements);
