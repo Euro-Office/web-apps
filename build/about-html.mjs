@@ -37,9 +37,9 @@ export function aboutHtml(theme = process.env.THEME || 'euro-office') {
   const main = commits[0];
   const commitLink = ({ repo, sha }) => link(`${sourceUrl}/${repo}/commit/${sha}`, sha.slice(0, 7));
   const urls = {
-    licenceUrl: main ? `${sourceUrl}/${main.repo}/blob/${main.sha}/LICENSE` : 'https://www.gnu.org/licenses/agpl-3.0.html',
+    licenceUrl: main ? `${sourceUrl}/${main.repo}/blob/${main.sha}/LICENSE` : `${sourceUrl}/web-apps/blob/main/LICENSE`,
     sourceUrl:  main ? `${sourceUrl}/${main.repo}/tree/${main.sha}` : sourceUrl,
-    // Commit history until a list of modifications is shipped with the program
+    // The packages ship MODIFICATIONS.txt; the link shows the commit history
     modificationsUrl: main ? `${sourceUrl}/${main.repo}/commits/${main.sha}` : sourceUrl,
   };
 
