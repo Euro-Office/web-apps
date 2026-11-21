@@ -7,7 +7,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aboutHtml } from '../../about-html.mjs';
+import { aboutHtml, LOCAL_LICENCE_URL } from '../../about-html.mjs';
+import { themeDefines } from '../../theme.config.mjs';
 
 function legal(commits) {
     process.env.BUILD_COMMITS = commits;
@@ -32,4 +33,19 @@ test('without build commits the licence link points to our LICENSE', () => {
     const html = legal('');
     assert.match(html, /href="https:\/\/github\.com\/Euro-Office\/web-apps\/blob\/main\/LICENSE"/);
     assert.doesNotMatch(html, /gnu\.org/);
+});
+
+test('the editors link the shipped LICENSE first, GitHub second', () => {
+    process.env.BUILD_COMMITS = 'DocumentServer=0123456789abcdef';
+    process.env.BUILD_DATE = '2026-11-21';
+    const html = JSON.parse(themeDefines().__ABOUT_LEGAL__);
+    // document-server-package copies LICENSE to web-apps/LICENSE.txt; the About sits in apps/<editor>/{main,mobile}/
+    assert.equal(LOCAL_LICENCE_URL, '../../../LICENSE.txt');
+    assert.match(html, /<a href="\.\.\/\.\.\/\.\.\/LICENSE\.txt"[^>]*>View licence<\/a> \(<a href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"[^>]*>GitHub<\/a>\)/);
+});
+
+test('the desktop pages, without a local licence, keep the GitHub link only', () => {
+    const html = legal('DocumentServer=0123456789abcdef');
+    assert.doesNotMatch(html, /LICENSE\.txt/);
+    assert.match(html, /<a href="https:\/\/github\.com\/Euro-Office\/DocumentServer\/blob\/0123456789abcdef\/LICENSE"[^>]*>View licence<\/a>/);
 });

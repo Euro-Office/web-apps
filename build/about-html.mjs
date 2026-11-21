@@ -3,6 +3,8 @@
 //   node build/about-html.mjs   → prints {"buildInfo": "...", "legal": "..."}
 // Inputs (env): THEME, BUILD_COMMITS="DocumentServer=<sha> web-apps=<sha> ..." (parent repo first),
 // BUILD_DATE=YYYY-MM-DD (defaults to today, UTC).
+// localLicenceUrl: the shipped LICENSE, linked first with GitHub as the second link
+// (the editors pass LOCAL_LICENCE_URL via themeDefines; the desktop pages keep GitHub only).
 
 import fs from 'fs';
 import path from 'path';
@@ -30,7 +32,11 @@ const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 // "external" keeps Framework7 (mobile) from routing the link inside the app
 const link = (href, label) => `<a href="${href}" target="_blank" class="external">${label}</a>`;
 
-export function aboutHtml(theme = process.env.THEME || 'euro-office') {
+// apps/<editor>/{main,mobile}/index*.html → web-apps/LICENSE.txt, which
+// document-server-package copies from the shipped LICENSE
+export const LOCAL_LICENCE_URL = '../../../LICENSE.txt';
+
+export function aboutHtml(theme = process.env.THEME || 'euro-office', { localLicenceUrl } = {}) {
   const { sourceUrl, blocks } = JSON.parse(fs.readFileSync(path.join(rootDir, 'theme', theme, 'meta', 'about.json'), 'utf8'));
   const commits = buildCommits();
   const date = buildDate();
@@ -46,7 +52,9 @@ export function aboutHtml(theme = process.env.THEME || 'euro-office') {
   const renderText = text => escape(text)
     .replace('{buildDate}', date)
     .replace(/\d{4}-\d{2}-\d{2}/g, '<span>$&</span>')
-    .replace(/\[([^\]]+)\]\(\{(\w+)\}\)/g, (_, label, key) => link(urls[key], label))
+    .replace(/\[([^\]]+)\]\(\{(\w+)\}\)/g, (_, label, key) => key === 'licenceUrl' && localLicenceUrl
+      ? `${link(localLicenceUrl, label)} (${link(urls.licenceUrl, 'GitHub')})`
+      : link(urls[key], label))
     .replace(/\n/g, '<br>');
 
   const legal = blocks.map(block => {
