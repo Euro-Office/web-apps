@@ -114,6 +114,11 @@ class ContextMenu extends ContextMenuController {
                     newDocumentPage.focus();
                 }
             } else {
+                // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+                if (!/^[\x00-\x20]*(https?|mailto):/i.test(url)) {
+                    return;
+                }
+
                 const { t } = this.props;
                 const _t = t("ContextMenu", { returnObjects: true });
                 // the dialog text is HTML, so show the link target as plain text
