@@ -378,6 +378,10 @@ define([], function () {
                 if (type===AscCommon.c_oAscUrlType.Http || type===AscCommon.c_oAscUrlType.Email)
                     window.open(url);
                 else {
+                    // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+                    if (!/^[\x00-\x20]*(https?|mailto):/i.test(url))
+                        return;
+
                     var me = this;
                     setTimeout(function() {
                         Common.UI.warning({
