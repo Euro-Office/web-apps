@@ -626,6 +626,10 @@ PE.ApplicationController = new(function(){
         if (type===AscCommon.c_oAscUrlType.Http || type===AscCommon.c_oAscUrlType.Email) 
             window.open(url, '_blank');  
         else {
+            // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+            if (!/^[\x00-\x20]*(https?|mailto):/i.test(url || ''))
+                return;
+
             WarningShown = true; 
             common.controller.modals.showWarning({
                     title: me.notcriticalErrorTitle,
