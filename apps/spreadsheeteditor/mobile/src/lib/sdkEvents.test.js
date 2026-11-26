@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { runInAction } from 'mobx';
 import { initThemeColors, initEditorStyles, initFonts, initCellInfo } from './sdkEvents.js';
 import { syncChartStyles } from './chartStyles.js';
+import { getEditGateSelection, isEditDisabled } from './selectionRules.js';
 import { storeFocusObjects } from '../store/focusObjects.js';
 import { storeChartSettings } from '../store/chartSettings.js';
 import { createApi, installAsc, installCommon, selectElementTypes, selectedObject, chartTypes } from '../../../../../test/unit-tests/mobile/ascStub.js';
@@ -270,6 +271,64 @@ describe('SSE sdkEvents', () => {
             props.storeAppOptions.isEdit = false;
             selectChart(chartTypes.pie);
             assert.deepEqual(requested, []);
+        });
+    });
+
+    // Rule: a protection-locked picture or chart can't be tapped on a sheet
+    // with Objects protected, but co-editing or undo can still select it. Edit
+    // stays off for it however the selection arrives.
+    describe('SSE Edit gate after a selection event', () => {
+        let props;
+        const drawing = ({ chartType, protectionLocked }) => selectedObject(selectElementTypes.Image, {
+            get_ChartProperties: () => (chartType === undefined ? null : { getType: () => chartType }),
+            get_ShapeProperties: () => null,
+            asc_getLocked: () => false,
+            asc_getProtectionLocked: () => protectionLocked,
+            // Pictures and charts have no text lock.
+            asc_getProtectionLockText: () => null,
+        });
+        const select = (selectionType, object) => {
+            api.asc_getGraphicObjectProps = () => [object];
+            api.emit('asc_onSelectionChanged', {
+                asc_getSelectionType: () => selectionType, asc_getHyperlink: () => null, asc_getLocked: () => false,
+            });
+        };
+        // Read through the toolbar's own mapping. The toolbar also folds its
+        // control and cell-edit flags into disabled; with those off, as here,
+        // isObjectLocked is all of it.
+        const editDisabled = wsProps => {
+            const selection = getEditGateSelection(props.storeFocusObjects);
+            return isEditDisabled({ ...selection, disabled: selection.isObjectLocked, wsProps });
+        };
+
+        beforeEach(() => {
+            api.asc_getChartPreviews = () => [];
+            props = {
+                users: { isDisconnected: false },
+                storeAppOptions: { isEdit: true },
+                storeFocusObjects: new storeFocusObjects(),
+                storeChartSettings: new storeChartSettings(),
+                storeCellSettings: { initCellSettings() {} },
+                storeTextSettings: { initTextSettings() {} },
+            };
+            initCellInfo(props, runInAction);
+        });
+
+        it('disables Edit for a protection-locked picture selected by an event', () => {
+            select(S.RangeImage, drawing({ protectionLocked: true }));
+            assert.equal(editDisabled({ Objects: true }), true);
+        });
+
+        it('disables Edit for a protection-locked chart selected by an event', () => {
+            select(S.RangeChart, drawing({ chartType: chartTypes.barNormal, protectionLocked: true }));
+            assert.equal(editDisabled({ Objects: true }), true);
+        });
+
+        it('keeps Edit enabled for the same drawings when they are not protection-locked or Objects is not protected', () => {
+            select(S.RangeImage, drawing({ protectionLocked: false }));
+            assert.equal(editDisabled({ Objects: true }), false);
+            select(S.RangeChart, drawing({ chartType: chartTypes.barNormal, protectionLocked: true }));
+            assert.equal(editDisabled({ Objects: false }), false);
         });
     });
 });
