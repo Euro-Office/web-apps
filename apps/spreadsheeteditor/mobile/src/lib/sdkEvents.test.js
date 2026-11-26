@@ -143,11 +143,21 @@ describe('SSE sdkEvents', () => {
             assert.deepEqual(focus.intf.getSelections(), ['cell']);
         });
 
-        it('the selection handler does nothing while disconnected', () => {
-            props.users.isDisconnected = true;
+        // Rule: a disconnect is never undone, and the editor stays usable for
+        // viewing, so the selection keeps reaching the stores after it.
+        it('the selection handler keeps updating the stores after a disconnect', () => {
+            const sel = info(S.RangeCells);
             initCellInfo(props, runInAction);
-            api.emit('asc_onSelectionChanged', info(S.RangeCells));
-            assert.deepEqual(log, []);
+            props.users.isDisconnected = true;
+            api.emit('asc_onSelectionChanged', sel);
+            assert.deepEqual(log, [
+                ['focus.resetFocusObjects', true, []],
+                ['focus.resetCellInfo', true, sel],
+                ['focus.changeFocus', true, false],
+                ['focus.setIsLocked', true, sel],
+                ['cell.initCellSettings', true, sel],
+                ['text.initTextSettings', true, sel],
+            ]);
         });
 
         it('the selection handler skips the cell and text settings outside edit mode, reading isEdit when the event fires', () => {
