@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { inject, observer } from 'mobx-react';
 import { f7 } from 'framework7-react';
 import { useTranslation } from 'react-i18next';
 import ToolbarView from "../view/Toolbar";
 import { Device } from '../../../../common/mobile/utils/device';
+import { bindToolbarEvents } from '../lib/toolbarEvents.js';
 
 const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetInfo', 'storeFocusObjects', 'storeToolbarSettings', 'storeWorksheets', 'storeVersionHistory')(observer(props => {
     const {t} = useTranslation();
@@ -40,28 +41,20 @@ const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetIn
     const disabledEditControls = storeToolbarSettings.disabledEditControls;
     const disabledSettings = storeToolbarSettings.disabledSettings;
 
+    // Registered once per mount; the handlers are read from the latest commit.
+    const eventHandlers = useRef(null);
     useEffect(() => {
-        Common.Gateway.on('init', loadConfig);
-        Common.Notifications.on('toolbar:activatecontrols', activateControls);
-        Common.Notifications.on('toolbar:deactivateeditcontrols', deactivateEditControls);
-        Common.Notifications.on('goback', goBack);
-        Common.Notifications.on('close', onClose);
-        Common.Notifications.on('sheet:active', onApiActiveSheetChanged);
+        eventHandlers.current = { loadConfig, activateControls, deactivateEditControls, goBack, onClose, onApiActiveSheetChanged };
+    });
+    useEffect(() => bindToolbarEvents(Common.Gateway, Common.Notifications, () => eventHandlers.current), []);
 
+    useEffect(() => {
         if (isDisconnected) {
             f7.popover.close();
             f7.sheet.close();
             f7.popup.close();
         }
-
-        return () => {
-            Common.Notifications.off('toolbar:activatecontrols', activateControls);
-            Common.Notifications.off('toolbar:deactivateeditcontrols', deactivateEditControls);
-            Common.Notifications.off('goback', goBack);
-            Common.Notifications.off('close', onClose);
-            Common.Notifications.off('sheet:active', onApiActiveSheetChanged);
-        }
-    });
+    }, [isDisconnected]);
 
     // Back button
     const loadConfig = (data) => {
