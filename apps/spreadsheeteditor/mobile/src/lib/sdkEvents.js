@@ -33,6 +33,8 @@ export function initCellInfo(props, runInAction) {
     // (view-only) editor still moves its selection. The edit controls gate on
     // the disconnect themselves.
     api.asc_registerCallback('asc_onSelectionChanged', info => {
+        // asc_getCellInfo() is falsy before the workbook view exists.
+        if (!info) return;
         // One action, so no reader sees the new focus with the old objects or the reverse.
         runInAction(() => {
             storeFocusObjects.resetFocusObjects(api.asc_getGraphicObjectProps() || []);

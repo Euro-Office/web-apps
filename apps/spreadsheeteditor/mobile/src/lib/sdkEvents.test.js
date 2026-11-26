@@ -112,6 +112,12 @@ describe('SSE sdkEvents', () => {
             assert.deepEqual(log.filter(([name]) => name === 'focus.changeFocus').map(([, , arg]) => arg), [true, false]);
         });
 
+        it('the selection handler ignores an event without cell info', () => {
+            initCellInfo(props, runInAction);
+            assert.doesNotThrow(() => api.emit('asc_onSelectionChanged', undefined));
+            assert.deepEqual(log, []);
+        });
+
         it('the selection handler stores [] when the SDK has no graphic object props', () => {
             api.asc_getGraphicObjectProps = () => null;
             initCellInfo(props, runInAction);
