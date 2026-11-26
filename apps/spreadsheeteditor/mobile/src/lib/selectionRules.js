@@ -85,6 +85,19 @@ export function createCellInfoIntf(store) {
     };
 }
 
+// The selection inputs of the toolbar's Edit gate, read from the focus-objects
+// store. The toolbar folds isObjectLocked (a co-editing lock) into the gate's
+// disabled argument.
+export function getEditGateSelection(storeFocusObjects) {
+    return {
+        focusOn: storeFocusObjects.focusOn,
+        isObjectLocked: storeFocusObjects.isLocked,
+        isShapeLocked: storeFocusObjects.isLockedShape,
+        isTextLocked: storeFocusObjects.isLockedText,
+        hasText: storeFocusObjects.hasText,
+    };
+}
+
 // Toolbar Edit: off exactly when the edit panel would offer no editor. On a
 // protection-locked drawing only the text editor is left, and only when the
 // selection has text whose lock is not truthy (null and undefined read as
