@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import ToolbarView from "../view/Toolbar";
 import { Device } from '../../../../common/mobile/utils/device';
 import { bindToolbarEvents } from '../lib/toolbarEvents.js';
+import { getEditGateSelection } from '../lib/selectionRules.js';
 
 const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetInfo', 'storeFocusObjects', 'storeToolbarSettings', 'storeWorksheets', 'storeVersionHistory')(observer(props => {
     const {t} = useTranslation();
@@ -20,11 +21,7 @@ const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetIn
     const isDisconnected = props.users.isDisconnected;
 
     const storeFocusObjects = props.storeFocusObjects;
-    const focusOn = storeFocusObjects.focusOn;
-    const isObjectLocked = storeFocusObjects.isLocked;
-    const isShapeLocked = storeFocusObjects.isLockedShape;
-    const isTextLocked = storeFocusObjects.isLockedText;
-    const hasText = storeFocusObjects.hasText;
+    const { focusOn, isObjectLocked, isShapeLocked, isTextLocked, hasText } = getEditGateSelection(storeFocusObjects);
     const isEditCell = storeFocusObjects.isEditCell;
     const editFormulaMode = storeFocusObjects.editFormulaMode;
 
