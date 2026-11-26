@@ -4,6 +4,7 @@ import {Device} from '../../../../../common/mobile/utils/device';
 import {observer, inject} from "mobx-react";
 
 import { EditChart } from '../../view/edit/EditChart';
+import { getChartStylePreviews, syncChartStyles } from '../../lib/chartStyles.js';
 
 class EditChartController extends Component {
     constructor (props) {
@@ -30,16 +31,7 @@ class EditChartController extends Component {
         this.onHorAxisTickMinor = this.onHorAxisTickMinor.bind(this);
         this.onHorAxisLabelPos = this.onHorAxisLabelPos.bind(this);
 
-        const type = props.storeFocusObjects.chartObject.get_ChartProperties().getType();
-        if (type==Asc.c_oAscChartTypeSettings.comboBarLine ||
-            type==Asc.c_oAscChartTypeSettings.comboBarLineSecondary ||
-            type==Asc.c_oAscChartTypeSettings.comboAreaBar ||
-            type==Asc.c_oAscChartTypeSettings.comboCustom) {
-            props.storeChartSettings.clearChartStyles();
-        } else {
-            const api = Common.EditorApi.get();
-            props.storeChartSettings.updateChartStyles(api.asc_getChartPreviews(type));
-        }
+        syncChartStyles(props.storeChartSettings, props.storeFocusObjects.chartObject, Common.EditorApi.get());
     }
 
     closeModal() {
@@ -75,7 +67,7 @@ class EditChartController extends Component {
         chart.changeType(type);
 
         // Force update styles
-        this.props.storeChartSettings.updateChartStyles(api.asc_getChartPreviews(chart.getType()));
+        this.props.storeChartSettings.setChartStyles(chart.getType(), getChartStylePreviews(chart.getType(), api));
 
         // me.updateAxisProps(type);
     }

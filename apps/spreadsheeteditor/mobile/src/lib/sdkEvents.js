@@ -5,6 +5,7 @@
 
 import { bindEditorFonts } from '../../../../common/mobile/lib/editorFonts.js';
 import { createCellInfoIntf, isObj } from './selectionRules.js';
+import { syncChartStyles } from './chartStyles.js';
 
 export { initThemeColors } from '../../../../common/mobile/lib/themeColors.js';
 
@@ -25,7 +26,7 @@ export function initFonts(props) {
 // runInAction: MobX's, passed in so this module stays loadable without the bundle.
 // Runs before permissions are known, so isEdit is read when each event fires.
 export function initCellInfo(props, runInAction) {
-    const { storeAppOptions, storeFocusObjects, storeCellSettings, storeTextSettings } = props;
+    const { storeAppOptions, storeFocusObjects, storeCellSettings, storeTextSettings, storeChartSettings } = props;
     storeFocusObjects.intf = createCellInfoIntf(storeFocusObjects);
     const api = Common.EditorApi.get();
 
@@ -44,9 +45,16 @@ export function initCellInfo(props, runInAction) {
             if (storeAppOptions.isEdit) {
                 storeCellSettings.initCellSettings(info);
                 storeTextSettings.initTextSettings(info);
+                // An open chart panel shows these, and stays open when the
+                // selection moves to another chart.
+                syncChartStyles(storeChartSettings, storeFocusObjects.chartObject, api);
             }
         });
     });
+
+    // Fired after a colour scheme change, just before asc_onSelectionChanged,
+    // which then fetches the previews again for the selected chart.
+    api.asc_registerCallback('asc_onUpdateChartStyles', () => storeChartSettings.invalidateChartStyles());
 
     api.asc_registerCallback('asc_onEditorSelectionChanged', xfs => {
         if (!storeAppOptions.isEdit) return;

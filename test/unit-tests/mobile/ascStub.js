@@ -59,7 +59,7 @@ export const selectElementTypes = {
     Shape: 6, Slide: 7, Chart: 8, Math: 9, MailMerge: 10, ContentControl: 11,
 };
 export const chartTypes = {
-    barNormal: 0, comboCustom: 38, comboBarLine: 39, comboBarLineSecondary: 40, comboAreaBar: 41,
+    barNormal: 0, pie: 14, comboCustom: 38, comboBarLine: 39, comboBarLineSecondary: 40, comboAreaBar: 41,
 };
 
 // Installs the global `Asc` with the given enums, e.g.
