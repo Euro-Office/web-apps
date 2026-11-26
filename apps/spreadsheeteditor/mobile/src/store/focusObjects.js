@@ -10,6 +10,7 @@ export class storeFocusObjects {
             _cellInfo: observable,
             resetFocusObjects: action,
             objects: computed,
+            hasText: computed,
             resetCellInfo: action,
             selections: computed,
             shapeObject: computed,
@@ -68,6 +69,12 @@ export class storeFocusObjects {
             resultArr.splice(resultArr.indexOf('shape'), 1);
         }
         return resultArr;
+    }
+
+    // A boolean computed, so observers re-render when it flips, not on every
+    // selection change that rebuilds objects.
+    get hasText() {
+        return this.objects.includes('text');
     }
 
     _cellInfo;
