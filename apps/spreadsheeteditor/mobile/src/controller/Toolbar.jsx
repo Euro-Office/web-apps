@@ -23,7 +23,7 @@ const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetIn
     const isObjectLocked = storeFocusObjects.isLocked;
     const isShapeLocked = storeFocusObjects.isLockedShape;
     const isTextLocked = storeFocusObjects.isLockedText;
-    const hasText = storeFocusObjects.objects.includes('text');
+    const hasText = storeFocusObjects.hasText;
     const isEditCell = storeFocusObjects.isEditCell;
     const editFormulaMode = storeFocusObjects.editFormulaMode;
 
