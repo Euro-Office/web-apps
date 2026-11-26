@@ -25,12 +25,14 @@ export function initFonts(props) {
 // runInAction: MobX's, passed in so this module stays loadable without the bundle.
 // Runs before permissions are known, so isEdit is read when each event fires.
 export function initCellInfo(props, runInAction) {
-    const { users, storeAppOptions, storeFocusObjects, storeCellSettings, storeTextSettings } = props;
+    const { storeAppOptions, storeFocusObjects, storeCellSettings, storeTextSettings } = props;
     storeFocusObjects.intf = createCellInfoIntf(storeFocusObjects);
     const api = Common.EditorApi.get();
 
+    // Not gated on users.isDisconnected: nothing resets it, and a disconnected
+    // (view-only) editor still moves its selection. The edit controls gate on
+    // the disconnect themselves.
     api.asc_registerCallback('asc_onSelectionChanged', info => {
-        if (users.isDisconnected) return;
         // One action, so no reader sees the new focus with the old objects or the reverse.
         runInAction(() => {
             storeFocusObjects.resetFocusObjects(api.asc_getGraphicObjectProps() || []);
