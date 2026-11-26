@@ -10,8 +10,8 @@ export class storeChartSettings {
             initBorderColor: action,
             setFillColor: action,
             getFillColor: action,
-            clearChartStyles: action,
-            updateChartStyles: action,
+            setChartStyles: action,
+            invalidateChartStyles: action,
             styles: computed,
             types: computed,
         });
@@ -46,13 +46,17 @@ export class storeChartSettings {
     }
 
     chartStyles = null;
+    // The chart type chartStyles were made for.
+    chartStylesType = undefined;
 
-    clearChartStyles () {
-        this.chartStyles = null;
+    setChartStyles (type, styles) {
+        this.chartStylesType = type;
+        this.chartStyles = styles;
     }
 
-    updateChartStyles (styles) {
-        this.chartStyles = styles;
+    // The next sync fetches again, whatever the type.
+    invalidateChartStyles () {
+        this.chartStylesType = undefined;
     }
 
     get styles () {
