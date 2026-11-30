@@ -4,7 +4,7 @@
 * Backbone 1.6.0 ([MIT License](https://github.com/jashkenas/backbone/blob/master/LICENSE))
 * es6-promise 4.2.8 ([MIT License](https://github.com/stefanpenner/es6-promise/blob/master/LICENSE))
 * i18next 23.4.1 ([MIT License](https://github.com/i18next/i18next/blob/master/LICENSE))
-* jQuery 3.7.1, with a local patch ([MIT License](https://github.com/jquery/jquery/blob/main/LICENSE.txt))
+* jQuery 3.8.0 ([MIT License](https://github.com/jquery/jquery/blob/main/LICENSE.txt))
 * jQuery.browser 0.1.0 ([MIT](https://github.com/gabceb/jquery-browser-plugin/blob/master/MIT-LICENSE.txt))
 * Less.js 4.1.2 ([Apache License 2.0](https://github.com/less/less.js/blob/master/LICENSE))
 * Monaco Editor 0.52.2 ([MIT License](https://github.com/microsoft/monaco-editor/blob/main/LICENSE))
