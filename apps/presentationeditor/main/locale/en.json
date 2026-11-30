@@ -1767,7 +1767,6 @@
   "PE.Controllers.Main.uploadImageTextText": "Uploading image...",
   "PE.Controllers.Main.uploadImageTitleText": "Uploading Image",
   "PE.Controllers.Main.waitText": "Please, wait...",
-  "PE.Controllers.Main.warnBrowserIE9": "The application has low capabilities on IE9. Use IE10 or higher",
   "PE.Controllers.Main.warnBrowserZoom": "Your browser current zoom setting is not fully supported. Please reset to the default zoom by pressing Ctrl+0.",
   "PE.Controllers.Main.warnLicenseAnonymous": "Access denied for anonymous users.<br>This document will be opened for viewing only.",
   "PE.Controllers.Main.warnLicenseBefore": "License not active.<br>Please contact your administrator.",

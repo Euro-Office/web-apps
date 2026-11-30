@@ -1740,7 +1740,6 @@
   "DE.Controllers.Main.uploadImageTextText": "Uploading image...",
   "DE.Controllers.Main.uploadImageTitleText": "Uploading image",
   "DE.Controllers.Main.waitText": "Please, wait...",
-  "DE.Controllers.Main.warnBrowserIE9": "The application has low capabilities on IE9. Use IE10 or higher",
   "DE.Controllers.Main.warnBrowserZoom": "Your browser current zoom setting is not fully supported. Please reset to the default zoom by pressing Ctrl+0.",
   "DE.Controllers.Main.warnLicenseAnonymous": "Access denied for anonymous users.<br>This document will be opened for viewing only.",
   "DE.Controllers.Main.warnLicenseBefore": "License not active.<br>Please contact your administrator.",
