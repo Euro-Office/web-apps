@@ -22,7 +22,6 @@ const {
     cleanDir, ensureDir, copyFile, copyDir, copyDirFiltered,
     replaceTokensIn, replaceTokensInJS, writeSVG, writeRaster, optimizeImages,
 } = require('./lib/build-utils');
-const { jqueryMin } = require('./lib/jquery-min');
 
 const REPO_ROOT  = path.resolve(__dirname, '..', '..');
 const BUILD_ROOT = process.env.BUILD_ROOT;
@@ -176,14 +175,10 @@ async function deployVendors(vendors) {
     for (const v of vendors) {
         const src  = path.join(v.local ? VENDOR_SRC : NODE_MODULES, v.src);
         const dest = path.join(BUILD_OUT, v.dest);
-        if (!fs.existsSync(src)) throw new Error(`vendor ${v.name}: source not found: ${src}`);
+        if (!fs.existsSync(src)) throw new Error(`vendor ${v.name}: source not found: ${src}${v.local ? '' : ' (run npm ci in build/)'}`);
         let code;
         if (v.dir) {
             copyDirFiltered(src, dest, { include: v.include, exclude: v.exclude });
-        } else if (v.jquery) {
-            const result = await jqueryMin(src);
-            code = result.code;
-            console.log(`deploy-common: jquery ${result.patched ? 'patched and minified' : 'copied unpatched'}`);
         } else if (v.minify) {
             code = (await minify(fs.readFileSync(src, 'utf8'),
                 { compress: true, mangle: true, format: { comments: /@license|@preserve|^!/ } })).code;

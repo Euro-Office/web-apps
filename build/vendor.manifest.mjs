@@ -18,14 +18,13 @@
  *   local  — true: src lives in web-apps/vendor/
  *   dir    — true: src is a directory, copied with the optional include/exclude globs
  *   minify — true: src is minified with terser before writing dest
- *   jquery — true: src is the jquery package, built by scripts/lib/jquery-min.js
  *
  * The vendor/<lib> paths that unbuilt pages load (apps/<editor>/main/index.html, app_dev.js,
  * test/) are symlinks into build/node_modules.
  */
 export const VENDORS = [
     // ---- jquery ---------------------------------------------------------------
-    { name: 'jquery',         src: 'jquery',                                    dest: 'vendor/jquery/jquery.min.js', jquery: true },
+    { name: 'jquery',         src: 'jquery/dist/jquery.min.js',                 dest: 'vendor/jquery/jquery.min.js' },
     { name: 'jquery.browser', src: 'jquery.browser/dist/jquery.browser.min.js', dest: 'vendor/jquery/jquery.browser.min.js' },
 
     // ---- simple file copies ---------------------------------------------------
