@@ -1,12 +1,60 @@
 {
   "View": {
     "Add": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textOk": "OK",
+      "txtNo": "Nei"
     },
     "Edit": {
       "textChangeShape": "Endre figur",
       "textRemoveShape": "Slett figur",
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textMillions": "Millioner",
+      "textSubscript": "Senket skrift",
+      "textIn": "Inn",
+      "textOut": "Ut",
+      "textPt": "pkt",
+      "textOk": "OK"
+    },
+    "Settings": {
+      "textOk": "OK"
     }
+  },
+  "Common": {
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
+    },
+    "Collaboration": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
+    }
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering."
+  },
+  "LongActions": {
+    "textContinue": "Fortsett",
+    "textNo": "Nei",
+    "textOk": "OK"
+  },
+  "Statusbar": {
+    "textContinue": "Fortsett",
+    "textOk": "OK"
+  },
+  "Toolbar": {
+    "textOk": "OK"
+  },
+  "Controller": {
+    "Main": {
+      "textNo": "Nei",
+      "textOk": "OK"
+    }
+  },
+  "ContextMenu": {
+    "textOk": "OK",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn"
   }
 }

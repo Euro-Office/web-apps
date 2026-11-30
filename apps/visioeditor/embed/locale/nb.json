@@ -1,0 +1,5 @@
+{
+  "VE.ApplicationController.convertationErrorText": "Konverteringen misslyktes.",
+  "VE.ApplicationController.convertationTimeoutText": "Konverteringstiden har overskredet.",
+  "VE.ApplicationController.errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering."
+}

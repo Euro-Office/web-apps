@@ -1,17 +1,56 @@
 {
   "Controller": {
     "Main": {
-      "warnLicenseAnonymous": "Tilgang nektet for anonyme brukere.<br>Dette dokumentet åpnes i visningsmodus."
+      "warnLicenseAnonymous": "Tilgang nektet for anonyme brukere.<br>Dette dokumentet åpnes i visningsmodus.",
+      "textNo": "Nei",
+      "textOk": "OK"
     }
   },
   "View": {
     "Add": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textOk": "OK"
     },
     "Edit": {
       "textChangeShape": "Endre figur",
       "textRemoveShape": "Slett figur",
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textSubscript": "Senket skrift",
+      "textFade": "Ton",
+      "textSplit": "Del",
+      "textWedge": "Kile",
+      "textPt": "pkt",
+      "textSec": "s",
+      "textOk": "OK"
+    },
+    "Settings": {
+      "textOk": "OK"
     }
+  },
+  "Common": {
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
+    },
+    "Collaboration": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
+    }
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering."
+  },
+  "LongActions": {
+    "textContinue": "Fortsett"
+  },
+  "Toolbar": {
+    "textOk": "OK"
+  },
+  "ContextMenu": {
+    "menuSplit": "Del",
+    "textOk": "OK",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn"
   }
 }

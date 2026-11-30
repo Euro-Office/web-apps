@@ -1,15 +1,63 @@
 {
   "Add": {
-    "textShape": "Figur"
+    "textShape": "Figur",
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK"
   },
   "Common": {
     "Collaboration": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK"
     }
   },
   "Edit": {
     "textChangeShape": "Endre figur",
     "textRemoveShape": "Slett figur",
-    "textShape": "Figur"
+    "textShape": "Figur",
+    "notcriticalErrorTitle": "Advarsel",
+    "textSubscript": "Senket skrift",
+    "textOk": "OK",
+    "textPt": "pkt",
+    "textFr": "fr",
+    "textMo": "ma",
+    "textSa": "lø",
+    "textSu": "sø",
+    "textTh": "to",
+    "textTu": "ti",
+    "textWe": "on",
+    "textClose": "Lukk"
+  },
+  "Main": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "textNo": "Nei",
+    "textClose": "Lukk"
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering."
+  },
+  "Settings": {
+    "notcriticalErrorTitle": "Advarsel",
+    "txtOk": "OK",
+    "textOk": "OK",
+    "textNo": "Nei"
+  },
+  "LongActions": {
+    "textContinue": "Fortsett"
+  },
+  "Toolbar": {
+    "textOk": "OK"
+  },
+  "ContextMenu": {
+    "textOk": "OK",
+    "menuSplit": "Del",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn"
   }
 }
