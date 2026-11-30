@@ -29,8 +29,10 @@ jobs:
           fetch-depth: 2
           sparse-checkout: .github/scripts
 
-      - name: Test the check
-        run: .github/scripts/check-translations.test.sh
+      - name: Test the checks
+        run: |
+          .github/scripts/check-translations.test.sh
+          node .github/scripts/check-translation-markup.test.mjs
 
       - name: Check that only the English source changes
         run: |
