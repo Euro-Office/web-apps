@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 # Approves Weblate's PRs (https://hosted.weblate.org/projects/euro-office/) and enables auto-merge
-# when they change translations only, so the required checks still gate the merge.
+# when they change translations only and add no markup the English strings do not have,
+# so the required checks still gate the merge.
 # Anything else, e.g. the English source, or a push by someone other than Weblate takes the
 # approval and auto-merge back, so the PR waits for a human review.
 name: Auto approve Weblate PRs
@@ -46,16 +47,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           SENDER: ${{ github.event.sender.login }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         # removed files and old names of renamed files fail the check too
         run: |
-          set -o pipefail
+          set -eo pipefail
           if [[ $SENDER != "$AUTHOR" ]]; then
             echo "$SENDER pushed to the PR, a human reviews it"
             exit 1
           fi
-          gh api --paginate "$FILES_URL" \
-            --jq '.[] | if .status == "removed" then "removed: \(.filename)" else .filename, (.previous_filename // empty) end' |
-            .github/scripts/check-translations.sh --only-translations
+          files=$(gh api --paginate "$FILES_URL" \
+            --jq '.[] | if .status == "removed" then "removed: \(.filename)" else .filename, (.previous_filename // empty) end')
+          .github/scripts/check-translations.sh --only-translations <<<"$files"
+
+          # the PR's files are only read as data, never checked out or run
+          git fetch -q --no-tags --depth=1 --filter=blob:none origin "$HEAD_SHA"
+          # one fetch for all blobs like git's own lazy fetch, git show would fetch them one at a time
+          blobs() { sort -u | xargs -r git ls-tree --object-only "$1" --; }
+          { blobs "$HEAD_SHA" <<<"$files"; { echo "$files"; sed 's#[^/]*\.json$#en.json#' <<<"$files"; } | blobs HEAD; } |
+            git -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head --filter=blob:none --stdin origin
+          node .github/scripts/check-translation-markup.mjs HEAD "$HEAD_SHA" <<<"$files"
 
       - name: Approve and enable auto-merge
         env:
