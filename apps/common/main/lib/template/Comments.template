@@ -28,6 +28,7 @@
                 <textarea class="msg-reply user-select textarea-control" maxlength="maxCommLength" aria-label="textComment"><%-comment%></textarea>
                 <button class="btn normal dlg-btn primary btn-inner-edit" id="id-comments-change">textEdit</button>
                 <button class="btn normal dlg-btn btn-inner-close">textCancel</button>
+                <div class="comments-hint">textCtrlEnterHint</div>
             </div>
         <% } %>
 
@@ -71,6 +72,7 @@
                             <textarea class="msg-reply textarea-fix user-select textarea-control" maxlength="maxCommLength" aria-label="textReply"><%-item.get("reply")%></textarea>
                             <button class="btn normal dlg-btn primary btn-inner-edit btn-fix" id="id-comments-change">textEdit</button>
                             <button class="btn normal dlg-btn btn-inner-close">textClose</button>
+                            <div class="comments-hint">textCtrlEnterHint</div>
                         </div>
                     <% } %>
                 </div>
@@ -115,6 +117,7 @@
                 <textarea class="msg-reply user-select textarea-control" placeholder="textAddReply" maxlength="maxCommLength" aria-label="textReply"></textarea>
                 <button class="btn normal dlg-btn primary btn-reply" id="id-comments-change">textReply</button>
                 <button class="btn normal dlg-btn btn-close">textClose</button>
+                <div class="comments-hint">textCtrlEnterHint</div>
             </div>
         <% } %>
         <% if (lock) { %>
