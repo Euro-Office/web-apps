@@ -1,15 +1,83 @@
 {
   "Add": {
-    "textShape": "Figur"
+    "textShape": "Figur",
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "textCancel": "Avbryt"
   },
   "Common": {
     "Collaboration": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textAtLeast": "minst",
+      "textCancel": "Avbryt",
+      "textUnderline": "Understreking"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textAnonymous": "Anonym",
+      "textCancel": "Avbryt"
     }
   },
   "Edit": {
     "textChangeShape": "Endre figur",
     "textRemoveShape": "Slett figur",
-    "textShape": "Figur"
+    "textShape": "Figur",
+    "notcriticalErrorTitle": "Advarsel",
+    "textSubscript": "Senket skrift",
+    "textOk": "OK",
+    "textPt": "pkt",
+    "textFr": "fr",
+    "textMo": "ma",
+    "textSa": "lø",
+    "textSu": "sø",
+    "textTh": "to",
+    "textTu": "ti",
+    "textWe": "on",
+    "textClose": "Lukk",
+    "textActualSize": "Faktisk størrelse",
+    "txtHeight": "Høyde"
+  },
+  "Main": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "textNo": "Nei",
+    "textClose": "Lukk",
+    "textAnonymous": "Anonym",
+    "textGuest": "Gjest",
+    "criticalErrorTitle": "Feil"
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering.",
+    "criticalErrorTitle": "Feil"
+  },
+  "Settings": {
+    "notcriticalErrorTitle": "Advarsel",
+    "txtOk": "OK",
+    "textOk": "OK",
+    "textNo": "Nei",
+    "txtIncorrectPwd": "Passordet er feil",
+    "textOpenFile": "Skriv inn et passord for å åpne filen",
+    "textFind": "Søk",
+    "textSearch": "Søk",
+    "textCancel": "Avbryt"
+  },
+  "LongActions": {
+    "textContinue": "Fortsett"
+  },
+  "Toolbar": {
+    "textOk": "OK",
+    "warnEmptyRequiredField": "Fyll ut alle obligatoriske felter for å sende inn skjemaet."
+  },
+  "ContextMenu": {
+    "textOk": "OK",
+    "menuSplit": "Del",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn",
+    "menuCancel": "Avbryt",
+    "textCancel": "Avbryt"
   }
 }

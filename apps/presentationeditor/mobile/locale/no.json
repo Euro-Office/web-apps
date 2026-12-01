@@ -1,17 +1,78 @@
 {
   "Controller": {
     "Main": {
-      "warnLicenseAnonymous": "Tilgang nektet for anonyme brukere.<br>Dette dokumentet åpnes i visningsmodus."
+      "warnLicenseAnonymous": "Tilgang nektet for anonyme brukere.<br>Dette dokumentet åpnes i visningsmodus.",
+      "textNo": "Nei",
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textAnonymous": "Anonym",
+      "textGuest": "Gjest",
+      "txtIncorrectPwd": "Passordet er feil",
+      "textOpenFile": "Skriv inn et passord for å åpne filen",
+      "criticalErrorTitle": "Feil"
     }
   },
   "View": {
     "Add": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textCancel": "Avbryt"
     },
     "Edit": {
       "textChangeShape": "Endre figur",
       "textRemoveShape": "Slett figur",
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textSubscript": "Senket skrift",
+      "textFade": "Ton",
+      "textSplit": "Del",
+      "textWedge": "Kile",
+      "textPt": "pkt",
+      "textSec": "s",
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textActualSize": "Faktisk størrelse",
+      "txtHeight": "Høyde",
+      "txtWidth": "Bredde",
+      "textFind": "Søk",
+      "textCancel": "Avbryt"
+    },
+    "Settings": {
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textFind": "Søk",
+      "textSearch": "Søk"
     }
+  },
+  "Common": {
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textAnonymous": "Anonym",
+      "textCancel": "Avbryt"
+    },
+    "Collaboration": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textCancel": "Avbryt"
+    }
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering.",
+    "criticalErrorTitle": "Feil"
+  },
+  "LongActions": {
+    "textContinue": "Fortsett"
+  },
+  "Toolbar": {
+    "textOk": "OK"
+  },
+  "ContextMenu": {
+    "menuSplit": "Del",
+    "textOk": "OK",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn",
+    "menuCancel": "Avbryt"
   }
 }

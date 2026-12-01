@@ -1,12 +1,86 @@
 {
   "View": {
     "Add": {
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textOk": "OK",
+      "txtNo": "Nei",
+      "notcriticalErrorTitle": "Advarsel",
+      "textCancel": "Avbryt"
     },
     "Edit": {
       "textChangeShape": "Endre figur",
       "textRemoveShape": "Slett figur",
-      "textShape": "Figur"
+      "textShape": "Figur",
+      "textMillions": "Millioner",
+      "textSubscript": "Senket skrift",
+      "textIn": "Inn",
+      "textOut": "Ut",
+      "textPt": "pkt",
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textActualSize": "Faktisk størrelse",
+      "textCancel": "Avbryt"
+    },
+    "Settings": {
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "txtIncorrectPwd": "Passordet er feil",
+      "textOpenFile": "Skriv inn et passord for å åpne filen",
+      "textFind": "Søk",
+      "textSearch": "Søk",
+      "textCancel": "Avbryt"
     }
+  },
+  "Common": {
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textAnonymous": "Anonym",
+      "textCancel": "Avbryt"
+    },
+    "Collaboration": {
+      "notcriticalErrorTitle": "Advarsel",
+      "textOk": "OK",
+      "textCancel": "Avbryt"
+    }
+  },
+  "Error": {
+    "notcriticalErrorTitle": "Advarsel",
+    "textOk": "OK",
+    "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering.",
+    "criticalErrorTitle": "Feil",
+    "textCancel": "Avbryt"
+  },
+  "LongActions": {
+    "textContinue": "Fortsett",
+    "textNo": "Nei",
+    "textOk": "OK",
+    "textCancel": "Avbryt"
+  },
+  "Statusbar": {
+    "textContinue": "Fortsett",
+    "textOk": "OK",
+    "notcriticalErrorTitle": "Advarsel",
+    "textCancel": "Avbryt"
+  },
+  "Toolbar": {
+    "textOk": "OK"
+  },
+  "Controller": {
+    "Main": {
+      "textNo": "Nei",
+      "textOk": "OK",
+      "notcriticalErrorTitle": "Advarsel",
+      "textDontUpdate": "Ikke oppdater",
+      "textUpdate": "Oppdater",
+      "textAnonymous": "Anonym",
+      "textGuest": "Gjest",
+      "criticalErrorTitle": "Feil"
+    }
+  },
+  "ContextMenu": {
+    "textOk": "OK",
+    "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn",
+    "menuCancel": "Avbryt"
   }
 }

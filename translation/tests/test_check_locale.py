@@ -68,6 +68,37 @@ class LocaleCheckerTests(unittest.TestCase):
         self.assertIn("A", result.invalid_structure)
         self.assertIn("A.B", result.missing)
 
+    def test_control_characters(self):
+        english_path, locale_path = self.write_pair(
+            {"bad": "Root", "ok": "a\tb\nc"},
+            {"bad": "\b근호", "ok": "a\tb\nc"},
+        )
+        result = check_locale.validate(english_path, locale_path)
+        self.assertEqual(result.control_chars, ["bad"])
+        self.assertEqual(result.weblate_failures, ["bad"])
+
+    def test_all_languages_blocking_only(self):
+        root = Path(tempfile.mkdtemp())
+        locale_dir = root / "apps" / "demo" / "main" / "locale"
+        locale_dir.mkdir(parents=True)
+        for name, data in {
+            "en.json": {"a": "A", "b": "B"},
+            "de.json": {"a": "A"},
+            "ko.json": {"a": "\bA", "b": "B"},
+            "ko_desc.json": {"a": "\bA"},
+        }.items():
+            (locale_dir / name).write_text(json.dumps(data), encoding="utf-8")
+        output = StringIO()
+        with redirect_stdout(output):
+            code = check_locale.main(
+                ["--root", str(root), "--language", "all", "--blocking-only"]
+            )
+        self.assertEqual(code, 1)
+        self.assertIn("ko.json", output.getvalue())
+        self.assertNotIn("de.json", output.getvalue())
+        self.assertNotIn("ko_desc.json", output.getvalue())
+        self.assertIn("SUMMARY pairs=2 passed=1 failed=1", output.getvalue())
+
     def test_placeholder_conventions(self):
         english_path, locale_path = self.write_pair(
             {"x": "{0} %1 %s %d ${name} {{token}}"},

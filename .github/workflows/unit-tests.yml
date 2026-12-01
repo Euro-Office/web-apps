@@ -40,3 +40,17 @@ jobs:
       - name: Run build script tests
         working-directory: build
         run: npm run test:scripts
+
+  locale-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out web-apps
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run locale checker tests
+        run: python3 -m unittest discover -s translation/tests
+
+      - name: Check locale files load in Weblate
+        run: python3 translation/check_locale.py --language all --blocking-only
