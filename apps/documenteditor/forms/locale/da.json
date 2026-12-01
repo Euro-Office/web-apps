@@ -70,7 +70,7 @@
   "Common.Views.EmbedDialog.warnCopy": "Browserfejl! Brug tastaturgenvej [Ctrl] + [C]",
   "Common.Views.ImageFromUrlDialog.textUrl": "Indsæt et billede URL:",
   "Common.Views.ImageFromUrlDialog.txtEmpty": "Dette felt skal udfyldes",
-  "Common.Views.ImageFromUrlDialog.txtNotUrl": "Feltet skal være en URL i \"http://www.example.com\" formatet",
+  "Common.Views.ImageFromUrlDialog.txtNotUrl": "Indtast en webadresse i formatet \"http://www.example.com\"",
   "Common.Views.OpenDialog.closeButtonText": "Luk fil",
   "Common.Views.OpenDialog.txtEncoding": "Kodning ",
   "Common.Views.OpenDialog.txtIncorrectPwd": "Adgangskoden er forkert.",
