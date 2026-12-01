@@ -17,7 +17,7 @@
     "less-loader": "^12.2.0",
     "mini-css-extract-plugin": "^2.9.2",
     "monaco-editor": "0.52.2",
-    "requirejs": "2.3.6",
+    "requirejs": "2.3.8",
     "requirejs-text": "2.0.16",
     "sharp": "^0.35.0",
     "socket.io-client": "4.5.3",
