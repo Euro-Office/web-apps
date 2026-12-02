@@ -103,6 +103,54 @@ class LocaleCheckerTests(unittest.TestCase):
         self.assertNotIn("ko_desc.json", output.getvalue())
         self.assertIn("SUMMARY pairs=2 passed=1 failed=1", output.getvalue())
 
+    def commit_locales(self, root, files):
+        locale_dir = root / "apps" / "demo" / "main" / "locale"
+        locale_dir.mkdir(parents=True, exist_ok=True)
+        for name, data in files.items():
+            (locale_dir / name).write_text(json.dumps(data), encoding="utf-8")
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+               "-c", "commit.gpgsign=false"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "."], check=True)
+        subprocess.run(git + ["commit", "-qm", "x"], check=True)
+        return subprocess.run(git + ["rev-parse", "HEAD"], check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    def blocking_since(self, root, ref):
+        output = StringIO()
+        with redirect_stdout(output):
+            code = check_locale.main(["--root", str(root), "--language", "all",
+                                      "--blocking-only", "--since", ref])
+        return code, output.getvalue()
+
+    def test_english_only_placeholder_change_stays_green(self):
+        root = Path(tempfile.mkdtemp())
+        base = self.commit_locales(root, {"en.json": {"a": "View mode"},
+                                          "da.json": {"a": "Visningstilstand"}})
+        self.commit_locales(root, {"en.json": {"a": "View mode (%1)"}})
+        code, output = self.blocking_since(root, base)
+        self.assertEqual(code, 0, output)
+
+    def test_changed_translation_dropping_placeholder_fails(self):
+        root = Path(tempfile.mkdtemp())
+        base = self.commit_locales(root, {"en.json": {"a": "Valid from %1 to %2", "b": "{0}"},
+                                          "da.json": {"a": "Gyldig fra %1 til %2", "b": "x"}})
+        self.commit_locales(root, {"da.json": {"a": "Gælder fra% 1 til% 2", "b": "x"},
+                                   "de.json": {"a": "Gültig"}})
+        code, output = self.blocking_since(root, base)
+        self.assertEqual(code, 1)
+        self.assertIn("blocking: a", output)
+        self.assertNotIn("blocking: b", output)
+        self.assertIn("de.json", output)
+
+    def test_repeated_placeholder_used_once_passes(self):
+        english_path, locale_path = self.write_pair(
+            {"x": "Limit for %1 editors. Contact %1 sales"},
+            {"x": "Limite pour %1. Contactez le service commercial"},
+        )
+        result = check_locale.validate(english_path, locale_path)
+        self.assertEqual(result.placeholder_mismatches, [])
+
     def test_merge_fills_embed_and_forms(self):
         apps = Path(tempfile.mkdtemp())
         for sub in ("main", "embed", "forms"):

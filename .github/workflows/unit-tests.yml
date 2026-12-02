@@ -60,5 +60,14 @@ jobs:
       - name: Run locale checker tests
         run: python3 -m unittest discover -s translation/tests
 
-      - name: Check locale files load in Weblate
-        run: python3 translation/check_locale.py --language all --blocking-only
+      # Runs on the committed files, before any build merges English into them.
+      # Placeholders are checked only in translations changed since BASE.
+      - name: Check locale files load in Weblate and keep their placeholders
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          since=()
+          if [ -n "$BASE" ] && git fetch --quiet --depth=1 origin "$BASE"; then
+            since=(--since "$BASE")
+          fi
+          python3 translation/check_locale.py --language all --blocking-only "${since[@]}"
