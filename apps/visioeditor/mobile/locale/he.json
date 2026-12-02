@@ -120,7 +120,8 @@
     "unknownErrorText": "שגיאה לא ידועה.",
     "uploadImageExtMessage": "פורמט תמונה לא ידוע.",
     "uploadImageFileCountMessage": "לא הועלו תמונות.",
-    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט."
+    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט.",
+    "errorCopyDisabled": "לא ניתן להעתיק את התוכן של המסמך מסיבות אבטחה"
   },
   "LongActions": {
     "applyChangesTextText": "טעינת נתונים...",
