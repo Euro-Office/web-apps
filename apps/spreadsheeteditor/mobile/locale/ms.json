@@ -38,6 +38,21 @@
       "textCustomColors": "Warna Tersuai",
       "textStandartColors": "Warna Standard",
       "textThemeColors": "Warna Tema"
+    },
+    "Themes": {
+      "dark": "Gelap",
+      "system": "Sama seperti Sistem",
+      "textTheme": "Tema"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Amaran",
+      "textAnonymous": "Tanpa Nama",
+      "textBack": "Kembali",
+      "textCancel": "Batalkan",
+      "textCurrent": "Semasa",
+      "textOk": "Okey",
+      "textVersion": "Versi",
+      "textVersionHistory": "Sejarah Versi"
     }
   },
   "ContextMenu": {
@@ -65,7 +80,8 @@
     "textDoNotShowAgain": "Jangan tunjukkan semula",
     "textOk": "Okey",
     "txtWarnUrl": "Mengklik pautan ini boleh membahayakan peranti dan data anda.<br>Adakah anda mahu meneruskan?",
-    "warnMergeLostData": "Hanya data dari sel kiri-atas akan kekal dalam sel dicantum. <br>Adakah anda pasti mahu meneruskan?"
+    "warnMergeLostData": "Hanya data dari sel kiri-atas akan kekal dalam sel dicantum. <br>Adakah anda pasti mahu meneruskan?",
+    "menuEditLink": "Edit Pautan"
   },
   "Controller": {
     "Main": {
@@ -99,7 +115,55 @@
       "warnLicenseLimitedRenewed": "Lesen perlu untuk diperbaharui. Anda mempunyai akses terhad kepada fungi pengeditan dokumen.<br>Sila hubungi pentadbir anda untuk mendapatkan akses penuh",
       "warnNoLicense": "Anda telah mencapai had pengguna untuk sambungan serentak kepada editor %1. Dokumen ini akan dibuka untuk dilihat sahaja. Hubungi pasukan jualan %1 untuk naik taraf terma peribadi.",
       "warnNoLicenseUsers": "Anda telah mencapai had pengguna untuk editor %1. Hubungi pasukan jualan %1 untuk naik taraf terma peribadi.",
-      "warnProcessRightsChange": "Anda tidak mempunyai keizinan untuk edit fail ini."
+      "warnProcessRightsChange": "Anda tidak mempunyai keizinan untuk edit fail ini.",
+      "SDK": {
+        "Green": "Hijau",
+        "%1 of %2": "%1 dari %2",
+        "%1 or %2": "%1 atau %2",
+        "(All)": "(Semua)",
+        "(blank)": "(kosong)",
+        "Accent": "Aksen",
+        "Calculation": "Pengiraan",
+        "Check Cell": "Semak Sel",
+        "Column": "Lajur",
+        "Comma": "Koma",
+        "Confidential": "Sulit",
+        "Currency": "Mata wang",
+        "Date": "Tarikh",
+        "Days": "Hari",
+        "Diagram Title": "Tajuk Carta",
+        "File": "Fail",
+        "Good": "Bagus",
+        "Grand Total": "Jumlah Keseluruhan",
+        "Group": "Kumpulan",
+        "Hours": "Jam",
+        "Linked Cell": "Sel Dipautkan",
+        "Minutes": "Minit",
+        "Months": "Bulan",
+        "Note": "Nota",
+        "Page": "Halaman",
+        "Pages": "Halaman",
+        "Percent": "Peratus",
+        "Prepared by": "Disediakan oleh",
+        "Qtr": "Suku",
+        "Quarters": "Suku",
+        "Row": "Baris",
+        "Row Labels": "Label Baris",
+        "Seconds": "Saat",
+        "Series": "Siri",
+        "Table": "Jadual",
+        "Time": "Masa",
+        "Title": "Tajuk",
+        "Total": "Jumlah",
+        "Values": "Nilai",
+        "Warning Text": "Teks Amaran",
+        "X Axis": "Paksi X",
+        "Y Axis": "Paksi Y",
+        "Years": "Tahun",
+        "Your text here": "Teks anda di sini"
+      },
+      "titleLicenseExp": "Lesen tamat tempoh",
+      "warnLicenseExp": "Lesen anda telah tamat tempoh. Sila kemas kini lesen anda dan segarkan halaman."
     }
   },
   "Error": {
@@ -173,7 +237,31 @@
     "unknownErrorText": "Ralat tidak diketahui.",
     "uploadImageExtMessage": "Format imej yang tidak diketahui.",
     "uploadImageFileCountMessage": "Tiada Imej dimuat naik.",
-    "uploadImageSizeMessage": "Imej terlalu besar. Saiz maksimum adalah 25 MB."
+    "uploadImageSizeMessage": "Imej terlalu besar. Saiz maksimum adalah 25 MB.",
+    "errorComboSeries": "Untuk mencipta kombinasi carta, pilih sekurang-kurangnya dua siri data.",
+    "errorDirectUrl": "Sila sahkan pautan kepada dokumen.<br>Pautan ini mestilah pautan langsung kepada fail untuk dimuat turun.",
+    "errorSetPassword": "Kata laluan tidak dapat ditetapkan.",
+    "uploadDocExtMessage": "Format dokumen tidak diketahui.",
+    "uploadDocFileCountMessage": "Tiada dokumen dimuat naik.",
+    "errNoDuplicates": "Tiada nilai pendua dijumpai.",
+    "errorCannotUngroup": "Tidak dapat leraikan. Untuk memulakan rangka, pilih baris dan lajur butiran dan kumpulkan semuanya.",
+    "errorDeleteColumnContainsLockedCell": "Anda sedang cuba untuk memadam lajur yang mengandungi sel terkunci. Sel terkunci tidak dapat dipadam semasa lembaran kerja terlindung.<br>Untuk memadam sel terkunci, nyahlindung helaian. Anda mungkin diminta untuk memasukkan kata laluan.",
+    "errorEditView": "Paparan helaian sedia ada tidak boleh diedit dan yang baharu tidak boleh dicipta pada masa sekarang kerana beberapa daripadanya sedang diedit.",
+    "errorFTChangeTableRangeError": "Operasi tidak dapat dilengkapkan bagi julat sel yang dipilih.<br>Pilih satu julat supaya baris pertama jadual berada pada baris yang sama<br>dan menghasilkan jadual bertindih pada yang semasa.",
+    "errorFTRangeIncludedOtherTables": "Operasi tidak dapat dilengkapkan bagi julat sel yang dipilih.<br>Pilih julat yang mana tidak beserta jadual lain.",
+    "errorLocationOrDataRangeError": "Rujukan bagi julat lokasi atau data adalah tidak sah.",
+    "errorMaxRows": "RALAT! Bilangan maksimum siri data per carta ialah 255.",
+    "errorMoveSlicerError": "Penghiris Jadual tidak boleh disalin dari satu buku kerja ke yang lain.<br>Cuba semula dengan memilih keseluruhan jadual dan penghiris.",
+    "errorNoDataToParse": "Tiada data yang dipilih untuk penguraian.",
+    "errorPasteSlicerError": "Penghiris Jadual tidak boleh disalin dari satu buku kerja ke yang lain.",
+    "errorPivotGroup": "Tidak dapat mengumpulkan pemilihan tersebut.",
+    "errorPivotOverlap": "Laporan jadual pivot tidak boleh menindih jadual.",
+    "errorSingleColumnOrRowError": "Rujukan lokasi adalah tidak sah kerana sel bukan semuanya berada dalam lajur atau baris yang sama.<br>Pilih sel yang semuanya berada dalam lajur atau baris tunggal.",
+    "errRemDuplicates": "Nilai pendua dijumpai dan dipadam: {0}, baki nilai unik: {1}.",
+    "textCancel": "Batalkan",
+    "textClose": "Tutup",
+    "textFillOtherRows": "Isi baris lain",
+    "textOk": "Okey"
   },
   "LongActions": {
     "advDRMPassword": "Kata laluan",
@@ -245,7 +333,8 @@
     "dlgLeaveMsgText": "Anda mempunyai perubahan yang tidak disimpan dalam dokumen ini. Klik 'Stay on this Page’ untuk menunggu autosimpan. Klik 'Leave this Page' untuk membuang semua perubahan yang tidak disimpan.",
     "dlgLeaveTitleText": "Anda meninggalkan aplikasi",
     "leaveButtonText": "Tinggalkan Halaman ini",
-    "stayButtonText": "Kekal pada Halaman ini"
+    "stayButtonText": "Kekal pada Halaman ini",
+    "textOk": "Okey"
   },
   "View": {
     "Add": {
@@ -305,7 +394,10 @@
       "txtNotUrl": "Medan ini perlu sebagai URL dalam “http://www.example.com” formatnya",
       "txtSorting": "Pengisihan",
       "txtSortSelected": "Isih Terpilih",
-      "txtYes": "Ya"
+      "txtYes": "Ya",
+      "textDone": "Siap",
+      "textRecommended": "Disyorkan",
+      "sCustom": "Tersuai"
     },
     "Edit": {
       "notcriticalErrorTitle": "Amaran",
@@ -484,7 +576,23 @@
       "textYen": "Yen",
       "txtNotUrl": "Medan ini perlu sebagai URL dalam “http://www.example.com” formatnya",
       "txtSortHigh2Low": "Isih Tertinggi Ke Terendah",
-      "txtSortLow2High": "Isih Terendah Ke Tertinggi."
+      "txtSortLow2High": "Isih Terendah Ke Tertinggi.",
+      "textArrange": "Susun",
+      "textBaseline": "Garis Asas",
+      "textCancel": "Batalkan",
+      "textChangeShape": "Ubah Autobentuk",
+      "textInvalidName": "Nama fail tidak boleh mengandungi sebarang aksara yang berikut: ",
+      "textRecommended": "Disyorkan",
+      "textAdditional": "Tambahan",
+      "textAdditionalFormatting": "Pemformatan Tambahan",
+      "textAllCaps": "Semua Huruf Besar",
+      "textDone": "Siap",
+      "textDoubleStrikethrough": "Garis Lorek Berganda",
+      "textSave": "Simpan",
+      "textSmallCaps": "Huruf Besar Kecil",
+      "textStrikethrough": "Garis Lorek",
+      "textSubscript": "Subskrip",
+      "textSuperscript": "Superskrip"
     },
     "Settings": {
       "advCSVOptions": "Pilih pilihan CSV",
@@ -597,7 +705,40 @@
       "txtSemicolon": "Koma bertindih",
       "txtSpace": "Jarak",
       "txtTab": "Tab",
-      "warnDownloadAs": "Jika anda terus menyimpan dalam format ini semua ciri kecuali teks akan hilang.<br>Adakah anda pasti mahu teruskan?"
+      "warnDownloadAs": "Jika anda terus menyimpan dalam format ini semua ciri kecuali teks akan hilang.<br>Adakah anda pasti mahu teruskan?",
+      "textClose": "Tutup",
+      "textDark": "Gelap",
+      "textTheme": "Tema",
+      "textVersionHistory": "Sejarah Versi",
+      "strFuncLocale": "Bahasa Formula",
+      "strFuncLocaleEx": "Contoh: SUM; MIN; MAX; COUNT",
+      "txtBe": "Bahasa Belarus",
+      "txtDe": "Jerman",
+      "txtEn": "Bahasa Inggeris",
+      "txtEs": "Bahasa Sepanyol",
+      "txtFi": "Finland",
+      "txtFr": "Perancis",
+      "txtHu": "Hungary",
+      "txtId": "Indonesia",
+      "txtIt": "Itali",
+      "txtJa": "Jepun",
+      "txtLo": "Laos",
+      "txtLv": "Latvia",
+      "txtNl": "Belanda",
+      "txtPtbr": "Portugis (Brazil)",
+      "txtPtlang": "Portugis (Portugal)",
+      "txtRu": "Rusia",
+      "txtSk": "Slovakia",
+      "txtSl": "Bahasa Slovenia",
+      "txtSv": "Sweden",
+      "txtTr": "Turki",
+      "txtUk": "Ukraine",
+      "txtVi": "Vietnam"
     }
+  },
+  "Draw": {
+    "textColor": "Warna",
+    "textCustomColor": "Warna Tersuai",
+    "textOpacity": "Kelegapan"
   }
 }
