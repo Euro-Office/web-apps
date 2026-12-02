@@ -560,7 +560,9 @@ define([
                         }
                         if (!_flex) {
                             _flex = [];
-                            _.each($active.find('.group.flex'), function(item) {
+                            // the single-row toolbar hides flex groups (style gallery), they can't shrink to make room
+                            var flexGroups = $(document.body).hasClass('eo-toolbar-one-row') ? [] : $active.find('.group.flex');
+                            _.each(flexGroups, function(item) {
                                 var el = $(item);
                                 _flex.push({el: el, width: el.attr('data-group-width') || el.attr('max-width')}); //save flex element and it's initial width
                             });
