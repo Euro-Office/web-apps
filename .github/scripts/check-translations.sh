@@ -20,7 +20,7 @@ while IFS= read -r file; do
   count=$((count + 1))
   if [[ $file =~ $managed && ! $file =~ $source ]]; then
     if (( ! only_translations )); then
-      echo "::error file=$file::$file is translated on Weblate, change only the English source"
+      echo "::error file=$file::$file is translated on Weblate (https://hosted.weblate.org/projects/euro-office/), change only the English source. See docs/translations.md"
       failed=1
     fi
   elif (( only_translations )); then
