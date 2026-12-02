@@ -3078,5 +3078,10 @@
   "Common.Controllers.Shortcuts.txtLabelSpecialOptionsKeepTextOnly": "SpecialOptionsKeepTextOnly",
   "Common.Controllers.Shortcuts.txtLabelSpecialOptionsNestTable": "SpecialOptionsNestTable",
   "Common.Controllers.Shortcuts.txtLabelSpecialOptionsOverwriteCells": "SpecialOptionsOverwriteCells",
-  "Common.Controllers.Shortcuts.txtLabelUpdateFields": "UpdateFields"
+  "Common.Controllers.Shortcuts.txtLabelUpdateFields": "UpdateFields",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer",
+  "PDFE.Views.Toolbar.tipCommentNext": "Gå til næste kommentar",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Gå til forrige kommentar",
+  "PDFE.Views.Toolbar.txtCommentNext": "Næste kommentar",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Forrige kommentar"
 }

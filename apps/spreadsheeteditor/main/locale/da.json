@@ -5301,5 +5301,6 @@
   "Common.Controllers.Shortcuts.txtLabelSlicerClearSelectedValues": "SlicerClearSelectedValues",
   "Common.Controllers.Shortcuts.txtLabelSlicerSwitchMultiSelect": "SlicerSwitchMultiSelect",
   "Common.Controllers.Shortcuts.txtLabelToggleAutoFilter": "ToggleAutoFilter",
-  "Common.Controllers.Shortcuts.txtLabelTranspose": "Transpose"
+  "Common.Controllers.Shortcuts.txtLabelTranspose": "Transpose",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer"
 }
