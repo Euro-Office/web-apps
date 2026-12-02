@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "Ez erakutsi berriro",
     "textOk": "Ados",
     "textRows": "Errenkadak",
-    "txtWarnUrl": "Esteka honetan klik egitea kaltegarria izan daiteke zure gailu eta datuentzat<br>Ziur zaude jarraitu nahi duzula?"
+    "txtWarnUrl": "Esteka honetan klik egitea kaltegarria izan daiteke zure gailu eta datuentzat<br>Ziur zaude jarraitu nahi duzula?",
+    "menuDuplicate": "Bikoiztu"
   },
   "Controller": {
     "Main": {
@@ -121,7 +122,22 @@
         "Table": "Taula",
         "X Axis": "X ardatza XAS",
         "Y Axis": "Y ardatza",
-        "Your text here": "Zure testua hemen"
+        "Your text here": "Zure testua hemen",
+        "Aspect": "Aspektua",
+        "Blue": "Urdina",
+        "Blue Green": "Urdin-berdexka",
+        "Blue II": "Urdina II",
+        "Blue Warm": "Urdin epela",
+        "Green": "Berdea",
+        "Green Yellow": "Berde-horixka",
+        "Marquee": "Markesina",
+        "Median": "Mediana",
+        "Office": "Bulegoa",
+        "Orange": "Laranja",
+        "Paper": "Papera",
+        "Red": "Gorria",
+        "Violet": "Bioleta",
+        "Yellow": "Horia"
       },
       "textAnonymous": "Anonimoa",
       "textBuyNow": "Bisitatu webgunea",
@@ -153,7 +169,11 @@
       "warnLicenseLimitedRenewed": "Lizentzia berritu behar da. Dokumentu-edizioaren funtzionalitatera sarbide mugatua duzu.<br>Mesedez jarri harremanetan zure administratzailearekin sarbide osoa lortzeko",
       "warnNoLicense": "Aldibereko %1 editoreren konexio-mugara iritsi zara. Dokumentu hau ikusteko bakarrik irekiko da. Jarri harremanetan %1 salmenta taldearekin eguneraketa pertsonalaren baldintzak jakiteko.",
       "warnNoLicenseUsers": "Aldi bereko %1 editoreren konexio-mugara iritsi zara. Jarri harremanetan %1 salmenta taldearekin mailaz igotzeko baldintzak ezagutzeko.",
-      "warnProcessRightsChange": "Ez duzu baimenik fitxategia editatzeko."
+      "warnProcessRightsChange": "Ez duzu baimenik fitxategia editatzeko.",
+      "textOk": "Ados",
+      "tipLicenseExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziak baimentzen duen aldibereko konexioen gehienezko kopurua lortu baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+      "tipLicenseUsersExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziaren bidez dokumentuak editatzeko baimendutako gehieneko erabiltzaile-kopurua iritsi baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+      "titleReadOnly": "Irakurtzeko soilik modua"
     }
   },
   "Error": {
@@ -204,7 +224,11 @@
     "unknownErrorText": "Errore ezezaguna.",
     "uploadImageExtMessage": "Irudi-formatu ezezaguna.",
     "uploadImageFileCountMessage": "Ez da irudirik kargatu.",
-    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da."
+    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da.",
+    "errorCopyDisabled": "Segurtasun arrazoiengatik, dokumentu honen edukia ezin da kopiatu.",
+    "errorFileNotAssembled": "Fitxategi hau zerbitzariaren babeskopia batetik irekitzen da eta ez da biltegian gordetzen.<br>Erabili 'Gorde honela...' aukera disko batean gordetzeko.",
+    "errorForcedViewMode": "Fitxategi hau ikusteko moduan ireki da.<br>Fitxategia editatzeko blokeatuta dago edo zure sarbide-eskubideek ez dute editatzeko aukera ematen.",
+    "textOk": "Ados"
   },
   "LongActions": {
     "applyChangesTextText": "Datuak kargatzen...",
@@ -247,7 +271,8 @@
     "stayButtonText": "Jarraitu orrian",
     "textCloseHistory": "Itxi historia",
     "textEnterNewFileName": "Idatzi fitxategi-izen berria",
-    "textRenameFile": "Berrizendatu fitxategia"
+    "textRenameFile": "Berrizendatu fitxategia",
+    "textOk": "Ados"
   },
   "View": {
     "Add": {
@@ -455,7 +480,12 @@
       "textZoom": "Zooma",
       "textZoomIn": "Handiagotu",
       "textZoomOut": "Txikiagotu",
-      "textZoomRotate": "Zoom eta biratu"
+      "textZoomRotate": "Zoom eta biratu",
+      "textBackground": "Atzeko planoa",
+      "textBaseline": "Oinarri-lerroa",
+      "textCellSize": "Gelaxkaren neurria",
+      "txtHeight": "Altuera",
+      "txtWidth": "Zabalera"
     },
     "Settings": {
       "mniSlideStandard": "Estandarra (4:3)",
@@ -522,7 +552,13 @@
       "textUnitOfMeasurement": "Neurri-unitatea",
       "textUploaded": "Kargatuta",
       "textVersion": "Bertsioa",
-      "textVersionHistory": "Bertsioen historia"
+      "textVersionHistory": "Bertsioen historia",
+      "textClose": "Itxi"
     }
+  },
+  "Draw": {
+    "textColor": "Kolorea",
+    "textCustomColor": "Kolore pertsonalizatua",
+    "textOpacity": "Opakutasuna"
   }
 }
