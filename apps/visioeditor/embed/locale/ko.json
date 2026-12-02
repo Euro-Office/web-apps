@@ -55,5 +55,6 @@
   "VE.ApplicationView.txtFullScreen": "전체 화면",
   "VE.ApplicationView.txtPrint": "인쇄",
   "VE.ApplicationView.txtSearch": "찾기",
-  "VE.ApplicationView.txtShare": "공유"
+  "VE.ApplicationView.txtShare": "공유",
+  "VE.ApplicationController.errorCopyDisabled": "보안상의 이유로 이 문서의 내용은 복사할 수 없습니다."
 }
