@@ -23,7 +23,11 @@ assert.deepEqual(check({ plain: '<script>alert(1)</script>' }), [{ key: 'plain',
 assert.deepEqual(check({ bold: '<b onmouseover="alert(1)">Speichern</b>' }), [{ key: 'bold', added: ['<b onmouseover="alert(1)">'] }]);
 assert.deepEqual(check({ link: '<a href="javascript:alert(1)">Öffnen</a>' }).map((f) => f.key), ['link']);
 assert.deepEqual(check({ mobile: { text: 'Zeile<img src=x onerror=alert(1)' } }), [{ key: 'mobile.text', added: ['<img src=x onerror=alert(1)'] }]);
-assert.deepEqual(check({ plain: '" onfocus="alert(1)' }), [{ key: 'plain', added: ['onfocus='] }]);
+assert.deepEqual(check({ plain: '" onfocus="alert(1)' }), [{ key: 'plain', added: ['" onfocus='] }]);
+assert.deepEqual(check({ plain: 'Suchen" style="position:fixed' }), [{ key: 'plain', added: ['" style='] }]);
+assert.deepEqual(check({ plain: "Suchen' data-x='1" }), [{ key: 'plain', added: ["' data-x="] }]);
+assert.deepEqual(check({ plain: '<%= alert(1) %>' }), [{ key: 'plain', added: ['<%= alert(1) %>'] }]);
+assert.deepEqual(check({ plain: 'Speichern %>' }), [{ key: 'plain', added: ['%>'] }]);
 assert.deepEqual(check({ plain: 'javascript:alert(1)' }), [{ key: 'plain', added: ['javascript:'] }]);
 assert.deepEqual(newMarkup(source, {}, { plain: 'Speichern', bold: '<i>x</i>' }), [{ key: 'bold', added: ['<i>', '</i>'] }]);
 assert.throws(() => newMarkup(source, base, { 'a.b': 'x', a: { b: '<img src=x onerror=alert(1)>' } }), /duplicate key a\.b/);
