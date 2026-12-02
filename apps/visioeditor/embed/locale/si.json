@@ -52,5 +52,7 @@
   "VE.ApplicationView.txtFullScreen": "පූර්ණ තිරය",
   "VE.ApplicationView.txtPrint": "මුද්‍රණය",
   "VE.ApplicationView.txtSearch": "සොයන්න",
-  "VE.ApplicationView.txtShare": "බෙදාගන්න"
+  "VE.ApplicationView.txtShare": "බෙදාගන්න",
+  "VE.ApplicationController.txtNo": "නැහැ",
+  "VE.ApplicationController.txtYes": "ඔව්"
 }
