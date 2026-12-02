@@ -379,7 +379,8 @@
     "uploadDocSizeMessage": "Il limite massimo delle dimensioni del documento è stato superato.",
     "uploadImageExtMessage": "Formato d'immagine sconosciuto.",
     "uploadImageFileCountMessage": "Nessuna immagine caricata.",
-    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB."
+    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB.",
+    "errorCopyDisabled": "Per ragioni di sicurezza il contenuto di questo documento non può essere copiato."
   },
   "LongActions": {
     "advDRMPassword": "Password",
@@ -732,7 +733,10 @@
       "textYen": "Yen",
       "txtNotUrl": "Questo campo dev'essere un URL nel formato \"http://www.example.com\"",
       "txtSortHigh2Low": "Ordina dal più alto al più basso",
-      "txtSortLow2High": "Ordina dal più basso al più alto"
+      "txtSortLow2High": "Ordina dal più basso al più alto",
+      "textLtrTextDirection": "Da sinistra a destra",
+      "textRtlTextDirection": "Da destra a sinistra",
+      "textContextTextDirection": "Contesto"
     },
     "Settings": {
       "advCSVOptions": "Scegli le opzioni CSV",

@@ -423,7 +423,9 @@
     "textWrapText": "Avvolgi il testo",
     "textYourOption": "La tua opzione",
     "txtHeight": "Altezza",
-    "txtWidth": "Larghezza"
+    "txtWidth": "Larghezza",
+    "textLtrTextDirection": "Da sinistra a destra",
+    "textRtlTextDirection": "Da destra a sinistra"
   },
   "Error": {
     "convertationTimeoutText": "È stato superato il tempo massimo di conversione.",
@@ -488,7 +490,8 @@
     "uploadDocSizeMessage": "È stato superato il limite massimo delle dimensioni del documento.",
     "uploadImageExtMessage": "Formato d'immagine sconosciuto.",
     "uploadImageFileCountMessage": "Nessuna immagine caricata.",
-    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB."
+    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB.",
+    "errorCopyDisabled": "Per ragioni di sicurezza il contenuto di questo documento non può essere copiato."
   },
   "LongActions": {
     "applyChangesTextText": "Caricamento dati in corso...",
