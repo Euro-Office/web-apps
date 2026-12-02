@@ -44,5 +44,11 @@
   "DE.ApplicationView.txtFullScreen": "Цял екран",
   "DE.ApplicationView.txtPrint": "Печат",
   "DE.ApplicationView.txtSearch": "Търсене",
-  "DE.ApplicationView.txtShare": "Дял"
+  "DE.ApplicationView.txtShare": "Дял",
+  "DE.ApplicationController.textCancel": "Отказ",
+  "DE.ApplicationController.textGotIt": "Разбрах",
+  "DE.ApplicationController.textOk": "Добре",
+  "DE.ApplicationController.txtEmpty": "(Празно)",
+  "DE.ApplicationController.txtNo": "Не",
+  "DE.ApplicationController.txtYes": "Да"
 }

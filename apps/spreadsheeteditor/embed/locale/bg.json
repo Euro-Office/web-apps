@@ -26,5 +26,18 @@
   "SSE.ApplicationView.txtDownload": "Изтегли",
   "SSE.ApplicationView.txtEmbed": "Вграждане",
   "SSE.ApplicationView.txtFullScreen": "Цял екран",
-  "SSE.ApplicationView.txtShare": "Дял"
+  "SSE.ApplicationView.txtShare": "Дял",
+  "common.view.modals.txtOpenFile": "Въведете парола, за да отворите файла",
+  "common.view.modals.txtTitleProtected": "Защитен файл",
+  "common.view.SearchBar.textFind": "Търсене",
+  "SSE.ApplicationController.errorForceSave": "При запазването на файла възникна грешка. Моля, използвайте опцията \"Изтегляне като\", за да запишете файла на твърдия диск на компютъра или опитайте отново по-късно.",
+  "SSE.ApplicationController.errorToken": "Токенът за защита на документа не е правилно оформен. <br> Моля, свържете се с вашия администратор на сървър за документи.",
+  "SSE.ApplicationController.openErrorText": "Възникна грешка при отварянето на файла",
+  "SSE.ApplicationController.textAnonymous": "Анонимен",
+  "SSE.ApplicationController.textGuest": "Гост",
+  "SSE.ApplicationController.titleLicenseExp": "Лицензът е изтекъл",
+  "SSE.ApplicationController.txtNo": "Не",
+  "SSE.ApplicationController.txtYes": "Да",
+  "SSE.ApplicationView.txtPrint": "Печат",
+  "SSE.ApplicationView.txtSearch": "Търсене"
 }
