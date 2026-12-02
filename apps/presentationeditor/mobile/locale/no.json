@@ -9,7 +9,18 @@
       "textGuest": "Gjest",
       "txtIncorrectPwd": "Passordet er feil",
       "textOpenFile": "Skriv inn et passord for å åpne filen",
-      "criticalErrorTitle": "Feil"
+      "criticalErrorTitle": "Feil",
+      "SDK": {
+        "Image": "Bilde",
+        "Loading": "Laster inn"
+      },
+      "titleLicenseExp": "Lisensen er utløpt",
+      "titleLicenseNotActive": "Lisensen er ikke aktiv",
+      "textClose": "Lukk",
+      "advDRMOptions": "Beskyttet Fil",
+      "advDRMPassword": "Passord",
+      "closeButtonText": "Lukk Fil",
+      "errorAccessDeny": "Du prøver å utføre en handling du ikke har tillatelse til.<br>Kontakt administratoren."
     }
   },
   "View": {
@@ -17,7 +28,10 @@
       "textShape": "Figur",
       "textOk": "OK",
       "notcriticalErrorTitle": "Advarsel",
-      "textCancel": "Avbryt"
+      "textCancel": "Avbryt",
+      "textImage": "Bilde",
+      "textBack": "Tilbake",
+      "textComment": "Kommentar"
     },
     "Edit": {
       "textChangeShape": "Endre figur",
@@ -35,13 +49,28 @@
       "txtHeight": "Høyde",
       "txtWidth": "Bredde",
       "textFind": "Søk",
-      "textCancel": "Avbryt"
+      "textCancel": "Avbryt",
+      "textDoubleStrikethrough": "Dobbel Gjennomstreking",
+      "textEditLink": "Rediger Lenke",
+      "textFontColor": "Skriftfarge",
+      "textHighlightColor": "Uthevingsfarge",
+      "textImage": "Bilde",
+      "textCaseSensitive": "Følsom for store og små bokstaver",
+      "textCellMargins": "Cellemarginer",
+      "textBack": "Tilbake",
+      "textSmallCaps": "Små Bokstaver",
+      "textSmoothly": "Jevnt"
     },
     "Settings": {
       "textOk": "OK",
       "notcriticalErrorTitle": "Advarsel",
       "textFind": "Søk",
-      "textSearch": "Søk"
+      "textSearch": "Søk",
+      "textCaseSensitive": "Følsom for store og små bokstaver",
+      "textVersionHistory": "Versjonslogg",
+      "textBack": "Tilbake",
+      "textComment": "Kommentar",
+      "textClose": "Lukk"
     }
   },
   "Common": {
@@ -49,22 +78,81 @@
       "notcriticalErrorTitle": "Advarsel",
       "textOk": "OK",
       "textAnonymous": "Anonym",
-      "textCancel": "Avbryt"
+      "textCancel": "Avbryt",
+      "textVersionHistory": "Versjonslogg",
+      "textBack": "Tilbake",
+      "textCurrent": "Nåværende",
+      "textRestore": "Gjenopprett",
+      "textVersion": "Versjon",
+      "textWarningRestoreVersion": "Gjeldende fil lagres i versjonshistorikken.",
+      "titleWarningRestoreVersion": "Vil du gjenopprette denne versjonen?",
+      "txtErrorLoadHistory": "Kunne ikke laste inn historikken"
     },
     "Collaboration": {
       "notcriticalErrorTitle": "Advarsel",
       "textOk": "OK",
-      "textCancel": "Avbryt"
+      "textCancel": "Avbryt",
+      "textComments": "Kommentarer",
+      "textBack": "Tilbake",
+      "textAddComment": "Legg til kommentar",
+      "textAddReply": "Legg til svar",
+      "textCollaboration": "Samarbeid",
+      "textDeleteComment": "Slett Kommentar",
+      "textDeleteReply": "Slett Svar",
+      "textDone": "Utført",
+      "textEdit": "Rediger",
+      "textEditComment": "Rediger Kommentar",
+      "textEditReply": "Rediger Svar",
+      "textEditUser": "Brukere som redigerer filen:",
+      "textMessageDeleteComment": "Vil du virkelig slette denne kommentaren?",
+      "textMessageDeleteReply": "Vil du virkelig slette dette svaret?",
+      "textNoComments": "Ingen Kommentar",
+      "textReopen": "Åpne på nytt",
+      "textResolve": "Løs",
+      "textSharingSettings": "Delingsinnstillinger",
+      "textTryUndoRedo": "Funksjonene Angre og Gjør om er deaktivert for rask samtidighetsredigering.",
+      "textUsers": "Brukere"
+    },
+    "HighlightColorPalette": {
+      "textNoFill": "Ingen Fyll"
+    },
+    "ThemeColorPalette": {
+      "textCustomColors": "Egendefinerte farger",
+      "textStandartColors": "Standardfarger",
+      "textThemeColors": "Temafarger"
+    },
+    "Themes": {
+      "dark": "Mørk",
+      "light": "Lys",
+      "system": "Samme som system",
+      "textTheme": "Tema"
     }
   },
   "Error": {
     "notcriticalErrorTitle": "Advarsel",
     "textOk": "OK",
     "errorForcedViewMode": "Denne filen er åpnet i visningsmodus.<br>Filen er låst for redigering, eller tilgangsrettighetene dine tillater ikke redigering.",
-    "criticalErrorTitle": "Feil"
+    "criticalErrorTitle": "Feil",
+    "downloadErrorText": "Nedlasting feilet.",
+    "errorCopyDisabled": "Av sikkerhetshensyn kan ikke innholdet i dette dokumentet kopieres.",
+    "errorFileNotAssembled": "Denne filen er åpnet fra en sikkerhetskopi på serveren og er ikke lagret i lagringsområdet.<br>bruk alternativet «Lagre som …» for å lagre den på en stasjon.",
+    "errorDefaultMessage": "Feilkode: %1",
+    "errorForceSave": "Det oppsto en feil under lagring av filen. Bruk alternativet «Last ned som» for å lagre filen på datamaskinens harddisk, eller prøv igjen senere.",
+    "errorInconsistentExt": "Det oppsto en feil under åpning av filen.<br>Filinnholdet samsvarer ikke med filtypen.",
+    "errorInconsistentExtDocx": "En feil oppstod under åpningen av filen.<br>Innholdet tilsier at dette er et tekstdokument (f.eks.: docx), men filens etternavn er \"%1\".",
+    "errorInconsistentExtPdf": "En feil oppstod under åpningen av filen.<br>Innholdet tilsier at dette er en pdf/djvu/xps/oxps, men filens etternavn er \"%1\".",
+    "errorInconsistentExtPptx": "En feil oppstod under åpningen av filen.<br>Innholdet tilsier at dette er en presentasjon (f.eks.: pptx), men filens etternavn er \"%1\".",
+    "errorInconsistentExtXlsx": "En feil oppstod under åpningen av filen.<br>Innholdet tilsier at dette er et regneark (f.eks.: xlsx), men filens etternavn er \"%1\".",
+    "errorLoadingFont": "Skrifttyper ble ikke lastet inn.<br>Kontakt administratoren for dokumentserveren.",
+    "errorToken": "Sikkerhetstokenet for dokumentet er ikke riktig utformet.<br>Kontakt administratoren for dokumentserveren.",
+    "errorTokenExpire": "Sikkerhetstokenet for dokumentet er utløpt.<br>Kontakt administratoren for dokumentserveren.",
+    "errorUserDrop": "Kan ikke åpne filen akkurat nå."
   },
   "LongActions": {
-    "textContinue": "Fortsett"
+    "textContinue": "Fortsett",
+    "loadingDocumentTitleText": "Laster inn",
+    "textLoadingDocument": "Laster inn",
+    "downloadTextText": "Laster ned dokument..."
   },
   "Toolbar": {
     "textOk": "OK"
@@ -73,6 +161,32 @@
     "menuSplit": "Del",
     "textOk": "OK",
     "textCopyCutPasteActions": "Handlinger for Kopier, Klipp ut og Lim inn",
-    "menuCancel": "Avbryt"
+    "menuCancel": "Avbryt",
+    "menuEditLink": "Rediger Lenke",
+    "menuAddComment": "Legg til kommentar",
+    "errorCopyCutPaste": "Handlingene kopier, klipp ut og lim inn via hurtigmenyen utføres bare i gjeldende fil.",
+    "menuAddLink": "Tilføy lenke",
+    "menuDelete": "Slett",
+    "menuDeleteTable": "Slett tabell",
+    "menuDuplicate": "Dupliser",
+    "menuEdit": "Rediger",
+    "menuMerge": "Slå sammen",
+    "menuMore": "Flere",
+    "menuOpenLink": "Åpne Link",
+    "menuViewComment": "Vis kommentar",
+    "textColumns": "Kolonner",
+    "textDoNotShowAgain": "Ikke vis igjen",
+    "textRows": "Rader",
+    "txtWarnUrl": "Det kan være skadelig for enheten og dataene dine å klikke på denne koblingen. Denne plasseringen er kanskje ikke trygg:<br>{0}<br>Er du sikker på at du vil fortsette?"
+  },
+  "About": {
+    "textBack": "Tilbake",
+    "textAbout": "Om",
+    "textAddress": "Adresse",
+    "textEditor": "Presentasjonsredigerer",
+    "textEmail": "E-post",
+    "textPoweredBy": "Drevet av",
+    "textTel": "Tlf",
+    "textVersion": "Versjon"
   }
 }

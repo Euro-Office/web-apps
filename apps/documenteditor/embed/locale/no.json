@@ -8,7 +8,7 @@
   "DE.ApplicationController.errorAccessDeny": "Du forsøker å utføre en handling som du ikke har rettigheter til.<br>Vennligst kontakt din Document Server administrator.",
   "DE.ApplicationController.errorDefaultMessage": "Feilkode: %1",
   "DE.ApplicationController.errorFilePassProtect": "Filen er passordbeskyttet og kan ikke åpnes.",
-  "DE.ApplicationController.errorUserDrop": "Filen kan ikke åpnes nå.",
+  "DE.ApplicationController.errorUserDrop": "Kan ikke åpne filen akkurat nå.",
   "DE.ApplicationController.notcriticalErrorTitle": "Advarsel",
   "DE.ApplicationController.textLoadingDocument": "Laster dokument",
   "DE.ApplicationController.textOf": "av",
