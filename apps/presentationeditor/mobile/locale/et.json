@@ -43,7 +43,12 @@
       "textBack": "Tagasi",
       "titleWarningRestoreVersion": "Kas taastad selle versiooni?",
       "notcriticalErrorTitle": "Hoiatus",
-      "textVersion": "Versioon"
+      "textVersion": "Versioon",
+      "textVersionHistory": "Versioonide ajalugu"
+    },
+    "ThemeColorPalette": {
+      "textStandartColors": "Tavavärvid",
+      "textThemeColors": "Kujunduse värvid"
     }
   },
   "ContextMenu": {
@@ -157,7 +162,14 @@
         "Loading": "Laadin",
         "Y Axis": "Y-telg",
         "Your text here": "Sinu tekst läheb siia",
-        "Image": "Pilt"
+        "Image": "Pilt",
+        "Picture": "Pilt",
+        "Violet": "Violetne",
+        "Blue": "Sinine",
+        "Orange": "Oranž",
+        "Green": "Roheline",
+        "Yellow": "Kollane",
+        "Red": "Punane"
       },
       "textOk": "Sobib",
       "textHasMacros": "Selles failis leidub makrosid.<br>Kas sa soovid makrosid käivitada?",
@@ -184,7 +196,8 @@
       "warnLicenseAnonymous": "Ligipääs on anonüümsetele kasutajatele keelatud.<br>See dokument avatakse vaid lugemisvaates.",
       "warnLicenseBefore": "Litsents pole aktiivne.<br>Palun võta ühendust oma süsteemihaldajaga või peakasutajaga.",
       "warnProcessRightsChange": "Sul pole õigust muuda seda faili.",
-      "notcriticalErrorTitle": "Hoiatus"
+      "notcriticalErrorTitle": "Hoiatus",
+      "textNoMatches": "Vasteid pole"
     }
   },
   "View": {
@@ -235,7 +248,10 @@
       "textVersion": "Versioon",
       "textFind": "Otsi",
       "textTheme": "Kujundus",
-      "textPoweredBy": "Kasutusel on"
+      "textPoweredBy": "Kasutusel on",
+      "textVersionHistory": "Versioonide ajalugu",
+      "textNoMatches": "Vasteid pole",
+      "textColorSchemes": "Värvikombinatsioonid"
     },
     "Edit": {
       "textHighlight": "Tõsta tulemused esile",
@@ -278,7 +294,11 @@
       "textText": "Tekst",
       "textTextDirection": "Teksti suund",
       "textSearch": "Otsi",
-      "textStyle": "Stiil"
+      "textStyle": "Stiil",
+      "textBackground": "Taust",
+      "textAlign": "Joondumine",
+      "textPt": "pt",
+      "textNoMatches": "Vasteid pole"
     },
     "Add": {
       "textCancel": "Katkesta",

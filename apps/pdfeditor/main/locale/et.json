@@ -606,5 +606,20 @@
   "PDFE.Views.InsTab.mniImageFromUrl": "Pilt võrguaadressilt",
   "PDFE.Controllers.Main.errorBadImageUrl": "Pildi võrguaadress pole korrektne",
   "PDFE.Views.FormSettings.textDate": "Kuupäev",
-  "PDFE.Views.Toolbar.textBold": "Paks kiri"
+  "PDFE.Views.Toolbar.textBold": "Paks kiri",
+  "Common.Controllers.ExternalLinks.textAddExternalData": "Välise allika link on lisatud. Hiljem saad neid muuta vahekaardil Andmed.",
+  "Common.Controllers.ExternalLinks.textDontUpdate": "Ära uuenda",
+  "Common.Controllers.ExternalLinks.textUpdate": "Uuenda",
+  "Common.Views.SearchPanel.textNoMatches": "Vasteid pole",
+  "Common.Views.SearchPanel.textNoSearchResults": "Otsingul pole tulemusi",
+  "Common.Views.SearchPanel.textPartOfItemsNotReplaced": "Asendatud objekte: {0}/{1}. Muud kasutajad on lukustanud {2} objekti.",
+  "Common.Views.SearchPanel.textItemsSuccessfullyReplaced": "{0} objekti on asendatud.",
+  "Common.Views.ReviewPopover.textViewResolved": "Sul pole vajalikke õigusi kommentaari uuesti avamiseks",
+  "Common.Views.Comments.textViewResolved": "Sul pole vajalikke õigusi kommentaari uuesti avamiseks",
+  "Common.Views.Comments.txtEmpty": "Selles dokumendis pole kommentaare.",
+  "Common.Views.Comments.textResolved": "Lahendatud",
+  "Common.Views.Comments.textClosePanel": "Sulge kommentaarid",
+  "Common.Views.Comments.textAdd": "Lisa",
+  "Common.Views.ReviewPopover.textAdd": "Lisa",
+  "Common.UI.ExtendedColorDialog.addButtonText": "Lisa"
 }

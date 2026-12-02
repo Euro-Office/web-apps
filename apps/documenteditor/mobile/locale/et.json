@@ -66,7 +66,8 @@
       "textAnonymous": "Anonüümne",
       "titleWarningRestoreVersion": "Kas taastad selle versiooni?",
       "notcriticalErrorTitle": "Hoiatus",
-      "textVersion": "Versioon"
+      "textVersion": "Versioon",
+      "textVersionHistory": "Versioonide ajalugu"
     },
     "Themes": {
       "dark": "Tume kujundus",
@@ -126,7 +127,9 @@
     "textText": "Tekst",
     "textParagraph": "Lõik",
     "textStyle": "Stiil",
-    "textShape": "Kujund"
+    "textShape": "Kujund",
+    "textAlign": "Joondumine",
+    "textBackground": "Taust"
   },
   "Settings": {
     "textBack": "Tagasi",
@@ -194,7 +197,13 @@
     "textApplication": "Rakendus",
     "textTitle": "Pealkiri",
     "titleDialogUnprotect": "Eemalda dokumendi kaitse",
-    "textFormat": "Vorming"
+    "textFormat": "Vorming",
+    "textSymbols": "Sümbolid",
+    "textVersionHistory": "Versioonide ajalugu",
+    "textMobileView": "Mobiilivaade",
+    "textNoMatches": "Vasteid pole",
+    "textColorSchemes": "Värvikombinatsioonid",
+    "textAddToFavorites": "Lisa lemmikuks"
   },
   "ContextMenu": {
     "txtWarnUrl": "Sellel lingil klõpsimine võib olla ohtlik sinu seadmele ja andmetele. See asukoht/aadress võib olla ebaturvaline:<br>{0}<br>Kas oled kindel, et soovid jätkata?",
@@ -299,7 +308,13 @@
       "Click to load image": "Pildi laadimiseks klõpsa",
       "Your text here": "Sinu tekst läheb siia",
       "Choose an item": "Vali objekt",
-      "Y Axis": "Y-telg"
+      "Y Axis": "Y-telg",
+      "Blue": "Sinine",
+      "Green": "Roheline",
+      "Orange": "Oranž",
+      "Red": "Punane",
+      "Violet": "Violetne",
+      "Yellow": "Kollane"
     },
     "textContactUs": "Võta ühendust müügiosakonnaga",
     "textCustomLoader": "Vabandust, sul pole õigust muuta laadijat. Hinnapakkumise saamiseks võta palun ühendust meie müügiosakonnaga.",
@@ -335,6 +350,7 @@
     "titleLicenseNotActive": "Litsents pole aktiivne",
     "notcriticalErrorTitle": "Hoiatus",
     "errorOpensource": "Tasuta kogukonnaversiooni kasutamisel sa võid dokumente avada vaid vaatamiseks. Nutiseadmest muutmisvaate kasutamine eeldab ärilitsentsi olemasolu.",
-    "textBuyNow": "Vaata veebisaiti"
+    "textBuyNow": "Vaata veebisaiti",
+    "textNoMatches": "Vasteid pole"
   }
 }
