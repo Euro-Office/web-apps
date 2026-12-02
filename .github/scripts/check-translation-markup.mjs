@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // Usage: check-translation-markup.mjs <base-ref> <head-ref> < changed translation paths
-// Fails when a translation changed between the refs has markup (tags, on*= handlers,
-// javascript: URLs) that neither its English string nor its old translation in <base-ref> has,
+// Fails when a translation changed between the refs has markup (HTML and underscore template tags,
+// a quote followed by an attribute, on*= handlers, javascript: URLs) that neither its English string nor its old translation in <base-ref> has,
 // like Weblate's "XML markup" check. Unchanged strings are not checked.
 
 import { execFileSync } from 'node:child_process';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const markup = /<[a-z!/?][^>]*>?|javascript:|\bon[a-z]+\s*=/gi;
+const markup = /<[a-z!/?%][^>]*>?|%>|["'][^"'<>]*?\b[a-z][a-z-]*\s*=|javascript:|\bon[a-z]+\s*=/gi;
 
 const tokens = (value) =>
   typeof value === 'string' ? value.match(markup)?.map((t) => t.toLowerCase().replace(/\s+/g, ' ')) ?? [] : [];
