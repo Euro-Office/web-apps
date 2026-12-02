@@ -51,6 +51,12 @@
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
       "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+    },
+    "Themes": {
+      "dark": "Tumšs",
+      "light": "Gaišs",
+      "system": "Tāds pats kā sistēma",
+      "textTheme": "Tēma"
     }
   },
   "ContextMenu": {
@@ -118,7 +124,65 @@
       "warnLicenseLimitedRenewed": "Licence ir jāatjauno. Jums ir ierobežota piekļuve dokumentu rediģēšanas funkcionalitātei.<br>Sazinieties ar savu administratoru, lai iegūtu pilnu piekļuvi",
       "warnNoLicense": "Jūs sasniedzāt vienlaicīgu savienojumu ierobežojumu ar %1 redaktoriem. Šis dokuments tiks atvērts tikai skatīšanai. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
       "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
-      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu."
+      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu.",
+      "SDK": {
+        "Blue": "Zils",
+        "Green": "Zaļš",
+        "Red": "Sarkans",
+        "%1 of %2": "%1 no %2",
+        "%1 or %2": "%1 vai %2",
+        "(All)": "(Visi)",
+        "(blank)": "(tukšs)",
+        "Accent": "Akcents",
+        "Bad": "Slikti",
+        "Calculation": "Aprēķins",
+        "Check Cell": "Šūnas pārbaude",
+        "Column": "Kolonna",
+        "Comma": "Komats",
+        "Confidential": "Konfidenciāls",
+        "Currency": "Valūta",
+        "Date": "Datums",
+        "Days": "Dienas",
+        "Diagram Title": "Diagrammas nosaukums",
+        "Explanatory Text": "Paskaidrojums",
+        "File": "Fails",
+        "Good": "Labi",
+        "Group": "Grupa",
+        "Heading 1": "Virsraksts 1",
+        "Heading 2": "Virsraksts 2",
+        "Heading 3": "Virsraksts 3",
+        "Heading 4": "Virsraksts 4",
+        "Hours": "Stundas",
+        "Input": "Ievade",
+        "Linked Cell": "Saistītā šūna",
+        "Minutes": "Minūtes",
+        "Months": "Mēneši",
+        "Neutral": "Neitrāli",
+        "Normal": "Normāls",
+        "Note": "Piezīme",
+        "Output": "Izvade",
+        "Page": "Lapa",
+        "Page %1 of %2": "%1 no %2 lapas (-ām)",
+        "Pages": "Lapas",
+        "Percent": "Procenti",
+        "Prepared by": "Sagatavoja",
+        "Print_Area": "Drukas_apgabals",
+        "Qtr": "Cetur.",
+        "Quarters": "Ceturkšņi",
+        "Row": "Rinda",
+        "Row Labels": "Rindu etiķetes",
+        "Seconds": "Sekundes",
+        "Table": "Tabula",
+        "Time": "Laiks",
+        "Title": "Nosaukums",
+        "Total": "Kopā",
+        "Values": "Vērtības",
+        "Warning Text": "Brīdinājuma teksts",
+        "X Axis": "X ass",
+        "Y Axis": "Y ass",
+        "Years": "Gadi",
+        "Your text here": "Ievadiet savu tekstu"
+      }
     }
   },
   "Error": {
@@ -202,7 +266,32 @@
     "unknownErrorText": "Nezināma kļūda.",
     "uploadImageExtMessage": "Nezināms attēla formāts.",
     "uploadImageFileCountMessage": "Nav augšupielādēto attēlu.",
-    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB."
+    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB.",
+    "errorComboSeries": "Lai izveidotu kombinēto diagrammu, atlasiet vismaz divas datu sērijas.",
+    "errorForceSave": "Saglabājot failu, radās kļūda. Izmantojiet opciju 'Lejupielādēt kā', lai saglabātu failu datora cietajā diskā, vai vēlāk mēģiniet vēlreiz.",
+    "errorSetPassword": "Nevarēja iestatīt paroli.",
+    "errorCannotUngroup": "Nevar atgrupēt. Lai sāktu strukturējumu, atlasiet detalizētās rindas vai kolonnas un grupējiet tās.",
+    "errorChangeFilteredRange": "Tādējādi tiks mainīts filtrēts diapazons jūsu darblapā.<br>Noņemiet automātiskos filtrus, lai pabeigtu šo uzdevumu.",
+    "errorDeleteColumnContainsLockedCell": "Jūs mēģināt izdzēst kolonnu, kurā ir bloķēta šūna. Bloķētās šūnas nevar izdzēst, kamēr darblapa ir aizsargāta.<br>Lai izdzēstu bloķētu šūnu, noņemiet lapas aizsardzību. Iespējams, jums tiks lūgts ievadīt paroli.",
+    "errorEditView": "Esošos lapas skatu nevar rediģēt, bet jaunus nevar šobrīd izveidot, jo daži no tiem tiek rediģēti.",
+    "errorFTChangeTableRangeError": "Darbību neizdevās izpildīt izvēlētajā šūnu diapazonā.<br>Izvēlieties diapazonu, lai pirmā tabulas rinda būtu tajā pašā rindā<br>un gala tabula pārklātos ar esošo.",
+    "errorFTRangeIncludedOtherTables": "Operāciju neizdevās izpildīt izvēlētajā šūnu diapazonā.<br>Izvēlieties diapazonu, kas neietver citas tabulas.",
+    "errorLocationOrDataRangeError": "Atsauce uz atrašanās vietu vai datu diapazonu ir nederīga.",
+    "errorMaxRows": "KĻŪDA! Maksimālais datu sēriju skaits diagrammā ir 255.",
+    "errorMoveSlicerError": "Tabulas datu griezumus nevar kopēt no vienas darbgrāmatas uz citu.<br>Mēģiniet vēlreiz, atlasot visu tabulu un datu griezumus.",
+    "errorNoDataToParse": "Netika atlasīti dati parsēšanai.",
+    "errorPasteMultiSelect": "Šo darbību nevar veikt vairāku diapazonu atlasē.<br>Izvēlieties vienu diapazonu un mēģiniet vēlreiz.",
+    "errorPasteSlicerError": "Tabulas datu griezumus nevar pārkopēt no vienas darbgrāmatas uz citu.",
+    "errorPivotGroup": "Nevar grupēt šo atlasi.",
+    "errorPivotOverlap": "Rakurstabulas pārskats nevar pārklāties ar tabulu.",
+    "errorPivotWithoutUnderlying": "Rakurstabulas pārskats tika saglabāts bez pamatā esošajiem datiem.<br>Izmantojiet pogu Atsvaidzināt, lai atjauninātu pārskatu.",
+    "errorSingleColumnOrRowError": "Atrašanās vietas atsauce ir nederīga, jo visas šūnas neatrodas vienā kolonnā vai rindā.<br>Atlasiet šūnas, kas visas atrodas vienā kolonnā vai rindā.",
+    "errRemDuplicates": "Atrastas un izdzēstas dublikātu vērtības: {0}, atlikušas unikālas vērtības: {1}.",
+    "textClose": "Aizvērt",
+    "textFillOtherRows": "Aizpildīt citas rindas",
+    "textFormulaFilledAllRows": "Ar formulām aizpildītā (-s) {0} rindā (-s) ir dati. Citu tukšu rindu aizpildīšana var aizņemt dažas minūtes.",
+    "textFormulaFilledFirstRowsOtherIsEmpty": "Formula aizpildīja tikai pirmo (-ās) {0} rindas pēc atmiņas saglabāšanas iemesla. Citās šīs lapas rindās nav datu.",
+    "textInformation": "Informācija"
   },
   "LongActions": {
     "advDRMPassword": "Parole",
@@ -271,14 +360,16 @@
     "textSheetName": "Lapas nosaukums",
     "textTabColor": "Cilnes krāsa",
     "textUnhide": "Rādīt",
-    "textWarnDeleteSheet": "Varbūt darblapā ir dati. Vai turpināt operāciju?"
+    "textWarnDeleteSheet": "Varbūt darblapā ir dati. Vai turpināt operāciju?",
+    "textContinue": "Turpināt"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Šajā dokumentā ir nesaglabātas izmaiņas. Noklikšķiniet uz Palikt šajā lapā, lai gaidītu automātisko saglabāšanu. Noklikšķiniet uz 'Pamest lapu', lai atmestu visas nesaglabātās izmaiņas.",
     "dlgLeaveTitleText": "Jūs pametat lietotni",
     "leaveButtonText": "Pamest lapu",
     "stayButtonText": "Palikt šajā lapā",
-    "textCloseHistory": "Aizvērt vēsturi"
+    "textCloseHistory": "Aizvērt vēsturi",
+    "textOk": "Labi"
   },
   "View": {
     "Add": {
@@ -341,7 +432,9 @@
       "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\"",
       "txtSorting": "Šķirošana",
       "txtSortSelected": "Šķirot izvēlēto",
-      "txtYes": "Jā"
+      "txtYes": "Jā",
+      "sCatDatabase": "Datu bāze",
+      "sCustom": "Pielāgots"
     },
     "Edit": {
       "notcriticalErrorTitle": "Brīdinājums",
@@ -530,7 +623,18 @@
       "textYen": "Jēna",
       "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\"",
       "txtSortHigh2Low": "Šķirot no augstākā uz zemāko",
-      "txtSortLow2High": "Šķirot no zemākā uz augstāko"
+      "txtSortLow2High": "Šķirot no zemākā uz augstāko",
+      "textBaseline": "Pamatlīnija",
+      "textInvalidName": "Faila nosaukums nedrīkst saturēt šādas zīmes: ",
+      "textAdditional": "Papildu",
+      "textAdditionalFormatting": "Papildu formatēšana",
+      "textAllCaps": "Visi lielie burti",
+      "textContextTextDirection": "Konteksts",
+      "textDoubleStrikethrough": "Dubultā pārsvītrošana",
+      "textLetterSpacing": "Atstarpe",
+      "textStrikethrough": "Pārsvītrots",
+      "textSubscript": "Apakšraksts",
+      "textSuperscript": "Augšraksts"
     },
     "Settings": {
       "advCSVOptions": "Izvēlēties CSV parametrus",
@@ -678,7 +782,17 @@
       "txtUk": "Ukraiņu",
       "txtVi": "Vjetnamiešu",
       "txtZh": "Ķīniešu",
-      "warnDownloadAs": "Ja jūs izvēlēsieties turpināt saglabāt šajā formātā visas diagrammas un attēli tiks zaudēti.<br>Vai tiešām vēlaties turpināt?"
+      "warnDownloadAs": "Ja jūs izvēlēsieties turpināt saglabāt šajā formātā visas diagrammas un attēli tiks zaudēti.<br>Vai tiešām vēlaties turpināt?",
+      "textClose": "Aizvērt",
+      "textDark": "Tumšs",
+      "textLight": "Gaišs",
+      "textTheme": "Tēma",
+      "txtDe": "Vācu"
     }
+  },
+  "Draw": {
+    "textColor": "Krāsa",
+    "textCustomColor": "Pielāgota krāsa",
+    "textOpacity": "Necaurredzamība"
   }
 }
