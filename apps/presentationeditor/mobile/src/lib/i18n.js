@@ -41,7 +41,7 @@ i18n.use(initReactI18next)
     .use(Fetch)
     .init({
         lng: Common.Locale.currentLang,
-        fallbackLng: Common.Locale.defaultLang,
+        fallbackLng: {nb: ['no', Common.Locale.defaultLang], default: [Common.Locale.defaultLang]},
         escapeValue: false,
         backend: {
             loadPath: './locale/{{lng}}.json'
