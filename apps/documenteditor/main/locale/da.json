@@ -4379,5 +4379,6 @@
   "Common.Controllers.Shortcuts.txtLabelVisitHyperlink": "VisitLink",
   "Common.Controllers.Shortcuts.txtLabelZoom100": "Zoom100",
   "Common.Controllers.Shortcuts.txtLabelZoomIn": "ZoomIn",
-  "Common.Controllers.Shortcuts.txtLabelZoomOut": "ZoomOut"
+  "Common.Controllers.Shortcuts.txtLabelZoomOut": "ZoomOut",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer"
 }

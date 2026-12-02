@@ -3578,5 +3578,6 @@
   "Common.Controllers.Shortcuts.txtLabelZoomIn": "ZoomIn",
   "Common.Controllers.Shortcuts.txtLabelZoomOut": "ZoomOut",
   "PE.Views.Animation.textAsOneObject": "Som ét objekt",
-  "PE.Views.Animation.textByParagraph": "Ét afsnit ad gangen"
+  "PE.Views.Animation.textByParagraph": "Ét afsnit ad gangen",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer"
 }
