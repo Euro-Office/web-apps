@@ -5292,5 +5292,6 @@
   "SSE.Views.WatchDialog.textFormula": "Formuła",
   "SSE.Views.WatchDialog.textName": "Nazwa",
   "SSE.Views.WatchDialog.textValue": "Wartość",
-  "SSE.Views.WatchDialog.txtTitle": "Oglądaj okno"
+  "SSE.Views.WatchDialog.txtTitle": "Oglądaj okno",
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Usuń pole wyboru"
 }
