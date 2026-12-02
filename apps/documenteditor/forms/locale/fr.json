@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "Imprimer",
   "DE.Views.ApplicationView.txtSearch": "Rechercher",
   "DE.Views.ApplicationView.txtShare": "Partager",
-  "DE.Views.ApplicationView.txtTheme": "Thème d’interface"
+  "DE.Views.ApplicationView.txtTheme": "Thème d’interface",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
 }
