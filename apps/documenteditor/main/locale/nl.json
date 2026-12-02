@@ -4371,5 +4371,6 @@
   "DE.Views.WatermarkSettingsDialog.textTransparency": "Semitransparant",
   "DE.Views.WatermarkSettingsDialog.textUnderline": "Onderstrepen",
   "DE.Views.WatermarkSettingsDialog.tipFontName": "Lettertype",
-  "DE.Views.WatermarkSettingsDialog.tipFontSize": "Tekengrootte"
+  "DE.Views.WatermarkSettingsDialog.tipFontSize": "Tekengrootte",
+  "DE.Views.Toolbar.tipSmartPicker": "Slimme kiezer"
 }
