@@ -5,7 +5,7 @@
 # when they change translations only and add no markup the English strings do not have,
 # so the required checks still gate the merge.
 # Anything else, e.g. the English source, or a push by someone other than Weblate takes the
-# approval and auto-merge back, so the PR waits for a human review.
+# approvals and auto-merge back, so the PR waits for a human review of its latest commit.
 name: Auto approve Weblate PRs
 
 on:
@@ -74,14 +74,17 @@ jobs:
           gh pr review --approve "$PR_URL"
           gh pr merge --auto --rebase "$PR_URL"
 
-      - name: Take back the approval and auto-merge
-        if: failure()
+      # approvals of earlier commits stay after a push, so a human approval counts only for the commit it was given on
+      - name: Take back the approvals and auto-merge
+        if: failure() || cancelled()
         env:
           GH_TOKEN: ${{ secrets.EO_ROBOT_GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           gh pr merge --disable-auto "$PR_URL" || true
           robot=$(gh api user --jq .login)
-          gh api --paginate "$REVIEWS_URL" --jq ".[] | select(.state == \"APPROVED\" and .user.login == \"$robot\") | .id" |
+          gh api --paginate "$REVIEWS_URL" \
+            --jq ".[] | select(.state == \"APPROVED\" and (.user.login == \"$robot\" or .commit_id != \"$HEAD_SHA\")) | .id" |
             while read -r id; do
               gh api -X PUT "$REVIEWS_URL/$id/dismissals" -f message="Changes need a human review" -f event=DISMISS
             done
