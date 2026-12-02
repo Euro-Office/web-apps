@@ -52,5 +52,8 @@
   "VE.ApplicationView.txtFullScreen": "شاشة كاملة",
   "VE.ApplicationView.txtPrint": "طباعة",
   "VE.ApplicationView.txtSearch": "إيجاد",
-  "VE.ApplicationView.txtShare": "مشاركة"
+  "VE.ApplicationView.txtShare": "مشاركة",
+  "VE.ApplicationController.txtNo": "لا",
+  "VE.ApplicationController.txtOpenWarning": "قد يكون النقر فوق هذا الرابط ضارًا بجهازك وبياناتك. لحماية حاسوبك، انقر فقط على الروابط التشعبية من مصادر موثوقة. قد يكون هذا الموقع غير آمن:<br>%1<br>أمتأكد أنك تريد المتابعة؟",
+  "VE.ApplicationController.txtYes": "نعم"
 }

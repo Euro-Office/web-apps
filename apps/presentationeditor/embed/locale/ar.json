@@ -50,5 +50,9 @@
   "PE.ApplicationView.txtFullScreen": "ملء الشاشة",
   "PE.ApplicationView.txtPrint": "طباعة",
   "PE.ApplicationView.txtSearch": "إيجاد",
-  "PE.ApplicationView.txtShare": "مشاركة"
+  "PE.ApplicationView.txtShare": "مشاركة",
+  "PE.ApplicationController.txtNo": "لا",
+  "PE.ApplicationController.txtOpenWarning": "قد يكون النقر فوق هذا الرابط ضارًا بجهازك وبياناتك. لحماية حاسوبك، انقر فقط على الروابط التشعبية من مصادر موثوقة. قد يكون هذا الموقع غير آمن:<br>%1<br>أمتأكد أنك تريد المتابعة؟",
+  "PE.ApplicationController.txtPressLink": "انقروا على الرابط لفتحه",
+  "PE.ApplicationController.txtYes": "نعم"
 }
