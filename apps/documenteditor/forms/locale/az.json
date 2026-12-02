@@ -1,7 +1,7 @@
 {
-  "Common.UI.Calendar.textApril": "aprel",
-  "Common.UI.Calendar.textAugust": "avqust",
-  "Common.UI.Calendar.textDecember": "dekabr",
+  "Common.UI.Calendar.textApril": "Aprel",
+  "Common.UI.Calendar.textAugust": "Avqust",
+  "Common.UI.Calendar.textDecember": "Dekabr",
   "Common.UI.Calendar.textFebruary": "Fevral",
   "Common.UI.Calendar.textJanuary": "Yanvar",
   "Common.UI.Calendar.textJuly": "İyul",
@@ -169,5 +169,12 @@
   "DE.Views.ApplicationView.txtPrint": "Çap",
   "DE.Views.ApplicationView.txtSearch": "Axtar",
   "DE.Views.ApplicationView.txtShare": "Paylaş",
-  "DE.Views.ApplicationView.txtTheme": "İnterfeys mövzusu"
+  "DE.Views.ApplicationView.txtTheme": "İnterfeys mövzusu",
+  "Common.UI.SynchronizeTip.textDontShow": "Bu mesajı bir daha göstərməyin",
+  "Common.UI.SynchronizeTip.textGotIt": "Anladım",
+  "Common.UI.SynchronizeTip.textNew": "Yeni",
+  "DE.Controllers.ApplicationController.criticalErrorExtText": "Sənəd siyahısına qayıtmaq üçün \"OK\" düyməsini basın.",
+  "DE.Controllers.ApplicationController.textContinue": "Davam et",
+  "DE.Views.ApplicationView.textClose": "Faylı Bağla",
+  "DE.Views.ApplicationView.tipSubmit": "Formanı göndərin"
 }

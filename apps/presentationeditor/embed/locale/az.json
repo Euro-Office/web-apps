@@ -39,5 +39,9 @@
   "PE.ApplicationView.txtFullScreen": "Tam ekran",
   "PE.ApplicationView.txtPrint": "Çap",
   "PE.ApplicationView.txtSearch": "Axtar",
-  "PE.ApplicationView.txtShare": "Paylaş"
+  "PE.ApplicationView.txtShare": "Paylaş",
+  "common.view.modals.txtOpenFile": "Faylı açmaq üçün parol daxil edin",
+  "PE.ApplicationController.errorToken": "Sənədin təhlükəsizlik nişanı düzgün formalaşmayıb.<br>Sənəd Server inzibatçısı ilə əlaqə saxlayın.",
+  "PE.ApplicationController.txtNo": "Xeyr",
+  "PE.ApplicationController.txtYes": "Bəli"
 }
