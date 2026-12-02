@@ -415,7 +415,15 @@
     "textWe": "أر",
     "textWrap": "التفاف",
     "textWrappingStyle": "نمط الالتفاف",
-    "textYourOption": "خيارك"
+    "textYourOption": "خيارك",
+    "textBaseline": "خط الأساس",
+    "textCellOptions": "خيارات الخلية",
+    "textCellSize": "حجم الصفوف و الأعمدة",
+    "textLtrTextDirection": "من اليسار إلى اليمين",
+    "textRtlTextDirection": "من اليمين إلى اليسار",
+    "textWrapText": "التفاف النص",
+    "txtHeight": "ارتفاع",
+    "txtWidth": "العرض"
   },
   "Error": {
     "convertationTimeoutText": "استغرق التحويل وقتا طويلا تم تجاوز المهلة",
@@ -804,7 +812,8 @@
     "txtDownloadTxt": "تحميل النص",
     "txtIncorrectPwd": "كلمة السر غير صحيحة",
     "txtOk": "موافق",
-    "txtProtected": "بمجرد ادخالك كلمة المرور و فتح الملف ,سيتم اعادة انشاء كلمة المرور للملف"
+    "txtProtected": "بمجرد ادخالك كلمة المرور و فتح الملف ,سيتم اعادة انشاء كلمة المرور للملف",
+    "textDrawing": "الرسم"
   },
   "Toolbar": {
     "btnRestartNow": "إعادة التشغيل الآن",
