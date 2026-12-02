@@ -25,7 +25,9 @@
       "textDeleteReply": "Kustuta vastus",
       "textDone": "Valmis",
       "textEdit": "Muuda",
-      "textEditComment": "Muuda kommentaari"
+      "textEditComment": "Muuda kommentaari",
+      "textReopen": "Ava uuesti",
+      "textResolve": "Märgi lahendatuks"
     },
     "Themes": {
       "dark": "Tume kujundus",
@@ -38,14 +40,21 @@
       "textRestore": "Taasta",
       "textCancel": "Katkesta",
       "textAnonymous": "Anonüümne",
-      "textBack": "Tagasi"
+      "textBack": "Tagasi",
+      "titleWarningRestoreVersion": "Kas taastad selle versiooni?",
+      "notcriticalErrorTitle": "Hoiatus",
+      "textVersion": "Versioon"
     }
   },
   "ContextMenu": {
     "txtWarnUrl": "Sellel lingil klõpsimine võib olla ohtlik sinu seadmele ja andmetele. See asukoht/aadress võib olla ebaturvaline:<br>{0}<br>Kas oled kindel, et soovid jätkata?",
     "textOk": "Sobib",
     "menuCancel": "Katkesta",
-    "menuDelete": "Kustuta"
+    "menuDelete": "Kustuta",
+    "menuEdit": "Muuda",
+    "menuAddComment": "Lisa kommentaar",
+    "notcriticalErrorTitle": "Hoiatus",
+    "menuHide": "Peida"
   },
   "Error": {
     "convertationTimeoutText": "Teisendamise aegumise ülempiir on käes.",
@@ -65,7 +74,28 @@
     "errorUsersExceed": "Teenusepaketis lubatud kasutajate arv on ületatud",
     "errorSetPassword": "Salasõna lisamine ei õnnestunud.",
     "textClose": "Sulge",
-    "errorUserDrop": "See fail pole hetkel ligipääsetav."
+    "errorUserDrop": "See fail pole hetkel ligipääsetav.",
+    "errorDefaultMessage": "Veakood: %s",
+    "errorFileNotAssembled": "See fail on avatud serveri varukoopiast ja pole andmeruumi salvestatud.<br>Selleks kasuta valikut „Salvesta kui...“.",
+    "errorDataEncrypted": "Laadisin alla krüptitud muudatused ja nende dekrüptimine ei õnnestu.",
+    "errorInconsistentExtPdf": "Selle faili avamisel tekkis viga.<br>Faili sisu vastab pdf/djvu/xps/oxps vormingutele, aga faililaiend pole sellele vastav: %1.",
+    "errorInconsistentExt": "Selle faili avamisel tekkis viga.<br>Faili sisu ei vasta faililaiendile.",
+    "errorToken": "Selle dokumendi turvalisuse tunnusluba pole korrektselt vormindatud.<br>Palun võta ühendust oma Dokumendiserveri haldajaga.",
+    "errorInconsistentExtDocx": "Selle faili avamisel tekkis viga.<br>Faili sisu ei vastab tekstidokumendile (nt. docx), aga faililaiend pole sellele vastav: %1.",
+    "errorCopyDisabled": "Turvapõhjustel ei saa selle dokumendi sisu kopeerida.",
+    "errorForceSave": "Faili salvestamisel tekkis viga.<br>Salvestamaks varukoopiat sinu andmekandjale kasuta valikut „Laadi alla kui...“ või proovi hiljem uuesti.",
+    "errorInconsistentExtXlsx": "Selle faili avamisel tekkis viga.<br>Faili sisu vastab arvutustabelile (nt. xlsx), aga faililaiend pole sellele vastav: %1.",
+    "errorForcedViewMode": "See fail on avatud vaatamisrežiimis.<br>Fail kas on lukustatud muutmiseks või sinu ligipääsuõigused ei luba muutmist.",
+    "errorInconsistentExtPptx": "Selle faili avamisel tekkis viga.<br>Faili sisu vastab esitlusfailile (nt. pptx), aga faililaiend pole sellele vastav: %1.",
+    "errorTokenExpire": "Selle dokumendi turvalisuse tunnusluba on aegunud.<br>Palun võta ühendust oma Dokumendiserveri haldajaga.",
+    "errorLoadingFont": "Kirjatüübid pole laaditud.<br>Palun võta ühendust oma Dokumendiserveri haldajaga.",
+    "errorSessionToken": "Ühendus serveriga on katkenud. Palun laadi leht uuesti.",
+    "errorSessionIdle": "Seda dokumenti pole pikka aega muudetud. Palun laadi leht uuesti.",
+    "errorAccessDeny": "Sa proovid teha toimingut, milleks sul pole õigusi.<br>Palun võta ühendust oma süsteemi haldajaga või peakasutajaga.",
+    "textCancel": "Katkesta",
+    "criticalErrorTitle": "Viga",
+    "notcriticalErrorTitle": "Hoiatus",
+    "errorUpdateVersionOnDisconnect": "Ühendus on taastunud ja faili versioon on muutunud.<br>Enne, kui saad tööd jätkata ja tagada, et mitte midagi ei lähe kaotsi, pead laadima faili alla või kopeerima tema sisu ning seejärel laadima selle lehe."
   },
   "LongActions": {
     "downloadTextText": "Laadin dokumenti alla...",
@@ -96,14 +126,23 @@
     "loadFontsTitleText": "Laadin andmeid",
     "loadFontTitleText": "Laadin andmeid",
     "textLoadingDocument": "Laadin",
-    "textUndo": "Pööra tegevus tagasi"
+    "textUndo": "Pööra tegevus tagasi",
+    "textNo": "Ei",
+    "textOk": "Sobib",
+    "textYes": "Jah",
+    "textCancel": "Katkesta",
+    "notcriticalErrorTitle": "Hoiatus",
+    "textContinue": "Jätka"
   },
   "Toolbar": {
     "btnRestartNow": "Taaskäivita kohe",
     "dlgLeaveTitleText": "Sa oled lahkumas rakendusest",
     "textEnterNewFileName": "Sisesta uus failinimi",
     "textRenameFile": "Muuda faili nime",
-    "stayButtonText": "Jää sellele lehele"
+    "stayButtonText": "Jää sellele lehele",
+    "textSwitchToDesktop": "Asu kasutama töölauarakendust",
+    "dlgLeaveMsgText": "Sul on selles dokumendis salvestamata muudatusi. Kui kõpsad „Jää sellele lehele“, siis mingil hetkel käivitub automaatne salvestamine. Kui klõpsad „Lahku siit lehelt“, siis loobud kõikidest salvestamata muudatustest.",
+    "textOk": "Sobib"
   },
   "Controller": {
     "Main": {
@@ -119,7 +158,17 @@
       "textContactUs": "Võta ühendust müügiosakonnaga",
       "SDK": {
         "Normal": "Tavaline",
-        "File": "Fail"
+        "File": "Fail",
+        "Y Axis": "Y-telg",
+        "Pages": "Lehti",
+        "Your text here": "Sinu tekst läheb siia",
+        "Title": "Pealkiri",
+        "X Axis": "X-telg",
+        "Months": "Kuud",
+        "Years": "Aastad",
+        "Page": "Leht",
+        "Input": "Sisend",
+        "Output": "Väljund"
       },
       "textOk": "Sobib",
       "textHasMacros": "Selles failis leidub makrosid.<br>Kas sa soovid makrosid käivitada?",
@@ -143,7 +192,8 @@
       "titleLicenseNotActive": "Litsents pole aktiivne",
       "warnLicenseAnonymous": "Ligipääs on anonüümsetele kasutajatele keelatud.<br>See dokument avatakse vaid lugemisvaates.",
       "warnLicenseBefore": "Litsents pole aktiivne.<br>Palun võta ühendust oma süsteemihaldajaga või peakasutajaga.",
-      "warnProcessRightsChange": "Sul pole õigust muuda seda faili."
+      "warnProcessRightsChange": "Sul pole õigust muuda seda faili.",
+      "notcriticalErrorTitle": "Hoiatus"
     }
   },
   "View": {
@@ -188,7 +238,22 @@
       "textSettings": "Seadistused",
       "textSubject": "Teema",
       "textTitle": "Pealkiri",
-      "textUploaded": "Üleslaaditud"
+      "textUploaded": "Üleslaaditud",
+      "textComment": "Kommentaar",
+      "textCreated": "Loodud",
+      "advDRMOptions": "Kaitstud fail",
+      "textVersion": "Versioon",
+      "textFind": "Otsi",
+      "textOpenFile": "Selle faili avamiseks sisesta salasõna",
+      "textTel": "Telefon",
+      "textTheme": "Kujundus",
+      "textAddress": "Aadress",
+      "textPoweredBy": "Kasutusel on",
+      "textEmail": "E-post",
+      "txtOk": "Sobib",
+      "closeButtonText": "Sulge fail",
+      "textSearchBy": "Otsi",
+      "textFormat": "Vorming"
     },
     "Edit": {
       "textFillColor": "Täitevärv",
@@ -209,7 +274,18 @@
       "textInvalidName": "Failinimes ei tohi leiduda järgnevaid tähemärke: ",
       "textDeleteImage": "Kustuta pilt",
       "textDeleteLink": "Kustuta link",
-      "textDone": "Valmis"
+      "textDone": "Valmis",
+      "textOk": "Sobib",
+      "textFill": "Täida",
+      "notcriticalErrorTitle": "Hoiatus",
+      "textCenter": "Paiguta keskele",
+      "textErrorTitle": "Hoiatus",
+      "textAddress": "Aadress",
+      "textImage": "Pilt",
+      "textShape": "Kujund",
+      "textText": "Tekst",
+      "textTextDirection": "Teksti suund",
+      "textStyle": "Stiil"
     },
     "Add": {
       "textChart": "Diagramm",
@@ -219,12 +295,24 @@
       "textBack": "Tagasi",
       "textComment": "Kommentaar",
       "textDone": "Valmis",
-      "textDrawing": "Joonistus"
+      "textDrawing": "Joonistus",
+      "textOk": "Sobib",
+      "textAddress": "Aadress",
+      "txtYes": "Jah",
+      "txtNo": "Ei",
+      "notcriticalErrorTitle": "Hoiatus",
+      "textImage": "Pilt",
+      "textFunction": "Funktsioon",
+      "textShape": "Kujund"
     }
   },
   "Statusbar": {
     "textCancel": "Katkesta",
     "textDelete": "Kustuta",
-    "textRename": "Muuda nime"
+    "textRename": "Muuda nime",
+    "textOk": "Sobib",
+    "notcriticalErrorTitle": "Hoiatus",
+    "textContinue": "Jätka",
+    "textHide": "Peida"
   }
 }
