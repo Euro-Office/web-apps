@@ -477,5 +477,7 @@
   "VE.Views.ViewTab.textZoom": "Přiblížení",
   "VE.Views.ViewTab.tipFitPage": "Přízpůsobit stránce",
   "VE.Views.ViewTab.tipFitWidth": "Přizpůsobit šířce",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Vzhled uživatelského rozhraní"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Vzhled uživatelského rozhraní",
+  "VE.Controllers.Main.errorFileNotAssembled": "Tento soubor je otevřen ze záložní kopie na serveru a není uložený na úložišti.<br>Použijte volbu „Uložit jako…“ pro uložení na jednotku.",
+  "VE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování."
 }
