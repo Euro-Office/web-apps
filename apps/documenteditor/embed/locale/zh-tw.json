@@ -71,5 +71,6 @@
   "DE.ApplicationView.txtFullScreen": "全螢幕",
   "DE.ApplicationView.txtPrint": "列印",
   "DE.ApplicationView.txtSearch": "搜尋",
-  "DE.ApplicationView.txtShare": "分享"
+  "DE.ApplicationView.txtShare": "分享",
+  "DE.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
 }
