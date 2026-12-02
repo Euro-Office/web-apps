@@ -423,7 +423,9 @@
     "textWrapText": "Տեքստի ծալում",
     "textYourOption": "Ձեր տարբերակը",
     "txtHeight": "Բարձրություն",
-    "txtWidth": "Լայնք"
+    "txtWidth": "Լայնք",
+    "textLtrTextDirection": "Ձախից աջ",
+    "textRtlTextDirection": "Աջից ձախ"
   },
   "Error": {
     "convertationTimeoutText": "Փոխարկման սպասման ժամանակը սպառվել է։",
@@ -488,7 +490,8 @@
     "uploadDocSizeMessage": "Փաստաթղթի չափի առավելագույն սահմանաչափը գերազանցվել է:",
     "uploadImageExtMessage": "Նկարի անհայտ ձևաչափ։",
     "uploadImageFileCountMessage": "Ոչ մի նկար չի բեռնվել։",
-    "uploadImageSizeMessage": "Պատկերը չափազանց մեծ է:Առավելագույն չափը 25 ՄԲ է:"
+    "uploadImageSizeMessage": "Պատկերը չափազանց մեծ է:Առավելագույն չափը 25 ՄԲ է:",
+    "errorCopyDisabled": "Անվտանգության նկատառումներից ելնելով, այս փաստաթղթի բովանդակությունը չի կարող պատճենվել։"
   },
   "LongActions": {
     "applyChangesTextText": "Տվյալների բեռնում...",
