@@ -48,5 +48,10 @@
   "PE.ApplicationView.txtFullScreen": "Pantalla completa",
   "PE.ApplicationView.txtPrint": "Imprimir",
   "PE.ApplicationView.txtSearch": "Cercar",
-  "PE.ApplicationView.txtShare": "Compartir"
+  "PE.ApplicationView.txtShare": "Compartir",
+  "PE.ApplicationController.errorEditingDownloadas": "S'ha produït un error mentre es treballava amb el document. <br>Utilitzeu l'opció \"Baixa-ho com a\" per desar la còpia de seguretat del fitxer al disc dur de l'ordinador.",
+  "PE.ApplicationController.errorToken": "El testimoni de seguretat del document no s'ha format correctament. <br>Posa't en contacte amb l'administrador del servidor de documents.",
+  "PE.ApplicationController.txtOpenWarning": "Fer clic en aquest enllaç pot ser perjudicial per al vostre dispositiu i les vostres dades. Per protegir l'ordinador, feu clic només a aquests enllaços de fonts de confiança. Aquesta ubicació pot ser insegura:<br>%1<br>Esteu segur que voleu continuar?",
+  "PE.ApplicationController.txtPressLink": "Feu clic a l'enllaç per obrir-lo",
+  "PE.ApplicationController.txtYes": "Sí"
 }
