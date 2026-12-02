@@ -566,7 +566,11 @@
                 // _config.editorConfig.canBackToFolder = false;
                 if (!_config.editorConfig.customization) _config.editorConfig.customization = {};
                 _config.editorConfig.customization.about = false;
-                _config.editorConfig.customization.compactHeader = false;
+                var compactHeader = true;
+                try {
+                    compactHeader = window.localStorage.getItem('eo-compact-header') !== '0';
+                } catch (e) {}
+                _config.editorConfig.customization.compactHeader = compactHeader;
             }
         })();
 

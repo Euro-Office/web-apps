@@ -59,6 +59,11 @@ define([
             'btn-synch': 'synch' };
         let recents = [];
 
+        // In a separate macOS window the traffic lights sit over the top-left corner of the page
+        const _applyMacWindow = function (singlewindow) {
+            $(document.body).toggleClass('eo-mac-window', !!singlewindow && Common.Utils.isMac);
+        };
+
         var nativevars,
             helpUrl;
 
@@ -102,6 +107,7 @@ define([
                         }
 
                         native.features.singlewindow = obj.singlewindow;
+                        _applyMacWindow(obj.singlewindow);
                         Common.NotificationCenter.trigger('desktop:window', {"compositetitle": native.features.singlewindow});
                     }
                 } else
@@ -524,6 +530,7 @@ define([
 
                 // $('#box-document-title .hedset')[native.features.singlewindow ? 'hide' : 'show']();
                 !!titlebuttons.home && titlebuttons.home.btn.setVisible(native.features.singlewindow);
+                _applyMacWindow(native.features.singlewindow);
             }
         }
 

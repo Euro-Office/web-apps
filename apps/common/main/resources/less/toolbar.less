@@ -1545,3 +1545,14 @@ section .field-styles {
         }
     }
 }
+
+// Separate desktop window on macOS: keep the top row clear of the traffic lights
+body.eo-mac-window {
+    #toolbar .box-tabs .extra.left {
+        min-width: 76px;
+    }
+
+    #box-document-title {
+        padding-left: 76px;
+    }
+}
