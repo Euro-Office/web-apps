@@ -43,7 +43,8 @@
       "textBack": "Tagasi",
       "titleWarningRestoreVersion": "Kas taastad selle versiooni?",
       "notcriticalErrorTitle": "Hoiatus",
-      "textVersion": "Versioon"
+      "textVersion": "Versioon",
+      "textVersionHistory": "Versioonide ajalugu"
     }
   },
   "ContextMenu": {
@@ -54,7 +55,8 @@
     "menuEdit": "Muuda",
     "menuAddComment": "Lisa kommentaar",
     "notcriticalErrorTitle": "Hoiatus",
-    "menuHide": "Peida"
+    "menuHide": "Peida",
+    "menuShow": "Näita"
   },
   "Error": {
     "convertationTimeoutText": "Teisendamise aegumise ülempiir on käes.",
@@ -168,7 +170,19 @@
         "Years": "Aastad",
         "Page": "Leht",
         "Input": "Sisend",
-        "Output": "Väljund"
+        "Output": "Väljund",
+        "Violet": "Violetne",
+        "Time": "Aeg",
+        "Blue": "Sinine",
+        "Orange": "Oranž",
+        "Currency": "Valuuta",
+        "Total": "Kokku",
+        "Green": "Roheline",
+        "Yellow": "Kollane",
+        "Red": "Punane",
+        "Accent": "Aktsentvärv",
+        "Date": "Kuupäev",
+        "Comma": "Koma"
       },
       "textOk": "Sobib",
       "textHasMacros": "Selles failis leidub makrosid.<br>Kas sa soovid makrosid käivitada?",
@@ -193,7 +207,10 @@
       "warnLicenseAnonymous": "Ligipääs on anonüümsetele kasutajatele keelatud.<br>See dokument avatakse vaid lugemisvaates.",
       "warnLicenseBefore": "Litsents pole aktiivne.<br>Palun võta ühendust oma süsteemihaldajaga või peakasutajaga.",
       "warnProcessRightsChange": "Sul pole õigust muuda seda faili.",
-      "notcriticalErrorTitle": "Hoiatus"
+      "notcriticalErrorTitle": "Hoiatus",
+      "textDontUpdate": "Ära uuenda",
+      "textUpdate": "Uuenda",
+      "textNoMatches": "Vasteid pole"
     }
   },
   "View": {
@@ -253,7 +270,11 @@
       "txtOk": "Sobib",
       "closeButtonText": "Sulge fail",
       "textSearchBy": "Otsi",
-      "textFormat": "Vorming"
+      "textFormat": "Vorming",
+      "textNoMatches": "Vasteid pole",
+      "textColorSchemes": "Värvikombinatsioonid",
+      "txtComma": "Koma",
+      "textVersionHistory": "Versioonide ajalugu"
     },
     "Edit": {
       "textFillColor": "Täitevärv",
@@ -285,7 +306,14 @@
       "textShape": "Kujund",
       "textText": "Tekst",
       "textTextDirection": "Teksti suund",
-      "textStyle": "Stiil"
+      "textStyle": "Stiil",
+      "textAlign": "Joondumine",
+      "textPt": "pt",
+      "textTime": "Aeg",
+      "textDate": "Kuupäev",
+      "textInteger": "Täisarv",
+      "textGeneral": "Üldine",
+      "textCurrency": "Valuuta"
     },
     "Add": {
       "textChart": "Diagramm",
