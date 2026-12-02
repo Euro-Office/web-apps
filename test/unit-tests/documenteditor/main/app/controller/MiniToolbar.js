@@ -259,5 +259,98 @@ define([], function () {
                 });
             });
         });
+
+        describe('integrator switch', function () {
+            var savedStorage;
+            beforeEach(function () {
+                savedStorage = Common.localStorage;
+                Common.localStorage = {getBool: function (key, def) { return def; }};
+            });
+            afterEach(function () {
+                Common.localStorage = savedStorage;
+            });
+
+            it('is on without a customization', function () {
+                ctrl.mode = {isEdit: true};
+                expect(ctrl.isAllowed()).to.equal(true);
+                expect(ctrl.isEnabled()).to.equal(true);
+            });
+            it('customization.miniToolbar = false switches it off whatever the user setting says', function () {
+                ctrl.mode = {isEdit: true, customization: {miniToolbar: false}};
+                expect(ctrl.isAllowed()).to.equal(false);
+                expect(ctrl.isEnabled()).to.equal(false);
+            });
+            it('customization.miniToolbar = true leaves it to the user setting', function () {
+                ctrl.mode = {isEdit: true, customization: {miniToolbar: true}};
+                expect(ctrl.isEnabled()).to.equal(true);
+                Common.localStorage.getBool = function () { return false; };
+                expect(ctrl.isEnabled()).to.equal(false);
+            });
+        });
+
+        describe('font size and locks', function () {
+            var savedWarning, savedTrigger, savedSetTimeout, warnings, triggered;
+            beforeEach(function () {
+                savedWarning = Common.UI.warning;
+                savedTrigger = Common.NotificationCenter;
+                savedSetTimeout = window.setTimeout;
+                warnings = [];
+                triggered = [];
+                Common.UI.warning = function (o) { warnings.push(o); };
+                Common.NotificationCenter = {trigger: function (name) { triggered.push(name); }};
+                window.setTimeout = function (fn) { fn(); };
+            });
+            afterEach(function () {
+                Common.UI.warning = savedWarning;
+                Common.NotificationCenter = savedTrigger;
+                window.setTimeout = savedSetTimeout;
+            });
+
+            var combo = function () {
+                return {raw: null, store: {findWhere: function () { return null; }}, setRawValue: function (v) { this.raw = v; }};
+            };
+            var homeTab = function () {
+                return {
+                    calls: 0, textFontSizeErr: 'error',
+                    onFontSizeChanged: function () { this.calls++; return true; },
+                    _getApiTextSize: function () { return 11; }
+                };
+            };
+
+            it('a valid size goes to the Home tab handler', function () {
+                var tb = homeTab(), e = {preventDefault: function () {}};
+                expect(ctrl.onFontSizeChangedBefore(tb, combo(), {value: '14'}, e)).to.equal(true);
+                expect(tb.calls).to.equal(1);
+                expect(warnings.length).to.equal(0);
+            });
+            it('an invalid size hides the bar, warns and then gives the focus back to the document', function () {
+                var tb = homeTab(), cmb = combo(), prevented = false, hidden = 0;
+                ctrl.hide = function () { hidden++; };
+                var result = ctrl.onFontSizeChangedBefore(tb, cmb, {value: 'abc'}, {preventDefault: function () { prevented = true; }});
+                expect(result).to.equal(false);
+                expect(tb.calls).to.equal(0);
+                expect(prevented).to.equal(true);
+                expect(cmb.raw).to.equal(11);
+                expect(hidden).to.equal(1);
+                expect(warnings.length).to.equal(1);
+                warnings[0].callback();
+                expect(triggered).to.deep.equal(['edit:complete']);
+            });
+            it('while the bar is shown, a lock of the Home tab buttons reaches the bar', function (done) {
+                window.setTimeout = savedSetTimeout;   // _.defer needs the real timer
+                var synced = 0, hidden = 0;
+                ctrl._visible = true;
+                ctrl.view = {isBusy: function () { return false; }};
+                ctrl.collectContext = function () { return {hasSelection: true, inObject: false, toolbarDisabled: false}; };
+                ctrl.syncDisabled = function () { synced++; };
+                ctrl.hide = function () { hidden++; };
+                ctrl.onApiFocusObject();
+                _.defer(function () {
+                    expect(synced).to.equal(1);
+                    expect(hidden).to.equal(0);
+                    done();
+                });
+            });
+        });
     });
 });
