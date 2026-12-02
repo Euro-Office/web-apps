@@ -20,7 +20,7 @@
     "requirejs": "2.3.8",
     "requirejs-text": "2.0.16",
     "sharp": "^0.35.0",
-    "socket.io-client": "4.5.3",
+    "socket.io-client": "4.8.4",
     "string-replace-loader": "3.3.0",
     "svgo": "^4.0.0",
     "terser": "^5.20.0",
