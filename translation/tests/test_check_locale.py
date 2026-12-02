@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: Euro-Office contributors
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -101,6 +102,22 @@ class LocaleCheckerTests(unittest.TestCase):
         self.assertNotIn("de.json", output.getvalue())
         self.assertNotIn("ko_desc.json", output.getvalue())
         self.assertIn("SUMMARY pairs=2 passed=1 failed=1", output.getvalue())
+
+    def test_merge_fills_embed_and_forms(self):
+        apps = Path(tempfile.mkdtemp())
+        for sub in ("main", "embed", "forms"):
+            locale_dir = apps / "documenteditor" / sub / "locale"
+            locale_dir.mkdir(parents=True)
+            (locale_dir / "en.json").write_text(json.dumps({"a": "A"}), encoding="utf-8")
+            (locale_dir / "de.json").write_text("{}", encoding="utf-8")
+        script = Path(__file__).parents[1] / "merge_and_check.py"
+        subprocess.run([sys.executable, str(script), str(apps)], check=True,
+                       capture_output=True)
+        for sub in ("main", "embed", "forms"):
+            merged = json.loads(
+                (apps / "documenteditor" / sub / "locale" / "de.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(merged, {"a": "A"}, sub)
 
     def test_placeholder_conventions(self):
         english_path, locale_path = self.write_pair(
