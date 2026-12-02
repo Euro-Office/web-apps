@@ -4360,5 +4360,14 @@
   "DE.Views.WatermarkSettingsDialog.textTransparency": "Semitransparent",
   "DE.Views.WatermarkSettingsDialog.textUnderline": "Subliniat",
   "DE.Views.WatermarkSettingsDialog.tipFontName": "Denumire font",
-  "DE.Views.WatermarkSettingsDialog.tipFontSize": "Dimensiune font"
+  "DE.Views.WatermarkSettingsDialog.tipFontSize": "Dimensiune font",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "Editorul este ocupat, astfel încât rezultatul Asistentului nu a putut fi inserat. Încercați să îl inserați din nou.",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Orice legătură",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nu s-a găsit nicio sugestie",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Selectorul inteligent nu s-a putut deschide.",
+  "DE.Controllers.Main.errorFileNotAssembled": "Acest fișier este deschis dintr-o copie de rezervă de pe server și nu este salvat în spațiul de stocare.<br>Folosiți opțiunea 'Salvare ca...' pentru a-l salva pe o unitate.",
+  "DE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
+  "DE.Views.DocumentHolder.txtNcAssistant": "Întreabă Asistentul Nextcloud",
+  "DE.Views.Toolbar.capSmartPicker": "Selector inteligent",
+  "DE.Views.Toolbar.tipSmartPicker": "Selector inteligent"
 }
