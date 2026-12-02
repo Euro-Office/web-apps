@@ -13,7 +13,11 @@ define([
     // below) the selection. It is half transparent until the mouse comes near and goes away when the mouse moves far
     // away, on a key press, scrolling, a click elsewhere, Escape, or when a dialog or another menu opens.
     // Every command goes through the Toolbar controller (the Home tab handlers), so undo, track changes and locks work
-    // as there. Switched off in File > Advanced settings ("de-settings-mini-toolbar", on by default).
+    // as there. Switched off in File > Advanced settings ("de-settings-mini-toolbar", on by default); integrators can
+    // switch it off for everyone with editorConfig.customization.miniToolbar = false (the setting is then hidden).
+    // Mouse only, on purpose and like Word: it appears after a mouse selection, its controls are not in the tab order
+    // (tabindex -1) and any key hides it. Keyboard users have the same commands on the Home tab and as shortcuts, and
+    // a bar that pops up during keyboard selection would steal attention from screen readers.
     DE.Controllers.MiniToolbar = Backbone.Controller.extend(_.extend({
         models: [],
         collections: [],
@@ -77,8 +81,21 @@ define([
             return this;
         },
 
+        // switched off by the integrator (customization.miniToolbar: false)?
+        isAllowed: function() {
+            var c = this.mode && this.mode.customization;
+            return !(c && typeof c == 'object' && c.miniToolbar === false);
+        },
+
         isEnabled: function() {
-            return Common.localStorage.getBool(this.settingKey, true);
+            return this.isAllowed() && Common.localStorage.getBool(this.settingKey, true);
+        },
+
+        // the same check as on the Home tab; true = a valid font size
+        isValidFontSize: function(store, value) {
+            var item = store && store.findWhere({displayValue: value});
+            if (item && !isNaN(Common.Utils.String.parseFloat(value))) return true;
+            return !!/^\+?(\d*(\.|,)?\d+)$|^\+?(\d+(\.|,)?\d*)$/.exec(value);
         },
 
         // ---- rules (plain functions, tested in test/unit-tests/documenteditor) ----
@@ -355,7 +372,7 @@ define([
             bar.cmbFontName.on('combo:blur', _.bind(ctrl.onComboBlur, ctrl));
             bar.cmbFontName.on('combo:focusin', _.bind(ctrl.onComboOpen, ctrl, false));
             bar.cmbFontSize.on('selected', _.bind(ctrl.onFontSizeSelect, ctrl));
-            bar.cmbFontSize.on('changed:before', _.bind(ctrl.onFontSizeChanged, ctrl, true));
+            bar.cmbFontSize.on('changed:before', _.bind(this.onFontSizeChangedBefore, this, ctrl));
             bar.cmbFontSize.on('changed:after', _.bind(ctrl.onFontSizeChanged, ctrl, false));
             bar.cmbFontSize.on('combo:blur', _.bind(ctrl.onComboBlur, ctrl));
             bar.cmbFontSize.on('combo:focusin', _.bind(ctrl.onComboOpen, ctrl, false));
@@ -377,6 +394,27 @@ define([
 
             this.updateThemeColors();
             bar.$el.on('mouseenter', function() { me._visible && me.setOpacity(1); });
+        },
+
+        // An invalid size: the Home tab handler shows a warning and then puts the focus back into its combo box. The
+        // warning hides the bar, so the focus would go to a hidden input; here it goes back to the document instead.
+        onFontSizeChangedBefore: function(ctrl, combo, record, e) {
+            if (this.isValidFontSize(combo.store, record.value))
+                return ctrl.onFontSizeChanged(true, combo, record, e);
+
+            var me = this;
+            combo.setRawValue(ctrl._getApiTextSize());
+            e.preventDefault();
+            this.hide();
+            setTimeout(function() {
+                Common.UI.warning({
+                    msg: ctrl.textFontSizeErr,
+                    callback: function() {
+                        Common.NotificationCenter.trigger('edit:complete', me.view);
+                    }
+                });
+            }, 1);
+            return false;
         },
 
         syncDisabled: function() {
@@ -464,10 +502,14 @@ define([
             if (!this._visible) return;
             var me = this;
             _.defer(function() {
-                // the selection was removed or became a picture/shape: no more bar
+                // the selection was removed or became a picture/shape: no more bar; otherwise the buttons follow the
+                // Home tab, e.g. when a co-author locks the paragraph while the bar is shown
                 if (me._visible && !me.view.isBusy()) {
                     var ctx = me.collectContext();
-                    (!ctx.hasSelection || ctx.inObject || ctx.toolbarDisabled) && me.hide();
+                    if (!ctx.hasSelection || ctx.inObject || ctx.toolbarDisabled)
+                        me.hide();
+                    else
+                        me.syncDisabled();
                 }
             });
         },

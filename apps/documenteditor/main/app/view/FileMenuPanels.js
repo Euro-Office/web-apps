@@ -305,7 +305,7 @@ define([], function () {
                 '<tr class="edit">',
                     '<td colspan="2"><div id="fms-chb-smart-selection"></div></td>',
                 '</tr>',
-                '<tr class="edit">',
+                '<tr class="edit mini-toolbar">',
                     '<td colspan="2"><div id="fms-chb-mini-toolbar"></div></td>',
                 '</tr>',
                 '<tr class="edit">',
@@ -974,6 +974,8 @@ define([], function () {
 
             $('tr.quick-print', this.el)[mode.canQuickPrint && !(mode.compactHeader && mode.isEdit) ? 'show' : 'hide']();
             $('tr.macros', this.el)[(mode.customization && mode.customization.macros===false) ? 'hide' : 'show']();
+            // the integrator can switch the mini toolbar off (customization.miniToolbar: false), then there is nothing to set
+            (mode.customization && mode.customization.miniToolbar===false) && $('tr.mini-toolbar', this.el).hide();
             if ( !Common.UI.Themes.available() ) {
                 $('tr.themes, tr.themes + tr.divider', this.el).hide();
             }
