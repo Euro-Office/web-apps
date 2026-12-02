@@ -81,9 +81,10 @@
     "textColumns": "Colunas",
     "textCopyCutPasteActions": "Ações de copiar, cortar e colar",
     "textDoNotShowAgain": "Não mostrar novamente",
-    "textOk": "Aceitar",
+    "textOk": "OK",
     "textRows": "Linhas",
-    "txtWarnUrl": "Clicar nesta ligação pode ser prejudicial ao seu dispositivo e dados.<br>Deseja continuar?"
+    "txtWarnUrl": "Clicar nesta ligação pode ser prejudicial ao seu dispositivo e dados.<br>Deseja continuar?",
+    "menuDuplicate": "Duplicar"
   },
   "Controller": {
     "Main": {
@@ -91,8 +92,8 @@
       "advDRMPassword": "Palavra-passe",
       "closeButtonText": "Fechar ficheiro",
       "criticalErrorTitle": "Erro",
-      "errorAccessDeny": "Está a tentar realizar uma ação para a qual não tem permissão.<br>Por favor, contacte o seu administrador.",
-      "errorOpensource": "Com a versão comunitária gratuita, apenas pode abrir documentos para visualização. Para aceder aos editores web móvel, é necessária uma licença comercial.",
+      "errorAccessDeny": "Está a tentar realizar uma ação para a qual não tem autorização.<br>Por favor, contacte o seu administrador.",
+      "errorOpensource": "Utilizando a versão comunitária gratuita, pode abrir documentos apenas para visualização. Para aceder aos editores da web móvel, é necessária uma licença comercial.",
       "errorServerVersion": "A versão do editor foi atualizada. A página será recarregada para aplicar as alterações.",
       "errorUpdateVersion": "A versão do ficheiro foi alterada. A página será recarregada.",
       "leavePageText": "Este documento tem alterações não guardadas. Clique 'Ficar na página' para que o documento seja guardado automaticamente. Clique 'Sair da página' para rejeitar todas as alterações.",
@@ -148,13 +149,13 @@
       "textBuyNow": "Visitar site",
       "textClose": "Fechar",
       "textContactUs": "Contacte a equipa comercial",
-      "textCustomLoader": "Desculpe, mas não tem o permissão para mudar o carregador. Contacte o nosso departamento de vendas para obter um orçamento.",
+      "textCustomLoader": "Desculpe mas não tem o direito de mudar o carregador. Por favor, contacte o nosso departamento de vendas para obter um orçamento.",
       "textGuest": "Convidado",
       "textHasMacros": "O ficheiro contém macros automáticas.<br>Deseja executar as macros?",
       "textNo": "Não",
       "textNoLicenseTitle": "Atingiu o limite da licença",
       "textNoMatches": "Nenhuma ocorrência",
-      "textOk": "Ok",
+      "textOk": "OK",
       "textOpenFile": "Introduza a palavra-passe para abrir o ficheiro",
       "textPaidFeature": "Funcionalidade paga",
       "textRemember": "Memorizar escolha",
@@ -175,7 +176,8 @@
       "warnLicenseLimitedRenewed": "Tem que renovar a sua licença. A edição de documentos está com funcionalidades limitadas.<br>Contacte o administrador para obter acesso total.",
       "warnNoLicense": "Atingiu o limite de ligações simultâneas aos editores %1. Este documento será aberto no modo de leitura.<br>Contacte a equipa comercial %1 para saber mais sobre os termos de licenciamento.",
       "warnNoLicenseUsers": "Atingiu o limite de utilizadores para os editores %1. Contacte a equipa comercial %1 para obter mais informações.",
-      "warnProcessRightsChange": "Não tem permissões para editar este ficheiro."
+      "warnProcessRightsChange": "Não tem permissões para editar este ficheiro.",
+      "titleReadOnly": "Modo de Leitura"
     }
   },
   "Error": {
@@ -189,7 +191,7 @@
     "errorConnectToServer": "Não foi possível guardar este documento. Verifique as definições de ligação ou contacte o seu administrador.<br>Se clicar no botão 'OK', será solicitado a descarregar o documento.",
     "errorDatabaseConnection": "Erro externo.<br>Erro de ligação à base de dados. Contacte o suporte.",
     "errorDataEncrypted": "Foram recebidas alterações cifradas que não puderam ser decifradas.",
-    "errorDataRange": "Intervalo de dados incorreto.",
+    "errorDataRange": "Intervalo de dados inválido.",
     "errorDefaultMessage": "Código de erro: %1",
     "errorDirectUrl": "Verifique a ligação ao documento.<br>Deve ser uma ligação direta para o ficheiro a descarregar.",
     "errorEditingDownloadas": "Ocorreu um erro ao trabalhar no documento.<br>Utilize a opção 'Descarregar como...' para guardar uma cópia do ficheiro no computador.",
@@ -206,8 +208,8 @@
     "errorKeyExpire": "Descritor de chave caducado",
     "errorLoadingFont": "Tipos de letra não carregados.<br>Contacte o administrador do servidor de documentos.",
     "errorSessionAbsolute": "A sessão de edição de documentos caducou. Recarregue a página.",
-    "errorSessionIdle": "O documento não foi editado durante muito tempo. Recarregue a página.",
-    "errorSessionToken": "A ligação ao servidor foi interrompida. Recarregue a página.",
+    "errorSessionIdle": "O documento não foi editado durante muito tempo. Por favor, recarregue a página.",
+    "errorSessionToken": "A ligação ao servidor foi interrompida. Por favor, recarregue a página.",
     "errorSetPassword": "Não foi possível definir a palavra-passe.",
     "errorStockChart": "Ordem de linhas incorreta. Para criar um gráfico de cotações, introduza os dados na folha com a seguinte ordem:<br>preço de abertura, preço máximo, preço mínimo, preço de fecho.",
     "errorToken": "O 'token' de segurança do documento não está formatado corretamente.<br>Contacte o administrador do servidor de documentos.",
@@ -219,7 +221,7 @@
     "notcriticalErrorTitle": "Aviso",
     "openErrorText": "Ocorreu um erro ao abrir o ficheiro",
     "saveErrorText": "Ocorreu um erro ao guardar o ficheiro",
-    "scriptLoadError": "A ligação está demasiado lenta e não foi possível carregar alguns dos componentes. Recarregue a página. ",
+    "scriptLoadError": "A ligação está demasiado lenta e não foi possível carregar alguns dos componentes. Por favor, recarregue a página.",
     "splitDividerErrorText": "O número de linhas tem que ser um divisor de %1",
     "splitMaxColsErrorText": "O número de colunas tem que ser inferior a %1",
     "splitMaxRowsErrorText": "O número de linhas tem que ser inferior a %1",
@@ -227,7 +229,8 @@
     "unknownErrorText": "Erro desconhecido.",
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
-    "uploadImageSizeMessage": "A imagem é muito grande. O tamanho máximo permitido é de 25 MB."
+    "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB.",
+    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados."
   },
   "LongActions": {
     "applyChangesTextText": "A carregar dados...",
@@ -258,10 +261,10 @@
     "textContinue": "Continuar",
     "textLoadingDocument": "A carregar",
     "textUndo": "Desfazer",
-    "txtEditingMode": "Definir modo de edição…",
+    "txtEditingMode": "Definir modo de edição...",
     "uploadImageTextText": "A carregar imagem...",
     "uploadImageTitleText": "A carregar imagem",
-    "waitText": "Aguarde…"
+    "waitText": "Aguarde..."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Este documento tem alterações não guardadas. Clique 'Ficar na página' para que o documento seja guardado automaticamente. Clique 'Sair da página' para rejeitar todas as alterações.",
@@ -270,7 +273,8 @@
     "stayButtonText": "Ficar na página",
     "textCloseHistory": "Fechar histórico",
     "textEnterNewFileName": "Introduza um novo nome para o ficheiro",
-    "textRenameFile": "Renomear ficheiro"
+    "textRenameFile": "Mudar nome do ficheiro",
+    "textOk": "Ok"
   },
   "View": {
     "Add": {
@@ -399,7 +403,7 @@
       "textImage": "Imagem",
       "textImageURL": "URL da imagem",
       "textInsertImage": "Inserir imagem",
-      "textInvalidName": "O nome do ficheiro não pode ter qualquer um dos seguintes caracteres:",
+      "textInvalidName": "O nome do ficheiro não pode ter qualquer um dos seguintes caracteres: ",
       "textLastColumn": "Última coluna",
       "textLastSlide": "Último diapositivo",
       "textLayout": "Disposição",
@@ -478,7 +482,12 @@
       "textZoom": "Ampliação",
       "textZoomIn": "Ampliar",
       "textZoomOut": "Reduzir",
-      "textZoomRotate": "Ampliação e rotação"
+      "textZoomRotate": "Ampliação e rotação",
+      "textBackground": "Fundo",
+      "textBaseline": "Linha base",
+      "textCellSize": "Tamanho da célula",
+      "txtHeight": "Altura",
+      "txtWidth": "Largura"
     },
     "Settings": {
       "mniSlideStandard": "Padrão (4:3)",
@@ -548,5 +557,10 @@
       "textVersion": "Versão",
       "textVersionHistory": "Histórico de versões"
     }
+  },
+  "Draw": {
+    "textOpacity": "Opacidade",
+    "textColor": "Cor",
+    "textCustomColor": "Cor personalizada"
   }
 }
