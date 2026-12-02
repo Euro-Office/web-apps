@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "යළි නොපෙන්වන්න",
     "textOk": "හරි",
     "textRows": "පේළි",
-    "txtWarnUrl": "සබැඳිය එබීමෙන් ඔබගේ උපාංගයට හා දත්තවලට හානි විය හැකිය.<br>ඉදිරියට යාමට වුවමනාද?"
+    "txtWarnUrl": "සබැඳිය එබීමෙන් ඔබගේ උපාංගයට හා දත්තවලට හානි විය හැකිය.<br>ඉදිරියට යාමට වුවමනාද?",
+    "menuDuplicate": "අනුපිටපත"
   },
   "Controller": {
     "Main": {
@@ -490,7 +491,13 @@
       "textZoom": "විශාල කරන්න",
       "textZoomIn": "විශාලනය",
       "textZoomOut": "කුඩාලනය",
-      "textZoomRotate": "විශාලනය හා කරකවන්න"
+      "textZoomRotate": "විශාලනය හා කරකවන්න",
+      "textBackground": "පසුබිම",
+      "textCellSize": "කෝෂයේ ප්‍රමාණය",
+      "textLtrTextDirection": "වම සිට දකුණට",
+      "textRtlTextDirection": "දකුණ සිට වමට",
+      "txtHeight": "උස",
+      "txtWidth": "පළල"
     },
     "Settings": {
       "mniSlideStandard": "සම්මත (4:3)",
