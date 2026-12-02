@@ -408,7 +408,13 @@
     "textWe": "az.",
     "textWrap": "Doikuntza",
     "textWrappingStyle": "Egokitze-estiloa",
-    "textYourOption": "Zure aukera"
+    "textYourOption": "Zure aukera",
+    "textBaseline": "Oinarri-lerroa",
+    "textCellOptions": "Gelaxken aukerak",
+    "textCellSize": "Errenkada eta zutabeen tamaina",
+    "textWrapText": "Egokitu testua",
+    "txtHeight": "Altuera",
+    "txtWidth": "Zabalera"
   },
   "Error": {
     "convertationTimeoutText": "Bihurketaren denbora-muga gainditu da.",
@@ -468,7 +474,11 @@
     "uploadDocSizeMessage": "Dokumentuaren gehienezko tamaina gainditu da.",
     "uploadImageExtMessage": "Irudi-formatu ezezaguna.",
     "uploadImageFileCountMessage": "Ez da irudirik kargatu.",
-    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da."
+    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da.",
+    "errorCopyDisabled": "Segurtasun arrazoiengatik, dokumentu honen edukia ezin da kopiatu.",
+    "errorFileNotAssembled": "Fitxategi hau zerbitzariaren babeskopia batetik irekitzen da eta ez da biltegian gordetzen.<br>Erabili 'Gorde honela...' aukera disko batean gordetzeko.",
+    "errorForcedViewMode": "Fitxategi hau ikusteko moduan ireki da.<br>Fitxategia editatzeko blokeatuta dago edo zure sarbide-eskubideek ez dute editatzeko aukera ematen.",
+    "textOk": "Ados"
   },
   "LongActions": {
     "applyChangesTextText": "Datuak kargatzen...",
@@ -577,7 +587,30 @@
       "X Axis": "X ardatza XAS",
       "Y Axis": "Y ardatza",
       "Your text here": "Zure testua hemen",
-      "Zero Divide": "Zatitzailea zero"
+      "Zero Divide": "Zatitzailea zero",
+      "Aspect": "Aspektua",
+      "Blue": "Urdina",
+      "Blue Green": "Urdin-berdexka",
+      "Blue II": "Urdina II",
+      "Blue Warm": "Urdin epela",
+      "Book Title": "Liburuaren izenburua",
+      "Default Paragraph Font": "Paragrafoaren letra-tipo lehenetsia",
+      "Emphasis": "Enfasia",
+      "endnote reference": "Amaiera-oharraren erreferentzia",
+      "footnote reference": "Oin-oharraren erreferentzia",
+      "Green": "Berdea",
+      "Green Yellow": "Berde-horixka",
+      "Intense Emphasis": "Enfasi handia",
+      "Intense Reference": "Erreferentzia handia",
+      "Marquee": "Markesina",
+      "Median": "Mediana",
+      "No List": "Zerrendarik ez",
+      "Office": "Bulegoa",
+      "Orange": "Laranja",
+      "Paper": "Papera",
+      "Red": "Gorria",
+      "Violet": "Bioleta",
+      "Yellow": "Horia"
     },
     "textAnonymous": "Anonimoa",
     "textBuyNow": "Bisitatu webgunea",
@@ -614,7 +647,14 @@
     "warnLicenseLimitedRenewed": "Lizentziak berritzea behar du. Dokumentu-edizioaren funtzionalitatera sarbide mugatua duzu.<br>Mesedez jarri harremanetan zure administratzailearekin sarbide osoa lortzeko",
     "warnNoLicense": "Aldibereko %1 editoreren konexio-mugara iritsi zara. Dokumentu hau ikusteko bakarrik irekiko da. Jarri harremanetan %1 salmenta taldearekin eguneraketa pertsonalaren baldintzak jakiteko.",
     "warnNoLicenseUsers": "Aldi bereko %1 editoreren konexio-mugara iritsi zara. Jarri harremanetan %1 salmenta taldearekin mailaz igotzeko baldintzak ezagutzeko.",
-    "warnProcessRightsChange": "Ez duzu fitxategi hau editatzeko baimenik."
+    "warnProcessRightsChange": "Ez duzu fitxategi hau editatzeko baimenik.",
+    "textCancel": "Utzi",
+    "textDownloadPdf": "Deskargatu PDFa",
+    "textSaveAsPdf": "Gorde PDF bezala",
+    "tipLicenseExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziak baimentzen duen aldibereko konexioen gehienezko kopurua lortu baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+    "tipLicenseUsersExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziaren bidez dokumentuak editatzeko baimendutako gehieneko erabiltzaile-kopurua iritsi baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+    "titleReadOnly": "Irakurtzeko soilik modua",
+    "txtSignedForm": "Dokumentu hau sinatu da eta ezin da editatu."
   },
   "Settings": {
     "advDRMOptions": "Babestutako fitxategia",
@@ -753,7 +793,9 @@
     "txtDownloadTxt": "Deskargatu TXT",
     "txtIncorrectPwd": "Pasahitza ez da zuzena",
     "txtOk": "Ados",
-    "txtProtected": "Behin pasahitza sartu eta fitxategia ireki duzula, uneko pasahitza berrezarri egingo da"
+    "txtProtected": "Behin pasahitza sartu eta fitxategia ireki duzula, uneko pasahitza berrezarri egingo da",
+    "textClose": "Itxi",
+    "textHyphenation": "Hitz-zatiketa"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Gorde gabeko aldaketak dituzu. Egin klik \"Jarraitu orri honetan\" gordetze-automatikoari itxaroteko. Egin klik \"Utzi orri hau\" gorde gabeko aldaketa guztiak baztertzeko.",
@@ -766,6 +808,12 @@
     "textRenameFile": "Berrizendatu fitxategia",
     "textSwitchedMobileView": "Mugikorreko ikuspegira aldatu da",
     "textSwitchedStandardView": "Ikuspegi estandarrera aldatu da",
-    "warnEmptyRequiredField": "Bete derrigorrezko eremu guztiak formularioa bidaltzeko."
+    "warnEmptyRequiredField": "Bete derrigorrezko eremu guztiak formularioa bidaltzeko.",
+    "btnSend": "Bidali"
+  },
+  "Draw": {
+    "textColor": "Kolorea",
+    "textCustomColor": "Kolore pertsonalizatua",
+    "textOpacity": "Opakutasuna"
   }
 }

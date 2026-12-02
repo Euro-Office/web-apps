@@ -100,7 +100,77 @@
       "leavePageText": "Gorde gabeko aldaketak dituzu dokumentu honetan. Egin klik \"Jarraitu orri honetan\" gordetze automatikoari itxaroteko. Egin klik \"Utzi orri hau\" gorde gabeko aldaketa guztiak baztertzeko.",
       "notcriticalErrorTitle": "Abisua",
       "SDK": {
-        "Grayscale": "Gris-eskala"
+        "Grayscale": "Gris-eskala",
+        "Aspect": "Aspektua",
+        "Blue": "Urdina",
+        "Blue Green": "Urdin-berdexka",
+        "Blue II": "Urdina II",
+        "Blue Warm": "Urdin epela",
+        "Green": "Berdea",
+        "Green Yellow": "Berde-horixka",
+        "Marquee": "Markesina",
+        "Median": "Mediana",
+        "Office": "Bulegoa",
+        "Orange": "Laranja",
+        "Paper": "Papera",
+        "Red": "Gorria",
+        "Violet": "Bioleta",
+        "Yellow": "Horia",
+        "%1 of %2": "%1 / %2",
+        "%1 or %2": "%1 edo %2",
+        "(All)": "(Guztiak)",
+        "(blank)": "(hutsik)",
+        "Accent": "Azentua",
+        "Bad": "Txarra",
+        "Calculation": "Kalkulua",
+        "Check Cell": "Egiaztapen-gelaxka",
+        "Column": "Zutabea",
+        "Comma": "Koma",
+        "Confidential": "Isilpekoa",
+        "Currency": "Moneta",
+        "Date": "Data",
+        "Days": "Egunak",
+        "Diagram Title": "Diagramaren titulua",
+        "Explanatory Text": "Azalpen-testua",
+        "File": "Fitxategia",
+        "Good": "Ona",
+        "Grand Total": "Azken guztizkoa",
+        "Group": "Taldea",
+        "Heading 1": "1. izenburua",
+        "Heading 2": "2. izenburua",
+        "Heading 3": "3. izenburua",
+        "Heading 4": "4. izenburua",
+        "Hours": "Orduak",
+        "Input": "Sarrera",
+        "Linked Cell": "Estekatutako gelaxka",
+        "Minutes": "Minutu",
+        "Months": "Hilabeteak",
+        "Neutral": "Neutrala",
+        "Normal": "Normala",
+        "Note": "Oharra",
+        "Output": "Irteera",
+        "Page": "Orria",
+        "Page %1 of %2": "%1 / %2 orria",
+        "Pages": "Orriak",
+        "Percent": "Ehunekoa",
+        "Prepared by": "Prestatzailea:",
+        "Print_Area": "Inprimatze_area",
+        "Quarters": "Hiruhilekoak",
+        "Row": "Errenkada",
+        "Row Labels": "Errenkadaren etiketak",
+        "Seconds": "Segundoak",
+        "Series": "Seriea",
+        "Tab": "Fitxa",
+        "Table": "Taula",
+        "Time": "Denbora",
+        "Title": "Izenburua",
+        "Total": "Guztira",
+        "Values": "Balioak",
+        "Warning Text": "Abisu-testua",
+        "X Axis": "X ardatza",
+        "Y Axis": "Y ardatza",
+        "Years": "Urteak",
+        "Your text here": "Zure testua hemen"
       },
       "textAnonymous": "Anonimoa",
       "textBuyNow": "Bisitatu webgunea",
@@ -134,7 +204,10 @@
       "warnLicenseLimitedRenewed": "Lizentziak berritzea behar du. Dokumentu-edizioaren funtzionalitatera sarbide mugatua duzu.<br>Mesedez jarri harremanetan zure administratzailearekin sarbide osoa lortzeko",
       "warnNoLicense": "Aldibereko konexioen mugara iritsi zara %1 editorerekin. Dokumentu hau bere bistaratzerako bakarrik irekiko da. Jarri harremanetan  %1 salmenta taldearekin eguneraketa pertsonalaren baldintzak jakiteko.",
       "warnNoLicenseUsers": "Aldi bereko %1 editoreren konexio-mugara iritsi zara. Jarri harremanetan %1 salmenta taldearekin mailaz igotzeko baldintzak ezagutzeko.",
-      "warnProcessRightsChange": "Ez duzu baimenik fitxategia editatzeko."
+      "warnProcessRightsChange": "Ez duzu baimenik fitxategia editatzeko.",
+      "tipLicenseExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziak baimentzen duen aldibereko konexioen gehienezko kopurua lortu baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+      "tipLicenseUsersExceeded": "Dokumentua irakurtzeko soilik moduan irekita dago, lizentziaren bidez dokumentuak editatzeko baimendutako gehieneko erabiltzaile-kopurua iritsi baita.<br><br>Saiatu berriro geroago edo jarri harremanetan dokumentuaren jabearekin editatzeko sarbidea behar baduzu.",
+      "titleReadOnly": "Irakurtzeko soilik modua"
     }
   },
   "Error": {
@@ -255,7 +328,10 @@
     "uploadDocSizeMessage": "Dokumentuaren gehienezko tamaina gainditu da.",
     "uploadImageExtMessage": "Irudi-formatu ezezaguna.",
     "uploadImageFileCountMessage": "Ez da irudirik kargatu.",
-    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da."
+    "uploadImageSizeMessage": "Irudia handiegia da. Gehienezko tamaina 25 MB da.",
+    "errorCopyDisabled": "Segurtasun arrazoiengatik, dokumentu honen edukia ezin da kopiatu.",
+    "errorFileNotAssembled": "Fitxategi hau zerbitzariaren babeskopia batetik irekitzen da eta ez da biltegian gordetzen.<br>Erabili 'Gorde honela...' aukera disko batean gordetzeko.",
+    "errorForcedViewMode": "Fitxategi hau ikusteko moduan ireki da.<br>Fitxategia editatzeko blokeatuta dago edo zure sarbide-eskubideek ez dute editatzeko aukera ematen."
   },
   "LongActions": {
     "advDRMPassword": "Pasahitza",
@@ -324,7 +400,8 @@
     "textSheetName": "Orriaren izena",
     "textTabColor": "Fitxa kolorea",
     "textUnhide": "Ezkutatzeaz utzi",
-    "textWarnDeleteSheet": "Kalkulu-orriak datuak izan ditzake. Eragiketarekin jarraitu?"
+    "textWarnDeleteSheet": "Kalkulu-orriak datuak izan ditzake. Eragiketarekin jarraitu?",
+    "textContinue": "Jarraitu"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Gorde gabeko aldaketak dituzu dokumentu honetan. Egin klik \"Jarraitu orri honetan\" gordetze automatikoari itxaroteko. Egin klik \"Utzi orri hau\" gorde gabeko aldaketa guztiak baztertzeko.",
@@ -333,7 +410,8 @@
     "stayButtonText": "Jarraitu orrian",
     "textCloseHistory": "Itxi historia",
     "textEnterNewFileName": "Idatzi fitxategi-izen berria",
-    "textRenameFile": "Berrizendatu fitxategia"
+    "textRenameFile": "Berrizendatu fitxategia",
+    "textOk": "Ados"
   },
   "View": {
     "Add": {
@@ -397,7 +475,8 @@
       "txtNotUrl": "Eremu hau URL helbide bat izan behar da \"http://www.adibidea.eus\" bezalakoa",
       "txtSorting": "Antolaketa",
       "txtSortSelected": "Antolatu hautaturiko objetuak",
-      "txtYes": "Bai"
+      "txtYes": "Bai",
+      "sCustom": "Pertsonalizatua"
     },
     "Edit": {
       "notcriticalErrorTitle": "Abisua",
@@ -590,7 +669,18 @@
       "textYen": "Yen",
       "txtNotUrl": "Eremu hau URL helbide bat izan behar da \"http://www.adibidea.eus\" bezalakoa",
       "txtSortHigh2Low": "Antolatu handienetik txikienera",
-      "txtSortLow2High": "Antolatu txikienetik handienera"
+      "txtSortLow2High": "Antolatu txikienetik handienera",
+      "textBaseline": "Oinarri-lerroa",
+      "textAdditional": "Gehigarria",
+      "textAdditionalFormatting": "Formatu gehigarria",
+      "textAllCaps": "Maiuskulak",
+      "textContextTextDirection": "Testuingurua",
+      "textDoubleStrikethrough": "Marratu bikoitza",
+      "textLetterSpacing": "Letren arteko tartea",
+      "textSmallCaps": "Maiuskula txikiak",
+      "textStrikethrough": "Marratua",
+      "textSubscript": "Azpi-indizea",
+      "textSuperscript": "Goi-indizea"
     },
     "Settings": {
       "advCSVOptions": "Hautatu CSV aukerak",
@@ -743,7 +833,13 @@
       "txtUk": "Ukrainera",
       "txtVi": "Vietnamera",
       "txtZh": "Txinera",
-      "warnDownloadAs": "Formatu honetan gordetzen baduzu, testua ez diren ezaugarri guztiak galduko dira.<br> Ziur zaude aurrera jarraitu nahi duzula?"
+      "warnDownloadAs": "Formatu honetan gordetzen baduzu, testua ez diren ezaugarri guztiak galduko dira.<br> Ziur zaude aurrera jarraitu nahi duzula?",
+      "textClose": "Itxi"
     }
+  },
+  "Draw": {
+    "textColor": "Kolorea",
+    "textCustomColor": "Kolore pertsonalizatua",
+    "textOpacity": "Opakutasuna"
   }
 }
