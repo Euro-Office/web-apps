@@ -34,5 +34,14 @@
   "PE.ApplicationView.txtFileLocation": "ເປີດບ່ອນຕຳແໜ່ງເອກະສານ",
   "PE.ApplicationView.txtFullScreen": "ເຕັມຈໍ",
   "PE.ApplicationView.txtPrint": "ພິມ",
-  "PE.ApplicationView.txtShare": "ແບ່ງປັນ"
+  "PE.ApplicationView.txtShare": "ແບ່ງປັນ",
+  "common.view.modals.txtIncorrectPwd": "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
+  "common.view.modals.txtOpenFile": "ໃສ່ລະຫັດຜ່ານເພື່ອເປີດໄຟລ໌",
+  "common.view.modals.txtTitleProtected": "ຟາຍທີ່ໄດ້ຮັບການປົກປ້ອງ",
+  "common.view.SearchBar.textFind": "ຄົ້ນຫາ",
+  "PE.ApplicationController.errorToken": "ເຄື່ອງໝາຍຄວາມປອດໄພເອກະສານບໍ່ຖືກຕ້ອງ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+  "PE.ApplicationController.titleLicenseExp": "ໃບອະນຸຍາດໝົດອາຍຸ",
+  "PE.ApplicationController.txtNo": "ບໍ່",
+  "PE.ApplicationController.txtYes": "ແມ່ນແລ້ວ",
+  "PE.ApplicationView.txtSearch": "ຄົ້ນຫາ"
 }
