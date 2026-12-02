@@ -162,7 +162,10 @@
       "textThemeColors": "Колеры тэмы"
     },
     "Themes": {
-      "system": "Сістэмная"
+      "system": "Сістэмная",
+      "dark": "Цёмная",
+      "light": "Светлая",
+      "textTheme": "Тэма"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Увага",
@@ -189,7 +192,7 @@
     "menuEditLink": "Рэдагаваць спасылку",
     "menuJoinList": "Аб’яднаць з папярэднім спісам",
     "menuMerge": "Аб’яднаць",
-    "menuMore": "Больш",
+    "menuMore": "Яшчэ",
     "menuOpenLink": "Адкрыць спасылку",
     "menuReview": "Перагляд",
     "menuReviewChange": "Прагляд змен",
@@ -362,12 +365,22 @@
     "textType": "Тып",
     "textWe": "Сер",
     "textWrap": "Абцяканне",
-    "textWrappingStyle": "Стыль абцякання"
+    "textWrappingStyle": "Стыль абцякання",
+    "textBaseline": "Базавая лінія",
+    "textCellOptions": "Параметры ячэйкі",
+    "textChooseAnItem": "Абярыце элемент",
+    "textPlaceholder": "Запаўняльнік",
+    "textRotateTextDown": "Павярнуць тэкст уніз",
+    "textRotateTextUp": "Павярнуць тэкст уверх",
+    "textSave": "Захаваць",
+    "textSquare": "Вакол",
+    "txtHeight": "Вышыня",
+    "txtWidth": "Шырыня"
   },
   "Error": {
-    "convertationTimeoutText": "Час чакання пераўтварэння сышоў.",
+    "convertationTimeoutText": "Час чакання ператварэння скончыўся.",
     "criticalErrorTitle": "Памылка",
-    "downloadErrorText": "Не атрымалася спампаваць.",
+    "downloadErrorText": "Не ўдалося спампаваць.",
     "errorBadImageUrl": "Хібны URL-адрас выявы",
     "errorComboSeries": "Каб стварыць камбінаваную дыяграму, абярыце прынамсі два рады даных.",
     "errorDatabaseConnection": "Вонкавая памылка.<br>Памылка злучэння з базай даных. Калі ласка, звярніцеся ў службу падтрымкі.",
@@ -395,11 +408,16 @@
     "splitMaxRowsErrorText": "Колькасць радкоў павінна быць меншай за %1",
     "unknownErrorText": "Невядомая памылка.",
     "uploadDocExtMessage": "Невядомы фармат дакумента.",
-    "uploadDocFileCountMessage": "Ніводнага дакумента не загружана. ",
+    "uploadDocFileCountMessage": "Ніводнага дакумента не загружана.",
     "uploadDocSizeMessage": "Перасягнуты максімальны памер дакумента.",
     "uploadImageExtMessage": "Невядомы фармат выявы.",
     "uploadImageFileCountMessage": "Выяў не запампавана.",
-    "uploadImageSizeMessage": "Занадта вялікая выява. Максімальны памер - 25 МБ."
+    "uploadImageSizeMessage": "Занадта вялікая выява. Максімальны памер - 25 МБ.",
+    "errorInconsistentExt": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла не адпавядае пашырэнню файла.",
+    "errorInconsistentExtPdf": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае аднаму з наступных фарматаў: pdf/djvu/xps/oxps, але файл мае несумяшчальнае пашырэнне: %1.",
+    "errorInconsistentExtPptx": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае прэзентацыі (напрыклад, pptx), але файл мае несумяшчальнае пашырэнне: %1.",
+    "errorInconsistentExtXlsx": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае табліцы (напрыклад, xlsx), але файл мае несумяшчальнае пашырэнне: %1.",
+    "textOk": "Добра"
   },
   "LongActions": {
     "applyChangesTextText": "Загрузка даных…",
@@ -418,7 +436,7 @@
     "loadImageTextText": "Загрузка выявы…",
     "loadImageTitleText": "Загрузка выявы",
     "loadingDocumentTextText": "Загрузка дакумента…",
-    "loadingDocumentTitleText": "Загрузка дакумента",
+    "loadingDocumentTitleText": "Загрузка",
     "mailMergeLoadFileText": "Загрузка крыніцы даных…",
     "mailMergeLoadFileTitle": "Загрузка крыніцы даных",
     "openTextText": "Адкрыццё дакумента…",
@@ -432,7 +450,7 @@
     "sendMergeText": "Адпраўленне вынікаў аб’яднання…",
     "sendMergeTitle": "Адпраўленне вынікаў аб’яднання",
     "textContinue": "Працягнуць",
-    "textLoadingDocument": "Загрузка дакумента",
+    "textLoadingDocument": "Загрузка",
     "textUndo": "Адрабіць",
     "txtEditingMode": "Актывацыя рэжыму рэдагавання…",
     "uploadImageTextText": "Запампоўванне выявы…",
@@ -501,7 +519,9 @@
       "Unexpected End of Formula": "Нечаканае завяршэнне формулы",
       "Y Axis": "Вось Y",
       "Your text here": "Увядзіце ваш тэкст",
-      "Zero Divide": "Дзяленне на нуль"
+      "Zero Divide": "Дзяленне на нуль",
+      "Green": "Зялёная",
+      "Office": "Офіс"
     },
     "textAnonymous": "Ананімны карыстальнік",
     "textBuyNow": "Наведаць сайт",
@@ -524,7 +544,9 @@
     "titleUpdateVersion": "Версія змянілася",
     "warnDownloadAsPdf": "{0} будзе ператвораны ў рэдагавальны фармат. Гэта можа заняць пэўны час. Выніковы дакумент будзе даступны для рэдагавання, таму можа адрознівацца ад зыходнага {0}, асабліва калі зыходны файл змяшчае шмат графічных элементаў.",
     "warnLicenseBefore": "Ліцэнзія не дзейнічае.<br>Звярніцеся да адміністратара.",
-    "warnNoLicenseUsers": "Вы дасягнулі абмежавання па адначасовай колькасці падлучэнняў да рэдактараў %1. Напішыце ў аддзел продажу %1, каб абмеркаваць асабістыя ўмовы ліцэнзіявання."
+    "warnNoLicenseUsers": "Вы дасягнулі абмежавання па адначасовай колькасці падлучэнняў да рэдактараў %1. Напішыце ў аддзел продажу %1, каб абмеркаваць асабістыя ўмовы ліцэнзіявання.",
+    "textCancel": "Скасаваць",
+    "textSaveAsPdf": "Захаваць як PDF"
   },
   "Settings": {
     "advDRMOptions": "Абаронены файл",
@@ -633,7 +655,13 @@
     "textWords": "Словы",
     "textYes": "Так",
     "titleDialogUnprotect": "Зняць абарону дакумента",
-    "txtOk": "Добра"
+    "txtOk": "Добра",
+    "textClearAllFields": "Ачысціць усе палі",
+    "textClose": "Закрыць",
+    "textDark": "Цёмная",
+    "textLight": "Светлая",
+    "textRemoveFromFavorites": "Выдаліць з улюбёнага",
+    "textTheme": "Тэма"
   },
   "Toolbar": {
     "dlgLeaveTitleText": "Вы выходзіце з праграмы",
@@ -641,6 +669,12 @@
     "stayButtonText": "Застацца на старонцы",
     "textCloseHistory": "Закрыць гісторыю",
     "textOk": "Добра",
-    "warnEmptyRequiredField": "Запоўніце ўсе абавязковыя палі, патрэбныя для адпраўлення формы. "
+    "warnEmptyRequiredField": "Запоўніце ўсе абавязковыя палі, патрэбныя для адпраўлення формы. ",
+    "btnSend": "Адправіць"
+  },
+  "Draw": {
+    "textColor": "Колер",
+    "textCustomColor": "Адвольны колер",
+    "textOpacity": "Непразрыстасць"
   }
 }
