@@ -52,5 +52,10 @@
   "DE.ApplicationView.txtFullScreen": "Pantalla completa",
   "DE.ApplicationView.txtPrint": "Imprimir",
   "DE.ApplicationView.txtSearch": "Buscar",
-  "DE.ApplicationView.txtShare": "Compartir"
+  "DE.ApplicationView.txtShare": "Compartir",
+  "DE.ApplicationController.errorToken": "O token de seguridade do documento non está formado correctamente. <br> Póñase en contacto co administrador do servidor de documentos.",
+  "DE.ApplicationController.textCancel": "Cancelar",
+  "DE.ApplicationController.textOk": "Aceptar",
+  "DE.ApplicationController.txtNo": "Non",
+  "DE.ApplicationController.txtYes": "Si"
 }

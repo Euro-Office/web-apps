@@ -44,7 +44,10 @@
       "textThemeColors": "Cores do tema"
     },
     "Themes": {
-      "system": "Igual que o sistema"
+      "system": "Igual que o sistema",
+      "dark": "Escuro",
+      "textTheme": "Tema",
+      "light": "Claro"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Aviso",
@@ -77,7 +80,8 @@
     "textDoNotShowAgain": "Non amosar de novo",
     "textOk": "Aceptar",
     "textRows": "Filas",
-    "txtWarnUrl": "Prema nesta ligazón pode ser prexudicial para o seu dispositivo e os seus datos.<br> Ten a certeza de que quere continuar?"
+    "txtWarnUrl": "Prema nesta ligazón pode ser prexudicial para o seu dispositivo e os seus datos.<br> Ten a certeza de que quere continuar?",
+    "menuDuplicate": "Duplicar"
   },
   "Controller": {
     "Main": {
@@ -114,7 +118,8 @@
         "Table": "Táboa",
         "X Axis": "Eixo X XAS",
         "Y Axis": "Eixo Y",
-        "Your text here": "O teu texto aquí"
+        "Your text here": "O teu texto aquí",
+        "Green": "Verde"
       },
       "textAnonymous": "Anónimo",
       "textBuyNow": "Visitar sitio web",
@@ -143,7 +148,8 @@
       "warnLicenseLimitedRenewed": "A licenza necesita renovación. Ten acceso limitado á funcionalidade de edición de documentos.<br>Por favor, póñase en contacto co seu administrador para obter acceso completo",
       "warnNoLicense": "Alcanzou o límite de conexións simultáneas con %1 editores. Este documento abrirase para as úa visualización. Póñase en contacto co equipo de vendas de %1 para coñecer as condicións de actualización persoal.",
       "warnNoLicenseUsers": "Alcanzou o límite de usuarios para os editores de %1.<br>Contacte co equipo de vendas de %1 para coñecer os termos de actualización persoal.",
-      "warnProcessRightsChange": "Non ten permiso para editar o ficheiro."
+      "warnProcessRightsChange": "Non ten permiso para editar o ficheiro.",
+      "textOk": "Aceptar"
     }
   },
   "Error": {
@@ -187,7 +193,9 @@
     "unknownErrorText": "Erro descoñecido.",
     "uploadImageExtMessage": "Formato de imaxe descoñecido.",
     "uploadImageFileCountMessage": "Non hai imaxes subidas.",
-    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB."
+    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
+    "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde.",
+    "textOk": "Aceptar"
   },
   "LongActions": {
     "applyChangesTextText": "Cargando datos...",
@@ -226,7 +234,8 @@
     "dlgLeaveTitleText": "Saíu do aplicativo",
     "leaveButtonText": "Saír desta página",
     "stayButtonText": "Quedarse nesta páxina",
-    "textCloseHistory": "Pechar historial"
+    "textCloseHistory": "Pechar historial",
+    "textOk": "Aceptar"
   },
   "View": {
     "Add": {
@@ -423,7 +432,17 @@
       "textZoom": "Ampliar",
       "textZoomIn": "Ampliar",
       "textZoomOut": "Alonxar",
-      "textZoomRotate": "Ampliar e rotación"
+      "textZoomRotate": "Ampliar e rotación",
+      "textBackground": "Fondo",
+      "textBaseline": "Liña de base",
+      "textCellSize": "Tamaño da celda",
+      "textHorizontalText": "Texto horizontal",
+      "textInvalidName": "O nome do ficheiro non debe conter os seguintes símbolos: ",
+      "textRotateTextDown": "Xirar texto cara abaixo",
+      "textRotateTextUp": "Xirar texto cara enriba",
+      "textTextOrientation": "Orientación do texto",
+      "txtHeight": "Altura",
+      "txtWidth": "Largura"
     },
     "Settings": {
       "mniSlideStandard": "Estándar (4:3)",
@@ -487,7 +506,16 @@
       "textUnitOfMeasurement": "Unidade de medida",
       "textUploaded": "Subido",
       "textVersion": "Versión ",
-      "textVersionHistory": "Historial de versións"
+      "textVersionHistory": "Historial de versións",
+      "textClose": "Pechar",
+      "textDark": "Escuro",
+      "textLight": "Claro",
+      "textTheme": "Tema"
     }
+  },
+  "Draw": {
+    "textColor": "Cor",
+    "textCustomColor": "Personalizar cor",
+    "textOpacity": "Opacidade"
   }
 }
