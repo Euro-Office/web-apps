@@ -415,7 +415,11 @@
     "textWe": "Rab",
     "textWrap": "Wrap",
     "textWrappingStyle": "Gaya Pembungkusan",
-    "textYourOption": "Opsi Anda"
+    "textYourOption": "Opsi Anda",
+    "textCellOptions": "Opsi sel",
+    "textCellSize": "Ukuran baris & kolom",
+    "txtHeight": "Tinggi",
+    "txtWidth": "Lebar"
   },
   "Error": {
     "convertationTimeoutText": "Waktu konversi habis.",
@@ -479,7 +483,11 @@
     "uploadDocSizeMessage": "Batas ukuran maksimum dokumen terlampaui.",
     "uploadImageExtMessage": "Format gambar tidak dikenal.",
     "uploadImageFileCountMessage": "Tidak ada gambar yang diunggah.",
-    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB."
+    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB.",
+    "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
+    "errorCopyDisabled": "Demi keamanan, isi dokumen ini tidak dapat disalin.",
+    "errorFileNotAssembled": "File ini dibuka dari salinan cadangan server dan tidak disimpan ke penyimpanan.<br>Gunakan opsi 'Simpan sebagai...' untuk menyimpannya ke drive.",
+    "errorForcedViewMode": "File ini dibuka dalam mode tampilan.<br>File dikunci untuk pengeditan atau hak akses Anda tidak mengizinkan pengeditan."
   },
   "LongActions": {
     "applyChangesTextText": "Memuat data...",
@@ -664,7 +672,11 @@
     "warnLicenseLimitedRenewed": "Lisensi perlu diperbaharui. Anda memiliki akses terbatas untuk edit dokumen.<br>Silakan hubungi admin Anda untuk mendapatkan akses penuh",
     "warnNoLicense": "Anda sudah mencapai batas untuk koneksi bersamaan ke %1 editor. Dokumen ini akan dibuka untuk dilihat saja. Hubungi %1 tim sales untuk syarat personal upgrade.",
     "warnNoLicenseUsers": "Anda sudah mencapai batas user untuk %1 editor. Hubungi %1 tim sales untuk syarat personal upgrade.",
-    "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini."
+    "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini.",
+    "tipLicenseExceeded": "Dokumen dibuka dalam mode hanya baca karena jumlah maksimum koneksi simultan yang diizinkan oleh lisensi telah tercapai.<br><br>Silakan coba lagi nanti atau hubungi pemilik dokumen jika Anda memerlukan akses pengeditan.",
+    "tipLicenseUsersExceeded": "Dokumen dibuka dalam mode hanya baca karena jumlah maksimum pengguna yang diizinkan oleh lisensi untuk mengedit dokumen telah tercapai.<br><br>Silakan coba lagi nanti atau hubungi pemilik dokumen jika Anda memerlukan akses pengeditan.",
+    "titleReadOnly": "Mode Hanya Baca",
+    "txtSignedForm": "Dokumen ini telah ditandatangani dan tidak dapat diedit."
   },
   "Settings": {
     "advDRMOptions": "File yang Diproteksi",
