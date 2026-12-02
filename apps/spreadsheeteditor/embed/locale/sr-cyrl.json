@@ -50,5 +50,8 @@
   "SSE.ApplicationView.txtFullScreen": "Приказ целог екрана",
   "SSE.ApplicationView.txtPrint": "Штампај",
   "SSE.ApplicationView.txtSearch": "Претрага",
-  "SSE.ApplicationView.txtShare": "Подели"
+  "SSE.ApplicationView.txtShare": "Подели",
+  "SSE.ApplicationController.txtNo": "Не",
+  "SSE.ApplicationController.txtPressLink": "Кликните на линк да га отворите",
+  "SSE.ApplicationController.txtYes": "Да"
 }
