@@ -3571,5 +3571,6 @@
   "PE.Views.ViewTab.tipResumeMacro": "Opname hervatten",
   "PE.Views.ViewTab.tipSelectTool": "Gereedschap selecteren",
   "PE.Views.ViewTab.tipSlideMaster": "Diamodel",
-  "PE.Views.ViewTab.tipStopMacro": "Opname stoppen"
+  "PE.Views.ViewTab.tipStopMacro": "Opname stoppen",
+  "PE.Views.Toolbar.tipSmartPicker": "Slimme kiezer"
 }
