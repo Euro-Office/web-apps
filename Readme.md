@@ -1,4 +1,3 @@
-[![License](https://img.shields.io/badge/License-GNU%20AGPL%20V3-green.svg?style=flat)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
 ## web-apps
 
@@ -237,4 +236,6 @@ Use variables in `theme.less` as much as possible — this avoids duplicate CSS 
 
 ## License
 
-web-apps is released under an GNU AGPL v3.0 license. See the LICENSE file for more information.
+web-apps is based on the original ONLYOFFICE software developed by Ascensio System SIA ([ONLYOFFICE/web-apps](https://github.com/ONLYOFFICE/web-apps)). Euro-Office is not affiliated with, endorsed by, or sponsored by Ascensio System SIA. ONLYOFFICE is a trademark of Ascensio System SIA.
+
+web-apps is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only) with the additional terms under its Section 7 in [LICENSE](LICENSE): retention of notices and attribution, modification notices, legal notices in user interfaces, no trademark licence, and CC BY-SA 4.0 for non-code content. The changes made by the Euro-Office contributors are tracked in the git history, see `MODIFICATIONS.txt`.
