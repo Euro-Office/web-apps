@@ -842,6 +842,8 @@
   "Common.Views.Comments.textSortFilterMore": "Sort, filter and more",
   "Common.Views.Comments.textSortMore": "Sort and more",
   "Common.Views.Comments.textViewResolved": "You have no permission to reopen the comment",
+  "Common.Views.Comments.txtDeleteTip": "Delete",
+  "Common.Views.Comments.txtEditTip": "Edit",
   "Common.Views.Comments.txtEmpty": "There are no comments in the sheet.",
   "Common.Views.CopyWarningDialog.textDontShow": "Don't show this message again",
   "Common.Views.CopyWarningDialog.textMsg": "Copy, cut and paste actions using the editor toolbar buttons and context menu actions will be performed within this editor tab only.<br><br>To copy or paste to or from applications outside the editor tab use the following keyboard combinations:",
