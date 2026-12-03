@@ -105,4 +105,48 @@ define([
             });
         });
     });
+
+    describe('Common.Gateway requestSmartPicker', function() {
+        // The test page is its own parent, so what the Gateway posts to the
+        // host arrives here.
+        var nextRequest = function(then) {
+            var listen = function(e) {
+                var msg;
+                try {
+                    msg = JSON.parse(e.data);
+                } catch (err) {
+                    return;
+                }
+                if (!msg || msg.event !== 'onRequestSmartPicker') return;
+                window.removeEventListener('message', listen);
+                then(msg.data);
+            };
+            window.addEventListener('message', listen);
+        };
+
+        it('sends the request as before when the editor adds nothing', function(done) {
+            nextRequest(function(data) {
+                assert.deepEqual(data, {selectedText: '', source: 'toolbar', providerId: 'files'});
+                done();
+            });
+            Common.Gateway.requestSmartPicker('', 'toolbar', 'files');
+        });
+
+        it('adds what the editor says about the pick', function(done) {
+            nextRequest(function(data) {
+                assert.deepEqual(data, {
+                    selectedText: '',
+                    source: 'toolbar',
+                    providerId: 'create-new-deck-card',
+                    contextText: 'Send the press kit ',
+                    linkLabel: true
+                });
+                done();
+            });
+            Common.Gateway.requestSmartPicker('', 'toolbar', 'create-new-deck-card', {
+                contextText: 'Send the press kit ',
+                linkLabel: true
+            });
+        });
+    });
 });

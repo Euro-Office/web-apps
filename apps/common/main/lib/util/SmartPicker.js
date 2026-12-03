@@ -179,6 +179,35 @@ define([
         },
 
         /**
+         * What the user wrote in front of the trigger, for the host.
+         *
+         * pluginMethod_GetCurrentSentence is the one exported way to read text
+         * around the caret without touching the selection; it is registered by
+         * string key in sdkjs word/api_plugins.js, so it survives minification.
+         *
+         * The trigger is the last thing that was typed, so the sentence up to
+         * the caret has to end with it. When it does not, the caret is no
+         * longer where the "/" went in, and whatever is in front of it now is
+         * not what the user was writing about: answer nothing rather than text
+         * from somewhere else.
+         *
+         * @param {Object} api the editor api
+         * @param {String} replace the trigger text, "/" plus the query
+         * @return {String} the sentence without the trigger, '' when unknown
+         */
+        textBeforeTrigger: function (api, replace) {
+            if (!replace || !api || typeof api['pluginMethod_GetCurrentSentence'] !== 'function') return '';
+            var sentence;
+            try {
+                sentence = api['pluginMethod_GetCurrentSentence']('beforeCursor') || '';
+            } catch (e) {
+                return '';
+            }
+            if (sentence.slice(-replace.length) !== replace) return '';
+            return sentence.slice(0, -replace.length);
+        },
+
+        /**
          * Whether "/" should open the Smart Picker at the current position.
          *
          * The Text app passes allowedPrefixes: [' '] to @tiptap/suggestion,
@@ -596,7 +625,11 @@ define([
          * path re-applies the button's visibility from it after a re-render.
          *
          * @param {Object} controller the editor's Toolbar controller
-         * @param {Object} options {getAnchor, onPick} per-editor hooks, optional
+         * @param {Object} options optional. {getAnchor, onPick} are per-editor
+         *                         hooks. {contextText, linkLabel} are flags for
+         *                         what this editor can do with a pick; each is
+         *                         announced to the host as the extra of
+         *                         Common.Gateway.requestSmartPicker
          * @return {Object} the pending record insertLink consumes
          */
         install: function (controller, options) {
@@ -638,7 +671,13 @@ define([
                     // deletes exactly that before inserting the link.
                     pending.begin(replace);
                     options.onPick && options.onPick(replace);
-                    Common.Gateway.requestSmartPicker('', 'toolbar', providerId);
+                    var extra = {};
+                    if (options.linkLabel) extra.linkLabel = true;
+                    // Read while the caret is still where the "/" was typed.
+                    if (options.contextText) {
+                        extra.contextText = Common.Utils.SmartPicker.textBeforeTrigger(controller.api, replace);
+                    }
+                    Common.Gateway.requestSmartPicker('', 'toolbar', providerId, extra);
                 }
             });
 
