@@ -218,9 +218,10 @@ define([
                 this.leftMenu.btnThumbnails.hide();
             }
 
-            if (this.mode.isEdit && Common.UI.FeaturesManager.canChange('spellcheck')) {
+            var spellcheck = this.getApplication().getController('Spellcheck');
+            if (this.mode.isEdit && Common.UI.FeaturesManager.canChange('spellcheck') && spellcheck.isSupported()) {
                 Common.UI.LayoutManager.isElementVisible('leftMenu-spellcheck') && this.leftMenu.btnSpellcheck.show();
-                this.leftMenu.setOptionsPanel('spellcheck', this.getApplication().getController('Spellcheck').setMode(this.mode).getView('Spellcheck'));
+                this.leftMenu.setOptionsPanel('spellcheck', spellcheck.setMode(this.mode).getView('Spellcheck'));
             }
 
             (this.mode.trialMode || this.mode.isBeta) && this.leftMenu.setDeveloperMode(this.mode.trialMode, this.mode.isBeta, this.mode.buildVersion);
@@ -679,6 +680,8 @@ define([
             this.leftMenu.btnChat.setDisabled(true);
             /** coauthoring end **/
             this.leftMenu.btnNavigation.setDisabled(true);
+            this._state.disconnected = true;
+            this.updateSpellcheckButton();
             this.leftMenu.setDisabledPluginButtons(true);
 
             this.leftMenu.getMenu('file').setMode({isDisconnected: true, enableDownload: !!enableDownload});
@@ -696,6 +699,21 @@ define([
 
             this.leftMenu.panelSearch && this.leftMenu.panelSearch.setSearchMode(this.viewmode ? 'no-replace' : 'search');
             this.leftMenu.setDisabledPluginButtons(this.viewmode);
+            this.updateSpellcheckButton();
+        },
+
+        // The spelling panel changes the document, so it is off while editing is disabled (view mode,
+        // disconnect), in the preview modes (review preview, form filling) and in protected documents
+        updateSpellcheckButton: function() {
+            var btn = this.leftMenu.btnSpellcheck;
+            if (!btn) return;
+            var disable = !!(this.leftMenu._state.disabled || this.viewmode || this._state.disconnected);
+            this.leftMenu._state.spellcheckDisabled = disable;
+            if (disable && btn.pressed) {
+                btn.toggle(false);
+                this.leftMenu.onBtnMenuClick(btn);
+            }
+            btn.setDisabled(disable);
         },
 
         SetDisabled: function(disable, options) {
@@ -721,8 +739,7 @@ define([
                 this.leftMenu.btnChat.setDisabled(disable);
             if (!options || options.navigation && options.navigation.disable)
                 this.leftMenu.btnNavigation.setDisabled(disable);
-            if (!options)
-                this.leftMenu.btnSpellcheck.setDisabled(disable);
+            this.updateSpellcheckButton();
 
             this.leftMenu.setDisabledPluginButtons(disable);
         },

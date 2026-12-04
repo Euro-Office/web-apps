@@ -265,11 +265,11 @@ define([], function () {
         noSuggestions: 'No spelling suggestions',
         txtLoadingSuggestions: 'Loading suggestions...',
         textChange: 'Change',
-        textChangeAll: 'Change All',
+        textChangeAll: 'Change all',
         textIgnore: 'Ignore',
-        textIgnoreAll: 'Ignore All',
-        txtAddToDictionary: 'Add To Dictionary',
-        txtComplete: 'Spellcheck has been complete',
+        textIgnoreAll: 'Ignore all',
+        txtAddToDictionary: 'Add to dictionary',
+        txtComplete: 'Spellcheck has been completed',
         txtNextTip: 'Go to the next word',
         txtChecking: 'Checking the document: {0}%',
         txtStillChecking: 'Checking the document: {0}%. The next misspelled word appears as soon as it is found.',
@@ -278,8 +278,9 @@ define([], function () {
         txtSpellcheckOff: 'Spell checking is turned off in the settings',
         txtMissingLanguages: 'No dictionary for: {0}. Words in these languages are not checked.',
         txtSkippedLocked: '{0} occurrences were not changed because they are locked.',
+        txtSkippedLockedOne: '1 occurrence was not changed because it is locked.',
         txtClosePanel: 'Close spelling',
-        tipMoreOptions: 'More options'
+        tipMoreOptions: 'More options, such as Change all'
 
     }, DE.Views.Spellcheck || {}));
 });
