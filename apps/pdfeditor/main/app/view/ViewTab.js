@@ -363,7 +363,7 @@ define([
                 this.btnsFitToWidth.forEach(function (btn) {
                     btn.updateHint(me.tipFitToWidth);
                 });
-                this.chPageByPage.$el && this.chPageByPage.$el.attr('title', this.tipPageByPage);
+                this.chPageByPage.updateHint(this.tipPageByPage);
 
                 var value = Common.UI.LayoutManager.getInitValue('leftMenu');
                 value = (value!==undefined) ? !value : false;
