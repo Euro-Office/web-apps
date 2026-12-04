@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, { Fragment, useContext } from 'react';
 import { Page, Navbar, NavRight, Link, Icon, ListItem, List, Toggle } from 'framework7-react';
 import { Device } from "../../../../../common/mobile/utils/device";

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: Euro-Office contributors
+
 """Validate JSON locale files against their English source files.
 
 The checker is read-only. It preserves literal dotted keys, so a flat key such
