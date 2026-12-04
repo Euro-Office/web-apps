@@ -155,7 +155,10 @@ define([
             saved;
 
         beforeEach(function(){ saved = metric.getCurrentMetric(); });
-        afterEach(function(){ metric.setCurrentMetric(saved); });
+        afterEach(function(){
+            metric.setCurrentMetric(saved);
+            metric.setSpacingMetric(null);
+        });
 
         it('stores the current metric', function(){
             metric.setCurrentMetric(units.inch);
@@ -212,6 +215,66 @@ define([
             [units.cm, units.pt, units.inch].forEach(function(unit){
                 metric.setCurrentMetric(unit);
                 assert.closeTo(metric.fnRecalcFromMM(metric.fnRecalcToMM(1.5)), 1.5, 1e-3);
+            });
+        });
+
+        describe('paragraph spacing unit', function(){
+            it('uses the current metric while no spacing unit is set', function(){
+                metric.setSpacingMetric(null);
+                metric.setCurrentMetric(units.cm);
+
+                assert.equal(metric.getSpacingMetric(), units.cm);
+                assert.equal(metric.getSpacingMetricName(), 'cm');
+                assert.strictEqual(metric.fnRecalcSpacingFromMM(4.2333), 0.4233);
+                assert.equal(metric.fnRecalcSpacingToMM(0.5), 5);
+
+                metric.setCurrentMetric(units.inch);
+                assert.equal(metric.getSpacingMetric(), units.inch, 'follows a later unit change');
+                assert.equal(metric.getSpacingMetricName(), '"');
+            });
+
+            it('treats undefined like null and falls back to the current metric', function(){
+                metric.setCurrentMetric(units.cm);
+                metric.setSpacingMetric(units.pt);
+
+                metric.setSpacingMetric(undefined);
+
+                assert.equal(metric.getSpacingMetric(), units.cm);
+            });
+
+            it('gives spacing in pt while the unit is cm', function(){
+                metric.setCurrentMetric(units.cm);
+                metric.setSpacingMetric(units.pt);
+
+                assert.equal(metric.getSpacingMetric(), units.pt);
+                assert.equal(metric.getSpacingMetricName(), 'pt');
+                assert.strictEqual(metric.fnRecalcSpacingFromMM(25.4 / 6), 12);
+                assert.closeTo(metric.fnRecalcSpacingToMM(12), 25.4 / 6, 1e-9);
+            });
+
+            it('leaves the current metric and its helpers untouched', function(){
+                metric.setCurrentMetric(units.cm);
+                metric.setSpacingMetric(units.pt);
+
+                assert.equal(metric.getCurrentMetric(), units.cm);
+                assert.equal(metric.getCurrentMetricName(), 'cm');
+                assert.strictEqual(metric.fnRecalcFromMM(25.4 / 6), 0.4233);
+                assert.equal(metric.fnRecalcToMM(1), 10);
+            });
+
+            it('passes null and undefined through fnRecalcSpacingToMM', function(){
+                metric.setSpacingMetric(units.pt);
+
+                assert.isNull(metric.fnRecalcSpacingToMM(null));
+                assert.isUndefined(metric.fnRecalcSpacingToMM(undefined));
+            });
+
+            it('round-trips spacing through mm in every unit', function(){
+                metric.setCurrentMetric(units.cm);
+                [units.cm, units.pt, units.inch].forEach(function(unit){
+                    metric.setSpacingMetric(unit);
+                    assert.closeTo(metric.fnRecalcSpacingFromMM(metric.fnRecalcSpacingToMM(6)), 6, 1e-3, 'unit ' + unit);
+                });
             });
         });
     });

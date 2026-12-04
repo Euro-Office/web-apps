@@ -484,11 +484,11 @@ define([
                         if (value.Get_SpacingBeforeAutoSpacing())
                             proptext += (me.textSpacingBefore + ' ' + me.textAuto +cmm);
                         else if (value.Get_SpacingBefore() !== undefined)
-                            proptext += (me.textSpacingBefore + ' ' + Common.Utils.Metric.fnRecalcFromMM(value.Get_SpacingBefore()).toFixed(2) + ' ' + Common.Utils.Metric.getCurrentMetricName() + cmm);
+                            proptext += (me.textSpacingBefore + ' ' + Common.Utils.Metric.fnRecalcSpacingFromMM(value.Get_SpacingBefore()).toFixed(2) + ' ' + Common.Utils.Metric.getSpacingMetricName() + cmm);
                         if (value.Get_SpacingAfterAutoSpacing())
                             proptext += (me.textSpacingAfter + ' ' + me.textAuto +cmm);
                         else if (value.Get_SpacingAfter() !== undefined)
-                            proptext += (me.textSpacingAfter + ' ' + Common.Utils.Metric.fnRecalcFromMM(value.Get_SpacingAfter()).toFixed(2) + ' ' + Common.Utils.Metric.getCurrentMetricName() + cmm);
+                            proptext += (me.textSpacingAfter + ' ' + Common.Utils.Metric.fnRecalcSpacingFromMM(value.Get_SpacingAfter()).toFixed(2) + ' ' + Common.Utils.Metric.getSpacingMetricName() + cmm);
                         if (value.Get_WidowControl())
                             proptext += ((value.Get_WidowControl() ? me.textWidow : me.textNoWidow) + cmm);
                         if (value.Get_Tabs() !== undefined)
