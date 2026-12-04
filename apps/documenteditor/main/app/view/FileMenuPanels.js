@@ -31,7 +31,9 @@
  *
  */
 
-define([], function () {
+define([
+    'documenteditor/main/app/view/WordCountOptions'
+], function () {
     'use strict';
 
     !DE.Views.FileMenuPanels && (DE.Views.FileMenuPanels = {});
@@ -1924,7 +1926,7 @@ define([], function () {
 
         updateStatisticInfo: function() {
             if ( this.api && this.doc ) {
-                this.api.startGetDocInfo();
+                this.api.startGetDocInfo(DE.Views.WordCountOptions.get());
             }
         },
 
