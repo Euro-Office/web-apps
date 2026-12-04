@@ -219,7 +219,13 @@ define([
             }
 
             if (this.mode.isEdit) {
-                Common.UI.LayoutManager.isElementVisible('leftMenu-selectionpane') && this.leftMenu.btnSelectionPane.show();
+                if (Common.UI.LayoutManager.isElementVisible('leftMenu-selectionpane')) {
+                    this.leftMenu.btnSelectionPane.show();
+                } else {
+                    // the Layout tab button opens the pane through the left bar button, so it cannot work without it
+                    var toolbar = this.getApplication().getController('Toolbar').toolbar;
+                    toolbar && toolbar.btnSelectionPane && toolbar.btnSelectionPane.hide();
+                }
                 this.leftMenu.setOptionsPanel('selectionpane', this.getApplication().getController('SelectionPane').getView('SelectionPane'));
             }
 
@@ -721,8 +727,8 @@ define([
                 this.leftMenu.btnChat.setDisabled(disable);
             if (!options || options.navigation && options.navigation.disable)
                 this.leftMenu.btnNavigation.setDisabled(disable);
-            if (!options)
-                this.leftMenu.btnSelectionPane.setDisabled(disable);
+            // the pane changes the document, so it follows the editing state in every case
+            this.leftMenu.btnSelectionPane.setDisabled(disable);
 
             this.leftMenu.setDisabledPluginButtons(disable);
         },

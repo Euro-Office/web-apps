@@ -3696,6 +3696,7 @@
   "DE.Views.SelectionPane.txtInlineNoOrder": "Objects in line with text move with the text. Choose another wrapping style to change the order.",
   "DE.Views.SelectionPane.txtNoObjects": "There are no pictures, shapes or text boxes on this page",
   "DE.Views.SelectionPane.txtObject": "Object",
+  "DE.Views.SelectionPane.txtOleObject": "Embedded object",
   "DE.Views.SelectionPane.txtPage": "Page {0}, from the front to the back",
   "DE.Views.SelectionPane.txtPicture": "Picture",
   "DE.Views.SelectionPane.txtSelectToArrange": "Select an object to change its order.",

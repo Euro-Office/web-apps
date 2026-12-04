@@ -77,7 +77,8 @@ define([], function () {
                 }
             });
 
-            var me = this;
+            var me = this,
+                _set = Common.enumLock;
             function createOrderButton(id, iconCls, hint, level) {
                 var button = new Common.UI.Button({
                     parentEl: $(id, me.$el),
@@ -85,6 +86,9 @@ define([], function () {
                     iconCls: 'toolbar__icon ' + iconCls,
                     hint: hint,
                     disabled: true,
+                    // the same locks as the arrange buttons on the Layout tab
+                    lock: [_set.cantArrange, _set.lostConnect, _set.contentLock, _set.noObjectSelected, _set.inSmartartInternal, _set.previewReviewMode, _set.viewFormMode, _set.disableOnStart, _set.docLockView, _set.docLockForms, _set.docLockComments, _set.viewMode],
+                    signals: ['disabled'],
                     // keep mouse events on the disabled button and create the tooltip now, so it still shows
                     allowMouseEventsOnDisabled: true,
                     delayRenderHint: false,
@@ -92,6 +96,7 @@ define([], function () {
                     dataHintDirection: 'top'
                 });
                 button.options.level = level;
+                button.on('disabled', function(btn, disabled) { me.onOrderDisabled(btn, disabled); });
                 return button;
             }
             this.orderButtons = [
@@ -103,7 +108,7 @@ define([], function () {
 
             this.lblPage = this.$el.find('#selectionpane-page');
             this.lblOrderHint = this.$el.find('#selectionpane-order-hint');
-            this.setOrderDisabled(true);
+            this.orderButtons.forEach(function(button) { me.onOrderDisabled(button, true); });
             this.trigger('render:after', this);
 
             this.rendered = true;
@@ -125,19 +130,29 @@ define([], function () {
         },
 
         /**
-         * Enables or disables the arrange buttons and shows why they are disabled.
-         * @param {boolean} disabled
-         * @param {string} [reason] - text shown below the buttons while they are disabled
+         * Keeps a disabled arrange button readable: it stays marked as disabled for screen readers
+         * and keeps its tooltip, because the tooltip names the action.
          */
-        setOrderDisabled: function(disabled, reason) {
-            this.orderButtons.forEach(function(button) {
-                button.setDisabled(disabled);
-                button.cmpEl.attr('aria-disabled', disabled);
-                // Button turns the tooltip off while disabled, but it names the action, so keep it
-                var tip = button.btnEl && button.btnEl.data('bs.tooltip');
-                tip && (tip.enabled = true);
-            });
-            reason = disabled && reason || '';
+        onOrderDisabled: function(button, disabled) {
+            button.cmpEl.attr('aria-disabled', disabled);
+            // Button turns the tooltip off while disabled
+            var tip = button.btnEl && button.btnEl.data('bs.tooltip');
+            tip && (tip.enabled = true);
+            this.updateOrderHint();
+        },
+
+        /**
+         * Sets the text shown below the arrange buttons while they are disabled.
+         * @param {string} [reason] - why the buttons are disabled, empty if the pane itself has no reason
+         */
+        setOrderHint: function(reason) {
+            this._orderReason = reason || '';
+            this.updateOrderHint();
+        },
+
+        updateOrderHint: function() {
+            if (!this.lblOrderHint || !this.orderButtons) return;
+            var reason = this.orderButtons[0].isDisabled() && this._orderReason || '';
             this.lblOrderHint.text(reason).toggleClass('hidden', !reason);
         },
 
@@ -165,6 +180,7 @@ define([], function () {
         txtChart: 'Chart',
         txtGroup: 'Group',
         txtSmartArt: 'SmartArt',
+        txtOleObject: 'Embedded object',
         txtObject: 'Object',
         txtInFront: 'In front of text',
         txtInline: 'In line with text',

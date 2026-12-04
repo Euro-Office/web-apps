@@ -20,7 +20,8 @@ define([
             this.addListeners({
                 'SelectionPane': {
                     'show': function() {
-                        me.updateList();
+                        // the document may have changed while the pane was closed, so always redraw
+                        me.updateList(true);
                         // take the keyboard focus, like the other side panels, so the list works with the arrow keys
                         me.panel.focusList();
                     }
@@ -54,6 +55,32 @@ define([
             panel.orderButtons.forEach(function(button) {
                 button.on('click', _.bind(me.onChangeOrder, me, button.options.level));
             });
+            this.registerOrderLocks(panel.orderButtons);
+        },
+
+        /**
+         * Lets the toolbar lock the arrange buttons like the arrange buttons on the Layout tab
+         * (lost connection, view mode, review preview, form filling, protected document).
+         * @param {Common.UI.Button[]} buttons
+         */
+        registerOrderLocks: function(buttons) {
+            var toolbarCtrl = this.getApplication && this.getApplication().getController('Toolbar'),
+                toolbar = toolbarCtrl && toolbarCtrl.toolbar,
+                arrange = toolbar && toolbar.btnImgForward;
+            _.each(buttons, function(button) {
+                // the pane is rendered after the document has loaded, so start from the locks already set
+                button.keepState = arrange && arrange.keepState ? _.intersection(arrange.keepState, button.options.lock) : [];
+                button.setDisabled(button.keepState.length > 0);
+                toolbar && toolbar.lockControls && toolbar.lockControls.push(button);
+            });
+        },
+
+        /**
+         * The arrange buttons of the pane, so the Layout tab can lock them together with its own.
+         * @returns {Common.UI.Button[]}
+         */
+        getOrderButtons: function() {
+            return this.panel && this.panel.rendered ? this.panel.orderButtons : [];
         },
 
         isPanelVisible: function() {
@@ -80,24 +107,24 @@ define([
                 case 'chart':    return panel.txtChart;
                 case 'group':    return panel.txtGroup;
                 case 'smartart': return panel.txtSmartArt;
+                case 'ole':      return panel.txtOleObject;
                 case 'shape':    return panel.txtShape;
             }
             return panel.txtObject;
         },
 
-        updateList: function() {
-            if (!this.api || !this.isPanelVisible())
-                return;
-
+        /**
+         * Turns the objects from asc_GetPageDrawingObjects into list records.
+         * Objects without a name are numbered per type, from the front to the back.
+         * @param {Object[]} items
+         * @returns {Object[]}
+         */
+        getRecords: function(items) {
             var me = this,
                 panel = this.panel,
-                page = this.api.getCurrentPage(),
-                items = this.api.asc_GetPageDrawingObjects(page),
-                counts = {},
-                hadFocus = panel.listHasFocus(),
-                selected = null;
+                counts = {};
 
-            var records = _.map(items, function(item) {
+            return _.map(items, function(item) {
                 var type = me.getTypeName(item['Type']);
                 counts[type] = (counts[type] || 0) + 1;
 
@@ -109,10 +136,37 @@ define([
                     name: item['Name'] || (type + ' ' + counts[type]),
                     info: info.join(' · '),
                     layer: item['Layer'],
-                    isSelected: item['Selected']
+                    isSelected: !!item['Selected']
                 };
             });
+        },
 
+        /**
+         * Updates the list for the current page.
+         * asc_onFocusObject also comes on every caret move, so the list is only redrawn
+         * when the page, the objects or the selection have changed.
+         * @param {boolean} [force] - redraw even if nothing has changed
+         */
+        updateList: function(force) {
+            if (!this.api || !this.isPanelVisible())
+                return;
+
+            var panel = this.panel,
+                page = this.api.getCurrentPage(),
+                records = this.getRecords(this.api.asc_GetPageDrawingObjects(page)),
+                selected = _.findWhere(records, {isSelected: true}),
+                // inline objects move with the text and have no stacking order
+                isInline = !!selected && selected.layer === 'inline';
+
+            Common.Utils.lockControls(Common.enumLock.noObjectSelected, !selected, {array: panel.orderButtons});
+            panel.setOrderHint(!selected ? (records.length > 0 ? panel.txtSelectToArrange : '') : (isInline ? panel.txtInlineNoOrder : ''));
+
+            var listKey = JSON.stringify([page, records]);
+            if (!force && listKey === this._listKey)
+                return;
+            this._listKey = listKey;
+
+            var hadFocus = panel.listHasFocus();
             this._page = page;
             panel.lblPage.text(Common.Utils.String.format(panel.txtPage, page + 1));
             panel.objectsList.store.reset(records);
@@ -122,11 +176,6 @@ define([
             selected && panel.objectsList.scrollToRecord(selected);
             // reset redraws the rows, give the focus back so the keyboard keeps working
             hadFocus && panel.focusList();
-
-            // inline objects move with the text and have no stacking order
-            var isInline = !!selected && selected.get('layer') === 'inline';
-            panel.setOrderDisabled(!selected || isInline,
-                isInline ? panel.txtInlineNoOrder : (records.length > 0 ? panel.txtSelectToArrange : ''));
         },
 
         onSelectObject: function(list, item, record) {
