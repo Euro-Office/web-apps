@@ -33,6 +33,7 @@ define([
     'common/main/lib/component/Window',
     'documenteditor/main/app/model/Pages',
     'common/main/lib/component/InputField',
+    'documenteditor/main/app/view/WordCountOptions'
  ],
     function(template, $, _, Backbone){
         'use strict';
@@ -162,9 +163,9 @@ define([
             })
 
             me.btnDocInfo.menu.on('show:after', _.bind(this.onDocInfoShow, this));
-            me.chIncludeHdrFtr.on('toggle', _.bind(this.onIncludeHdrFtrToggle, this));
-            me.chIncludeComments.on('toggle', _.bind(this.onIncludeCommentsToggle, this));
-            me.chDashSeparatesWords.on('toggle', _.bind(this.onDashSeparatesWordsToggle, this));
+            me.getCountOptionItems().forEach(function(item) {
+                item.on('toggle', _.bind(me.onCountOptionToggle, me));
+            });
             me.btnDocInfo.menu.on('hide:after', _.bind(this.onDocInfoHide, this));
             me.btnDocInfo.cmpEl && me.btnDocInfo.cmpEl.on('keydown', _.bind(this.onDocInfoKeyDown, this));
             me.updateCountOptionsAria();
@@ -318,6 +319,20 @@ define([
                     // '</a>'
                 );
 
+                // the statistic rows come first in the word count menu, in this order;
+                // getter is the CDocInfoProp method that gives the row its value
+                this.docInfoRows = [
+                    { getter: 'get_PageCount', caption: this.txtPages },
+                    { getter: 'get_ParagraphCount', caption: this.txtParagraphs },
+                    { getter: 'get_WordsCount', caption: this.txtWords },
+                    { getter: 'get_SymbolsCount', caption: this.txtSymbols },
+                    { getter: 'get_SymbolsWSCount', caption: this.txtSpaces },
+                    // older sdkjs builds have no tracked-change counters, so these rows stay hidden until a count arrives
+                    { getter: 'get_AddedWordsCount', caption: this.txtAddedWords, optional: true },
+                    { getter: 'get_DeletedWordsCount', caption: this.txtDeletedWords, optional: true }
+                ];
+                var countOptions = DE.Views.WordCountOptions;
+
                 this.btnDocInfo = new Common.UI.Button({
                     cls         : 'btn-toolbar no-caret',
                     caption     : this.txtWordCount,
@@ -329,34 +344,32 @@ define([
                         style: 'margin-top:-5px;',
                         menuAlign: 'bl-tl',
                         itemTemplate: template,
-                        items: [
-                            { caption: this.txtPages, value: 0 },
-                            { caption: this.txtParagraphs, value: 0 },
-                            { caption: this.txtWords, value: 0 },
-                            { caption: this.txtSymbols, value: 0 },
-                            { caption: this.txtSpaces, value: 0 },
-                            { caption: this.txtAddedWords, value: 0 },
-                            { caption: this.txtDeletedWords, value: 0 },
+                        items: this.docInfoRows.map(function(row) {
+                            return { caption: row.caption, value: 0, visible: !row.optional };
+                        }).concat([
                             { caption: '--', template: Common.UI.MenuItem.prototype.template },
                             this.chIncludeHdrFtr = new Common.UI.MenuItem({
                                 caption: this.txtIncludeHdrFtr,
                                 checkable: true,
-                                checked: Common.localStorage.getBool('de-settings-count-hdrftr', false),
+                                checked: countOptions.isChecked('includeHdrFtr'),
+                                value: 'includeHdrFtr',
                                 stopPropagation: true
                             }),
                             this.chIncludeComments = new Common.UI.MenuItem({
                                 caption: this.txtIncludeComments,
                                 checkable: true,
-                                checked: Common.localStorage.getBool('de-settings-count-comments', false),
+                                checked: countOptions.isChecked('includeComments'),
+                                value: 'includeComments',
                                 stopPropagation: true
                             }),
                             this.chDashSeparatesWords = new Common.UI.MenuItem({
                                 caption: this.txtDashSeparatesWords,
                                 checkable: true,
-                                checked: Common.localStorage.getBool('de-settings-count-dashes', false),
+                                checked: countOptions.isChecked('dashSeparatesWords'),
+                                value: 'dashSeparatesWords',
                                 stopPropagation: true
                             })
-                        ]
+                        ])
                     })
                 });
 
@@ -518,17 +531,9 @@ define([
                 this._focusDocInfoOnHide = false;
                 this.updateCountOptionsAria();
                 if (!this.api) return;
-                var options = this.getCountOptions();
+                var options = DE.Views.WordCountOptions.get();
                 this._selInfo = this.api.asc_GetSelectionDocInfo ? this.api.asc_GetSelectionDocInfo(options) : null;
                 this.api.startGetDocInfo(options);
-            },
-
-            getCountOptions: function() {
-                return {
-                    includeHdrFtr: Common.localStorage.getBool('de-settings-count-hdrftr', false),
-                    includeComments: Common.localStorage.getBool('de-settings-count-comments', false),
-                    dashSeparatesWords: Common.localStorage.getBool('de-settings-count-dashes', false)
-                };
             },
 
             getCountOptionItems: function() {
@@ -570,20 +575,9 @@ define([
                 }
             },
 
-            onIncludeHdrFtrToggle: function(item, checked) {
-                Common.localStorage.setBool('de-settings-count-hdrftr', checked);
-                this.updateCountOptionsAria();
-                this.restartDocInfo();
-            },
-
-            onIncludeCommentsToggle: function(item, checked) {
-                Common.localStorage.setBool('de-settings-count-comments', checked);
-                this.updateCountOptionsAria();
-                this.restartDocInfo();
-            },
-
-            onDashSeparatesWordsToggle: function(item, checked) {
-                Common.localStorage.setBool('de-settings-count-dashes', checked);
+            // item.value is the option name in DE.Views.WordCountOptions
+            onCountOptionToggle: function(item, checked) {
+                DE.Views.WordCountOptions.set(item.value, checked);
                 this.updateCountOptionsAria();
                 this.restartDocInfo();
             },
@@ -603,8 +597,12 @@ define([
                     var me = this,
                         items = this.btnDocInfo.menu.items,
                         sel = this._selInfo;
-                    ['get_PageCount', 'get_ParagraphCount', 'get_WordsCount', 'get_SymbolsCount', 'get_SymbolsWSCount', 'get_AddedWordsCount', 'get_DeletedWordsCount'].forEach(function(getter, i) {
-                        if (!obj[getter]) return;
+                    this.docInfoRows.forEach(function(row, i) {
+                        var getter = row.getter,
+                            available = !!obj[getter];
+                        // a row whose counter this sdkjs build lacks is hidden rather than left showing 0
+                        row.optional && items[i].setVisible(available);
+                        if (!available) return;
                         var total = obj[getter](),
                             part = sel && sel[getter] ? sel[getter]() : -1;
                         if (total>-1)
@@ -629,7 +627,7 @@ define([
                 if (!this.btnDocInfo || !this.btnDocInfo.menu || !this.btnDocInfo.menu.isVisible()) return;
 
                 // only the statistic rows show values, the rest of the menu keeps its own markup
-                this.btnDocInfo.menu.items.slice(0, 7).forEach(function(item){
+                this.btnDocInfo.menu.items.slice(0, this.docInfoRows.length).forEach(function(item){
                     $(item.el).html(item.template({id: item.id, caption : item.caption, options : item.options}));
                 });
             },

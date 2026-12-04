@@ -31,7 +31,9 @@
  *
  */
 
-define([], function () {
+define([
+    'documenteditor/main/app/view/WordCountOptions'
+], function () {
     'use strict';
 
     !DE.Views.FileMenuPanels && (DE.Views.FileMenuPanels = {});
@@ -1924,11 +1926,7 @@ define([], function () {
 
         updateStatisticInfo: function() {
             if ( this.api && this.doc ) {
-                this.api.startGetDocInfo({
-                    includeHdrFtr: Common.localStorage.getBool('de-settings-count-hdrftr', false),
-                    includeComments: Common.localStorage.getBool('de-settings-count-comments', false),
-                    dashSeparatesWords: Common.localStorage.getBool('de-settings-count-dashes', false)
-                });
+                this.api.startGetDocInfo(DE.Views.WordCountOptions.get());
             }
         },
 
