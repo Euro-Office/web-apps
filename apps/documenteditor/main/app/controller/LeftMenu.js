@@ -178,6 +178,7 @@ define([
             if (this.mode.canUseHistory)
                 this.getApplication().getController('Common.Controllers.History').setApi(this.api).setMode(this.mode);
             this.getApplication().getController('PageThumbnails').setApi(this.api).setMode(this.mode);
+            this.getApplication().getController('ChangesPane').setApi(this.api).setMode(this.mode);
             this.getApplication().getController('Search').setApi(this.api).setMode(this.mode);
             this.leftMenu.setOptionsPanel('advancedsearch', this.getApplication().getController('Search').getView('Common.Views.SearchPanel'));
             return this;
@@ -215,6 +216,11 @@ define([
                 this.leftMenu.setOptionsPanel('thumbnails', this.getApplication().getController('PageThumbnails').getView('PageThumbnails'));
             } else {
                 this.leftMenu.btnThumbnails.hide();
+            }
+
+            if (this.mode.isEdit) {
+                Common.UI.LayoutManager.isElementVisible('leftMenu-changespane') && this.leftMenu.btnChangesPane.show();
+                this.leftMenu.setOptionsPanel('changespane', this.getApplication().getController('ChangesPane').getView('ChangesPane'));
             }
 
             (this.mode.trialMode || this.mode.isBeta) && this.leftMenu.setDeveloperMode(this.mode.trialMode, this.mode.isBeta, this.mode.buildVersion);
@@ -673,6 +679,7 @@ define([
             this.leftMenu.btnChat.setDisabled(true);
             /** coauthoring end **/
             this.leftMenu.btnNavigation.setDisabled(true);
+            this.leftMenu.btnChangesPane.setDisabled(true);
             this.leftMenu.setDisabledPluginButtons(true);
 
             this.leftMenu.getMenu('file').setMode({isDisconnected: true, enableDownload: !!enableDownload});
@@ -681,6 +688,8 @@ define([
         setPreviewMode: function(mode) {
             this._state.disableEditing = mode;
             this.updatePreviewMode();
+            // view mode, review preview, form filling: the list of changes stays, without accept / reject
+            this.getApplication().getController('ChangesPane').setPreviewMode(mode);
         },
 
         updatePreviewMode: function() {
@@ -715,6 +724,7 @@ define([
                 this.leftMenu.btnChat.setDisabled(disable);
             if (!options || options.navigation && options.navigation.disable)
                 this.leftMenu.btnNavigation.setDisabled(disable);
+            this.leftMenu.btnChangesPane.setDisabled(disable);
 
             this.leftMenu.setDisabledPluginButtons(disable);
         },
@@ -815,6 +825,9 @@ define([
                         this.leftMenu.btnThumbnails.toggle(false);
                         this.leftMenu.panelThumbnails.hide();
                         this.leftMenu.onBtnMenuClick(this.leftMenu.btnThumbnails);
+                    } else if (this.leftMenu.btnChangesPane.isActive()) {
+                        this.leftMenu.btnChangesPane.toggle(false);
+                        this.leftMenu.onBtnMenuClick(this.leftMenu.btnChangesPane);
                     } else if (this.leftMenu.btnSearchBar.isActive()) {
                         this.leftMenu.btnSearchBar.toggle(false);
                         this.leftMenu.onBtnMenuClick(this.leftMenu.btnSearchBar);
