@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
 // Theme configuration for mobile webpack builds.
 // Reads theme/meta/config.json and provides LESS globalVars and DefinePlugin overrides.
 // Kept separate from webpack.config.js to minimise upstream merge conflicts.

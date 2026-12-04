@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import postcssPresetEnv from 'postcss-preset-env';
 import { purgeCSSPlugin } from '@fullhuman/postcss-purgecss';
 import { BROWSERSLIST } from '../../build/browser-floor.mjs';

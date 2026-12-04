@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
 // Renders the About dialog text from theme/<THEME>/meta/about.json into HTML at build time.
 // Shared by the web-apps editors and the DesktopEditors start page / macOS About:
 //   node build/about-html.mjs   → prints {"buildInfo": "...", "legal": "..."}
