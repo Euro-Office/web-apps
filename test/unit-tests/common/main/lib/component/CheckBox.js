@@ -8,13 +8,15 @@
  *
  *  Unit test
  *
- *  Covers the checked / unchecked / indeterminate value cycle and the
- *  change event the settings panels listen to.
+ *  Covers the checked / unchecked / indeterminate value cycle, the
+ *  change event the settings panels listen to and the hint tooltip.
  *
  */
 
 define([
     'backbone',
+    'common/main/lib/util/utils',
+    'common/main/lib/mods/tooltip',
     'common/main/lib/component/CheckBox'
 ],function() {
     describe('Common.UI.CheckBox', function(){
@@ -215,6 +217,94 @@ define([
 
             chb.setDisabled(false);
             assert.equal(chb.$label.attr('tabindex'), '3');
+        });
+
+        describe('updateHint', function(){
+            var isGecko;
+
+            // The enabled flag is only kept in step outside Firefox, as in Button.
+            beforeEach(function(){
+                isGecko = Common.Utils.isGecko;
+                Common.Utils.isGecko = false;
+            });
+
+            afterEach(function(){
+                Common.Utils.isGecko = isGecko;
+            });
+
+            it('puts a tooltip on the box and its label instead of a native title', function(){
+                createCheckBox({labelText: 'Page by page'});
+
+                chb.updateHint('Shows one page per step');
+
+                var tip = chb.$label.data('bs.tooltip');
+                assert.isOk(tip, 'tooltip created');
+                assert.equal(tip.getTitle(), 'Shows one page per step');
+                assert.notOk(chb.$el.attr('title'), 'no native title on the wrapper');
+                assert.notOk(chb.$label.attr('title'), 'no native title on the label');
+            });
+
+            it('shows the tooltip when the check box gets keyboard focus', function(){
+                createCheckBox({labelText: 'Page by page'});
+                chb.updateHint('Shows one page per step');
+                var tip = chb.$label.data('bs.tooltip'),
+                    shown = 0;
+                tip.show = function () { shown++; };
+
+                chb.$label.trigger('focusin');
+
+                assert.equal(shown, 1);
+            });
+
+            it('updates the text of an existing tooltip without adding a second one', function(){
+                createCheckBox();
+                chb.updateHint('First');
+                var tip = chb.$label.data('bs.tooltip');
+
+                chb.updateHint('Second');
+
+                assert.strictEqual(chb.$label.data('bs.tooltip'), tip);
+                assert.equal(tip.getTitle(), 'Second');
+            });
+
+            it('keeps a hint given before render and applies it on render', function(){
+                chb = new Common.UI.CheckBox({});
+                chb.updateHint('Later');
+                assert.isUndefined(chb.$label, 'not rendered yet');
+
+                chb.render($(domPlaceholder));
+
+                assert.equal(chb.$label.data('bs.tooltip').getTitle(), 'Later');
+            });
+
+            it('takes the hint option on render', function(){
+                createCheckBox({hint: 'From options'});
+
+                assert.equal(chb.$label.data('bs.tooltip').getTitle(), 'From options');
+            });
+
+            it('switches the tooltip off while disabled and back on when enabled', function(){
+                createCheckBox();
+                chb.updateHint('Shows one page per step');
+                var tip = chb.$label.data('bs.tooltip');
+                assert.isTrue(tip.enabled);
+
+                chb.setDisabled(true);
+                assert.isFalse(tip.enabled);
+
+                chb.setDisabled(false);
+                assert.isTrue(tip.enabled);
+            });
+
+            it('starts switched off when the hint is set on a disabled check box', function(){
+                createCheckBox({disabled: true});
+
+                chb.updateHint('Shows one page per step');
+                assert.isFalse(chb.$label.data('bs.tooltip').enabled);
+
+                chb.setDisabled(false);
+                assert.isTrue(chb.$label.data('bs.tooltip').enabled);
+            });
         });
     });
 });
