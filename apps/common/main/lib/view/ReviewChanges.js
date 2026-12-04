@@ -1137,7 +1137,7 @@ define([
             txtCommentResolveMyCurrent: 'Resolve My Current Comments',
             txtCommentResolveMy: 'Resolve My Comments',
             txtCommentResolveAll: 'Resolve All Comments',
-            txtCommentsDisplay: 'Show Comments',
+            txtCommentsDisplay: 'Show comments',
             tipCommentsDisplay: 'Choose how comments are shown',
             txtCommentsContextual: 'Contextual',
             txtCommentsContextualDesc: 'Show each comment next to its text',

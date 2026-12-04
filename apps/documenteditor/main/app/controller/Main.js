@@ -1463,8 +1463,10 @@ define([
 
                 leftmenuController.getView('LeftMenu').disableMenu('all',false);
                 // comments shown as a list: open the list again after a reload
-                if (Common.Utils.InternalSettings.get("de-settings-comments-display") === 'list')
+                if (me.contComments.isCommentsListMode()) {
+                    me.contComments.sortListByPosition();
                     leftmenuController.onCommentsShowList();
+                }
 
                 if (me.appOptions.canBranding)
                     me.getApplication().getController('LeftMenu').leftMenu.getMenu('about').setLicInfo(me.editorConfig.customization);

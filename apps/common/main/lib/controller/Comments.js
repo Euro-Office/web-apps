@@ -98,7 +98,7 @@ define([
                     // work handlers
 
                     'comment:closeEditing':     _.bind(this.closeEditing, this),
-                    'comment:sort':             _.bind(this.setComparator, this),
+                    'comment:sort':             _.bind(this.onSortComments, this),
                     'comment:filtergroups':     _.bind(this.setFilterGroups, this),
                     'comment:filtercomments':     _.bind(this.setFilterComments, this)
                 },
@@ -221,13 +221,13 @@ define([
         },
         //
 
-        setComparator: function(type) {
+        setComparator: function(type, dontSave) {
             if (this.collection) {
                 var sort = (type !== undefined);
                 if (type === undefined) {
                     type = Common.localStorage.getItem(this.appPrefix + "comments-sort") || 'date-desc';
                 }
-                Common.localStorage.setItem(this.appPrefix + "comments-sort", type);
+                !dontSave && Common.localStorage.setItem(this.appPrefix + "comments-sort", type);
                 Common.Utils.InternalSettings.set(this.appPrefix + "comments-sort", type);
 
                 if (type=='position-asc' || type=='position-desc') {
@@ -681,8 +681,11 @@ define([
                 if (this.showPopover) {
                     if (null !== data.asc_getQuoteText()) {
                         this.api.asc_selectComment(id);
-                        this._dontScrollToComment = true;
-                        this.api.asc_showComment(id, true);
+                        // in list mode the new comment is highlighted in the side panel instead
+                        if (!(this.isCommentsListMode() && this.showCommentInList([id]))) {
+                            this._dontScrollToComment = true;
+                            this.api.asc_showComment(id, true);
+                        }
                     }
 
                     this.showPopover = undefined;
@@ -871,9 +874,9 @@ define([
             }
         },
         onApiShowComment: function (uids, posX, posY, leftX, opts, hint) {
-            if (this.isCommentsListMode()) {
-                // in list mode the comment is shown in the side panel instead of a popover
-                !hint && this.showCommentInList(uids);
+            // in list mode the comment is shown in the side panel instead of a popover,
+            // unless the panel's filter hides it there: then the popover is used
+            if (this.isCommentsListMode() && (hint || this.showCommentInList(uids))) {
                 this._dontScrollToComment = false;
                 return;
             }
@@ -1013,7 +1016,8 @@ define([
                 saveTxtId = '',
                 saveTxtReplyId = '';
 
-            if (this.isCommentsListMode()) return;
+            // in list mode only a popover that is already open (a filtered comment, a new comment) follows the text
+            if (this.isCommentsListMode() && !(this.getPopover() && this.getPopover().isVisible())) return;
 
             if (this.getPopover()) {
                 this.getPopover().saveText();
@@ -1155,8 +1159,19 @@ define([
             loadText && this.view.loadText();
         },
 
+        // The Show comments menu (List / Contextual) only exists for users who can add comments
+        // in co-authoring. Elsewhere (for example in view mode) the stored choice is ignored,
+        // otherwise there would be no control on that page to switch back.
+        isCommentsListAvailable: function () {
+            var mode = this.mode;
+            // canComments is switched off for a while when editing is disabled (lost connection,
+            // protection); the menu is still there then, only locked
+            return !!mode && !!mode.canCoAuthoring && !!(mode.canComments || this.viewmode && this.prevcanComments);
+        },
+
         isCommentsListMode: function () {
-            return Common.Utils.InternalSettings.get('de-settings-comments-display') === 'list';
+            return this.isCommentsListAvailable() &&
+                Common.Utils.InternalSettings.get(this.appPrefix + 'settings-comments-display') === 'list';
         },
 
         onCommentsDisplay: function (value) {
@@ -1166,32 +1181,64 @@ define([
             } else {
                 this.listActiveUid = undefined;
                 this.view && this.view.commentsView && this.view.commentsView.clearActive();
+                this.restoreSavedSort();
             }
         },
 
+        onSortComments: function (type) {
+            // a sort picked in the panel menu is the user's choice, keep it
+            this._listSortApplied = false;
+            this.setComparator(type);
+        },
+
         // Previous / Next go by position in the document, so the list follows the same order.
-        // Only done when the list is chosen; a sort picked later in the panel menu is kept.
+        // The position sort is only used for this session and is not saved, so the user's own
+        // sort ('comments-sort') comes back when Contextual is chosen again.
         sortListByPosition: function () {
             var type = this.getComparator();
             if (type === 'position-asc' || type === 'position-desc') return;
 
-            this.setComparator('position-asc');
+            this.setComparator('position-asc', true);
+            this._listSortApplied = true;
+            this.updateSortMenu('position-asc');
+        },
+
+        restoreSavedSort: function () {
+            if (!this._listSortApplied) return;
+
+            this._listSortApplied = false;
+            var type = Common.localStorage.getItem(this.appPrefix + "comments-sort") || 'date-desc';
+            this.setComparator(type, true);
+            this.updateSortMenu(type);
+        },
+
+        updateSortMenu: function (type) {
             var menu = this.view && this.view.buttonSort && this.view.buttonSort.menu;
             menu && _.each(menu.items, function (item) {
-                item.toggleGroup === 'sortcomments' && item.setChecked(item.value === 'position-asc', true);
+                item.toggleGroup === 'sortcomments' && item.setChecked(item.value === type, true);
             });
         },
 
+        // Shows the comment in the side panel. Returns false when the comment has no entry there
+        // because the panel's filter hides it: the caller then shows the popover instead.
         showCommentInList: function (uids) {
-            var comment = null;
+            var comment = null,
+                filtered = false;
             for (var i = 0; i < uids.length && !comment; ++i) {
-                comment = this.findComment(uids[i]);
+                var item = this.findComment(uids[i]);
+                if (!item || item.get('hide')) continue;
+                if (item.get('filtered')) {
+                    filtered = true;
+                    continue;
+                }
+                comment = item;
             }
-            if (!comment || comment.get('hide')) return;
+            if (!comment) return !filtered;
 
             this.listActiveUid = comment.get('uid');
             Common.NotificationCenter.trigger('comments:showlist');
             this.highlightInList();
+            return true;
         },
 
         highlightInList: function () {
