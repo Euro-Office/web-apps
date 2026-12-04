@@ -1122,6 +1122,8 @@
   "Common.Views.ReviewChanges.txtEditing": "Editing",
   "Common.Views.ReviewChanges.txtFinal": "All changes accepted {0}",
   "Common.Views.ReviewChanges.txtFinalCap": "Final",
+  "Common.Views.ReviewChanges.txtFinalEdit": "All changes accepted (editing)<br>The changes are kept, only hidden",
+  "Common.Views.ReviewChanges.txtFinalEditCap": "Final, editable",
   "Common.Views.ReviewChanges.txtHistory": "Version history",
   "Common.Views.ReviewChanges.txtMailMerge": "Mail Merge",
   "Common.Views.ReviewChanges.txtMarkup": "All changes {0}",
