@@ -85,9 +85,9 @@ export function createCellInfoIntf(store) {
     };
 }
 
-// The selection inputs of the toolbar's Edit gate, read from the focus-objects
-// store. The toolbar folds isObjectLocked (a co-editing lock) into the gate's
-// disabled argument.
+// The selection inputs of isEditDisabled, which decides whether the toolbar's
+// Edit button is off, read from the focus-objects store. The toolbar ORs
+// isObjectLocked (a co-editing lock) into isEditDisabled's disabled argument.
 export function getEditGateSelection(storeFocusObjects) {
     return {
         focusOn: storeFocusObjects.focusOn,
