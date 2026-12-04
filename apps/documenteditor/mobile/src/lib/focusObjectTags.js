@@ -5,8 +5,8 @@
 
 import { getTopFocusObject } from '../../../../common/mobile/lib/getTopFocusObject.js';
 
-// Word reports every drawing (picture, shape, chart) as Image; the value's
-// chart / shape properties tell them apart.
+// The document editor's SDK reports every drawing (picture, shape, chart) as
+// Image; the value's chart / shape properties tell them apart.
 const isChart = value => !!value.get_ChartProperties();
 const isShape = value => !!value.get_ShapeProperties();
 const isPicture = value => !isChart(value) && !isShape(value);

@@ -3,9 +3,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// The packages app modules import that only the bundle can resolve. They are
-// resolved from build/, so the tests load them from build/node_modules. Any
-// other package resolves as Node normally would, and fails if it's missing.
+// Packages that app modules import but only the bundle can resolve. The hook
+// resolves them as if imported from build/, so the tests load them from
+// build/node_modules. Any other package resolves as Node normally would, and
+// fails if it's missing.
 const fromBuild = new Set(['mobx']);
 const buildDir = new URL('../../../build/package.json', import.meta.url).href;
 

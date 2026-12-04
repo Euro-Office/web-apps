@@ -30,7 +30,7 @@ export function initCellInfo(props, runInAction) {
     storeFocusObjects.intf = createCellInfoIntf(storeFocusObjects);
     const api = Common.EditorApi.get();
 
-    // Not gated on users.isDisconnected: nothing resets it, and a disconnected
+    // Not gated on users.isDisconnected: nothing sets it back to false, and a disconnected
     // (view-only) editor still moves its selection. The edit controls gate on
     // the disconnect themselves.
     api.asc_registerCallback('asc_onSelectionChanged', info => {

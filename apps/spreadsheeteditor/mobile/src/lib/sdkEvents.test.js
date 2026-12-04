@@ -277,7 +277,7 @@ describe('SSE sdkEvents', () => {
     // Rule: a protection-locked picture or chart can't be tapped on a sheet
     // with Objects protected, but co-editing or undo can still select it. Edit
     // stays off for it however the selection arrives.
-    describe('SSE Edit gate after a selection event', () => {
+    describe('SSE isEditDisabled after a selection event', () => {
         let props;
         const drawing = ({ chartType, protectionLocked }) => selectedObject(selectElementTypes.Image, {
             get_ChartProperties: () => (chartType === undefined ? null : { getType: () => chartType }),
@@ -293,9 +293,9 @@ describe('SSE sdkEvents', () => {
                 asc_getSelectionType: () => selectionType, asc_getHyperlink: () => null, asc_getLocked: () => false,
             });
         };
-        // Read through the toolbar's own mapping. The toolbar also folds its
+        // Read through the toolbar's own mapping. The toolbar also ORs its
         // control and cell-edit flags into disabled; with those off, as here,
-        // isObjectLocked is all of it.
+        // disabled is isObjectLocked alone.
         const editDisabled = wsProps => {
             const selection = getEditGateSelection(props.storeFocusObjects);
             return isEditDisabled({ ...selection, disabled: selection.isObjectLocked, wsProps });

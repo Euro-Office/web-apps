@@ -38,7 +38,7 @@ const ToolbarController = inject('storeAppOptions', 'users', 'storeSpreadsheetIn
     const disabledEditControls = storeToolbarSettings.disabledEditControls;
     const disabledSettings = storeToolbarSettings.disabledSettings;
 
-    // Registered once per mount; the handlers are read from the latest commit.
+    // Registered once per mount; each event reads the handlers from the latest render.
     const eventHandlers = useRef(null);
     useEffect(() => {
         eventHandlers.current = { loadConfig, activateControls, deactivateEditControls, goBack, onClose, onApiActiveSheetChanged };
