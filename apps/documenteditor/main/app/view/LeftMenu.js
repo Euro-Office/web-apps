@@ -395,7 +395,8 @@ define([
             /** coauthoring end **/
             this.btnNavigation.setDisabled(false);
             this.btnThumbnails.setDisabled(false);
-            this.btnSpellcheck.setDisabled(false);
+            // stays off if the document is protected or in a preview mode, see LeftMenu controller
+            this.btnSpellcheck.setDisabled(!!this._state.spellcheckDisabled);
             this.setDisabledAllMoreMenuItems(false);
         },
 

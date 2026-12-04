@@ -83,12 +83,23 @@ define([
             panelSpellcheck.btnToDictionary.setVisible(!!(this.mode && this.mode.isDesktopApp));
         },
 
+        // asc_setSpellCheckErrorsLimit, asc_GetSpellCheckState and asc_nextWord come with sdkjs#228
+        // (as do asc_onSpellCheckProgress and the third argument of asc_replaceMisspelledWord).
+        // Without them the panel is not offered, and nothing here may call them: the panel is
+        // hidden on every left menu click, so a missing function would break the whole menu.
+        // createDelayedElements runs before setApi, so fall back to the API prototype.
+        isSupported: function(api) {
+            api = api || this.api || (window.Asc && Asc.asc_docs_api ? Asc.asc_docs_api.prototype : null);
+            return !!api && typeof api.asc_setSpellCheckErrorsLimit === 'function' &&
+                typeof api.asc_GetSpellCheckState === 'function' && typeof api.asc_nextWord === 'function';
+        },
+
         isPanelVisible: function() {
             return this.panelSpellcheck && this.panelSpellcheck.rendered && this.panelSpellcheck.isVisible();
         },
 
         onShowPanel: function() {
-            if (!this.api) return;
+            if (!this.api || !this.isSupported()) return;
             // The background check stops after 2000 errors, the panel needs all of them
             this.api.asc_setSpellCheckErrorsLimit(false);
             var state = this.api.asc_GetSpellCheckState(true);
@@ -102,7 +113,7 @@ define([
             this._waitingForNext = false;
             this._finished = false;
             this._docChanged = false;
-            this.api && this.api.asc_setSpellCheckErrorsLimit(true);
+            this.api && this.isSupported() && this.api.asc_setSpellCheckErrorsLimit(true);
         },
 
         onClickNext: function() {
@@ -111,7 +122,7 @@ define([
         },
 
         findNext: function() {
-            if (this.api) {
+            if (this.api && this.isSupported()) {
                 this.showSkipped(0);
                 this._docChanged = false;
                 // asc_nextWord sends the suggestions with asc_onSpellCheckVariantsFound, at once if they are known
@@ -171,7 +182,7 @@ define([
 
         updateMissingLanguages: function(state) {
             var panel = this.panelSpellcheck;
-            if (!this.api || !panel || !panel.rendered) return;
+            if (!this.api || !panel || !panel.rendered || !this.isSupported()) return;
 
             state = state || this.api.asc_GetSpellCheckState(true);
             var names = state ? _.map(state['MissingLanguages'], function(code) {
@@ -184,8 +195,14 @@ define([
         showSkipped: function(count) {
             var panel = this.panelSpellcheck;
             if (!panel || !panel.rendered) return;
-            panel.lblSkipped.text(count > 0 ? Common.Utils.String.format(panel.txtSkippedLocked, count) : '');
+            panel.lblSkipped.text(this.getSkippedText(count));
             panel.lblSkipped.toggleClass('hidden', !(count > 0));
+        },
+
+        getSkippedText: function(count) {
+            var panel = this.panelSpellcheck;
+            if (!(count > 0)) return '';
+            return count === 1 ? panel.txtSkippedLockedOne : Common.Utils.String.format(panel.txtSkippedLocked, count);
         },
 
         onDictionary: function() {
