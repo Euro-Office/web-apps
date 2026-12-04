@@ -75,10 +75,14 @@ define([], function () {
                             '<span class="changespane-date"><%= Common.Utils.String.htmlEncode(date) %></span>',
                         '</div>',
                         '<div class="changespane-text"><%= changetext %></div>',
-                        '<% if (editable) { %>',
+                        '<% if (action === \'review\') { %>',
                         '<div class="changespane-actions">',
                             '<button type="button" class="changespane-action" data-action="accept" aria-label="<%= Common.Utils.String.htmlEncode(Common.Utils.String.format(scope.txtAcceptChange, username || \'?\')) %>"><%= scope.txtAccept %></button>',
                             '<button type="button" class="changespane-action" data-action="reject" aria-label="<%= Common.Utils.String.htmlEncode(Common.Utils.String.format(scope.txtRejectChange, username || \'?\')) %>"><%= scope.txtReject %></button>',
+                        '</div>',
+                        '<% } else if (action === \'delete\') { %>',
+                        '<div class="changespane-actions">',
+                            '<button type="button" class="changespane-action" data-action="delete" aria-label="<%= Common.Utils.String.htmlEncode(Common.Utils.String.format(scope.txtDeleteChange, username || \'?\')) %>"><%= scope.txtDelete %></button>',
                         '</div>',
                         '<% } %>',
                     '</div>'
@@ -128,16 +132,23 @@ define([], function () {
         txtAllAuthors: 'All authors',
         txtNoChanges: 'There are no tracked changes',
         txtCount: '{0} changes',
+        txtCountOne: '1 change',
         txtCountOf: '{0} of {1} changes',
+        txtCountOfOne: '{0} of 1 change',
         txtAccept: 'Accept',
         txtReject: 'Reject',
+        txtDelete: 'Delete',
         txtAcceptChange: 'Accept change by {0}',
         txtRejectChange: 'Reject change by {0}',
+        txtDeleteChange: 'Delete change by {0}',
         txtAcceptAll: 'Accept all shown',
         txtRejectAll: 'Reject all shown',
         txtConfirmAll: 'Accept all {0} changes shown?',
         txtConfirmRejectAll: 'Reject all {0} changes shown?',
-        txtLocked: 'Someone else is editing a paragraph with one of these changes. Nothing was changed.'
+        txtConfirmOne: 'Accept the change shown?',
+        txtConfirmRejectOne: 'Reject the change shown?',
+        txtLocked: 'Someone else is editing a paragraph with one of these changes. Nothing was changed.',
+        txtLockedOne: 'Someone else is editing the paragraph with this change. Nothing was changed.'
 
     }, DE.Views.ChangesPane || {}));
 });
