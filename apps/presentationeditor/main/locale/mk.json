@@ -1,1 +1,4 @@
-{}
+{
+  "Common.Controllers.Chat.notcriticalErrorTitle": "Предупредување",
+  "Common.Views.OpenDialog.txtEncoding": "Кодирање "
+}
