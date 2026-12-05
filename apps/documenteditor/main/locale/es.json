@@ -4379,5 +4379,6 @@
   "DE.Views.Toolbar.capSmartPicker": "Recogedor Inteligente",
   "DE.Views.Toolbar.tipSmartPicker": "Recogedor Inteligente",
   "DE.Views.ViewTab.textPageless": "Página ausente",
-  "DE.Views.ViewTab.tipPageless": "Muestra el documento como una hoja continua"
+  "DE.Views.ViewTab.tipPageless": "Muestra el documento como una hoja continua",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
 }
