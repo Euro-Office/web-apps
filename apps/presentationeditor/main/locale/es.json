@@ -3576,5 +3576,6 @@
   "PE.Controllers.Toolbar.helpGifPlaybackHeader": "Reproducción GIF en modo de reproducción de diapositiva",
   "PE.Views.DocumentHolder.txtNcAssistant": "Pregunte al Asistente de Nextcloud",
   "PE.Views.Toolbar.capSmartPicker": "Recogedor Inteligente",
-  "PE.Views.Toolbar.tipSmartPicker": "Recogedor Inteligente"
+  "PE.Views.Toolbar.tipSmartPicker": "Recogedor Inteligente",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
 }

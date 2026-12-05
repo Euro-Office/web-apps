@@ -2396,5 +2396,12 @@
   "PDFE.Views.Toolbar.txtSize": "Tamaina",
   "PDFE.Views.Toolbar.txtUngroup": "Banandu",
   "PDFE.Views.ViewTab.textEditMode": "Editatu PDFa",
-  "PDFE.Views.ViewTab.textRightMenu": "Eskuineko panela"
+  "PDFE.Views.ViewTab.textRightMenu": "Eskuineko panela",
+  "Common.Controllers.ExternalLinks.txtErrorExternalLink": "Errorea: eguneratzeak huts egin du",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalData": "Lan-koaderno honek arriskutsuak izan daitezkeen kanpoko iturri batera edo gehiagorako estekak ditu.<br>Estekotaz fidatzen bazara, eguneratu itzazu azken datuak lortzeko.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataDE": "Dokumentu honek arriskutsuak izan daitezkeen kanpoko iturri baterako edo gehiagorako estekak ditu.<br>Estekotaz fidatzen bazara, eguneratu itzazu azken datuak lortzeko.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataPE": "Aurkezpen honek arriskutsu izan daitezke kanpoko iturri batera edo gehiagorako estekak ditu.<br>Estekotaz fidatzen bazara, eguneratu itzazu azken datuak lortzeko.",
+  "Common.Controllers.Plugins.helpMoveMacros": "Makroekin lanean hasteko, aldatu Ikusi fitxara.",
+  "Common.Controllers.Plugins.helpMoveMacrosHeader": "Makroak mugitutako botoia",
+  "Common.Controllers.Plugins.helpUseMacros": "Aurkitu Makroak botoia hemen"
 }
