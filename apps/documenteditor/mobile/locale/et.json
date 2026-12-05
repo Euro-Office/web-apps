@@ -23,7 +23,24 @@
     "textOk": "Sobib",
     "textImage": "Pilt",
     "textFormat": "Vorming",
-    "textShape": "Kujund"
+    "textShape": "Kujund",
+    "textEvenPage": "Paaris leht",
+    "textFootnote": "Joonealune märkus",
+    "textTable": "Tabel",
+    "textPosition": "Asukoht",
+    "textColumns": "Veerud",
+    "textRows": "Read",
+    "textImageURL": "Pildi võrguaadress",
+    "textEmptyImgUrl": "Sa pead määratlema pildi võrguaadressi.",
+    "textPasteImageUrl": "Aseta pildi võrguaadress",
+    "textPictureFromStorage": "Pilt andmeruumist",
+    "textPictureFromLibrary": "Pilt meediumikogust",
+    "textRecommended": "Soovitatud",
+    "textRemovePicture": "Eemalda pilt",
+    "textRequired": "Nõutav",
+    "textScreenTip": "Ekraanivihje",
+    "textTableContents": "Sisukord",
+    "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“"
   },
   "Common": {
     "Collaboration": {
@@ -56,7 +73,16 @@
       "textBold": "Paks kiri",
       "textImage": "Pilt",
       "textShd": "Taustavärv",
-      "textShape": "Kujund"
+      "textShape": "Kujund",
+      "textPosition": "Asukoht",
+      "textSubScript": "Alaindeks",
+      "textSuperScript": "Ülaindeks",
+      "textColor": "Kirjatüübi värv",
+      "textHighlight": "Esiletõstmise värv",
+      "textSmallCaps": "Kapiteelkiri",
+      "textAccept": "Nõustu",
+      "textAcceptAllChanges": "Nõustu kõigi muudatustega",
+      "textDeleted": "Kustutatud:"
     },
     "VersionHistory": {
       "textBack": "Tagasi",
@@ -129,7 +155,23 @@
     "textStyle": "Stiil",
     "textShape": "Kujund",
     "textAlign": "Joondumine",
-    "textBackground": "Taust"
+    "textBackground": "Taust",
+    "textTable": "Tabel",
+    "textPageNumbering": "Lehtede nummerdus",
+    "textDifferentFirstPage": "Esimene leht on erinev",
+    "textDifferentOddAndEvenPages": "Paaris ja paaritud lehed on erinevad",
+    "textSubscript": "Alaindeks",
+    "textSuperscript": "Ülaindeks",
+    "textPt": "pt",
+    "textDoubleStrikethrough": "Kahekordne läbikriipsutus",
+    "textImageURL": "Pildi võrguaadress",
+    "textEmptyImgUrl": "Sa pead määratlema pildi võrguaadressi.",
+    "textPictureFromStorage": "Pilt andmeruumist",
+    "textPictureFromLibrary": "Pilt meediumikogust",
+    "textRecommended": "Soovitatud",
+    "textRequired": "Nõutav",
+    "textScreenTip": "Ekraanivihje",
+    "textNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“"
   },
   "Settings": {
     "textBack": "Tagasi",
@@ -203,7 +245,9 @@
     "textMobileView": "Mobiilivaade",
     "textNoMatches": "Vasteid pole",
     "textColorSchemes": "Värvikombinatsioonid",
-    "textAddToFavorites": "Lisa lemmikuks"
+    "textAddToFavorites": "Lisa lemmikuks",
+    "textDownloadAs": "Laadi alla kui",
+    "textRequired": "Nõutav"
   },
   "ContextMenu": {
     "txtWarnUrl": "Sellel lingil klõpsimine võib olla ohtlik sinu seadmele ja andmetele. See asukoht/aadress võib olla ebaturvaline:<br>{0}<br>Kas oled kindel, et soovid jätkata?",
@@ -213,7 +257,9 @@
     "menuEdit": "Muuda",
     "menuAddLink": "Lisa link",
     "textCancel": "Katkesta",
-    "textOk": "Sobib"
+    "textOk": "Sobib",
+    "textColumns": "Veerud",
+    "textRows": "Read"
   },
   "Error": {
     "convertationTimeoutText": "Teisendamise aegumise ülempiir on käes.",
@@ -252,7 +298,8 @@
     "notcriticalErrorTitle": "Hoiatus",
     "errorUpdateVersionOnDisconnect": "Ühendus on taastunud ja faili versioon on muutunud.<br>Enne, kui saad tööd jätkata ja tagada, et mitte midagi ei lähe kaotsi, pead laadima faili alla või kopeerima tema sisu ning seejärel laadima selle lehe.",
     "errorTextFormWrongFormat": "Sisestatud väärtus ei vasta välja vormingule.",
-    "errorSubmit": "Saatmine ei õnnestunud."
+    "errorSubmit": "Saatmine ei õnnestunud.",
+    "uploadDocSizeMessage": "Dokumendi suuruse ülempiir on ületatud."
   },
   "LongActions": {
     "downloadTextText": "Laadin dokumenti alla...",
@@ -314,7 +361,8 @@
       "Orange": "Oranž",
       "Red": "Punane",
       "Violet": "Violetne",
-      "Yellow": "Kollane"
+      "Yellow": "Kollane",
+      "Table of Contents": "Sisukord"
     },
     "textContactUs": "Võta ühendust müügiosakonnaga",
     "textCustomLoader": "Vabandust, sul pole õigust muuta laadijat. Hinnapakkumise saamiseks võta palun ühendust meie müügiosakonnaga.",
