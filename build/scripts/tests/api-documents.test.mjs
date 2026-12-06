@@ -55,14 +55,31 @@ test('DocEditor rejects a config without a string document.key', () => {
     }
 });
 
-test('DocEditor opens with a document.key and does not touch the passed config object', () => {
+test('DocEditor opens with a document.key and adds no top-level defaults to the passed config', () => {
     const { DocsAPI, alerts, parent } = loadApi();
     const passed = config({ key: 'abc123' });
+    const keys = Object.keys(passed);
     new DocsAPI.DocEditor('placeholder', passed);
     assert.deepEqual(alerts, []);
     assert.equal(parent.child.tag, 'iframe');
     assert.match(parent.child.src, /documenteditor/);
-    assert.equal(passed.type, undefined, 'defaults go to the copy');
+    assert.deepEqual(Object.keys(passed), keys, 'top-level defaults go to the shallow copy');
+});
+
+test('internal editors pass a string document.key to DocEditor', () => {
+    const files = [
+        'apps/common/main/lib/controller/ExternalDiagramEditor.js',
+        'apps/common/main/lib/controller/ExternalMergeEditor.js',
+        'apps/common/main/lib/controller/ExternalOleEditor.js',
+    ];
+    const read = (file) => readFileSync(new URL(`../../../${file}`, import.meta.url), 'utf8');
+    for (const file of files) {
+        const call = read(file).slice(read(file).indexOf('new DocsAPI.DocEditor('));
+        assert.match(call, /document\s*:\s*\{[^}]*\bkey\s*:\s*'x+'\.replace\(/, file);
+    }
+    const desktop = read('apps/api/documents/index.html.desktop');
+    assert.match(desktop, /const key = urlParams\["key"\] \|\| 'x+'\.replace\(/);
+    assert.match(desktop, /docparams = \{\s*key: key,/);
 });
 
 test('destroyEditor blanks the iframe and puts the placeholder back right away', () => {
