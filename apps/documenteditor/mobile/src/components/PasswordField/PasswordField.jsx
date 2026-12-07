@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Device } from '../../../../../common/mobile/utils/device';
@@ -74,7 +79,7 @@ const PasswordField = ({ label, placeholder, value, handlerChange, maxLength }) 
                             aria-label={isShowPassword ? t('Settings.textHidePassword') : t('Settings.textShowPassword')}
                             className='password-field__toggle'
                         >
-                            <SvgIcon symbolId={isShowPassword ? IconHide.id : IconShow.id} className='password-field__icon icon icon-svg' />
+                            <SvgIcon symbolId={isShowPassword ? IconHide.id : IconShow.id} className='password-field__icon icon icon-svg' aria-hidden={true} />
                         </button>
                     </div>
                 </div>
