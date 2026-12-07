@@ -1,0 +1,7 @@
+{
+  "Common.Controllers.Plugins.helpUseMacrosHeader": "Makroetarako sarbide eguneratua",
+  "Common.Controllers.Plugins.textPluginsSuccessfullyInstalled": "Pluginak behar bezala instalatu dira. Atzeko planoko plugin guztiak ikus ditzakezu hemen.",
+  "Common.Controllers.Plugins.textPluginSuccessfullyInstalled": "<b>{0}</b> behar bezala instalatu da. Atzeko planoko plugin guztiak ikus ditzakezu hemen.",
+  "Common.Controllers.Plugins.textRunInstalledPlugins": "Exekutatu instalatutako pluginak",
+  "Common.Controllers.Plugins.textRunPlugin": "Exekutatu plugina"
+}
