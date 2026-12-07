@@ -58,7 +58,9 @@
     "menuDelete": "Kustuta",
     "menuAddComment": "Lisa kommentaar",
     "menuEdit": "Muuda",
-    "menuAddLink": "Lisa link"
+    "menuAddLink": "Lisa link",
+    "textColumns": "Veerud",
+    "textRows": "Read"
   },
   "Error": {
     "convertationTimeoutText": "Teisendamise aegumise ülempiir on käes.",
@@ -140,7 +142,8 @@
     "stayButtonText": "Jää sellele lehele",
     "textSwitchToDesktop": "Asu kasutama töölauarakendust",
     "dlgLeaveMsgText": "Sul on selles dokumendis salvestamata muudatusi. Kui kõpsad „Jää sellele lehele“, siis mingil hetkel käivitub automaatne salvestamine. Kui klõpsad „Lahku siit lehelt“, siis loobud kõikidest salvestamata muudatustest.",
-    "textOk": "Sobib"
+    "textOk": "Sobib",
+    "textCloseHistory": "Sulge ajalugu"
   },
   "Controller": {
     "Main": {
@@ -169,7 +172,9 @@
         "Orange": "Oranž",
         "Green": "Roheline",
         "Yellow": "Kollane",
-        "Red": "Punane"
+        "Red": "Punane",
+        "Table": "Tabel",
+        "Date and time": "Kuupäev ja kellaaeg"
       },
       "textOk": "Sobib",
       "textHasMacros": "Selles failis leidub makrosid.<br>Kas sa soovid makrosid käivitada?",
@@ -298,7 +303,24 @@
       "textBackground": "Taust",
       "textAlign": "Joondumine",
       "textPt": "pt",
-      "textNoMatches": "Vasteid pole"
+      "textNoMatches": "Vasteid pole",
+      "textTable": "Tabel",
+      "textSubscript": "Alaindeks",
+      "textSuperscript": "Ülaindeks",
+      "textDoubleStrikethrough": "Kahekordne läbikriipsutus",
+      "textImageURL": "Pildi võrguaadress",
+      "textPictureFromStorage": "Pilt andmeruumist",
+      "textFromLibrary": "Pilt meediumikogust",
+      "textPictureFromLibrary": "Pilt meediumikogust",
+      "textRecommended": "Soovitatud",
+      "textRequired": "Nõutav",
+      "textScreenTip": "Ekraanivihje",
+      "textNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
+      "textAuto": "Automaatne",
+      "textAllCaps": "Läbivad suurtähed",
+      "textColor": "Värv",
+      "textOpacity": "Läbipaistmatus",
+      "textSlide": "Slaid"
     },
     "Add": {
       "textCancel": "Katkesta",
@@ -311,7 +333,23 @@
       "textAddress": "Aadress",
       "notcriticalErrorTitle": "Hoiatus",
       "textImage": "Pilt",
-      "textShape": "Kujund"
+      "textShape": "Kujund",
+      "textTable": "Tabel",
+      "textColumns": "Veerud",
+      "textRows": "Read",
+      "textImageURL": "Pildi võrguaadress",
+      "textPasteImageUrl": "Aseta pildi võrguaadress",
+      "textPictureFromStorage": "Pilt andmeruumist",
+      "textPictureFromLibrary": "Pilt meediumikogust",
+      "textRecommended": "Soovitatud",
+      "textRequired": "Nõutav",
+      "textScreenTip": "Ekraanivihje",
+      "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
+      "textSlide": "Slaid"
     }
+  },
+  "Draw": {
+    "textColor": "Värv",
+    "textOpacity": "Läbipaistmatus"
   }
 }
