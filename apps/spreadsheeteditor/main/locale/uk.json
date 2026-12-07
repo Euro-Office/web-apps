@@ -4279,5 +4279,7 @@
   "SSE.Views.Toolbar.txtFillNum": "Заливка",
   "SSE.Views.ValueFieldSettingsDialog.textNumFormat": "Числовий формат",
   "SSE.Views.ViewTab.textFill": "Заливка",
-  "SSE.Views.ViewTab.textLine": "Лінія"
+  "SSE.Views.ViewTab.textLine": "Лінія",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataDE": "Цей документ містить посилання на одне або декілька зовнішніх джерел які можуть бути небезпечні.<br>Якщо ви довіряєте посиланням, оновіть їх щоб отримати останні дані.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataPE": "Ця презентація містить посилання на одне або декілька зовнішніх джерел які можуть бути небезпечні.<br>Якщо ви довіряєте посиланням, оновіть їх щоб отримати останні дані."
 }
