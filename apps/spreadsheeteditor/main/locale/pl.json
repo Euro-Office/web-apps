@@ -5293,5 +5293,10 @@
   "SSE.Views.WatchDialog.textName": "Nazwa",
   "SSE.Views.WatchDialog.textValue": "Wartość",
   "SSE.Views.WatchDialog.txtTitle": "Oglądaj okno",
-  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Usuń pole wyboru"
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Usuń pole wyboru",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Usuń makra",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Jakikolwiek link",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nie znaleziono sugestii",
+  "SSE.Controllers.Toolbar.txtCellNotEmpty": "Ta komórka nie jest pusta. Wstaw link do pustej komórki albo kliknij dwa razy żeby wstawić go tutaj.",
+  "SSE.Controllers.Toolbar.txtFinishEditing": "Zakończ edycję pierwszej komórki, później dodaj link. Żeby wstawić go tam gdzie kursor wpisz \"/\" do komórki."
 }

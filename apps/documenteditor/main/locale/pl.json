@@ -4372,5 +4372,10 @@
   "DE.Views.ViewTab.tipRecMacro": "Nagraj makro",
   "DE.Views.ViewTab.tipResumeMacro": "Wznów nagrywanie",
   "DE.Views.ViewTab.tipStopMacro": "Zatrzymaj nagrywanie",
-  "DE.Views.ViewTab.tipZoom100": "Powiększ do 100%"
+  "DE.Views.ViewTab.tipZoom100": "Powiększ do 100%",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Usuń makra",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Jakikolwiek link",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nie znaleziono sugestii",
+  "DE.Views.Statusbar.txtSelectionOf": "{0} z {1}",
+  "DE.Views.ViewTab.tipPageless": "Wyświetl dokument jako jedną, ciągłą stronę"
 }
