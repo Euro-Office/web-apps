@@ -3078,5 +3078,10 @@
   "PDFE.Views.ViewTab.textLine": "Linia",
   "PDFE.Views.ViewTab.textTabStyle": "Styl zakładki",
   "PDFE.Views.ViewTab.tipEditMode": "Dodaj lub edytuj tekst, kształty, obrazy itp.",
-  "PDFE.Views.ViewTab.tipRecognize": "Edytuj tekst"
+  "PDFE.Views.ViewTab.tipRecognize": "Edytuj tekst",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Do poprzedniego komentarza",
+  "PDFE.Views.Toolbar.txtCommentNext": "Następny komentarz",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Poprzedni komentarz",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Usuń makra",
+  "PDFE.Views.Toolbar.tipCommentNext": "Do następnego komentarza"
 }
