@@ -396,6 +396,9 @@ define([
                     this.api.asc_registerCallback('asc_onCanUndo', scheduleLiveCount);
                     this.api.asc_registerCallback('asc_onCanRedo', scheduleLiveCount);
                     this.api.asc_registerCallback('asc_onCollaborativeChanges', _.bind(function() { this.scheduleLiveCount(true); }, this));
+                    // the words of the selection next to the total, as in Word
+                    this.api.asc_registerCallback('asc_onFocusObject', _.bind(this.onSelectionChanged, this));
+                    this.api.asc_registerCallback('asc_onSelectionEnd', _.bind(this.onSelectionChanged, this));
                     this.api.asc_registerCallback('asc_onDocInfo', _.bind(this.onDocInfo, this));
                     this.api.asc_registerCallback('asc_onGetDocInfoEnd', _.bind(this.onGetDocInfoEnd, this));
                     this.api.asc_registerCallback('asc_onCoAuthoringDisconnect',_.bind(this.onApiCoAuthoringDisconnect, this));
@@ -546,14 +549,38 @@ define([
 
             setWordsCaption: function(words) {
                 if (!this.btnDocInfo || !(words >= 0)) return;
-                var lang = (Common.Locale && Common.Locale.getCurrentLanguage) ? Common.Locale.getCurrentLanguage() : undefined,
-                    number;
-                try {
-                    number = words.toLocaleString(lang);
-                } catch (e) {
-                    number = String(words);
-                }
-                this.btnDocInfo.setCaption(Common.Utils.String.format(words === 1 ? this.txtOneWordCaption : this.txtWordsCaption, number));
+                // the total of the last finished count, shown again when the selection changes
+                this._totalWords = words;
+                this.updateWordsCaption();
+            },
+
+            // "1,234 words", with text selected "45 of 1,234 words" (as in Word)
+            updateWordsCaption: function() {
+                var words = this._totalWords;
+                if (!this.btnDocInfo || !(words >= 0)) return;
+                var lang = (Common.Locale && Common.Locale.getCurrentLanguage) ? Common.Locale.getCurrentLanguage() : undefined;
+                var num = function(n) {
+                    try { return n.toLocaleString(lang); } catch (e) { return String(n); }
+                };
+                var sel = this._selectionWords;
+                this.btnDocInfo.setCaption(sel >= 0
+                    ? Common.Utils.String.format(this.txtSelWordsCaption, num(sel), num(words))
+                    : Common.Utils.String.format(words === 1 ? this.txtOneWordCaption : this.txtWordsCaption, num(words)));
+            },
+
+            // the selection count follows the selection a moment after it stops changing (a large selection takes time)
+            onSelectionChanged: function() {
+                if (!this.api || !this.api.asc_GetSelectionDocInfo) return;
+                var me = this;
+                clearTimeout(this._selectionTimer);
+                this._selectionTimer = setTimeout(function() {
+                    var info = me.api.asc_GetSelectionDocInfo(),
+                        sel = (info && (info.get_WordsCount() > 0 || info.get_SymbolsWSCount() > 0))
+                            ? Math.max(0, info.get_WordsCount()) : undefined;
+                    if (sel === me._selectionWords) return;
+                    me._selectionWords = sel;
+                    me.updateWordsCaption();
+                }, 300);
             },
 
             onGetDocInfoStart: function() {
@@ -637,6 +664,7 @@ define([
             txtWordCount: 'Word count',
             txtWordsCaption: '{0} words',
             txtOneWordCaption: '{0} word',
+            txtSelWordsCaption: '{0} of {1} words',
             txtPages: 'Pages',
             txtWords: 'Words',
             txtParagraphs: 'Paragraphs',

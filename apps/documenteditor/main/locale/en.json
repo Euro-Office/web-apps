@@ -3798,6 +3798,7 @@
   "DE.Views.Statusbar.txtWordCount": "Word count",
   "DE.Views.Statusbar.txtWordsCaption": "{0} words",
   "DE.Views.Statusbar.txtOneWordCaption": "{0} word",
+  "DE.Views.Statusbar.txtSelWordsCaption": "{0} of {1} words",
   "DE.Views.Statusbar.txtWords": "Words",
   "DE.Views.StyleTitleDialog.textHeader": "Create new style",
   "DE.Views.StyleTitleDialog.textNextStyle": "Next paragraph style",
