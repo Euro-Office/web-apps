@@ -2770,5 +2770,7 @@
   "PE.Views.ViewTab.tipInterfaceTheme": "Тема інтерфейсу",
   "PE.Views.ViewTab.tipMacros": "Макроси",
   "PE.Views.ViewTab.tipNormal": "Звичайний",
-  "PE.Views.ViewTab.tipSelectTool": "Інструмент вибору"
+  "PE.Views.ViewTab.tipSelectTool": "Інструмент вибору",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataDE": "Цей документ містить посилання на одне або декілька зовнішніх джерел які можуть бути небезпечні.<br>Якщо ви довіряєте посиланням, оновіть їх щоб отримати останні дані.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataPE": "Ця презентація містить посилання на одне або декілька зовнішніх джерел які можуть бути небезпечні.<br>Якщо ви довіряєте посиланням, оновіть їх щоб отримати останні дані."
 }
