@@ -1,1 +1,20 @@
-{}
+{
+  "Common.Controllers.Chat.notcriticalErrorTitle": "Предупредување",
+  "Common.Views.OpenDialog.txtEncoding": "Кодирање ",
+  "PDFE.Controllers.Main.loadingDocumentTextText": "Вчитување на документ...",
+  "PDFE.Controllers.Main.loadingDocumentTitleText": "Вчитување на документ",
+  "PDFE.Controllers.Main.textLoadingDocument": "Вчитување на документ",
+  "PDFE.Views.FileMenuPanels.DocumentInfo.txtLoading": "Вчитување...",
+  "PDFE.Views.FileMenu.btnPrintCaption": "Печати",
+  "PDFE.Views.FileMenu.textDownload": "Преземи",
+  "PDFE.Views.FileMenu.btnSaveCaption": "Зачувај",
+  "PDFE.Views.FileMenu.btnDownloadCaption": "Преземи како",
+  "PDFE.Views.FileMenu.btnCloseMenuCaption": "Назад",
+  "PDFE.Views.FileMenu.btnSaveCopyAsCaption": "Зачувај копија како",
+  "PDFE.Views.FileMenuPanels.DocumentInfo.txtAuthor": "Автор",
+  "PDFE.Views.FileMenuPanels.DocumentInfo.txtNo": "Не",
+  "PDFE.Views.FileMenuPanels.DocumentInfo.txtAddText": "Додај текст",
+  "PDFE.Views.FileMenu.btnSaveAsCaption": "Зачувај како",
+  "PDFE.Views.FileMenu.btnHelpCaption": "Помош",
+  "PDFE.Views.FileMenu.btnExitCaption": "Затвори"
+}
