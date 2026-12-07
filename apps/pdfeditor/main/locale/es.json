@@ -3078,5 +3078,6 @@
   "PDFE.Controllers.Main.errorFileNotAssembled": "Este archivo se abre de una copia de respaldo del servidor y no se guarda en el almacenamiento.<br>Utilice la opción 'Guardar como...' para guardarlo en una unidad.",
   "PDFE.Controllers.Main.errorForcedViewMode": "Este archivo se abre en modo de vista.<br>El archivo está bloqueado para la edición o sus derechos de acceso no permiten la edición.",
   "PDFE.Controllers.Toolbar.helpCreateLink": "Agregue fácilmente enlaces a un recurso externo o a una página dentro del archivo actual.",
-  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Crear y editar enlaces"
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Crear y editar enlaces",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
 }

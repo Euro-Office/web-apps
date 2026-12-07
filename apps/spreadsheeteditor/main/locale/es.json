@@ -5301,5 +5301,6 @@
   "SSE.Views.Toolbar.capInsertCheckBox": "Casilla marcador",
   "SSE.Views.Toolbar.textCellCheckbox": "Celda de marcador",
   "SSE.Views.Toolbar.textFormControlCheckbox": "Casilla de control del formulario",
-  "SSE.Views.Toolbar.tipInsertCheckBox": "Insertar casilla de verificación"
+  "SSE.Views.Toolbar.tipInsertCheckBox": "Insertar casilla de verificación",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
 }
