@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025 Ascensio System SIA
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// SPDX-FileCopyrightText: Euro-Office contributors
+// SPDX-FileCopyrightText: 2026 Euro-Office contributors
 // Modified by Euro-Office contributors, see MODIFICATIONS.txt
 
 // Types
