@@ -11,7 +11,7 @@ Each entry names the licence, its text in `LICENSES/` (taken from the library's 
 - perfect-scrollbar ([MIT](LICENSES/LicenseRef-perfect-scrollbar.txt), [0.4.9](https://github.com/mdbootstrap/perfect-scrollbar/blob/0.4.9/README.md#license), modified; text from the vendored README, the tag has no licence file; bundles jquery-mousewheel [3.1.9](https://github.com/jquery/jquery-mousewheel/blob/3.1.9/LICENSE.txt))
 - requirejs ([MIT](LICENSES/LicenseRef-requirejs.txt), [2.3.8](https://github.com/requirejs/requirejs/blob/2.3.8/LICENSE))
 - requirejs-text ([MIT](LICENSES/LicenseRef-requirejs-text.txt), [2.0.16](https://github.com/requirejs/text/blob/2.0.16/LICENSE))
-- socket.io-client ([MIT](LICENSES/LicenseRef-socket.io.txt), [4.5.3](https://github.com/socketio/socket.io-client/blob/4.5.3/LICENSE))
+- socket.io-client ([MIT](LICENSES/LicenseRef-socket.io.txt), [socket.io-client@4.8.4](https://github.com/socketio/socket.io/blob/socket.io-client@4.8.4/packages/socket.io-client/LICENSE))
 - svg-injector ([MIT](LICENSES/LicenseRef-svg-injector.txt), [1.1.3](https://github.com/iconic/SVGInjector/blob/1.1.3/LICENSE))
 - underscore ([MIT](LICENSES/LicenseRef-underscore.txt), [1.13.8](https://github.com/jashkenas/underscore/blob/1.13.8/LICENSE))
 - framework7 ([MIT](LICENSES/LicenseRef-framework7.txt), [v8.3.4](https://github.com/framework7io/framework7/blob/v8.3.4/LICENSE))
