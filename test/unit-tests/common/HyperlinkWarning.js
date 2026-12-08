@@ -6,7 +6,7 @@
 // The "open this link?" warning of the document, presentation and spreadsheet
 // editors puts the link target into the message HTML, so it must arrive as text.
 define(['common/main/lib/util/utils'], function () {
-    var PAYLOAD = 'x<img src=1 onerror="window.__linkXss=1">';
+    var PAYLOAD = 'http://a.test/x<img src=1 onerror="window.__linkXss=1">';
 
     var editors = [
         {ns: 'DE', module: 'documenteditor/main/app/controller/DocumentHolderExt', handler: 'onHyperlinkClick'},
