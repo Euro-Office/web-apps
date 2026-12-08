@@ -83,6 +83,8 @@ type EditorTheme =
     | "theme-contrast-dark" 
     | "theme-white" 
     | "theme-night"
+    | "theme-gray"
+    | "theme-system"
 
 
 // Events props
@@ -221,6 +223,18 @@ interface RequestUsersEvent {
          * The user id's associated with the operation.
          */
         id?: string[];
+        /**
+         * The index of the first user to return, for paged `mention` requests.
+         */
+        from?: number;
+        /**
+         * The maximum number of users to return, for paged `mention` requests.
+         */
+        count?: number;
+        /**
+         * The search text typed after `@`, for `mention` requests.
+         */
+        search?: string;
     };
 }
 
@@ -230,6 +244,10 @@ interface RequestSendNotifyEvent {
          * The comment/action link data.
          */
         actionLink?: ActionLink;
+        /**
+         * The id of the comment.
+         */
+        actionId?: string;
         /**
          * The message of the comment.
          */
@@ -804,8 +822,9 @@ interface EditorConfigNormal extends EditorConfigBase {
     // TODO: Not in the documentation
     /**
      * @forType `desktop` | `mobile`
+     * @deprecated Use `customization.goback` instead.
      */
-    canBackToFolder:boolean;
+    canBackToFolder?: boolean;
 
     /**
      * Defines the absolute URL of the document where it will be created and available after creation.  
@@ -1151,7 +1170,12 @@ interface EditorConfigNormal extends EditorConfigBase {
         };
 
         // TODO: Not in the documentation
-        reviewPermissions:object;
+        /**
+         * Maps a user group to the groups whose review changes its users can accept or reject. `""` stands for users without a group.
+         *
+         * @example { "Group1": ["Group2"], "Group2": ["Group1", "Group2"], "Group3": [""] }
+         */
+        reviewPermissions?: { [group: string]: string[] };
 
         /**
          * Adds a request for the anonymous name.
@@ -1785,7 +1809,7 @@ interface EditorConfigNormal extends EditorConfigBase {
          *
          * @default true
          */
-        spellcheck: boolean;
+        spellcheck?: boolean;
 
         /**
          * Defines the use of functionality only compatible with the **OOXML format**.  
@@ -1917,7 +1941,7 @@ interface EditorConfigNormal extends EditorConfigBase {
             /**
              * Defines whether the **Document Info** button is displayed or hidden in the mobile document editor.
              *
-             * @default false
+             * @default true
              */
             info?: boolean;
 
@@ -1961,7 +1985,7 @@ interface EditorConfigNormal extends EditorConfigBase {
              *
              * @example "text"
              */
-            resultMessage?: "text" | "" | null | undefined;
+            resultMessage?: string | null;
         } | boolean;
 
         /**
@@ -2080,7 +2104,7 @@ interface EditorConfigNormal extends EditorConfigBase {
              *
              * @example { "asc.{38E022EA-AD92-45FC-B22B-49DF39746DB4}": { "keyYoutube": "valueYoutube" } }
              */
-            pluginGuid?: object;
+            [pluginGuid: string]: object | undefined;
         };
 
         /**
