@@ -1681,9 +1681,11 @@ define([], function () {
         setMode: function(mode) {
             this.mode = mode;
             // isEdit is always true in this editor: only in the comment or edit mode annotations can be changed.
-            // The button renames the annotations of everybody, so it needs full editing rights: comment-only users
-            // and users who may only edit their own comments don't get it.
-            this.btnRemovePersonal.setVisible(!!((mode.isPDFAnnotate || mode.isPDFEdit) && mode.canPDFEdit && mode.canEditComments !== false));
+            // The button renames the annotations of everybody, so it needs full editing rights: comment-only users,
+            // users who may only edit their own comments and users with comment group permissions don't get it
+            // (as in the document editor).
+            this.btnRemovePersonal.setVisible(!!((mode.isPDFAnnotate || mode.isPDFEdit) && mode.canPDFEdit && mode.canEditComments !== false &&
+                !mode.canUseCommentPermissions));
             var isEdit = false; // isPDFEdit?
             this.inputAuthor.setVisible(isEdit);
             this.pnlApply.toggleClass('hidden', !isEdit);
