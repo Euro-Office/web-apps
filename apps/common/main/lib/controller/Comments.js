@@ -1834,15 +1834,17 @@ define([
             var me = this, comment = this.findComment(uid);
             if (!comment || !this.api || !this.mode || !this.mode.canAuthorOverride) return;
             this.askCommentAuthor(comment.get('username'), function (name) {
-                me.api.asc_ChangeCommentAuthor(name, [uid]);
+                me.api.asc_ChangeCommentAuthor(name, [uid], !me.mode.canEditComments);
             });
         },
 
         onChangeAllCommentAuthors: function () {
             var me = this;
             if (!this.api || !this.mode || !this.mode.canAuthorOverride) return;
+            // only the comments the user may edit: permissions.commentGroups (checked by the editor) and
+            // permissions.editCommentAuthorOnly (only the user's own comments)
             this.askCommentAuthor(AscCommon.UserInfoParser.getCurrentName(), function (name) {
-                me.api.asc_ChangeCommentAuthor(name);
+                me.api.asc_ChangeCommentAuthor(name, undefined, !me.mode.canEditComments);
             });
         },
 
