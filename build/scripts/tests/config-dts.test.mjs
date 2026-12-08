@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Euro-Office contributors
+// SPDX-FileCopyrightText: 2026 Euro-Office contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
 // Run from web-apps/build/: npm run test:scripts
