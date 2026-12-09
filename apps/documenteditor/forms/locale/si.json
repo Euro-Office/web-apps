@@ -200,5 +200,8 @@
   "DE.Views.ApplicationView.txtPrint": "මුද්‍රණය",
   "DE.Views.ApplicationView.txtSearch": "සොයන්න",
   "DE.Views.ApplicationView.txtShare": "බෙදාගන්න",
-  "DE.Views.ApplicationView.txtTheme": "අතුරුමුහුණතේ තේමාව"
+  "DE.Views.ApplicationView.txtTheme": "අතුරුමුහුණතේ තේමාව",
+  "DE.Controllers.ApplicationController.textContinue": "ඉදිරියට",
+  "DE.Controllers.ApplicationController.txtSignedForm": "මෙම ලේඛනය අත්සන් කර ඇති අතර සංස්කරණයට නොහැකිය.",
+  "DE.Views.ApplicationView.textMultiplePages": "බහු පිටු"
 }

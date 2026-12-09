@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "Jangan tampilkan lagi",
     "textOk": "OK",
     "textRows": "Baris",
-    "txtWarnUrl": "Mengklik tautan ini dapat membahayakan perangkat dan data Anda.<br>Apakah Anda yakin untuk melanjutkan?"
+    "txtWarnUrl": "Mengklik tautan ini dapat membahayakan perangkat dan data Anda.<br>Apakah Anda yakin untuk melanjutkan?",
+    "menuDuplicate": "Duplikat"
   },
   "Controller": {
     "Main": {
@@ -177,13 +178,17 @@
       "warnLicenseLimitedRenewed": "Lisensi perlu diperbaharui. Anda memiliki akses terbatas untuk edit dokumen.<br>Silakan hubungi admin Anda untuk mendapatkan akses penuh",
       "warnNoLicense": "Anda sudah mencapai batas untuk koneksi bersamaan ke %1 editor. Dokumen ini akan dibuka untuk dilihat saja. Hubungi %1 tim sales untuk syarat personal upgrade.",
       "warnNoLicenseUsers": "Anda sudah mencapai batas user untuk %1 editor. Hubungi %1 tim sales untuk syarat personal upgrade.",
-      "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini."
+      "warnProcessRightsChange": "Anda tidak memiliki izin edit file ini.",
+      "tipLicenseExceeded": "Dokumen dibuka dalam mode hanya baca karena jumlah maksimum koneksi simultan yang diizinkan oleh lisensi telah tercapai.<br><br>Silakan coba lagi nanti atau hubungi pemilik dokumen jika Anda memerlukan akses pengeditan.",
+      "tipLicenseUsersExceeded": "Dokumen dibuka dalam mode hanya baca karena jumlah maksimum pengguna yang diizinkan oleh lisensi untuk mengedit dokumen telah tercapai.<br><br>Silakan coba lagi nanti atau hubungi pemilik dokumen jika Anda memerlukan akses pengeditan.",
+      "titleReadOnly": "Mode Hanya Baca"
     }
   },
   "Draw": {
     "textColor": "Warna",
     "textCustomColor": "Warna ubahan",
-    "textLineSize": "Ukuran garis"
+    "textLineSize": "Ukuran garis",
+    "textOpacity": "Opasitas"
   },
   "Error": {
     "convertationTimeoutText": "Waktu konversi habis.",
@@ -235,7 +240,11 @@
     "unknownErrorText": "Kesalahan tidak diketahui.",
     "uploadImageExtMessage": "Format gambar tidak dikenal.",
     "uploadImageFileCountMessage": "Tidak ada gambar yang diunggah.",
-    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB."
+    "uploadImageSizeMessage": "Melebihi ukuran maksimal file. Ukuran maksimum adalah 25 MB.",
+    "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
+    "errorCopyDisabled": "Demi keamanan, isi dokumen ini tidak dapat disalin.",
+    "errorFileNotAssembled": "File ini dibuka dari salinan cadangan server dan tidak disimpan ke penyimpanan.<br>Gunakan opsi 'Simpan sebagai...' untuk menyimpannya ke drive.",
+    "errorForcedViewMode": "File ini dibuka dalam mode tampilan.<br>File dikunci untuk pengeditan atau hak akses Anda tidak mengizinkan pengeditan."
   },
   "LongActions": {
     "applyChangesTextText": "Memuat data...",
@@ -466,7 +475,7 @@
       "textSmoothly": "Dengan Mulus",
       "textSplit": "Split",
       "textStartOnClick": "Mulai saat klik",
-      "textStrikethrough": "Coret ganda",
+      "textStrikethrough": "Coret",
       "textStyle": "Model",
       "textStyleOptions": "Opsi Style",
       "textSubscript": "Subskrip",
@@ -489,7 +498,11 @@
       "textZoom": "Pembesaran",
       "textZoomIn": "Perbesar",
       "textZoomOut": "Perkecil",
-      "textZoomRotate": "Zoom dan Rotasi"
+      "textZoomRotate": "Zoom dan Rotasi",
+      "textBackground": "Latar belakang",
+      "textCellSize": "Ukuran sel",
+      "txtHeight": "Tinggi",
+      "txtWidth": "Lebar"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",

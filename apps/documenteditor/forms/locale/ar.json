@@ -1,6 +1,6 @@
 {
   "Common.UI.Calendar.textApril": "أبريل",
-  "Common.UI.Calendar.textAugust": "اغسطس",
+  "Common.UI.Calendar.textAugust": "أغسطس",
   "Common.UI.Calendar.textDecember": "ديسيمبر",
   "Common.UI.Calendar.textFebruary": "فبراير",
   "Common.UI.Calendar.textJanuary": "يناير",
@@ -8,12 +8,12 @@
   "Common.UI.Calendar.textJune": "يونيو",
   "Common.UI.Calendar.textMarch": "مارس",
   "Common.UI.Calendar.textMay": "مايو",
-  "Common.UI.Calendar.textMonths": "اشهر",
+  "Common.UI.Calendar.textMonths": "أشهر",
   "Common.UI.Calendar.textNovember": "نوفمبر",
   "Common.UI.Calendar.textOctober": "اكتوبر",
   "Common.UI.Calendar.textSeptember": "سبتمبر",
   "Common.UI.Calendar.textShortApril": "أبريل",
-  "Common.UI.Calendar.textShortAugust": "اغسطس",
+  "Common.UI.Calendar.textShortAugust": "أغسطس",
   "Common.UI.Calendar.textShortDecember": "ديسيمبر",
   "Common.UI.Calendar.textShortFebruary": "فبراير",
   "Common.UI.Calendar.textShortFriday": "جم",
@@ -31,7 +31,7 @@
   "Common.UI.Calendar.textShortThursday": "خم",
   "Common.UI.Calendar.textShortTuesday": "ثل",
   "Common.UI.Calendar.textShortWednesday": "أر",
-  "Common.UI.Calendar.textYears": "السنوات",
+  "Common.UI.Calendar.textYears": "سنوات",
   "Common.UI.SearchBar.textFind": "بحث",
   "Common.UI.SearchBar.tipCloseSearch": "اغلاق البحث",
   "Common.UI.SearchBar.tipNextResult": "النتيجة التالية",
@@ -195,5 +195,10 @@
   "DE.Views.ApplicationView.txtPrint": "طباعة",
   "DE.Views.ApplicationView.txtSearch": "إيجاد",
   "DE.Views.ApplicationView.txtShare": "مشاركة",
-  "DE.Views.ApplicationView.txtTheme": "سمة الواجهة"
+  "DE.Views.ApplicationView.txtTheme": "سمة الواجهة",
+  "Common.UI.SynchronizeTip.textNew": "جديد",
+  "DE.Controllers.ApplicationController.criticalErrorExtText": "اضغط على \"موافق\" للعودة إلى قائمة المستندات.",
+  "DE.Controllers.ApplicationController.criticalErrorExtTextClose": "اضغط على \"موافق\" لإغلاق المحرّر.",
+  "DE.Controllers.ApplicationController.textContinue": "متابعة",
+  "DE.Views.ApplicationView.textMultiplePages": "صفحات متعددة"
 }

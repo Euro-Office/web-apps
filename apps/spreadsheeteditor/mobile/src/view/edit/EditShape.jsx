@@ -1,6 +1,46 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, {Fragment, useState} from 'react';
 import {observer, inject} from "mobx-react";
-import {f7, Page, Navbar, NavRight, List, ListItem, Link, Icon, Range, Tab, Tabs, ListButton} from 'framework7-react';
+import {Page, Navbar, NavRight, List, ListItem, Link, Icon, Range, Tab, Tabs, ListButton} from 'framework7-react';
 import { ThemeColorPalette, CustomColorPicker } from '../../../../../common/mobile/lib/component/ThemeColorPalette.jsx';
 import { useTranslation } from 'react-i18next';
 import {Device} from '../../../../../common/mobile/utils/device';
@@ -11,6 +51,8 @@ import IconMoveForeground from '@common-icons/icon-move-foreground.svg';
 import IconMoveBackground from '@common-icons/icon-move-background.svg';
 import IconMoveForward from '@common-icons/icon-move-forward.svg';
 import IconMoveBackward from '@common-icons/icon-move-backward.svg';
+import withEditTarget from './withEditTarget';
+import {hasShape} from '../../lib/editTarget.js';
 
 const EditShape = props => {
     const { t } = useTranslation();
@@ -70,6 +112,7 @@ const PaletteFill = inject("storeFocusObjects", "storeShapeSettings", "storePale
     const { t } = useTranslation();
     const _t = t('View.Edit', {returnObjects: true});
     const storeShapeSettings = props.storeShapeSettings;
+    if (!props.storeFocusObjects.shapeObject) return null;
     const shapeObject = props.storeFocusObjects.shapeObject.get_ShapeProperties();
     const curFillColor = storeShapeSettings.fillColor ? storeShapeSettings.fillColor : storeShapeSettings.getFillColor(shapeObject);
     const customColors = props.storePalette.customColors;
@@ -132,11 +175,6 @@ const PageStyle = props => {
     const opacity = transparent !== null && transparent !== undefined ? transparent / 2.55 : 100;
     const [stateOpacity, setOpacity] = useState(Math.round(opacity));
 
-    if ((!shapeObject || storeFocusObjects.chartObject || storeFocusObjects.focusOn === 'cell') && Device.phone) {
-        $$('.sheet-modal.modal-in').length > 0 && f7.sheet.close();
-        return null;
-    }
-   
     return (
         <Page>
             <Navbar backLink={_t.textBack}>
@@ -310,12 +348,6 @@ const PageReplace = props => {
     let shapes = storeShapeSettings.getStyleGroups();
     shapes.splice(0, 1); // Remove line shapes
 
-    const storeFocusObjects = props.storeFocusObjects;
-    if ((!storeFocusObjects.shapeObject || storeFocusObjects.chartObject || storeFocusObjects.focusOn === 'cell') && Device.phone) {
-        $$('.sheet-modal.modal-in').length > 0 && f7.sheet.close();
-        return null;
-    }
-
     return (
         <Page className="shapes dataview">
             <Navbar title={_t.textReplace} backLink={_t.textBack}>
@@ -352,12 +384,6 @@ const PageReplace = props => {
 const PageReorder = props => {
     const { t } = useTranslation();
     const _t = t('View.Edit', {returnObjects: true});
-
-    const storeFocusObjects = props.storeFocusObjects;
-    if ((!storeFocusObjects.shapeObject || storeFocusObjects.chartObject || storeFocusObjects.focusOn === 'cell') && Device.phone) {
-        $$('.sheet-modal.modal-in').length > 0 && f7.sheet.close();
-        return null;
-    }
 
     return (
         <Page>
@@ -469,13 +495,13 @@ const PageCustomBorderColor = props => {
 };
 
 const EditShapeContainer = inject("storeShapeSettings", "storeFocusObjects")(observer(EditShape));
-const PageShapeStyle = inject("storeFocusObjects", "storeShapeSettings")(observer(PageStyle));
-const PageShapeStyleNoFill = inject("storeFocusObjects", "storeShapeSettings")(observer(PageStyleNoFill));
-const PageShapeCustomFillColor = inject("storeFocusObjects", "storeShapeSettings", "storePalette")(observer(PageCustomFillColor));
-const PageReplaceContainer = inject("storeShapeSettings","storeFocusObjects")(observer(PageReplace));
-const PageReorderContainer = inject("storeFocusObjects")(observer(PageReorder));
-const PageShapeBorderColor = inject("storeShapeSettings", "storePalette")(observer(PageBorderColor));
-const PageShapeCustomBorderColor = inject("storeShapeSettings", "storePalette")(observer(PageCustomBorderColor));
+const PageShapeStyle = withEditTarget(hasShape, inject("storeFocusObjects", "storeShapeSettings")(observer(PageStyle)));
+const PageShapeStyleNoFill = withEditTarget(hasShape, inject("storeFocusObjects", "storeShapeSettings")(observer(PageStyleNoFill)));
+const PageShapeCustomFillColor = withEditTarget(hasShape, inject("storeFocusObjects", "storeShapeSettings", "storePalette")(observer(PageCustomFillColor)));
+const PageReplaceContainer = withEditTarget(hasShape, inject("storeShapeSettings","storeFocusObjects")(observer(PageReplace)));
+const PageReorderContainer = withEditTarget(hasShape, inject("storeFocusObjects")(observer(PageReorder)));
+const PageShapeBorderColor = withEditTarget(hasShape, inject("storeShapeSettings", "storePalette")(observer(PageBorderColor)));
+const PageShapeCustomBorderColor = withEditTarget(hasShape, inject("storeShapeSettings", "storePalette")(observer(PageCustomBorderColor)));
 
 export {
     EditShapeContainer as EditShape,

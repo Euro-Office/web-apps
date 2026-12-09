@@ -54,7 +54,7 @@
       "textVisioTitle": "Názov prehliadača diagramov"
     },
     "Edit": {
-      "textInvalidName": "Názov súboru nesmie obsahovať žiadny z nasledujúcich znakov: ",
+      "textInvalidName": "Názov súboru nemôže obsahovať žiadny z nasledujúcich znakov: ",
       "textOk": "OK",
       "notcriticalErrorTitle": "Upozornenie",
       "textCancel": "Zrušiť"
@@ -74,7 +74,7 @@
       "textCollaboration": "Spolupráca",
       "textEditUser": "Užívatelia, ktorí práve súbor upravujú:",
       "textOk": "OK",
-      "textSharingSettings": "Zdieľať nastavenia",
+      "textSharingSettings": "Nastavenie zdieľania",
       "textUsers": "Užívatelia"
     }
   },
@@ -151,7 +151,7 @@
     "errorDataEncrypted": "Boli prijaté zašifrované zmeny, nemožno ich dekódovať.",
     "errorDataRange": "Nesprávny dátový rozsah.",
     "errorDefaultMessage": "Kód chyby: %1",
-    "errorDirectUrl": "Overte správnosť odkazu na dokument.<br>Musí ísť o priamy odkaz pre stiahnutie súboru.",
+    "errorDirectUrl": "Overte prosím odkaz na dokument.<br>Tento odkaz musí byť priamy odkaz na súbor pre stiahnutie.",
     "errorEditingDownloadas": "Pri práci s dokumentom došlo k chybe.<br>Použite voľbu \"Stiahnuť\" pre vytvorenie lokálnej zálohy súboru.",
     "errorEmailClient": "Žiadny e-mailový klient nenájdený",
     "errorFilePassProtect": "Súbor je zabezpečený heslom a nemôže byť otvorený.",

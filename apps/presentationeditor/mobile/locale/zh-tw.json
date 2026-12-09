@@ -240,7 +240,8 @@
     "unknownErrorText": "未知錯誤。",
     "uploadImageExtMessage": "未知圖片格式。",
     "uploadImageFileCountMessage": "沒有上傳圖片。",
-    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。"
+    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。",
+    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
   },
   "LongActions": {
     "applyChangesTextText": "載入資料中...",
@@ -500,7 +501,10 @@
       "textZoomOut": "縮小",
       "textZoomRotate": "縮放和旋轉",
       "txtHeight": "\n高度",
-      "txtWidth": "寬度"
+      "txtWidth": "寬度",
+      "textBackground": "背景",
+      "textLtrTextDirection": "由左至右",
+      "textRtlTextDirection": "由右至左"
     },
     "Settings": {
       "mniSlideStandard": "標準 (4:3)",

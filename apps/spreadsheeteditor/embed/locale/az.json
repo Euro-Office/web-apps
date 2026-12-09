@@ -39,5 +39,9 @@
   "SSE.ApplicationView.txtFullScreen": "Tam ekran",
   "SSE.ApplicationView.txtPrint": "Çap",
   "SSE.ApplicationView.txtSearch": "Axtar",
-  "SSE.ApplicationView.txtShare": "Paylaş"
+  "SSE.ApplicationView.txtShare": "Paylaş",
+  "common.view.modals.txtOpenFile": "Faylı açmaq üçün parol daxil edin",
+  "SSE.ApplicationController.errorToken": "Sənədin təhlükəsizlik nişanı düzgün formalaşmayıb.<br>Sənəd Server inzibatçısı ilə əlaqə saxlayın.",
+  "SSE.ApplicationController.txtNo": "Xeyr",
+  "SSE.ApplicationController.txtYes": "Bəli"
 }

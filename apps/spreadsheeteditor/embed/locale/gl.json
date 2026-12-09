@@ -40,5 +40,9 @@
   "SSE.ApplicationView.txtFullScreen": "Pantalla completa",
   "SSE.ApplicationView.txtPrint": "Imprimir",
   "SSE.ApplicationView.txtSearch": "Buscar",
-  "SSE.ApplicationView.txtShare": "Compartir"
+  "SSE.ApplicationView.txtShare": "Compartir",
+  "SSE.ApplicationController.errorEditingDownloadas": "Ocorreu un erro ao traballar no documento.<br>Utilice a opción 'Descargar como' para gardar unha copia do ficheiro no seu computador.",
+  "SSE.ApplicationController.errorToken": "O token de seguridade do documento non está formado correctamente. <br> Póñase en contacto co administrador do servidor de documentos.",
+  "SSE.ApplicationController.txtNo": "Non",
+  "SSE.ApplicationController.txtYes": "Si"
 }

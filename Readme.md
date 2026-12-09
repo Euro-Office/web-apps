@@ -1,4 +1,3 @@
-[![License](https://img.shields.io/badge/License-GNU%20AGPL%20V3-green.svg?style=flat)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
 ## web-apps
 
@@ -147,7 +146,6 @@ SRC_ROOT
 Several JSON files define build instructions and previously contained hard-coded relative paths, for example:
 
 ```shell
-build/common.json
 build/presentationeditor.json
 build/documenteditor.json
 ...
@@ -183,9 +181,9 @@ theme/euro-office/
 
 #### config.json
 
-Single source of truth for brand values used by **both desktop and mobile** editors. Contains company/publisher strings, logo filenames, help/support URLs, and the attribution line shown in the About dialog. Values flow into the built output two ways, depending on target:
+Single source of truth for brand values used by **both desktop and mobile** editors. Contains company/publisher strings, logo filenames and help/support URLs. The About dialog text, including the ONLYOFFICE attribution, lives in `meta/about.json`. Values flow into the built output two ways, depending on target:
 
-- **Desktop (webpack pipeline):** `build/theme.config.mjs` reads `config.json` into `themeMeta` and exposes values via `themeReplacements()` (token substitution of `{{PLACEHOLDER}}` strings e.g. `{{PUBLISHER_NAME}}`, `{{ATTRIBUTION}}`) and `themeDefines()` (webpack `DefinePlugin` constants).
+- **Desktop (webpack pipeline):** `build/theme.config.mjs` reads `config.json` into `themeMeta` and exposes values via `themeReplacements()` (token substitution of `{{PLACEHOLDER}}` strings e.g. `{{PUBLISHER_NAME}}`) and `themeDefines()` (webpack `DefinePlugin` constants).
 - **Mobile (webpack):** `build/theme.config.mjs` reads the file directly and exposes values as LESS `globalVars` (logo paths) and `DefinePlugin` constants (e.g. `__PUBLISHER_NAME__`) for the mobile webpack builds.
 
 Resolution priority for every field is: **environment variable > config.json > hardcoded default**. Unset or empty string values fall back to the default (desktop) or cause the row to be hidden in templates that guard on empty strings (e.g. the About dialog).
@@ -202,7 +200,6 @@ Resolution priority for every field is: **environment variable > config.json > h
   "support_url": "https://github.com/Euro-Office",
   "help_url": "https://github.com/Euro-Office",
   "app_title": "Euro Office",
-  "attribution": "Euro-Office was based on ONLYOFFICE by Ascensio System SIA",
   "mobile_logo_light": "eo_logo_light.svg",
   "mobile_logo_dark": "eo_logo_dark.svg",
   "forms_logo_light": "eo_logo_dark.svg",
@@ -239,4 +236,6 @@ Use variables in `theme.less` as much as possible — this avoids duplicate CSS 
 
 ## License
 
-web-apps is released under an GNU AGPL v3.0 license. See the LICENSE file for more information.
+web-apps is based on the original ONLYOFFICE software developed by Ascensio System SIA ([ONLYOFFICE/web-apps](https://github.com/ONLYOFFICE/web-apps)). Euro-Office is not affiliated with, endorsed by, or sponsored by Ascensio System SIA. ONLYOFFICE is a trademark of Ascensio System SIA.
+
+web-apps is licensed under the GNU Affero General Public License v3.0 (AGPL-3.0-only) with the additional terms under its Section 7 in [LICENSE](LICENSE): retention of notices and attribution, modification notices, legal notices in user interfaces, no trademark licence, and CC BY-SA 4.0 for non-code content. The changes made by the Euro-Office contributors are tracked in the git history, see `MODIFICATIONS.txt`.

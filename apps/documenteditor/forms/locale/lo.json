@@ -165,5 +165,16 @@
   "DE.Views.ApplicationView.txtFullScreen": "ເຕັມຈໍ",
   "DE.Views.ApplicationView.txtPrint": "ພິມ",
   "DE.Views.ApplicationView.txtShare": "ແບ່ງປັນ",
-  "DE.Views.ApplicationView.txtTheme": "ຮູບແບບການສະແດງຜົນ"
+  "DE.Views.ApplicationView.txtTheme": "ຮູບແບບການສະແດງຜົນ",
+  "Common.UI.SearchBar.textFind": "ຄົ້ນຫາ",
+  "Common.UI.SynchronizeTip.textDontShow": "ຢ່າສະແດງຂໍ້ຄວາມນີ້ອີກ",
+  "Common.UI.SynchronizeTip.textGotIt": "ໄດ້ແລ້ວ",
+  "Common.UI.SynchronizeTip.textNew": "ໃຫມ່",
+  "DE.Controllers.ApplicationController.criticalErrorExtText": "ກົດປຸ່ມ \"OK\" ເພື່ອກັບໄປຫາລາຍການເອກະສານ.",
+  "DE.Controllers.ApplicationController.textContinue": "ສືບຕໍ່",
+  "DE.Views.ApplicationView.textClose": "ປິດຟາຍ",
+  "DE.Views.ApplicationView.textMultiplePages": "ຫລາຍຫນ້າ",
+  "DE.Views.ApplicationView.tipRedo": "ເຮັດຊ້ຳ",
+  "DE.Views.ApplicationView.tipUndo": "ກັບຄືນ",
+  "DE.Views.ApplicationView.txtSearch": "ຄົ້ນຫາ"
 }

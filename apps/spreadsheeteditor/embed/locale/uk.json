@@ -41,5 +41,19 @@
   "common.view.modals.txtIncorrectPwd": "Неправильний пароль",
   "common.view.modals.txtOpenFile": "Зазначте пароль, щоби відкрити файл",
   "common.view.modals.txtTitleProtected": "Захищений файл",
-  "SSE.ApplicationController.errorCopyDisabled": "З міркувань безпеки вміст цього документу неможливо скопіювати."
+  "SSE.ApplicationController.errorCopyDisabled": "З міркувань безпеки вміст цього документу неможливо скопіювати.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Цей файл відкрито з резервної копії на сервері, його не збережено на диску.<br>Щоб зберегти цей файл, натисніть \"Зберегти як...\".",
+  "SSE.ApplicationController.errorForcedViewMode": "Файл відкрито у режимі перегляду.<br>Цей файл заблоковано від редагування або у вас відсутній доступ для редагування.",
+  "SSE.ApplicationController.errorEditingDownloadas": "Помилка під час роботи з документом.<br>Будь ласка, скористайтеся пунктом \"Завантажити як\" для збереження резервної копії на ваш локальний диск.",
+  "SSE.ApplicationController.errorInconsistentExt": "Помилка під час відкриття файлу.<br>Вміст файлу не відповідає розширенню файлу.",
+  "SSE.ApplicationController.errorInconsistentExtDocx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату документу (напр., docx), але має несумісне розширення: %1.",
+  "SSE.ApplicationController.errorInconsistentExtPdf": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає одному з таких форматів: pdf/djvu/xps/oxps, але має несумісне розширення: %1.",
+  "SSE.ApplicationController.errorInconsistentExtPptx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату презентації (напр., pptx), але має несумісне розширення: %1.",
+  "SSE.ApplicationController.errorInconsistentExtXlsx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату табличного документу (напр., xlsx), але має несумісне розширення: %1.",
+  "SSE.ApplicationController.errorToken": "Токен безпеки документа не правильно сформовано.<br>Будь ласка, сконтактуйте з адміністратором вашого сервера документів.",
+  "SSE.ApplicationController.titleLicenseExp": "Термін дії ліцензії закінчився",
+  "SSE.ApplicationController.titleLicenseNotActive": "Неактивна ліцензія",
+  "SSE.ApplicationController.txtNo": "Ні",
+  "SSE.ApplicationController.txtYes": "Так",
+  "SSE.ApplicationController.warnLicenseBefore": "Ліцензію не активовано. Сконтактуйте з адміністратором."
 }

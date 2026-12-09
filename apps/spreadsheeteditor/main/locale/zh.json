@@ -1096,7 +1096,7 @@
   "Common.Views.ReviewChanges.tipCommentRem": "删除批注",
   "Common.Views.ReviewChanges.tipCommentRemCurrent": "删除当前批注",
   "Common.Views.ReviewChanges.tipCommentResolve": "标记批注为已解决",
-  "Common.Views.ReviewChanges.tipCommentResolveCurrent": "将批注标记为已解决",
+  "Common.Views.ReviewChanges.tipCommentResolveCurrent": "将当前批注标记为已解决",
   "Common.Views.ReviewChanges.tipHistory": "显示版本历史",
   "Common.Views.ReviewChanges.tipRejectCurrent": "否决当前更改",
   "Common.Views.ReviewChanges.tipReview": "跟踪更改",
@@ -3312,7 +3312,7 @@
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFast": "快速",
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFontRender": "字体设置",
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFuncLocale": "公式语言",
-  "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFuncLocaleEx": "示例：\b总和;  最小; 最大;计数",
+  "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFuncLocaleEx": "示例：总和;  最小; 最大;计数",
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strFunctionTooltip": "显示功能提示",
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strHScroll": "显示水平滚动条",
   "SSE.Views.FileMenuPanels.MainSettingsGeneral.strIgnoreWordsInUPPERCASE": "忽略大写单词",
@@ -5276,5 +5276,10 @@
   "SSE.Views.WBProtection.txtSheetUnlockDescription": "输入密码以取消工作表保护",
   "SSE.Views.WBProtection.txtSheetUnlockTitle": "撤消工作表保护",
   "SSE.Views.WBProtection.txtWBUnlockDescription": "输入密码以取消工作簿保护",
-  "SSE.Views.WBProtection.txtWBUnlockTitle": "撤消工作簿保护"
+  "SSE.Views.WBProtection.txtWBUnlockTitle": "撤消工作簿保护",
+  "SSE.Controllers.Toolbar.helpSolverHeader": "求解器",
+  "SSE.Views.CheckBoxSettingsDialog.textCellLink": "单元格引用",
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "删除复选框",
+  "SSE.Views.Toolbar.capInsertCheckBox": "复选框",
+  "SSE.Views.Toolbar.tipInsertCheckBox": "插入复选框"
 }

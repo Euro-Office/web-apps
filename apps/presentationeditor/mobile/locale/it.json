@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "Non mostrare di nuovo",
     "textOk": "Ok",
     "textRows": "Righe",
-    "txtWarnUrl": "Cliccando su questo collegamento il tuo dispositivo e i dati potrebbero essere danneggiati.<br>Sei sicuro di voler continuare?"
+    "txtWarnUrl": "Cliccando su questo collegamento il tuo dispositivo e i dati potrebbero essere danneggiati.<br>Sei sicuro di voler continuare?",
+    "menuDuplicate": "Duplica"
   },
   "Controller": {
     "Main": {
@@ -240,7 +241,8 @@
     "unknownErrorText": "Errore sconosciuto.",
     "uploadImageExtMessage": "Formato d'immagine sconosciuto.",
     "uploadImageFileCountMessage": "Nessuna immagine caricata.",
-    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB."
+    "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB.",
+    "errorCopyDisabled": "Per ragioni di sicurezza il contenuto di questo documento non può essere copiato."
   },
   "LongActions": {
     "applyChangesTextText": "Caricamento dati in corso...",
@@ -500,7 +502,10 @@
       "textZoomOut": "Rimpicciolisci",
       "textZoomRotate": "Ingrandisci e ruota",
       "txtHeight": "Altezza",
-      "txtWidth": "Larghezza"
+      "txtWidth": "Larghezza",
+      "textBackground": "Sfondo",
+      "textLtrTextDirection": "Da sinistra a destra",
+      "textRtlTextDirection": "Da destra a sinistra"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",

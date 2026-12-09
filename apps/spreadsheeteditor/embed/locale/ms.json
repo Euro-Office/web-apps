@@ -36,5 +36,11 @@
   "SSE.ApplicationView.txtFullScreen": "Skrin penuh",
   "SSE.ApplicationView.txtPrint": "Cetak",
   "SSE.ApplicationView.txtSearch": "Carian",
-  "SSE.ApplicationView.txtShare": "Kongsi"
+  "SSE.ApplicationView.txtShare": "Kongsi",
+  "common.view.modals.txtIncorrectPwd": "Kata laluan tidak betul",
+  "common.view.modals.txtOpenFile": "Masukkan kata laluan untuk membuka fail",
+  "common.view.modals.txtTitleProtected": "Fail Dilindungi",
+  "SSE.ApplicationController.titleLicenseExp": "Lesen tamat tempoh",
+  "SSE.ApplicationController.txtNo": "Tidak",
+  "SSE.ApplicationController.txtYes": "Ya"
 }

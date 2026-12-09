@@ -67,5 +67,7 @@
   "DE.ApplicationView.txtShare": "Dela",
   "DE.ApplicationController.textOk": "OK",
   "DE.ApplicationController.txtNo": "Nej",
-  "DE.ApplicationController.txtYes": "Ja"
+  "DE.ApplicationController.txtYes": "Ja",
+  "DE.ApplicationController.errorCopyDisabled": "För säkerhetsskäl kan inte innehållet i det här dokumentet kopieras.",
+  "DE.ApplicationController.textCancel": "Avbryt"
 }

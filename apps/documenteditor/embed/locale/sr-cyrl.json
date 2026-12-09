@@ -68,5 +68,6 @@
   "DE.ApplicationView.txtFullScreen": "Приказ целог екрана",
   "DE.ApplicationView.txtPrint": "Штампај",
   "DE.ApplicationView.txtSearch": "Претрага",
-  "DE.ApplicationView.txtShare": "Подели"
+  "DE.ApplicationView.txtShare": "Подели",
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Овај документ покушава да отвори дијалог фајла, притисните \"ОК\" да отворите."
 }

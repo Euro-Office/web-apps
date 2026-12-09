@@ -186,6 +186,12 @@
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
       "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+    },
+    "Themes": {
+      "dark": "Tumšs",
+      "light": "Gaišs",
+      "system": "Tāds pats kā sistēma",
+      "textTheme": "Tēma"
     }
   },
   "ContextMenu": {
@@ -389,7 +395,20 @@
     "textType": "Tips",
     "textWe": "Mēs",
     "textWrap": "Aplauzt",
-    "textWrappingStyle": "Aplaušanas stils"
+    "textWrappingStyle": "Aplaušanas stils",
+    "textBaseline": "Pamatlīnija",
+    "textCellOptions": "Šūnas parametri",
+    "textCellSize": "Rindas un kolonnas izmērs",
+    "textChooseAnItem": "Izvēlieties vienumu",
+    "textHorizontalText": "Horizontāls teksts",
+    "textPlaceholder": "Vietturs",
+    "textRotateTextDown": "Rotēt tekstu lejup",
+    "textRotateTextUp": "Rotēt tekstu augšup",
+    "textSave": "Saglabāt",
+    "textTextOrientation": "Teksta orientācija",
+    "textWrapText": "Aplauzt tekstu",
+    "txtHeight": "Augstums",
+    "txtWidth": "Platums"
   },
   "Error": {
     "convertationTimeoutText": "Konversijas taimauts pārsniegts.",
@@ -441,7 +460,12 @@
     "unknownErrorText": "Nezināma kļūda.",
     "uploadImageExtMessage": "Nezināms attēla formāts.",
     "uploadImageFileCountMessage": "Nav augšupielādēto attēlu.",
-    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB."
+    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB.",
+    "errorComboSeries": "Lai izveidotu kombinēto diagrammu, atlasiet vismaz divas datu sērijas.",
+    "errorForceSave": "Saglabājot failu, radās kļūda. Izmantojiet opciju 'Lejupielādēt kā', lai saglabātu failu datora cietajā diskā, vai vēlāk mēģiniet vēlreiz.",
+    "errorSetPassword": "Nevarēja iestatīt paroli.",
+    "errorSubmit": "Neizdevās iesniegt.",
+    "textOk": "Labi"
   },
   "LongActions": {
     "applyChangesTextText": "Ielādē datus...",
@@ -549,7 +573,10 @@
       "X Axis": "X ass XAS",
       "Y Axis": "Y ass",
       "Your text here": "Ievadiet savu tekstu",
-      "Zero Divide": "Dalīšana ar nulli"
+      "Zero Divide": "Dalīšana ar nulli",
+      "Blue": "Zils",
+      "Green": "Zaļš",
+      "Red": "Sarkans"
     },
     "textAnonymous": "Anonīms",
     "textBuyNow": "Apmeklēt vietni",
@@ -582,7 +609,9 @@
     "warnLicenseLimitedRenewed": "Licence ir jāatjauno. Jums ir ierobežota piekļuve dokumentu rediģēšanas funkcionalitātei.<br>Sazinieties ar savu administratoru, lai iegūtu pilnu piekļuvi",
     "warnNoLicense": "Jūs sasniedzāt vienlaicīgu savienojumu ierobežojumu ar %1 redaktoriem. Šis dokuments tiks atvērts tikai skatīšanai. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
     "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
-    "warnProcessRightsChange": "Jums nav atļaujas rediģēt šo failu."
+    "warnProcessRightsChange": "Jums nav atļaujas rediģēt šo failu.",
+    "textCancel": "Atcelt",
+    "textSaveAsPdf": "Saglabāt kā PDF"
   },
   "Settings": {
     "advDRMOptions": "Aizsargāts fails",
@@ -705,7 +734,15 @@
     "txtDownloadTxt": "Lejupielādēt TXT",
     "txtIncorrectPwd": "Parole nav pareiza",
     "txtOk": "OK",
-    "txtProtected": "Kad ievadāt paroli un atverat failu, pašreizējā parole tiks atiestatīta"
+    "txtProtected": "Kad ievadāt paroli un atverat failu, pašreizējā parole tiks atiestatīta",
+    "textClearAllFields": "Notīrīt visus laukus",
+    "textClose": "Aizvērt",
+    "textDark": "Tumšs",
+    "textDarkTheme": "Tumša tēma",
+    "textLight": "Gaišs",
+    "textRemoveFromFavorites": "Noņemt no izlases",
+    "textSameAsSystem": "Tāds pats kā sistēma",
+    "textTheme": "Tēma"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Jums ir nesaglabātas izmaiņas. Noklikšķiniet uz Palikt šajā lapā, lai gaidītu automātisko saglabāšanu. Noklikšķiniet uz 'Pamest lapu', lai atmestu visas nesaglabātās izmaiņas.",
@@ -716,6 +753,12 @@
     "textOk": "Labi",
     "textSwitchedMobileView": "Pārslēgts uz mobilo skatu",
     "textSwitchedStandardView": "Pārslēgts uz standarta skatu",
-    "warnEmptyRequiredField": "Aizpildiet visus obligātos laukus, lai nosūtītu veidlapu."
+    "warnEmptyRequiredField": "Aizpildiet visus obligātos laukus, lai nosūtītu veidlapu.",
+    "btnSend": "Sūtīt"
+  },
+  "Draw": {
+    "textColor": "Krāsa",
+    "textCustomColor": "Pielāgota krāsa",
+    "textOpacity": "Necaurredzamība"
   }
 }

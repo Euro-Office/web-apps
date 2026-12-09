@@ -52,6 +52,11 @@
       "textRestore": "Bərpa et",
       "textVersion": "Versiya",
       "textVersionHistory": "Versiya tarixçəsi"
+    },
+    "Themes": {
+      "dark": "Tünd",
+      "light": "Açıq",
+      "textTheme": "Mövzu"
     }
   },
   "ContextMenu": {
@@ -110,7 +115,9 @@
         "Table": "Cədvəl",
         "X Axis": "X Oxu XAS",
         "Y Axis": "Y Oxu",
-        "Your text here": "Mətniniz buradadır"
+        "Your text here": "Mətniniz buradadır",
+        "Green": "Yaşıl",
+        "Office": "Ofis"
       },
       "textAnonymous": "Anonim",
       "textBuyNow": "Veb sayta daxil olun",
@@ -138,7 +145,8 @@
       "warnLicenseLimitedRenewed": "Lisenziya yenilənməlidir. Sənəd redaktə funksiyasına girişiniz məhduddur.<br>Tam giriş əldə etmək üçün inzibatçınızla əlaqə saxlayın",
       "warnNoLicense": "Siz 1% redaktorlarına eyni vaxtda qoşulma limitinə çatdınız. Bu sənəd yalnız baxmaq üçün açılacaq. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
       "warnNoLicenseUsers": "1% redaktor üçün istifadəçi limitinə çatdınız. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
-      "warnProcessRightsChange": "Faylı redaktə etmək icazəniz yoxdur."
+      "warnProcessRightsChange": "Faylı redaktə etmək icazəniz yoxdur.",
+      "textOk": "OK"
     }
   },
   "Error": {
@@ -419,7 +427,17 @@
       "textZoom": "Miqyası dəyişin",
       "textZoomIn": "Böyüdün",
       "textZoomOut": "Kiçilt",
-      "textZoomRotate": "Miqyası dəyiş və Fırlat"
+      "textZoomRotate": "Miqyası dəyiş və Fırlat",
+      "textBackground": "Arxa fon",
+      "textBaseline": "Əsas xətt",
+      "textCellSize": "Xana Ölçüsü",
+      "textHorizontalText": "Üfüqi Mətn",
+      "textInvalidName": "Fayl adında aşağıdakı simvollar ola bilməz: ",
+      "textRotateTextDown": "Mətni Aşağı fırladın",
+      "textRotateTextUp": "Mətni Yuxarı fırladın",
+      "textTextOrientation": "Mətn İstiqaməti",
+      "txtHeight": "Hündürlük",
+      "txtWidth": "En"
     },
     "Settings": {
       "mniSlideStandard": "Standart (4:3)",
@@ -480,7 +498,15 @@
       "textUnitOfMeasurement": "Ölçü Vahidi",
       "textUploaded": "Yükləndi",
       "textVersion": "Versiya",
-      "textVersionHistory": "Versiya tarixçəsi"
+      "textVersionHistory": "Versiya tarixçəsi",
+      "textClose": "Bağla",
+      "textDark": "Tünd",
+      "textLight": "Açıq",
+      "textTheme": "Mövzu"
     }
+  },
+  "Draw": {
+    "textColor": "Rəng",
+    "textCustomColor": "Fərdi Rəng"
   }
 }

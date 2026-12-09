@@ -40,5 +40,20 @@
   "common.view.modals.txtTitleProtected": "Захищений файл",
   "common.view.SearchBar.textFind": "Знайти",
   "PE.ApplicationController.warnLicenseExp": "Ваша ліцензія закінчилася. Оновіть ліцензію та перезавантажте сторінку.",
-  "PE.ApplicationController.errorCopyDisabled": "З міркувань безпеки вміст цього документу неможливо скопіювати."
+  "PE.ApplicationController.errorCopyDisabled": "З міркувань безпеки вміст цього документу неможливо скопіювати.",
+  "PE.ApplicationController.errorFileNotAssembled": "Цей файл відкрито з резервної копії на сервері, його не збережено на диску.<br>Щоб зберегти цей файл, натисніть \"Зберегти як...\".",
+  "PE.ApplicationController.errorForcedViewMode": "Файл відкрито у режимі перегляду.<br>Цей файл заблоковано від редагування або у вас відсутній доступ для редагування.",
+  "PE.ApplicationController.errorEditingDownloadas": "Помилка під час роботи з документом.<br>Будь ласка, скористайтеся пунктом \"Завантажити як\" для збереження резервної копії на ваш локальний диск.",
+  "PE.ApplicationController.errorInconsistentExt": "Помилка під час відкриття файлу.<br>Вміст файлу не відповідає розширенню файлу.",
+  "PE.ApplicationController.errorInconsistentExtDocx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату документу (напр., docx), але має несумісне розширення: %1.",
+  "PE.ApplicationController.errorInconsistentExtPdf": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає одному з таких форматів: pdf/djvu/xps/oxps, але має несумісне розширення: %1.",
+  "PE.ApplicationController.errorInconsistentExtPptx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату презентації (напр., pptx), але має несумісне розширення: %1.",
+  "PE.ApplicationController.errorInconsistentExtXlsx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату табличного документу (напр., xlsx), але має несумісне розширення: %1.",
+  "PE.ApplicationController.errorToken": "Токен безпеки документа не правильно сформовано.<br>Будь ласка, сконтактуйте з адміністратором вашого сервера документів.",
+  "PE.ApplicationController.titleLicenseExp": "Термін дії ліцензії закінчився",
+  "PE.ApplicationController.titleLicenseNotActive": "Неактивна ліцензія",
+  "PE.ApplicationController.txtNo": "Ні",
+  "PE.ApplicationController.txtYes": "Так",
+  "PE.ApplicationController.warnLicenseBefore": "Ліцензію не активовано. Сконтактуйте з адміністратором.",
+  "PE.ApplicationView.txtSearch": "Пошук"
 }

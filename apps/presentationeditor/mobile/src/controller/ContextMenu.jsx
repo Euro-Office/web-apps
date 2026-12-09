@@ -1,3 +1,43 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, { useContext } from 'react';
 import { f7 } from 'framework7-react';
 import { inject, observer } from "mobx-react";
@@ -8,7 +48,7 @@ import ContextMenuController from '../../../../common/mobile/lib/controller/Cont
 import { idContextMenuElement } from '../../../../common/mobile/lib/view/ContextMenu';
 // import { Device } from '../../../../common/mobile/utils/device';
 import EditorUIController from '../lib/patch';
-import { icons } from '../../../../common/mobile/lib/editor';
+import { icons } from '../../../../common/mobile/lib/icons';
 
 @inject(stores => ({
     isEdit: stores.storeAppOptions.isEdit,
@@ -207,11 +247,18 @@ class ContextMenu extends ContextMenuController {
                         newDocumentPage.focus();
                     }
                 } else {
+                    // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+                    if (!/^[\x00-\x20]*(https?|mailto):/i.test(url)) {
+                        return;
+                    }
+
                     const { t } = this.props;
                     const _t = t("ContextMenu", { returnObjects: true });
+                    // the dialog text is HTML, so show the link target as plain text
+                    const safeUrl = url.replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
                     f7.dialog.create({
                         title: t('View.Settings', {returnObjects: true}).notcriticalErrorTitle,
-                        text  : _t.txtWarnUrl.replaceAll('{0}', url),
+                        text  : _t.txtWarnUrl.replaceAll('{0}', () => safeUrl),
                         buttons: [
                             { text: _t.menuCancel, bold: true },
                             {

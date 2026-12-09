@@ -57,7 +57,10 @@
     "textStartAt": "ເລີ່ມຈາກ",
     "textTable": "ຕາຕະລາງ",
     "textTableSize": "ຂະໜາດຕາຕະລາງ",
-    "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\""
+    "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\"",
+    "textDone": "ສໍາເລັດ",
+    "textRequired": "ຕ້ອງການ",
+    "textTableContents": "ຕາຕະລາງເນື້ອຫາ"
   },
   "Common": {
     "Collaboration": {
@@ -156,7 +159,8 @@
       "textTryUndoRedo": "ໜ້າທີ່ ກັບຄືນ ຫຼື ທວນຄືນ ຖືກປິດໃຊ້ງານ ສຳລັບໂໝດການແກ້ໄຂຮ່ວມກັນດ່ວນ.",
       "textUnderline": "ີຂີດກ້ອງ",
       "textUsers": "ຜຸ້ໃຊ້",
-      "textWidow": "ໜ້າຄວບຄຸມ"
+      "textWidow": "ໜ້າຄວບຄຸມ",
+      "textSharingSettings": "ຕັ້ງຄ່າການແບ່ງປັນ"
     },
     "HighlightColorPalette": {
       "textNoFill": "ບໍ່ມີການຕື່ມຂໍ້ມູນໃສ່"
@@ -165,6 +169,20 @@
       "textCustomColors": "ກຳນົດສີເອງ",
       "textStandartColors": "ສີມາດຕະຖານ",
       "textThemeColors": " ຮູບແບບສີ"
+    },
+    "Themes": {
+      "dark": "ມືດ",
+      "light": "ແຈ້ງ"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "ແຈ້ງເຕືອນ",
+      "textAnonymous": "ບໍ່ລະບຸຊື່",
+      "textBack": "ກັບຄືນ",
+      "textCancel": "ຍົກເລີກ",
+      "textCurrent": "ປະຈຸບັນ",
+      "textOk": "ຕົກລົງ",
+      "textRestore": "ກູ້ຄືນ",
+      "textVersion": "ລຸ້ນ"
     }
   },
   "ContextMenu": {
@@ -193,7 +211,8 @@
     "textDoNotShowAgain": "ບໍ່ສະແດງອີກ",
     "textNumberingValue": "ມູນຄ່າ ໝາຍ ເລກ",
     "textOk": "ຕົກລົງ",
-    "textRows": "ແຖວ"
+    "textRows": "ແຖວ",
+    "menuEditLink": "ແກ້ໄຂ ລີ້ງ"
   },
   "Edit": {
     "notcriticalErrorTitle": "ເຕືອນ",
@@ -326,7 +345,37 @@
     "textTu": "ວັນອັງຄານ",
     "textType": "ພິມ",
     "textWe": "ພວກເຮົາ",
-    "textWrap": "ຫໍ່"
+    "textWrap": "ຫໍ່",
+    "textArrange": "ຈັດແຈງ",
+    "textBaseline": "ເສັ້ນພື້ນ",
+    "textCancel": "ຍົກເລີກ",
+    "textCellOptions": "ຕັ້ງຄ່າແຊວ",
+    "textCentered": "ເປັນໃຈກາງ",
+    "textChooseAnItem": "ເລືອກໄອເທມ",
+    "textCurrent": "ປະຈຸບັນ",
+    "textDistinctive": "ໂດດເດັ່ນ",
+    "textDone": "ສໍາເລັດ",
+    "textFormal": "ຢ່າງເປັນທາງການ",
+    "textHorizontalText": "ຂໍ້ຄວາມແນວນອນ",
+    "textInvalidName": "ຊື່ແຟ້ມບໍ່ສາມາດມີຕົວອັກສອນຕໍ່ໄປນີ້: ",
+    "textLevels": "ລະດັບ",
+    "textNextParagraphStyle": "ແບບວັກຕໍ່ໄປ",
+    "textOnline": "ອອນລາຍ",
+    "textPlaceholder": "ຕົວຍຶດ",
+    "textRefresh": "ໂຫຼດຫນ້າຈໍຄືນ",
+    "textRemoveTableContent": "ລຶບຕາຕະລາງເນື້ອໃນອອກ",
+    "textRequired": "ຕ້ອງການ",
+    "textRotateTextDown": "ປິ່ນຫົວຂໍ້ຄວາມລົງ",
+    "textRotateTextUp": "ປິ່ນຫົວຂໍ້ຄວາມຂື້ນ",
+    "textSameCreatedNewStyle": "ແບບດຽວກັນກັບແບບ ໃໝ່ ທີ່ຖືກສ້າງຂື້ນ",
+    "textSave": "ບັນທຶກ",
+    "textSimple": "ລຽບງ່າຍ",
+    "textStandard": "ມາດຕະຖານ",
+    "textTextOrientation": "ທິດທາງຂໍ້ຄວາມ",
+    "textTitle": "ຫົວຂໍ້",
+    "textWrappingStyle": "ສະໄຕການຫໍ່",
+    "txtHeight": "ລວງສູງ",
+    "txtWidth": "ລວງກວ້າງ"
   },
   "Error": {
     "convertationTimeoutText": "ໝົດເວລາການປ່ຽນແປງ.",
@@ -366,7 +415,15 @@
     "unknownErrorText": "ມີຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ສາເຫດ",
     "uploadImageExtMessage": "ບໍ່ຮູ້ສາເຫດຂໍ້ຜິດຜາດຮູບແບບຂອງຮູບ",
     "uploadImageFileCountMessage": "ບໍ່ມີຮູບພາບອັບໂຫລດ",
-    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB."
+    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB.",
+    "errorDirectUrl": "ກະລຸນາກວດສອບເອກະສານທີ່ຢູ່ໃນເອກະສານ.<br>ລິ້ງນີ້ຕ້ອງແມ່ນລິ້ງເຊື່ອມຕໍ່ໂດຍກົງກັບເອກະສານເພື່ອດາວໂຫລດ.",
+    "errorSetPassword": "ບໍ່ສາມາດຕັ້ງລະຫັດຜ່ານໄດ້",
+    "errorSubmit": "ສົ່ງອອກຜິດພາດ",
+    "errorToken": "ເຄື່ອງໝາຍຄວາມປອດໄພເອກະສານບໍ່ຖືກຕ້ອງ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "errorTokenExpire": "ເຄື່ອງໝາຍຄວາມປອດໄພຂອງເອກະສານໄດ້ໝົດອາຍຸແລ້ວ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "textOk": "ຕົກລົງ",
+    "uploadDocExtMessage": "ຮູບແບບເອກະສານທີ່ບໍ່ຮູ້.",
+    "uploadDocFileCountMessage": "ບໍ່ມີເອກະສານຖືກອັບໂຫລດ."
   },
   "LongActions": {
     "applyChangesTextText": "ກຳລັງດາວໂຫຼດຂໍ້ມູນ...",
@@ -401,7 +458,9 @@
     "txtEditingMode": "ຕັ້ງຄ່າຮູບແບບການແກ້ໄຂ...",
     "uploadImageTextText": "ກໍາລັງອັບໂຫລດຮູບພາບ...",
     "uploadImageTitleText": "ກໍາລັງອັບໂຫລດຮູບພາບ",
-    "waitText": "ກະລຸນາລໍຖ້າ..."
+    "waitText": "ກະລຸນາລໍຖ້າ...",
+    "textContinue": "ສືບຕໍ່",
+    "textUndo": "ກັບຄືນ"
   },
   "Main": {
     "criticalErrorTitle": "ຂໍ້ຜິດພາດ",
@@ -471,7 +530,9 @@
       "X Axis": "ແກນ X (XAS)",
       "Y Axis": "ແກນ Y",
       "Your text here": "ເນື້ອຫາຂອງທ່ານຢູ່ນີ້",
-      "Zero Divide": "ສູນແບ່ງ"
+      "Zero Divide": "ສູນແບ່ງ",
+      "Green": "ສີຂຽວ",
+      "Office": "ຫ້ອງການ"
     },
     "textAnonymous": "ບໍ່ລະບຸຊື່",
     "textBuyNow": "ເຂົ້າໄປຍັງເວັບໄຊ",
@@ -495,7 +556,11 @@
     "warnLicenseLimitedRenewed": "ໃບອະນຸຍາດຕ້ອງໄດ້ຮັບການຕໍ່ອາຍຸ. ທ່ານຈະຖືກຈຳກັດສິດໃນການເຂົ້າເຖິ່ງການແກ້ໄຂເອກະສານ.<br> ກະລຸນາຕິດຕໍ່ແອດມີນຂອງທ່ານເພື່ອຕໍ່ອາຍຸ",
     "warnNoLicense": "ທ່ານໄດ້ຖືກຈຳກັດສິດພຽງເທົ່ານີ້ສຳຫລັບການເຊື່່ອມພ້ອມກັນກັບເຄື່ອງມືແກ້ໄຂ %1 ແລ້ວເອກະສານນີ້ຈະເປີດໃຫ້ເບີ່ງເທົ່ານັ້ນ ຕິດຕໍ່ທີມຂາຍ %1 ສຳຫລັບເງື່ອນໄຂການອັບເກດສ່ວນບຸກຄົນ",
     "warnNoLicenseUsers": "ຈໍານວນການເຊື່ອມຕໍ່ພ້ອມກັນກັບບັນນາທິການ ແມ່ນເກີນກໍານົດ % 1. ຕິດຕໍ່ ທີມຂາຍ %1 ສຳລັບຂໍ້ກຳນົດການຍົກລະດັບສິດ",
-    "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້."
+    "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້.",
+    "textCancel": "ຍົກເລີກ",
+    "textOk": "ຕົກລົງ",
+    "textSaveAsPdf": "ບັນທຶກເປັນ PDF",
+    "warnDownloadAsPdf": "{0} ຂອງທ່ານຈະຖືກປ່ຽນເປັນຮູບແບບທີ່ສາມາດແກ້ໄຂໄດ້. ອັນນີ້ອາດຈະໃຊ້ເວລາໜ່ອຍໜຶ່ງ. ເອກະສານຜົນໄດ້ຮັບຈະຖືກປັບແຕ່ງເພື່ອໃຫ້ທ່ານສາມາດແກ້ໄຂຂໍ້ຄວາມໄດ້, ດັ່ງນັ້ນມັນອາດຈະບໍ່ຄືກັບ {0} ຕົ້ນສະບັບ, ໂດຍສະເພາະຖ້າໄຟລ໌ຕົ້ນສະບັບມີກຣາຟິກຫຼາຍ."
   },
   "Settings": {
     "advDRMOptions": "ເອກະສານທີ່ໄດ້ຮັບການປົກປ້ອງ",
@@ -590,13 +655,36 @@
     "txtDownloadTxt": "ດາວໂຫລດ TXT",
     "txtIncorrectPwd": "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ",
     "txtOk": "ຕົກລົງ",
-    "txtProtected": "ເມື່ອທ່ານໃສ່ລະຫັດຜ່ານ ແລະ ເປີດໄຟລ໌, ລະຫັດຜ່ານປະຈຸບັນຈະຖືກຕັ້ງໃຫມ່"
+    "txtProtected": "ເມື່ອທ່ານໃສ່ລະຫັດຜ່ານ ແລະ ເປີດໄຟລ໌, ລະຫັດຜ່ານປະຈຸບັນຈະຖືກຕັ້ງໃຫມ່",
+    "textBeginningDocument": "ຈຸດເລີ່ມຕົ້ນຂອງເອກະສານ",
+    "textClearAllFields": "ລຶບລ້າງຟີລດທັງໝົດ",
+    "textClose": "ປິດ",
+    "textDark": "ມືດ",
+    "textDarkTheme": "ຮູບແບບສີສັນມືດ",
+    "textDirection": "ທິດທາງ",
+    "textEmptyHeading": "ພື້ນທີ່ຫວ່າງສ່ວນຫົວ",
+    "textFeedback": "ຄຳຄິດເຫັນ ແລະ ການສະໜັບສະໜູນ",
+    "textLeftToRight": "ຈາກຊ້າຍໄປຂວາ",
+    "textLight": "ແຈ້ງ",
+    "textNavigation": "ການນຳທາງ",
+    "textPassword": "ລະຫັດຜ່ານ",
+    "textProtection": "ການປ້ອງກັນ",
+    "textRemoveFromFavorites": "ລຶບອອກຈາກລາຍການທີ່ມັກ",
+    "textRequired": "ຕ້ອງການ",
+    "textRightToLeft": "ຈາກຂວາໄປຊ້າຍ",
+    "textSave": "ບັນທຶກ",
+    "textUnprotect": "ບໍ່ປ້ອງກັນ"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "ທ່ານມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໄວ້. ຄລິກທີ່ 'ຢູ່ໃນໜ້ານີ້' ເພື່ອລໍຖ້າການບັນທຶກອັດຕະໂນມັດ. ຄລິກ 'ອອກຈາກໜ້ານີ້' ເພື່ອຍົກເລີກການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້ທັງໝົດ.",
     "dlgLeaveTitleText": "ທ່ານໄດ້ອອກຈາກໜ້າຄໍາຮ້ອງສະຫມັກ",
     "leaveButtonText": "ອອກຈາກໜ້ານີ້",
     "stayButtonText": "ຢູ່ໃນໜ້ານີ້",
-    "warnEmptyRequiredField": "ຕື່ມຂໍ້ມູນໃສ່ທຸກຊ່ອງທີ່ຕ້ອງການເພື່ອສົ່ງແບບຟອມ."
+    "warnEmptyRequiredField": "ຕື່ມຂໍ້ມູນໃສ່ທຸກຊ່ອງທີ່ຕ້ອງການເພື່ອສົ່ງແບບຟອມ.",
+    "btnSend": "ສົ່ງ",
+    "textOk": "ຕົກລົງ"
+  },
+  "Draw": {
+    "textColor": "ສີ"
   }
 }

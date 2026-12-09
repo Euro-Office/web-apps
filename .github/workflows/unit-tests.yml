@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: Euro-Office contributors
+
 name: Unit tests
 
 on:
@@ -40,3 +43,31 @@ jobs:
       - name: Run build script tests
         working-directory: build
         run: npm run test:scripts
+
+      - name: Run mobile unit tests
+        if: ${{ !cancelled() }}
+        working-directory: build
+        run: npm run test:mobile
+
+  locale-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out web-apps
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run locale checker tests
+        run: python3 -m unittest discover -s translation/tests
+
+      # Runs on the committed files, before any build merges English into them.
+      # Placeholders are checked only in translations changed since BASE.
+      - name: Check locale files load in Weblate and keep their placeholders
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          since=()
+          if [ -n "$BASE" ] && git fetch --quiet --depth=1 origin "$BASE"; then
+            since=(--since "$BASE")
+          fi
+          python3 translation/check_locale.py --language all --blocking-only "${since[@]}"

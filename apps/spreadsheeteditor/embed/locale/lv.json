@@ -45,5 +45,9 @@
   "SSE.ApplicationView.txtFullScreen": "Pilnekrāna",
   "SSE.ApplicationView.txtPrint": "Printēt",
   "SSE.ApplicationView.txtSearch": "Meklēt",
-  "SSE.ApplicationView.txtShare": "Dalīties"
+  "SSE.ApplicationView.txtShare": "Dalīties",
+  "SSE.ApplicationController.errorEditingDownloadas": "Radās kļūda darba laikā ar dokumentu.<br>Izmantojiet opciju Lejupielādēt kā, lai saglabātu faila dublējumkopiju diskā.",
+  "SSE.ApplicationController.errorToken": "Nav pareizi noformēts dokumenta drošības marķieris.<br>Lūdzu, sazinieties ar savu dokumenta servera administratoru.",
+  "SSE.ApplicationController.txtNo": "Nē",
+  "SSE.ApplicationController.txtYes": "Jā"
 }

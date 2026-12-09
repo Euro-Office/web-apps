@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Plein écran",
   "PE.ApplicationView.txtPrint": "Imprimer",
   "PE.ApplicationView.txtSearch": "Rechercher",
-  "PE.ApplicationView.txtShare": "Partager"
+  "PE.ApplicationView.txtShare": "Partager",
+  "PE.ApplicationController.errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
+  "PE.ApplicationController.errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
 }

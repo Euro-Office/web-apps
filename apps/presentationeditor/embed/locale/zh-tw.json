@@ -54,5 +54,6 @@
   "PE.ApplicationView.txtFullScreen": "全螢幕",
   "PE.ApplicationView.txtPrint": "列印",
   "PE.ApplicationView.txtSearch": "搜尋",
-  "PE.ApplicationView.txtShare": "分享"
+  "PE.ApplicationView.txtShare": "分享",
+  "PE.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
 }

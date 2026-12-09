@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "عدم الإظهار مجدداً",
     "textOk": "موافق",
     "textRows": "صفوف",
-    "txtWarnUrl": "قد يؤدي النقر على هذا الرابط إلى الإضرار بجهازك وبياناتك.<br>هل أنت متأكد من رغبتك في المتابعة؟"
+    "txtWarnUrl": "قد يؤدي النقر على هذا الرابط إلى الإضرار بجهازك وبياناتك.<br>هل أنت متأكد من رغبتك في المتابعة؟",
+    "menuDuplicate": "تكرار"
   },
   "Controller": {
     "Main": {
@@ -491,7 +492,14 @@
       "textZoom": "تكبير/تصغير",
       "textZoomIn": "تكبير",
       "textZoomOut": "تصغير",
-      "textZoomRotate": "التكبير و التدوير"
+      "textZoomRotate": "التكبير و التدوير",
+      "textBackground": "الخلفية",
+      "textBaseline": "خط الأساس",
+      "textCellSize": "حجم الخلية",
+      "textLtrTextDirection": "من اليسار إلى اليمين",
+      "textRtlTextDirection": "من اليمين إلى اليسار",
+      "txtHeight": "ارتفاع",
+      "txtWidth": "العرض"
     },
     "Settings": {
       "mniSlideStandard": "القياسي (4:3)",

@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
 import React from 'react';
 import { f7 } from 'framework7-react';
 import i18next from 'i18next';

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-FileCopyrightText: Euro-Office contributors
+
+version = 1
+
+# Files that can't hold our notice (.ps1, .hcl, .cfg, .m4, .spec, .iss, bake Dockerfiles): ours
+[[annotations]]
+path = [
+    ".docker/web-apps.bake.Dockerfile",
+]
+SPDX-FileCopyrightText = "Euro-Office contributors"
+SPDX-License-Identifier = "AGPL-3.0-only"

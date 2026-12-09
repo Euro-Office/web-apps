@@ -50,5 +50,8 @@
   "SSE.ApplicationView.txtFullScreen": "පූර්ණ තිරය",
   "SSE.ApplicationView.txtPrint": "මුද්‍රණය කරන්න",
   "SSE.ApplicationView.txtSearch": "සොයන්න",
-  "SSE.ApplicationView.txtShare": "බෙදාගන්න"
+  "SSE.ApplicationView.txtShare": "බෙදාගන්න",
+  "SSE.ApplicationController.txtNo": "නැහැ",
+  "SSE.ApplicationController.txtPressLink": "ඇරීමට සබැඳිය ඔබන්න",
+  "SSE.ApplicationController.txtYes": "ඔව්"
 }

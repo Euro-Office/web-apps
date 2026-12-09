@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Plein écran",
   "VE.ApplicationView.txtPrint": "Imprimer",
   "VE.ApplicationView.txtSearch": "Rechercher",
-  "VE.ApplicationView.txtShare": "Partager"
+  "VE.ApplicationView.txtShare": "Partager",
+  "VE.ApplicationController.errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
+  "VE.ApplicationController.errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
 }

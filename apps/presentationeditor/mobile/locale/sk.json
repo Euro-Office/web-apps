@@ -31,7 +31,8 @@
       "textReopen": "Znovu otvoriť",
       "textResolve": "Vyriešiť",
       "textTryUndoRedo": "Funkcia Späť/Znova sú vypnuté pre rýchli režim spolupráce. ",
-      "textUsers": "Používatelia"
+      "textUsers": "Používatelia",
+      "textSharingSettings": "Nastavenie zdieľania"
     },
     "HighlightColorPalette": {
       "textNoFill": "Bez výplne"
@@ -40,6 +41,23 @@
       "textCustomColors": "Vlastné farby",
       "textStandartColors": "Štandardné farby",
       "textThemeColors": "Farebné témy"
+    },
+    "Themes": {
+      "dark": "Tmavý",
+      "light": "Svetlý",
+      "system": "Rovnaké ako systémové",
+      "textTheme": "Téma"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Upozornenie",
+      "textAnonymous": "Anonymný",
+      "textBack": "Späť",
+      "textCancel": "Zrušiť",
+      "textCurrent": "Aktuálny",
+      "textOk": "OK",
+      "textRestore": "Obnoviť",
+      "textVersion": "Verzia",
+      "textVersionHistory": "História verzií"
     }
   },
   "ContextMenu": {
@@ -58,7 +76,10 @@
     "textColumns": "Stĺpce",
     "textCopyCutPasteActions": "Akcia kopírovať, vystrihnúť a prilepiť",
     "textDoNotShowAgain": "Nezobrazovať znova",
-    "textRows": "Riadky"
+    "textRows": "Riadky",
+    "menuEditLink": "Upraviť odkaz",
+    "txtWarnUrl": "Kliknutie na tento odkaz môže byť škodlivé pre Vaše zariadenie a Vaše dáta. Toto umiestnenie môže byť nebezpečné:<br>{0}<br>Ste si istý, že chcete pokračovať?",
+    "textOk": "OK"
   },
   "Controller": {
     "Main": {
@@ -95,7 +116,8 @@
         "Table": "Tabuľka",
         "X Axis": "Os X (XAS)",
         "Y Axis": "Os Y",
-        "Your text here": "Tu napíšte svoj text"
+        "Your text here": "Tu napíšte svoj text",
+        "Green": "Zelený"
       },
       "textAnonymous": "Anonymný",
       "textBuyNow": "Navštíviť webovú stránku",
@@ -122,7 +144,14 @@
       "warnLicenseLimitedRenewed": "Licenciu je potrebné obnoviť. Máte obmedzený prístup k funkciám úpravy dokumentov.<br>Ak chcete získať úplný prístup, kontaktujte svojho správcu",
       "warnNoLicense": "Dosiahli ste limit pre simultánne pripojenia k %1 editorom. Tento dokument sa otvorí iba na prezeranie. Kontaktujte predajný tím %1 pre osobné podmienky inovácie.",
       "warnNoLicenseUsers": "Dosiahli ste limit %1 editora. Pre rozšírenie funkcií kontaktujte %1 obchodné oddelenie.",
-      "warnProcessRightsChange": "Nemáte povolenie na úpravu súboru."
+      "warnProcessRightsChange": "Nemáte povolenie na úpravu súboru.",
+      "textOk": "OK",
+      "tipLicenseExceeded": "Dokument je otvorený iba v režime čítania, pretože došlo k dosiahnutiu limitu súbežných pripojení, ktoré sú povolené pre túto licenciu.<br><br>Prosím skúste to znovu neskôr, alebo sa obráťte na vlastníka dokumentu pre získanie prístupu k úpravám.",
+      "tipLicenseUsersExceeded": "Dokument je otvorený v režime iba pre čítanie, pretože došlo k dosiahnutiu maximálneho počtu užívateľov, ktorý je povolený pre túto licenciu.<br><br>Prosím skúste to znovu neskôr, alebo sa obráťte na vlastníka dokumentu pre získanie prístupu k úpravám.",
+      "titleLicenseNotActive": "Licencia nie je aktívna",
+      "titleReadOnly": "Iba pre čítanie",
+      "warnLicenseAnonymous": "Prístup pre anonymného užívateľa zamietnutý.<br>Tento dokument bude otvorený iba v režime čítania.",
+      "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu."
     }
   },
   "Error": {
@@ -161,7 +190,21 @@
     "unknownErrorText": "Neznáma chyba.",
     "uploadImageExtMessage": "Neznámy formát obrázka.",
     "uploadImageFileCountMessage": "Neboli načítané žiadne obrázky.",
-    "uploadImageSizeMessage": "Obrázok je príliš veľký. Maximálna veľkosť je 25 MB."
+    "uploadImageSizeMessage": "Obrázok je príliš veľký. Maximálna veľkosť je 25 MB.",
+    "criticalErrorExtTextClose": "Pre zavretie editora kliknite na 'OK'.",
+    "errorComboSeries": "Pre vytvorenie kombinovaného grafu, zvoľte aspoň dve skupiny dát.",
+    "errorCopyDisabled": "Z bezpečnostných dôvodov nemôže byť obsah dokumentu skopírovaný.",
+    "errorFileNotAssembled": "Tento súbor je otvorený zo záložnej kópie na serveri a nie je uložený na úložisku.<br>Použite voľbu „Uložiť ako…“ pre uloženie na disk.",
+    "errorForcedViewMode": "Tento súbor je otvorený v režime zobrazenie.<br>Súbor je uzamknutý pre úpravy, alebo Vaše prístupové oprávnenia neumožňujú upravovanie.",
+    "errorDirectUrl": "Overte prosím odkaz na dokument.<br>Tento odkaz musí byť priamy odkaz na súbor pre stiahnutie.",
+    "errorForceSave": "Pri ukladaní súboru sa vyskytla chyba. Ak chcete súbor uložiť na pevný disk počítača, použite možnosť 'Prevziať ako' alebo to skúste znova neskôr.",
+    "errorInconsistentExt": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru nezodpovedá prípone súboru.",
+    "errorInconsistentExtDocx": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá textovým dokumentom (napr. docx), ale má nekorešpondujúcu príponu: %1.",
+    "errorInconsistentExtPdf": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá niektorému z nasledujúcich formátov: pdf/djvu/xps/oxps, ale má nekorešpondujúcu príponu: %1.",
+    "errorInconsistentExtPptx": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá dokumentu prezentácie (napr. pptx), ale súbor má nekorešpondujúcu príponu: %1.",
+    "errorInconsistentExtXlsx": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá dokumentu tabuľkového editora (napr. xlsx), ale súbor má nekorešpondujúcu príponu: %1.",
+    "errorSetPassword": "Heslo nemohlo byť použité.",
+    "errorEmailClient": "Žiadny e-mailový klient nenájdený"
   },
   "LongActions": {
     "applyChangesTextText": "Načítavanie dát...",
@@ -192,13 +235,19 @@
     "txtEditingMode": "Nastaviť režim úprav ...",
     "uploadImageTextText": "Nahrávanie obrázku...",
     "uploadImageTitleText": "Nahrávanie obrázku",
-    "waitText": "Prosím čakajte..."
+    "waitText": "Prosím čakajte...",
+    "textContinue": "Pokračovať",
+    "textUndo": "Krok späť"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "V tomto dokumente máte neuložené zmeny. Kliknite na „Zostať na tejto stránke“ a počkajte na automatické uloženie. Kliknutím na „Opustiť túto stránku“ zahodíte všetky neuložené zmeny.",
     "dlgLeaveTitleText": "Opúšťate aplikáciu",
     "leaveButtonText": "Opustiť túto stránku",
-    "stayButtonText": "Zostať na tejto stránke"
+    "stayButtonText": "Zostať na tejto stránke",
+    "btnRestartNow": "Teraz reštartovať",
+    "textEnterNewFileName": "Zadajte nové meno súboru",
+    "textRenameFile": "Premenovať súbor",
+    "textSwitchToDesktop": "Prepnúť na desktopový režim"
   },
   "View": {
     "Add": {
@@ -237,7 +286,9 @@
       "textSlideNumber": "Číslo snímky",
       "textTable": "Tabuľka",
       "textTableSize": "Veľkosť tabuľky",
-      "txtNotUrl": "Toto pole by malo byť vo formáte \"http://www.example.com\""
+      "txtNotUrl": "Toto pole by malo byť vo formáte \"http://www.example.com\"",
+      "textDone": "Hotovo",
+      "textRequired": "Nevyhnutné"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozornenie",
@@ -385,7 +436,20 @@
       "textZoom": "Priblíženie",
       "textZoomIn": "Priblížiť",
       "textZoomOut": "Oddialiť",
-      "textZoomRotate": "Priblížiť a otáčať"
+      "textZoomRotate": "Priblížiť a otáčať",
+      "textBackground": "Pozadie",
+      "textCancel": "Zrušiť",
+      "textCellSize": "Veľkosť bunky",
+      "textHorizontalText": "Horizontálny Text",
+      "textInsertImage": "Vložiť obrázok",
+      "textInvalidName": "Názov súboru nemôže obsahovať žiadny z nasledujúcich znakov: ",
+      "textMorphWords": "Slová",
+      "textRequired": "Nevyhnutné",
+      "textRotateTextDown": "Otočiť text nadol",
+      "textRotateTextUp": "Otočiť text nahor",
+      "textTextOrientation": "Orientácia textu",
+      "txtHeight": "Výška",
+      "txtWidth": "Šírka"
     },
     "Settings": {
       "mniSlideStandard": "Štandard (4:3)",
@@ -442,7 +506,22 @@
       "textTitle": "Názov",
       "textUnitOfMeasurement": "Jednotka merania",
       "textUploaded": "Nahrané",
-      "textVersion": "Verzia"
+      "textVersion": "Verzia",
+      "notcriticalErrorTitle": "Upozornenie",
+      "textClose": "Zatvoriť",
+      "textDark": "Tmavý",
+      "textFeedback": "Spätná väzba a podpora",
+      "textLight": "Svetlý",
+      "textOk": "OK",
+      "textRestartApplication": "Pre uloženie zmien reštartujte aplikáciu",
+      "textSameAsSystem": "Rovnaké ako systémové",
+      "textTheme": "Téma",
+      "textVersionHistory": "História verzií"
     }
+  },
+  "Draw": {
+    "textColor": "Farba",
+    "textCustomColor": "Vlastná farba",
+    "textOpacity": "Priehľadnosť"
   }
 }

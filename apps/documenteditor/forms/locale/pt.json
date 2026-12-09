@@ -207,5 +207,6 @@
   "DE.Views.ApplicationView.txtPrint": "Imprimir",
   "DE.Views.ApplicationView.txtSearch": "Pesquisar",
   "DE.Views.ApplicationView.txtShare": "Compartilhar",
-  "DE.Views.ApplicationView.txtTheme": "Tema de interface"
+  "DE.Views.ApplicationView.txtTheme": "Tema de interface",
+  "DE.Views.ApplicationView.textMultiplePages": "Múltiplas páginas"
 }
