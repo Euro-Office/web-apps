@@ -28,12 +28,10 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: read
     env:
       PR_URL: ${{ github.event.pull_request.html_url }}
-      FILES_URL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       REVIEWS_URL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
     steps:
       - name: Checkout the base branch
@@ -44,43 +42,61 @@ jobs:
 
       - name: Check that Weblate pushed and only translations change
         env:
-          GH_TOKEN: ${{ github.token }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
           SENDER: ${{ github.event.sender.login }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        # removed files and old names of renamed files fail the check too
         run: |
           set -eo pipefail
           if [[ $SENDER != "$AUTHOR" ]]; then
             echo "$SENDER pushed to the PR, a human reviews it"
             exit 1
           fi
-          files=$(gh api --paginate "$FILES_URL" \
-            --jq '.[] | if .status == "removed" then "removed: \(.filename)" else .filename, (.previous_filename // empty) end')
+          # Inspect GitHub's test merge as data. Its second parent must be the event's PR head.
+          git fetch -q --no-tags --depth=2 --filter=blob:none origin "refs/pull/$PR_NUMBER/merge"
+          merge_sha=$(git rev-parse FETCH_HEAD)
+          if [[ $(git rev-parse "$merge_sha^2") != "$HEAD_SHA" ]]; then
+            echo "The PR head changed before validation"
+            exit 1
+          fi
+          base_sha=$(git rev-parse "$merge_sha^1")
+
+          # Without rename detection, renames include a deletion, which also fails the path check.
+          changes=$(git diff --no-renames --name-status "$base_sha" "$merge_sha")
+          files=$(awk -F '\t' '$1 == "A" || $1 == "M" { print $2; next } { print "unsupported change: " $0 }' <<<"$changes")
           .github/scripts/check-translations.sh --only-translations <<<"$files"
 
-          # the PR's files are only read as data, never checked out or run
-          git fetch -q --no-tags --depth=1 --filter=blob:none origin "$HEAD_SHA"
-          # one fetch for all blobs like git's own lazy fetch, git show would fetch them one at a time
-          blobs() { sort -u | xargs -r git ls-tree --object-only "$1" --; }
-          { blobs "$HEAD_SHA" <<<"$files"; { echo "$files"; sed 's#[^/]*\.json$#en.json#' <<<"$files"; } | blobs HEAD; } |
-            git -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head --filter=blob:none --stdin origin
-          node .github/scripts/check-translation-markup.mjs HEAD "$HEAD_SHA" <<<"$files"
+          # Fetch the translation and English blobs together, without checking out PR content.
+          paths=()
+          source_paths=()
+          while IFS= read -r path; do
+            paths+=("$path")
+            source_paths+=("${path%/*}/en.json")
+          done <<<"$files"
+          {
+            git --literal-pathspecs ls-tree --object-only "$merge_sha" -- "${paths[@]}"
+            git --literal-pathspecs ls-tree --object-only "$base_sha" -- "${paths[@]}" "${source_paths[@]}"
+          } | sort -u | git -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head --stdin origin
+          node .github/scripts/check-translation-markup.mjs "$base_sha" "$merge_sha" <<<"$files"
 
       - name: Approve and enable auto-merge
         env:
           GH_TOKEN: ${{ secrets.EO_ROBOT_GITHUB_TOKEN }}
         run: |
-          gh pr review --approve "$PR_URL"
-          gh pr merge --auto --rebase "$PR_URL"
+          if [[ $(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid) != "$HEAD_SHA" ]]; then
+            echo "The PR head changed after validation"
+            exit 1
+          fi
+          gh api --method POST "$REVIEWS_URL" -f event=APPROVE -f commit_id="$HEAD_SHA" >/dev/null
+          gh pr merge --auto --rebase --match-head-commit "$HEAD_SHA" "$PR_URL"
 
-      # approvals of earlier commits stay after a push, so a human approval counts only for the commit it was given on
+      # On a current run, keep human approvals for the head that triggered it.
       - name: Take back the approvals and auto-merge
         if: failure() || cancelled()
         env:
           GH_TOKEN: ${{ secrets.EO_ROBOT_GITHUB_TOKEN }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
+          if [[ $(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid) != "$HEAD_SHA" ]]; then
+            exit 0
+          fi
           gh pr merge --disable-auto "$PR_URL" || true
           robot=$(gh api user --jq .login)
           gh api --paginate "$REVIEWS_URL" \
