@@ -35,6 +35,21 @@ test('every event api.js maps to an editorConfig flag is typed in config.d.ts', 
     assert.deepEqual(missing, [], `add these events to config.d.ts: ${missing.join(', ')}`);
 });
 
+// Event payload, ReferenceData and plugins.options fields: typed in config.d.ts, not listed in the api.js comment block
+const typedOnly = new Set([
+    'version', 'errorCode', 'errorDescription', 'warningCode', 'warningDescription', 'c', 'from', 'count', 'search',
+    'actionId', 'message', 'emails', 'link', 'path', 'windowName', 'selectedText', 'source', 'providerId',
+    'fileKey', 'instanceId', 'all',
+]);
+
+test('every key typed in config.d.ts is an api.js option, event or known payload field', () => {
+    const block = apiJs.match(/\/\*\s*# Full #([\s\S]*?)\*\//);
+    const known = keysOf(block[1].replace(/"[^"\n]*"\s*:/g, ''));
+    for (const [, event] of apiJs.matchAll(/_config\.events\.(on\w+)/g)) known.add(event);
+    const stale = [...keysOf(configDts)].filter((key) => !known.has(key) && !typedOnly.has(key));
+    assert.deepEqual(stale, [], `remove these from config.d.ts or document them in api.js: ${stale.join(', ')}`);
+});
+
 test('an example config with the values the editor accepts compiles against config.d.ts', () => {
     const example = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'fixtures/config-dts-example.ts');
     // Pinned like mocha-headless-chrome in package.json, typescript is not a build dependency
