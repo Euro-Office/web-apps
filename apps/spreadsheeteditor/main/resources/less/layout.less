@@ -2,10 +2,11 @@
 // background is a dark grey rather than pure black (contrast 0.85 puts white at #131313 and
 // black at #ececec). 1 gives the full inversion.
 @dark-filter-contrast: 0.85;
-@dark-filter: invert(1) hue-rotate(180deg) contrast(@dark-filter-contrast);
-// Inverse of @dark-filter (its functions undone in reverse order). sdkjs draws pictures with it
+@dark-filter-inversion: invert(1) hue-rotate(180deg);
+@dark-filter: @dark-filter-inversion contrast(@dark-filter-contrast);
+// The inversion undoes itself; the contrast is left (undoing it would clip light and dark detail). sdkjs draws pictures with it
 // before @dark-filter applies to the drawing objects, so they display close to their real colors.
-@dark-filter-pictures: contrast((1 / @dark-filter-contrast)) hue-rotate(180deg) invert(1);
+@dark-filter-pictures: @dark-filter-inversion;
 // The filter fades in and out over this transition.
 @dark-filter-transition: filter 1.25s cubic-bezier(0.22, 1, 0.36, 1);
 

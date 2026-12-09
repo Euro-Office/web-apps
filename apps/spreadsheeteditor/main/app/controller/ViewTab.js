@@ -70,7 +70,7 @@ define([
     ];
 
     // Whether the dark filter also covers drawing objects (charts, shapes, text boxes,
-    // equations, images). It applies only when sdkjs draws pictures with the inverse filter
+    // equations, images). It applies only when sdkjs draws pictures with @dark-filter-pictures
     // (asc_setPictureDisplayFilter, see applyDarkFilter); otherwise drawing objects keep
     // their original colors.
     var darkFilterDrawingObjects = true;
@@ -383,7 +383,7 @@ define([
             if (on === this._state.darkFilter && !themeChanged) return;
             this._state.darkFilter = on;
             document.body.classList.toggle('canvas-dark-filter', on);
-            // sdkjs draws pictures with the inverse filter, so the objects filter shows them close to their real colors.
+            // sdkjs draws pictures with @dark-filter-pictures, so the objects filter shows them close to their real colors.
             // It returns false when the browser has no canvas filter (Safari): the objects then stay unfiltered,
             // so pictures never display as negatives
             var objects = on && darkFilterDrawingObjects,

@@ -147,7 +147,7 @@ define([
             return api;
         }
 
-        // Drawing objects are filtered only when sdkjs draws pictures with the inverse filter,
+        // Drawing objects are filtered only when sdkjs draws pictures with @dark-filter-pictures,
         // so a picture never displays as a negative
         it('without asc_setPictureDisplayFilter, leaves drawing objects unfiltered', function () {
             createController().setApi(fakeApi());
