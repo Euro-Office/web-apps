@@ -34,6 +34,20 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       REVIEWS_URL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews
     steps:
+      # The robot's approval of an earlier commit must not merge this one while it is checked.
+      - name: Take back auto-merge and the robot's earlier approvals
+        env:
+          GH_TOKEN: ${{ secrets.EO_ROBOT_GITHUB_TOKEN }}
+        run: |
+          set -eo pipefail
+          gh pr merge --disable-auto "$PR_URL" || true
+          robot=$(gh api user --jq .login)
+          gh api --paginate "$REVIEWS_URL" \
+            --jq ".[] | select(.state == \"APPROVED\" and .user.login == \"$robot\" and .commit_id != \"$HEAD_SHA\") | .id" |
+            while read -r id; do
+              gh api -X PUT "$REVIEWS_URL/$id/dismissals" -f message="Weblate pushed a new commit" -f event=DISMISS >/dev/null
+            done
+
       - name: Checkout the base branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
