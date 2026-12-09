@@ -762,22 +762,7 @@ interface DocumentEmbedded extends DocumentBase {
     isForm?: boolean,
 }
 
-
-interface EditorConfigBase {
-    // TODO: Not in the documentation
-    /**
-     * @forType `desktop` | `mobile` | `embedded`
-     */
-    licenseUrl?: string;
-
-    // TODO: Not in the documentation
-    /**
-     * @forType `desktop` | `mobile` | `embedded`
-     */
-    customerId?: any;
-}
-
-interface EditorConfigNormal extends EditorConfigBase {
+interface EditorConfigNormal {
     /**
      * Specifies the data received from the **document editing service** using the `onMakeActionLink` event or the `onRequestSendNotify` event in `data.actionLink` parameter, which contains the information about the action in the document that will be scrolled to.
      * @forType `desktop` | `mobile`
@@ -1742,15 +1727,6 @@ interface EditorConfigNormal extends EditorConfigBase {
         forcesave?: boolean;
 
         /**
-         * Defines if the user can **edit and delete only his comments**.  
-         *
-         * @deprecated Starting from version 6.3, please use the `document.permissions.editCommentAuthorOnly` and `document.permissions.deleteCommentAuthorOnly` fields instead.
-         *
-         * @default false
-         */
-        commentAuthorOnly?: boolean;
-
-        /**
          * Defines if the **review changes panel** is automatically displayed or hidden when the editor is loaded.  
          *
          * @deprecated Starting from version 7.0, please use the `review.showReviewChanges` parameter instead.
@@ -2144,7 +2120,7 @@ interface EditorConfigNormal extends EditorConfigBase {
     };
 }
 
-interface EditorConfigEmbedded extends EditorConfigBase {
+interface EditorConfigEmbedded {
     // TODO: Not in the documentation
     /**
      * Defines the action for application autostart.
