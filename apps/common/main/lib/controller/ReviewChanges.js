@@ -257,7 +257,7 @@ define([
             }
 
             if (this.getPopover()) {
-                if (!this.appConfig.reviewHoverMode && (this._state.displayMode !== Asc.c_oAscDisplayModeInReview.Simple) && sdkchange && sdkchange.length>0 && isShow) { // show changes balloon only for current position, not selection
+                if (!this.appConfig.reviewHoverMode && (this._state.displayMode !== Asc.c_oAscDisplayModeInReview.Simple) && !this.isFinalEditable(this._state.displayMode) && sdkchange && sdkchange.length>0 && isShow) { // show changes balloon only for current position, not selection
                     var i = 0,
                         posX = sdkchange[0].get_X(),
                         posY = sdkchange[0].get_Y(),
@@ -684,7 +684,7 @@ define([
             this.turnDisplayMode(item.value);
             if (!this.appConfig.isEdit && !this.appConfig.isRestrictedEdit)
                 Common.localStorage.setItem(this.appPrefix + "review-mode", item.value); // for viewer
-            else if (item.value=='markup' || item.value=='simple') {
+            else if (item.value=='markup' || item.value=='simple' || item.value=='finaledit') {
                 Common.localStorage.setItem(this.appPrefix + "review-mode-editor", item.value); // for editor save only markup modes
                 Common.Utils.InternalSettings.set(this.appPrefix + "review-mode-editor", item.value);
             }
@@ -847,6 +847,10 @@ define([
                     case 'simple':
                         type = Asc.c_oAscDisplayModeInReview.Simple;
                         break;
+                    case 'finaledit':
+                        // older sdkjs without the editable final view: simple markup is the closest editable mode
+                        type = Asc.c_oAscDisplayModeInReview.FinalEditable !== undefined ? Asc.c_oAscDisplayModeInReview.FinalEditable : Asc.c_oAscDisplayModeInReview.Simple;
+                        break;
                 }
                 this._state.displayMode = type;
                 this.api.asc_SetDisplayModeInReview(type);
@@ -869,9 +873,16 @@ define([
                 case Asc.c_oAscDisplayModeInReview.Simple:
                     mode = 'simple';
                     break;
+                default:
+                    this.isFinalEditable(type) && (mode = 'finaledit');
+                    break;
             }
             this.view && this.view.turnDisplayMode(mode);
             this._state.previewMode = (type===Asc.c_oAscDisplayModeInReview.Final || type===Asc.c_oAscDisplayModeInReview.Original);
+        },
+
+        isFinalEditable: function(type) {
+            return Asc.c_oAscDisplayModeInReview.FinalEditable !== undefined && type === Asc.c_oAscDisplayModeInReview.FinalEditable;
         },
 
         isPreviewChangesMode: function() {
@@ -968,7 +979,7 @@ define([
                     if (val===null) {
                         val = me.appConfig.customization && me.appConfig.customization.review ? me.appConfig.customization.review.reviewDisplay : undefined;
                         !val && (val = me.appConfig.customization ? me.appConfig.customization.reviewDisplay : undefined);
-                        val = /^(original|final|markup|simple)$/i.test(val) ? val.toLocaleLowerCase() : 'markup';
+                        val = /^(original|final|markup|simple|finaledit)$/i.test(val) ? val.toLocaleLowerCase() : 'markup';
                     }
                     Common.Utils.InternalSettings.set(me.appPrefix + "review-mode-editor", val);
                     me.turnDisplayMode(val); // load display mode for all modes (viewer or editor)
