@@ -37,13 +37,18 @@
  * SPDX-FileCopyrightText: Euro-Office contributors
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 if (Common === undefined) {
     var Common = {};
 }
 
 Common.Locale = new(function() {
     "use strict";
-    var l10n = null;
+    var l10n = null,
+        loaded = null;
     var loadcallback,
         apply = false,
         defLang = '{{DEFAULT_LANG}}',
@@ -108,6 +113,27 @@ Common.Locale = new(function() {
         return loadedLang;
     };
 
+    /* Keys missing from a translation fall back to English (e.g. strings added
+       after the translation was made); an undefined string can break
+       document loading. l10n is set only once complete. */
+    var _finishLoading = function(json) {
+        var done = function() {
+            l10n = json;
+            apply && _applyLocalization();
+        };
+        if (!currentLang || currentLang == 'en') return done();
+        fetch('locale/en.json')
+            .then(function(response) { return response.ok ? response.json() : {}; })
+            .then(function(en) {
+                for (var key in en) {
+                    if (Object.prototype.hasOwnProperty.call(en, key) && typeof json[key] != 'string')
+                        json[key] = en[key];
+                }
+            })
+            .catch(function() {})
+            .then(done);
+    };
+
     var _getUrlParameterByName = function(name) {
         name = name.replace(/[\[]/, "\\\[").replace(/[\]]/, "\\\]");
         var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
@@ -144,13 +170,12 @@ Common.Locale = new(function() {
 
                     return response.json();
                 } else {
-                    l10n = response;
+                    loaded = response;
                     /* to break promises chain */
                     throw new Error('loaded');
                 }
             }).then(function(json) {
-                l10n = json || {};
-                apply && _applyLocalization();
+                _finishLoading(json || {});
             }).catch(function(e) {
                 if ( /fallback error/.test(e) ) {
                     return setTimeout(function(){
@@ -164,8 +189,7 @@ Common.Locale = new(function() {
                     }, 0);
                 }
 
-                l10n = l10n || {};
-                apply && _applyLocalization();
+                _finishLoading(loaded || l10n || {});
                 if ( e.message == 'loaded' ) {
                 } else {
                     currentLang = null;
