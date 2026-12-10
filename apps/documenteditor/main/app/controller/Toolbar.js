@@ -272,7 +272,11 @@ define([
             Common.NotificationCenter.on('app:face', me.onAppShowed.bind(me));
             // Gateway wiring, the "/" trigger and the pending record are the
             // same in all three editors; only insertLink below is not.
-            me._smartPicker = Common.Utils.SmartPicker.install(me);
+            me._smartPicker = Common.Utils.SmartPicker.install(me, {
+                // What only this editor can do with a pick so far.
+                contextText: true,
+                linkLabel: true
+            });
         },
 
         setMode: function(mode) {
@@ -2013,6 +2017,14 @@ define([
 
         insertLink: function(data) { // gateway
             if (!this.api) return;
+            // A url, or {url, text} when the link should read as something
+            // other than its address. Hosts only send the object after this
+            // editor announced linkLabel in its request.
+            var linkText = '';
+            if (data && typeof data === 'object') {
+                linkText = data.text || '';
+                data = data.url || '';
+            }
             // null when this reply is not the answer to our request, in which
             // case nothing must be deleted -- see Common.Utils.SmartPicker.
             var replace = this._smartPicker.consume();
@@ -2029,7 +2041,7 @@ define([
             var props = new Asc.CHyperlinkProperty();
             props.put_Value(data);
             props.put_Bookmark(null);
-            props.put_Text(data);
+            props.put_Text(linkText || data);
             this.api.add_Hyperlink(props);
             Common.NotificationCenter.trigger('storage:link-insert', data);
             if (replace !== null) {
