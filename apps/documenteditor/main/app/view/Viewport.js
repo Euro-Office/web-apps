@@ -133,7 +133,7 @@ define([
                 rely: true,
                 alias: 'right',
                 resize: {
-                    hidden: false,
+                    hidden: true, // only a plugin panel can be resized; shown when one opens
                     autohide: false,
                     min: -600,
                     max: -260
