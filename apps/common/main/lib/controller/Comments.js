@@ -108,7 +108,7 @@ define([
                     // work handlers
 
                     'comment:closeEditing':     _.bind(this.closeEditing, this),
-                    'comment:sort':             _.bind(this.setComparator, this),
+                    'comment:sort':             _.bind(this.onSortComments, this),
                     'comment:filtergroups':     _.bind(this.setFilterGroups, this),
                     'comment:filtercomments':     _.bind(this.setFilterComments, this)
                 },
@@ -137,11 +137,13 @@ define([
                 },
                 'Common.Views.ReviewChanges': {
                     'comment:removeComments':           _.bind(this.onRemoveComments, this),
-                    'comment:resolveComments':          _.bind(this.onResolveComments, this)
+                    'comment:resolveComments':          _.bind(this.onResolveComments, this),
+                    'comment:navigate':                 _.bind(this.onNavigateComment, this)
                 }
             });
 
             Common.NotificationCenter.on('comments:updatefilter',   _.bind(this.onUpdateFilter, this));
+            Common.NotificationCenter.on('comments:display',        _.bind(this.onCommentsDisplay, this));
             Common.NotificationCenter.on('app:comment:add',         _.bind(this.onAppAddComment, this));
             Common.NotificationCenter.on('layout:changed', function(area){
                 Common.Utils.asyncCall(function(e) {
@@ -229,13 +231,13 @@ define([
         },
         //
 
-        setComparator: function(type) {
+        setComparator: function(type, dontSave) {
             if (this.collection) {
                 var sort = (type !== undefined);
                 if (type === undefined) {
                     type = Common.localStorage.getItem(this.appPrefix + "comments-sort") || 'date-desc';
                 }
-                Common.localStorage.setItem(this.appPrefix + "comments-sort", type);
+                !dontSave && Common.localStorage.setItem(this.appPrefix + "comments-sort", type);
                 Common.Utils.InternalSettings.set(this.appPrefix + "comments-sort", type);
 
                 if (type=='position-asc' || type=='position-desc') {
@@ -309,6 +311,13 @@ define([
         onResolveComments: function (type) {
             if (this.api) {
                 this.api.asc_ResolveAllComments(type=='my' || !this.mode.canEditComments, type=='current');// 1 param = true if resolve only my comments, 2 param - resolve current comments
+            }
+        },
+
+        onNavigateComment: function (isNext) {
+            if (this.api && this.api.asc_GotoComment) {
+                var id = this.api.asc_GotoComment(isNext);
+                id && this.api.asc_showComment(id, false);
             }
         },
 
@@ -682,8 +691,11 @@ define([
                 if (this.showPopover) {
                     if (null !== data.asc_getQuoteText()) {
                         this.api.asc_selectComment(id);
-                        this._dontScrollToComment = true;
-                        this.api.asc_showComment(id, true);
+                        // in list mode the new comment is highlighted in the side panel instead
+                        if (!(this.isCommentsListMode() && this.showCommentInList([id]))) {
+                            this._dontScrollToComment = true;
+                            this.api.asc_showComment(id, true);
+                        }
                     }
 
                     this.showPopover = undefined;
@@ -872,6 +884,13 @@ define([
             }
         },
         onApiShowComment: function (uids, posX, posY, leftX, opts, hint) {
+            // in list mode the comment is shown in the side panel instead of a popover,
+            // unless the panel's filter hides it there: then the popover is used
+            if (this.isCommentsListMode() && (hint || this.showCommentInList(uids))) {
+                this._dontScrollToComment = false;
+                return;
+            }
+
             var apihint = hint;
             var same_uids = (0 === _.difference(this.uids, uids).length) && (0 === _.difference(uids, this.uids).length);
             
@@ -968,6 +987,7 @@ define([
             var t = this;
 
             this.view && this.view.commentsView && this.view.commentsView.clearActive();
+            !hint && (this.listActiveUid = undefined);
 
             if (this.getPopover()) {
                 if (this.isSelectedComment && hint) {
@@ -1005,6 +1025,9 @@ define([
                 text = undefined,
                 saveTxtId = '',
                 saveTxtReplyId = '';
+
+            // in list mode only a popover that is already open (a filtered comment, a new comment) follows the text
+            if (this.isCommentsListMode() && !(this.getPopover() && this.getPopover().isVisible())) return;
 
             if (this.getPopover()) {
                 this.getPopover().saveText();
@@ -1141,8 +1164,104 @@ define([
             }
 
             this.view.update();
+            this.isCommentsListMode() && this.highlightInList();
 
             loadText && this.view.loadText();
+        },
+
+        // The Show comments menu (List / Contextual) only exists for users who can add comments
+        // in co-authoring. Elsewhere (for example in view mode) the stored choice is ignored,
+        // otherwise there would be no control on that page to switch back.
+        isCommentsListAvailable: function () {
+            var mode = this.mode;
+            // canComments is switched off for a while when editing is disabled (lost connection,
+            // protection); the menu is still there then, only locked
+            return !!mode && !!mode.canCoAuthoring && !!(mode.canComments || this.viewmode && this.prevcanComments);
+        },
+
+        isCommentsListMode: function () {
+            return this.isCommentsListAvailable() &&
+                Common.Utils.InternalSettings.get(this.appPrefix + 'settings-comments-display') === 'list';
+        },
+
+        onCommentsDisplay: function (value) {
+            if (value === 'list') {
+                this.onApiHideComment();
+                this.sortListByPosition();
+            } else {
+                this.listActiveUid = undefined;
+                this.view && this.view.commentsView && this.view.commentsView.clearActive();
+                this.restoreSavedSort();
+            }
+        },
+
+        onSortComments: function (type) {
+            // a sort picked in the panel menu is the user's choice, keep it
+            this._listSortApplied = false;
+            this.setComparator(type);
+        },
+
+        // Previous / Next go by position in the document, so the list follows the same order.
+        // The position sort is only used for this session and is not saved, so the user's own
+        // sort ('comments-sort') comes back when Contextual is chosen again.
+        sortListByPosition: function () {
+            var type = this.getComparator();
+            if (type === 'position-asc' || type === 'position-desc') return;
+
+            this.setComparator('position-asc', true);
+            this._listSortApplied = true;
+            this.updateSortMenu('position-asc');
+        },
+
+        restoreSavedSort: function () {
+            if (!this._listSortApplied) return;
+
+            this._listSortApplied = false;
+            var type = Common.localStorage.getItem(this.appPrefix + "comments-sort") || 'date-desc';
+            this.setComparator(type, true);
+            this.updateSortMenu(type);
+        },
+
+        updateSortMenu: function (type) {
+            var menu = this.view && this.view.buttonSort && this.view.buttonSort.menu;
+            menu && _.each(menu.items, function (item) {
+                item.toggleGroup === 'sortcomments' && item.setChecked(item.value === type, true);
+            });
+        },
+
+        // Shows the comment in the side panel. Returns false when the comment has no entry there
+        // because the panel's filter hides it: the caller then shows the popover instead.
+        showCommentInList: function (uids) {
+            var comment = null,
+                filtered = false;
+            for (var i = 0; i < uids.length && !comment; ++i) {
+                var item = this.findComment(uids[i]);
+                if (!item || item.get('hide')) continue;
+                if (item.get('filtered')) {
+                    filtered = true;
+                    continue;
+                }
+                comment = item;
+            }
+            if (!comment) return !filtered;
+
+            this.listActiveUid = comment.get('uid');
+            Common.NotificationCenter.trigger('comments:showlist');
+            this.highlightInList();
+            return true;
+        },
+
+        highlightInList: function () {
+            var view = this.view && this.view.commentsView,
+                comment = this.listActiveUid ? this.findComment(this.listActiveUid) : null;
+            if (!view || !comment) return;
+
+            var idx = _.indexOf(view.store.models, comment);
+            view.clearActive();
+            if (idx >= 0 && idx < view.dataViewItems.length) {
+                $(view.dataViewItems[idx].el).addClass('active');
+                view.scrollToRecord(comment);
+            }
         },
         findComment: function (uid) {
             return this.collection.findWhere({uid: uid});
