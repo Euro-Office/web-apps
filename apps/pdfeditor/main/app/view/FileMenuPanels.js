@@ -1203,6 +1203,12 @@ define([], function () {
                             '</table>',
                             '</div></td>',
                         '</tr>',
+                        '<tr>',
+                            '<td class="left"></td>',
+                            '<td class="right">',
+                            '<button type="button" id="fminfo-btn-remove-personal" class="btn btn-text-default auto" data-hint="2" data-hint-direction="bottom" data-hint-offset="big">' + this.txtRemovePersonal + '</button>',
+                            '</td>',
+                        '</tr>',
                     '</tbody>',
                     '<tbody>',
                         '<tr>',
@@ -1391,6 +1397,11 @@ define([], function () {
             // this.btnApply.on('click', _.bind(this.applySettings, this));
 
             this.pnlApply = $markup.findById('#fms-flex-apply');
+
+            this.btnRemovePersonal = new Common.UI.Button({
+                el: $markup.findById('#fminfo-btn-remove-personal')
+            });
+            this.btnRemovePersonal.on('click', _.bind(this.onRemovePersonalClick, this));
 
             this.rendered = true;
 
@@ -1679,6 +1690,12 @@ define([], function () {
 
         setMode: function(mode) {
             this.mode = mode;
+            // isEdit is always true in this editor: only in the comment or edit mode annotations can be changed.
+            // The button renames the annotations of everybody, so it needs full editing rights: comment-only users,
+            // users who may only edit their own comments and users with comment group permissions don't get it
+            // (as in the document editor).
+            this.btnRemovePersonal.setVisible(!!((mode.isPDFAnnotate || mode.isPDFEdit) && mode.canPDFEdit && mode.canEditComments !== false &&
+                !mode.canUseCommentPermissions));
             var isEdit = false; // isPDFEdit?
             this.inputAuthor.setVisible(isEdit);
             this.pnlApply.toggleClass('hidden', !isEdit);
@@ -1765,6 +1782,40 @@ define([], function () {
             this.tblAuthor.find('.close').toggleClass('disabled', this._state._locked);
             this.tblAuthor.toggleClass('disabled', disable);
             // this.btnApply.setDisabled(this._state._locked);
+            // after a disconnect setMode turns isEdit off
+            this.btnRemovePersonal.setDisabled(!this.mode.isEdit || !!this._state.disableEditing);
+        },
+
+        onRemovePersonalClick: function() {
+            var me = this;
+            if (!this.api || this.btnRemovePersonal.isDisabled()) return;
+            // close File first (as for the signature warning), so the result is visible in the comments
+            // and Escape in the warning doesn't close a panel behind it
+            this.menu && this.menu.hide();
+            var msg = Common.Utils.String.format(this.txtRemovePersonalWarning, Common.Utils.String.platformKey('Ctrl+Z', '{0}'));
+            // the whole file is written again, which makes a digital signature of the file invalid (as redaction does)
+            if (this.api.asc_HasSignedFields && this.api.asc_HasSignedFields())
+                msg += '<br><br>' + this.txtRemovePersonalSigned;
+            Common.UI.warning({
+                title: this.txtRemovePersonal,
+                msg: msg,
+                maxwidth: 600,
+                buttons: ['ok', 'cancel'],
+                primary: 'ok',
+                callback: function(btn) {
+                    if (btn == 'ok') {
+                        if (me.api.asc_RemovePersonalInformation(me.txtRemovePersonalAuthor)) {
+                            Common.NotificationCenter.trigger('showmessage', {msg: me.txtRemovePersonalDone}, {timeout: 5000, hideCloseTip: true});
+                        } else {
+                            Common.UI.warning({
+                                title: me.txtRemovePersonal,
+                                msg: me.txtRemovePersonalNotDone,
+                                maxwidth: 600
+                            });
+                        }
+                    }
+                }
+            });
         },
 
         applySettings: function() {
@@ -1811,6 +1862,12 @@ define([], function () {
         txtPdfProducer: 'PDF Producer',
         txtDocumentInfo: 'Document Info',
         txtCommon: 'Common',
+        txtRemovePersonal: 'Remove personal information',
+        txtRemovePersonalWarning: 'All author names in comments, replies and other annotations will be replaced with "Author", and their user IDs are removed. Dates of comments and annotations are kept. {0} undoes this only while the document is open, the saved file no longer has the names. The document properties of the PDF (author, title, subject, producer) are not changed.',
+        txtRemovePersonalSigned: 'This PDF is digitally signed. Removing personal information writes the whole file again, so the signature will no longer be valid.',
+        txtRemovePersonalDone: 'Personal information has been removed from comments and annotations.',
+        txtRemovePersonalNotDone: 'Personal information was not removed because another user is editing a comment or an annotation. Please try again later.',
+        txtRemovePersonalAuthor: 'Author'
     }, PDFE.Views.FileMenuPanels.DocumentInfo || {}));
 
     PDFE.Views.FileMenuPanels.DocumentRights = Common.UI.BaseView.extend(_.extend({
