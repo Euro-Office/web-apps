@@ -2008,16 +2008,49 @@ define([
                 // in the document: the trigger does not cancel the keystrokes.
                 this.api['pluginMethod_InputText']('', replace);
             }
-            var props   = new Asc.CHyperlinkProperty();
-            props.put_Value(data);
-            props.put_Bookmark(null);
-            props.put_Text(data);
-            this.api.add_Hyperlink(props);
+            if (this.canLinkSelection()) {
+                var props   = new Asc.CHyperlinkProperty();
+                props.put_Value(data);
+                props.put_Bookmark(null);
+                props.put_Text(data);
+                this.api.add_Hyperlink(props);
+            } else {
+                // Nothing selected, or objects that cannot carry a link (a
+                // table, a chart, several objects): add_Hyperlink would do
+                // nothing. Paste the link instead, which puts it into a new
+                // text box in the middle of the slide.
+                var url = Common.Utils.String.htmlEncode(data);
+                Common.Utils.AssistantInsert.insert(this.api, {html: '<a href="' + url + '">' + url + '</a>', text: data});
+            }
 
             Common.NotificationCenter.trigger('storage:link-insert', data);
             if (replace !== null) {
                 Common.NotificationCenter.trigger('edit:complete');
             }
+        },
+
+        // True when add_Hyperlink can link what is selected, as the Link button
+        // does: the text at a text cursor, or one whole shape, picture or group,
+        // whose link of its own is then replaced. can_AddHyperlink returns the
+        // selected text at a text cursor and null for such an object without a
+        // link, but false for the same object with a link, and for a cursor
+        // inside a link, in a chart title or in slide master text. Those keep
+        // add_Hyperlink too, as before: it splits the link around the new one,
+        // adds the link to the master text, and does nothing in a chart title.
+        // Pasting would merge the link into the one around it, and fails in a
+        // chart title. To tell them from whole objects, read the selection as
+        // the context menu does (fillMenuProps): text in an object reports its
+        // Paragraph after that object, a whole object reports it before. A
+        // Hyperlink without text is the link of one selected object.
+        canLinkSelection: function() {
+            if (this.api.can_AddHyperlink() !== false) return true;
+            var types = Asc.c_oAscTypeSelectElement,
+                inObject = false;
+            return _.some(this.api.getSelectedElements() || [], function(element) {
+                var type = element.get_ObjectType();
+                if (type === types.Shape || type === types.Chart || type === types.Table) inObject = true;
+                return type === types.Hyperlink || inObject && type === types.Paragraph;
+            });
         },
 
         insertPlainText: function(data) {
