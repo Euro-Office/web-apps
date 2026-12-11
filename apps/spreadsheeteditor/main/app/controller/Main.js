@@ -53,6 +53,7 @@ define([
     'common/main/lib/component/LoadMask',
     'common/main/lib/component/Tooltip',
     'common/main/lib/controller/Fonts',
+    'common/main/lib/util/localsession/desktop',
     'common/main/lib/collection/TextArt',
     'common/main/lib/util/LanguageInfo',
     'common/main/lib/util/LocalStorage',
@@ -279,6 +280,7 @@ define([
 
                 // Initialize api gateway
                 this.editorConfig = {};
+                this.localSession = Common.LocalSession.createDesktopHost();
                 Common.Gateway.on('init', _.bind(this.loadConfig, this));
                 Common.Gateway.on('showmessage', _.bind(this.onExternalMessage, this));
                 Common.Gateway.on('opendocument', _.bind(this.loadDocument, this));
@@ -563,6 +565,8 @@ define([
                 }
 
                 this.isFrameClosed = (this.appOptions.isEditDiagram || this.appOptions.isEditMailMerge || this.appOptions.isEditOle);
+                this.appOptions.isLocalSession = Common.LocalSession.isLocalSessionConfig(this.editorConfig);
+
                 Common.Controllers.Desktop.init(this.appOptions);
 
                 //if (this.appOptions.isEditDiagram || this.appOptions.isEditMailMerge || this.appOptions.isEditOle) {
@@ -577,6 +581,10 @@ define([
 
                 if (data.doc) {
                     this.permissions = _.extend(this.permissions, data.doc.permissions);
+                    // no DocService: chat and history are off, a viewer gets no editing rights
+                    if (this.appOptions.isLocalSession)
+                        this.localSession.openDocument({api: this.api, documentType: 'cell',
+                            user: this.appOptions.user, editorConfig: this.editorConfig, doc: data.doc, permissions: this.permissions});
 
                     var _options = $.extend({}, data.doc.options, this.editorConfig.actionLink || {});
 
@@ -1244,6 +1252,7 @@ define([
             },
 
             applyLicense: function() {
+                if (this.appOptions.isLocalSession) return; // no DocService, no license to apply
                 if (this.editorConfig.mode === 'view') {
                     if (this.appOptions.canLiveView && (this._state.licenseType===Asc.c_oLicenseResult.ConnectionsLive || this._state.licenseType===Asc.c_oLicenseResult.ConnectionsLiveOS ||
                                                         this._state.licenseType===Asc.c_oLicenseResult.UsersViewCount || this._state.licenseType===Asc.c_oLicenseResult.UsersViewCountOS ||
@@ -1452,7 +1461,7 @@ define([
                     this.appOptions.canLicense     = (licType === Asc.c_oLicenseResult.Success || licType === Asc.c_oLicenseResult.SuccessLimit);
                     this.appOptions.isLightVersion = params.asc_getIsLight();
                     /** coauthoring begin **/
-                    this.appOptions.canCoAuthoring = !this.appOptions.isLightVersion;
+                    this.appOptions.canCoAuthoring = !this.appOptions.isLightVersion && Common.LocalSession.canCoAuthoring(this.editorConfig);
                     /** coauthoring end **/
                     this.appOptions.canComments    = this.appOptions.canLicense && (this.permissions.comment===undefined ? (this.permissions.edit !== false) : this.permissions.comment) && (this.editorConfig.mode !== 'view');
                     this.appOptions.canComments    = this.appOptions.canComments && !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.comments===false);
@@ -1506,6 +1515,7 @@ define([
                 this.appOptions.canForcesave   = this.appOptions.isEdit && !this.appOptions.isOffline && !(this.appOptions.isEditDiagram || this.appOptions.isEditMailMerge || this.appOptions.isEditOle) &&
                                                 (typeof (this.editorConfig.customization) == 'object' && !!this.editorConfig.customization.forcesave);
                 this.appOptions.forcesave      = this.appOptions.canForcesave;
+                Common.LocalSession.applyAppOptions(this.appOptions);
                 this.appOptions.canEditComments= this.appOptions.isOffline || !this.permissions.editCommentAuthorOnly;
                 this.appOptions.canDeleteComments= this.appOptions.isOffline || !this.permissions.deleteCommentAuthorOnly;
                 this.appOptions.isSignatureSupport= this.appOptions.isEdit && this.appOptions.isDesktopApp && this.appOptions.isOffline && this.api.asc_isSignaturesSupport() && (this.permissions.protect!==false)
@@ -2564,7 +2574,7 @@ define([
 
             onDownloadUrl: function(url, fileType) {
                 if (this._state.isFromGatewayDownloadAs) {
-                    Common.Gateway.downloadAs(url, fileType);
+                    this.appOptions.isLocalSession ? this.localSession.downloadAs(url, fileType) : Common.Gateway.downloadAs(url, fileType);
                 }
                 this._state.isFromGatewayDownloadAs = false;
             },
@@ -2594,6 +2604,7 @@ define([
             },
 
             onServerVersion: function(buildVersion) {
+                if (this.appOptions.isLocalSession) return false; // no server to compare with
                 if (this.changeServerVersion) return true;
 
                 const cur_version = this.getApplication().getController('LeftMenu').leftMenu.getMenu('about').txtVersionNum;
