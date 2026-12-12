@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 
 +function() {
     !window.common && (window.common = {});
@@ -333,7 +338,9 @@
 
             if (wFirst !== wSecond) return wFirst - wSecond;
 
-            return first.ascShortcut.asc_GetKeyCode() - second.ascShortcut.asc_GetKeyCode();
+            // Same weight: keep the order the editor defines, so the primary
+            // shortcut (Ctrl+C rather than Ctrl+Insert) comes first.
+            return 0;
         };
 
         // Utils

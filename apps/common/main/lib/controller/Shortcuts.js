@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  * Created on 1/9/2025.
  */
@@ -610,7 +615,9 @@ define([
 
             if (wFirst !== wSecond) return wFirst - wSecond;
 
-            return first.ascShortcut.asc_GetKeyCode() - second.ascShortcut.asc_GetKeyCode();
+            // Same weight: keep the order the editor defines, so the primary
+            // shortcut (Ctrl+C rather than Ctrl+Insert) is the one hints show.
+            return 0;
         }
     }, Common.Controllers.Shortcuts || {}));
 });
