@@ -48,6 +48,7 @@ define([
     'common/main/lib/component/Window',
     'documenteditor/main/app/model/Pages',
     'common/main/lib/component/InputField',
+    'documenteditor/main/app/view/WordCountOptions'
  ],
     function(template, $, _, Backbone){
         'use strict';
@@ -177,6 +178,12 @@ define([
             })
 
             me.btnDocInfo.menu.on('show:after', _.bind(this.onDocInfoShow, this));
+            me.getCountOptionItems().forEach(function(item) {
+                item.on('toggle', _.bind(me.onCountOptionToggle, me));
+            });
+            me.btnDocInfo.menu.on('hide:after', _.bind(this.onDocInfoHide, this));
+            me.btnDocInfo.cmpEl && me.btnDocInfo.cmpEl.on('keydown', _.bind(this.onDocInfoKeyDown, this));
+            me.updateCountOptionsAria();
 
             me.onChangeProtectDocument();
         }
@@ -327,6 +334,20 @@ define([
                     // '</a>'
                 );
 
+                // the statistic rows come first in the word count menu, in this order;
+                // getter is the CDocInfoProp method that gives the row its value
+                this.docInfoRows = [
+                    { getter: 'get_PageCount', caption: this.txtPages },
+                    { getter: 'get_ParagraphCount', caption: this.txtParagraphs },
+                    { getter: 'get_WordsCount', caption: this.txtWords },
+                    { getter: 'get_SymbolsCount', caption: this.txtSymbols },
+                    { getter: 'get_SymbolsWSCount', caption: this.txtSpaces },
+                    // older sdkjs builds have no tracked-change counters, so these rows stay hidden until a count arrives
+                    { getter: 'get_AddedWordsCount', caption: this.txtAddedWords, optional: true },
+                    { getter: 'get_DeletedWordsCount', caption: this.txtDeletedWords, optional: true }
+                ];
+                var countOptions = DE.Views.WordCountOptions;
+
                 this.btnDocInfo = new Common.UI.Button({
                     cls         : 'btn-toolbar no-caret',
                     caption     : this.txtWordCount,
@@ -338,13 +359,32 @@ define([
                         style: 'margin-top:-5px;',
                         menuAlign: 'bl-tl',
                         itemTemplate: template,
-                        items: [
-                            { caption: this.txtPages, value: 0 },
-                            { caption: this.txtParagraphs, value: 0 },
-                            { caption: this.txtWords, value: 0 },
-                            { caption: this.txtSymbols, value: 0 },
-                            { caption: this.txtSpaces, value: 0 }
-                        ]
+                        items: this.docInfoRows.map(function(row) {
+                            return { caption: row.caption, value: 0, visible: !row.optional };
+                        }).concat([
+                            { caption: '--', template: Common.UI.MenuItem.prototype.template },
+                            this.chIncludeHdrFtr = new Common.UI.MenuItem({
+                                caption: this.txtIncludeHdrFtr,
+                                checkable: true,
+                                checked: countOptions.isChecked('includeHdrFtr'),
+                                value: 'includeHdrFtr',
+                                stopPropagation: true
+                            }),
+                            this.chIncludeComments = new Common.UI.MenuItem({
+                                caption: this.txtIncludeComments,
+                                checkable: true,
+                                checked: countOptions.isChecked('includeComments'),
+                                value: 'includeComments',
+                                stopPropagation: true
+                            }),
+                            this.chDashSeparatesWords = new Common.UI.MenuItem({
+                                caption: this.txtDashSeparatesWords,
+                                checkable: true,
+                                checked: countOptions.isChecked('dashSeparatesWords'),
+                                value: 'dashSeparatesWords',
+                                stopPropagation: true
+                            })
+                        ])
                     })
                 });
 
@@ -503,9 +543,64 @@ define([
             },
 
             onDocInfoShow: function() {
+                this._focusDocInfoOnHide = false;
+                this.updateCountOptionsAria();
                 if (!this.api) return;
-                this._selInfo = this.api.asc_GetSelectionDocInfo ? this.api.asc_GetSelectionDocInfo() : null;
-                this.api.startGetDocInfo();
+                var options = DE.Views.WordCountOptions.get();
+                this._selInfo = this.api.asc_GetSelectionDocInfo ? this.api.asc_GetSelectionDocInfo(options) : null;
+                this.api.startGetDocInfo(options);
+            },
+
+            getCountOptionItems: function() {
+                return [this.chIncludeHdrFtr, this.chIncludeComments, this.chDashSeparatesWords];
+            },
+
+            // screen readers announce the options as check boxes in the menu
+            updateCountOptionsAria: function() {
+                this.getCountOptionItems().forEach(function(item) {
+                    item && item.rendered && item.cmpEl.find('> a').attr({role: 'menuitemcheckbox', 'aria-checked': !!item.isChecked()});
+                });
+            },
+
+            onDocInfoKeyDown: function(e) {
+                if (!this.btnDocInfo.isMenuOpen()) return;
+                if (e.keyCode === Common.UI.Keys.ESC) {
+                    this._focusDocInfoOnHide = true;
+                } else if (e.keyCode === Common.UI.Keys.RETURN || e.keyCode === Common.UI.Keys.SPACE) {
+                    // Enter or Space switches the focused option and keeps the menu open, like a mouse click
+                    var focused = document.activeElement,
+                        item = _.find(this.getCountOptionItems(), function(item) {
+                            return item && item.rendered && item.cmpEl.find('> a')[0] === focused;
+                        });
+                    if (item && !item.isDisabled()) {
+                        item.toggle();
+                        e.preventDefault();
+                        e.stopPropagation();
+                        return false;
+                    }
+                }
+            },
+
+            onDocInfoHide: function() {
+                if (this._focusDocInfoOnHide) {
+                    // Escape gives the focus back to the word count button, not to the document
+                    this._focusDocInfoOnHide = false;
+                    var btn = this.btnDocInfo;
+                    setTimeout(function() { btn.focus(); }, 1);
+                }
+            },
+
+            // item.value is the option name in DE.Views.WordCountOptions
+            onCountOptionToggle: function(item, checked) {
+                DE.Views.WordCountOptions.set(item.value, checked);
+                this.updateCountOptionsAria();
+                this.restartDocInfo();
+            },
+
+            restartDocInfo: function() {
+                if (!this.api) return;
+                this.api.stopGetDocInfo();
+                this.onDocInfoShow();
             },
 
             onGetDocInfoStart: function() {
@@ -517,9 +612,14 @@ define([
                     var me = this,
                         items = this.btnDocInfo.menu.items,
                         sel = this._selInfo;
-                    ['get_PageCount', 'get_ParagraphCount', 'get_WordsCount', 'get_SymbolsCount', 'get_SymbolsWSCount'].forEach(function(getter, i) {
+                    this.docInfoRows.forEach(function(row, i) {
+                        var getter = row.getter,
+                            available = !!obj[getter];
+                        // a row whose counter this sdkjs build lacks is hidden rather than left showing 0
+                        row.optional && items[i].setVisible(available);
+                        if (!available) return;
                         var total = obj[getter](),
-                            part = sel ? sel[getter]() : -1;
+                            part = sel && sel[getter] ? sel[getter]() : -1;
                         if (total>-1)
                             items[i].options.value = part>-1 ? Common.Utils.String.format(me.txtSelectionOf, part, total) : total;
                     });
@@ -541,7 +641,8 @@ define([
             fillDocInfo:  function() {
                 if (!this.btnDocInfo || !this.btnDocInfo.menu || !this.btnDocInfo.menu.isVisible()) return;
 
-                this.btnDocInfo.menu.items.forEach(function(item){
+                // only the statistic rows show values, the rest of the menu keeps its own markup
+                this.btnDocInfo.menu.items.slice(0, this.docInfoRows.length).forEach(function(item){
                     $(item.el).html(item.template({id: item.id, caption : item.caption, options : item.options}));
                 });
             },
@@ -570,7 +671,12 @@ define([
             txtParagraphs: 'Paragraphs',
             txtSymbols: 'Symbols',
             txtSpaces: 'Symbols with spaces',
-            txtSelectionOf: '{0} of {1}'
+            txtSelectionOf: '{0} of {1}',
+            txtIncludeHdrFtr: 'Include headers and footers',
+            txtIncludeComments: 'Include comments',
+            txtDashSeparatesWords: 'Dashes separate words',
+            txtAddedWords: 'Inserted words (tracked changes)',
+            txtDeletedWords: 'Deleted words (tracked changes)'
         }, DE.Views.Statusbar || {}));
     }
 );
