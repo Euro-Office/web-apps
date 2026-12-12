@@ -158,6 +158,9 @@ define([
 
             this.setCaption(this.options.labelText);
 
+            if (this.options.hint)
+                this.updateHint(this.options.hint, this.options.hintHtml);
+
             // handle events
             return this;
         },
@@ -168,6 +171,13 @@ define([
 
             disabled = (disabled===true);
             if (disabled !== this.disabled) {
+                if ((disabled || !Common.Utils.isGecko) && this.options.hint) {
+                    var tip = this.$label.data('bs.tooltip');
+                    if (tip) {
+                        disabled && tip.hide();
+                        !Common.Utils.isGecko && (tip.enabled = !disabled);
+                    }
+                }
                 this.$label.toggleClass('disabled', disabled);
                 (disabled) ? this.$chk.attr({disabled: disabled}) : this.$chk.removeAttr('disabled');
                 if (this.tabindex!==undefined) {
@@ -181,6 +191,34 @@ define([
 
         isDisabled: function() {
             return this.disabled;
+        },
+
+        // Same tooltip as Button.updateHint: it covers the box and its label text,
+        // and shows on keyboard focus as well as on hover.
+        updateHint: function(hint, isHtml) {
+            this.options.hint = hint;
+            this.options.hintHtml = !!isHtml;
+
+            if (!this.rendered) return;
+
+            var title = (typeof hint == 'string') ? hint : hint[0],
+                tip = this.$label.data('bs.tooltip');
+            if (tip) {
+                tip.options.title = title;
+                tip.options.html = !!isHtml;
+            } else {
+                this.$label.tooltip({
+                    html: !!isHtml,
+                    title: title,
+                    placement: this.options.hintAnchor||'cursor'
+                });
+                tip = this.$label.data('bs.tooltip');
+            }
+
+            if (tip && (this.disabled || !Common.Utils.isGecko)) {
+                this.disabled && tip.hide();
+                !Common.Utils.isGecko && (tip.enabled = !this.disabled);
+            }
         },
 
         onItemCheck: function (e) {
