@@ -319,7 +319,7 @@ async function main() {
     // verify-deploy:         asserts every required vendor/embed/main artifact exists.
     // verify-browser-target: asserts no hardcoded targets; consumers import browser-floor.mjs.
     // verify-sprites:        asserts each *.html.deploy inlines the sprites its own modules
-    //                        reference; reads the sprites deploy-sprites regenerated in Phase 1.
+    //                        reference; reads the sprites regenerated in the Sprites phase.
     // All are independent reads — safe to run in parallel.
     const p4 = await phase('Phase 5 — gates', [
         task('verify-bundles',        node, ['scripts/verify-bundles.mjs']),

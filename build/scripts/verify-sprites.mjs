@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: Euro-Office contributors
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -17,23 +17,25 @@
  *   1. finds the page's AMD entry (require(['app']) or data-main="app"),
  *   2. follows the module ids it names through the source tree — the same
  *      graph webpack bundles, including require.config path aliases,
- *   3. collects the icon ids those modules request, extracting them from each
- *      iconCls literal exactly as templateBtnIcon does (/btn-[^\s]+/; an
- *      iconCls with "svgicon" takes the other branch and is skipped), and
- *   4. fails if any id is not a <symbol> in a sprite the page inlines.
+ *   3. collects the icon ids those modules request: every string literal in
+ *      an iconCls expression (so both branches of a ternary count) and in the
+ *      first argument of Header.js's createTitleButton. Each literal is read
+ *      as templateBtnIcon reads a class string (/btn-[^\s]+/; a class with
+ *      "svgicon" takes the other branch and is skipped), and
+ *   4. reports any id that is not a <symbol> in a sprite the page inlines.
  *
  * Editors are discovered, not listed: any apps/<dir>/{main,embed,forms} with
  * a *.html.deploy is checked.
  *
- * Results. Every finding is printed as WARN and the check exits 0, unless its
- * kind is listed in HARD below. HARD is empty for now: none of these stop an
- * editor from working, so the check reports rather than blocks.
- *   MISSING        a page lacks icons its own buttons draw. Most toolbar
+ * Results. A finding whose kind is in HARD fails the build (exit 1); every
+ * other finding is printed as WARN and the check exits 0.
+ *   MISSING        (HARD) a page lacks icons its own buttons draw. Most toolbar
  *                  buttons are icon-only, so a blank icon hides what the
- *                  button does (#286 blanked every toolbar button). The
- *                  strongest candidate for HARD.
- *   MISSING_SHEET  an <inline> tag names a sprite that does not exist, so
- *                  every icon in it is blank. Also a candidate for HARD.
+ *                  button does (#286 blanked every toolbar button).
+ *   MISSING_SHEET  an <inline> tag names a sprite that does not exist. Not in
+ *                  HARD: inline-svgs.js already exits 1 for it in Phase 4, so
+ *                  a build stops before this check runs. Seen when the check
+ *                  is run on its own.
  *   UNRESOLVED     the page names an AMD entry this check cannot follow. A
  *                  limit of the check, not of the page; verify-deploy.mjs
  *                  asserts the built app.js exists.
@@ -52,14 +54,21 @@
  * bundles too. Against main both readings give the same icon set for every
  * entry; the wider one also pulls in those alias targets.
  *
- * Runs in the gates phase, after deploy-sprites.js has regenerated the
+ * Known limits. Icons set in these ways are not picked up, so a missing
+ * symbol for them is not reported:
+ *   - an icon swapped at runtime with changeIcon or setIconCls (btn-play,
+ *     btn-preview-pause, the fullscreen buttons),
+ *   - a class built from a variable, e.g. createTitleButton('… ' + save_icon),
+ *   - a #btn-… reference written directly in a template.
+ *
+ * Runs in the gates phase, after the Sprites phase has regenerated the
  * per-editor toolbar/icons.svg in the source tree. It reads only the source
  * tree, so it can also be run on its own: node scripts/verify-sprites.mjs
  * Tests: node --test scripts/verify-sprites.test.mjs
  *
  * Exit 0 with a summary per page and any WARN lines. Warnings go to stdout,
  * which build-pipeline.js shows for passing steps too.
- * Exit 1 only for a finding whose kind is in HARD.
+ * Exit 1 for a finding whose kind is in HARD.
  */
 
 import fs from 'fs';
@@ -70,9 +79,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SUBPATHS = ['main', 'embed', 'forms'];
 
-// Result kinds that fail the build (exit 1). Empty: every finding is a WARN.
-// Add 'MISSING' (and 'MISSING_SHEET') here to make blank icons block a build.
-export const HARD = new Set([]);
+// Result kinds that fail the build (exit 1). Every other finding is a WARN.
+export const HARD = new Set(['MISSING']);
+
+// The <inline> tag as inline-svgs.js matches it (the regex grunt-inline used):
+// a tag without "/>" is left alone there, so its sprite is not inlined.
+const INLINE_RE = /<inline.+?src=["']([^"']+?)["']\s*?\/>/g;
 
 // Icons requested by a shared view that only renders them in some editors.
 // The view is bundled everywhere, but the button is created or shown behind a
@@ -97,7 +109,7 @@ export const EDITOR_GATED = [
     { icons: ['btn-combine'],
       file: 'common/main/lib/view/ReviewChanges.js', when: 'this.appConfig.canFeatureComparison', flag: 'canFeatureComparison',
       editors: ['documenteditor'] },
-    { icons: ['btn-ic-reviewview'],
+    { icons: ['btn-ic-reviewview', 'btn-review-prev', 'btn-review-next'],
       file: 'common/main/lib/view/ReviewChanges.js', when: 'this.appConfig.canViewReview', flag: 'canViewReview',
       editors: ['documenteditor'] },
     { icons: ['btn-mailmerge'],
@@ -106,6 +118,11 @@ export const EDITOR_GATED = [
     { icons: ['btn-filling-status'],
       file: 'common/main/lib/view/Header.js', when: 'config.canRequestFillingStatus', flag: 'canRequestFillingStatus',
       editors: ['documenteditor'] },
+    // The desktop title bar's start-over button; isPEEditor is !!window.PE,
+    // which only the presentation editor's namespace sets, so there is no flag.
+    { icons: ['btn-preview'],
+      file: 'common/main/lib/view/Header.js', when: 'if (isPEEditor)', flag: null,
+      editors: ['presentationeditor'] },
     { icons: ['btn-find-redacted'],
       file: 'common/main/lib/view/SearchPanel.js', when: 'this.options.mode.isPDFEdit', flag: 'isPDFEdit',
       editors: ['pdfeditor'] },
@@ -123,6 +140,35 @@ export const EDITOR_GATED = [
 function stripComments(src) {
     return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\])\/\/.*$/gm, '$1');
 }
+
+// The string literals of the expression that starts at src[i], up to the
+// first top-level comma, semicolon or closing bracket.
+function stringsInExpression(src, i) {
+    const strings = [];
+    let depth = 0;
+    while (i < src.length) {
+        const c = src[i];
+        if (c === "'" || c === '"' || c === '`') {
+            let j = i + 1, s = '';
+            while (j < src.length && src[j] !== c) {
+                if (src[j] === '\\') { s += src[j + 1]; j += 2; continue; }
+                s += src[j++];
+            }
+            strings.push(s);
+            i = j + 1;
+            continue;
+        }
+        if ('([{'.includes(c)) depth++;
+        else if (')]}'.includes(c)) { if (!depth) break; depth--; }
+        else if ((c === ',' || c === ';') && !depth) break;
+        i++;
+    }
+    return strings;
+}
+
+// Where a class string for templateBtnIcon starts: an iconCls value, or the
+// first argument of Header.js's createTitleButton.
+const ICON_CLASS_RE = /\biconCls\s*:|\bcreateTitleButton\s*\(/g;
 
 export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
     apps = path.resolve(apps);
@@ -162,10 +208,13 @@ export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
     const iconsOf = file => {
         if (!moduleIcons.has(file)) {
             const icons = new Map();
-            for (const [, , cls] of source(file).matchAll(/iconCls\s*:\s*(['"])((?:(?!\1).)*)\1/g)) {
-                if (/svgicon/.test(cls)) continue;
-                const icon = /btn-[^\s]+/.exec(cls);
-                if (icon && !icons.has(icon[0])) icons.set(icon[0], rel(file));
+            const src = source(file);
+            for (const m of src.matchAll(ICON_CLASS_RE)) {
+                for (const cls of stringsInExpression(src, m.index + m[0].length)) {
+                    if (/svgicon/.test(cls)) continue;
+                    const icon = /btn-[^\s]+/.exec(cls);
+                    if (icon && !icons.has(icon[0])) icons.set(icon[0], rel(file));
+                }
             }
             moduleIcons.set(file, icons);
         }
@@ -211,7 +260,8 @@ export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
         const html = fs.readFileSync(page, 'utf8');
         const symbols = new Set();
         const sheets = [];
-        for (const [, src] of html.matchAll(/<inline\s+src=["']([^"']+\.svg)["']\s*\/?>/g)) {
+        for (const [, src] of html.matchAll(INLINE_RE)) {
+            if (!/\.svg$/.test(src)) continue;
             sheets.push(src);
             const sheet = path.resolve(path.dirname(page), src);
             if (!inApps(sheet)) report('SHEET_OUTSIDE', `${rel(page)} — ${src} resolves outside apps/`);
@@ -250,9 +300,14 @@ export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
                 }
                 const icons = requestedIcons(entry);
                 for (const id of icons.keys()) requestedAnywhere.add(id);
+                // A gated icon is skipped only when the gated file is the only
+                // module on this page that requests it.
                 const missing = [...icons.keys()]
                     .filter(id => !symbols.has(id))
-                    .filter(id => !gateOf.has(id) || gateOf.get(id).editors.includes(editor))
+                    .filter(id => {
+                        const g = gateOf.get(id);
+                        return !g || g.editors.includes(editor) || ![...icons.get(id)].every(mod => mod === g.file);
+                    })
                     .sort();
                 if (!sheets.length) {
                     if (missing.length) report('NO_SPRITES', `${rel(page)} — inlines no sprite; its modules request ${missing.join(', ')}`);
