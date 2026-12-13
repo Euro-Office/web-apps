@@ -126,7 +126,8 @@ require([
             // 'Search',
             'Common.Controllers.Chat',
             'Common.Controllers.Plugins',
-            'Common.Controllers.Shortcuts'
+            'Common.Controllers.Shortcuts',
+            'Common.Controllers.ZenMode',
         ]
     });
 
@@ -153,6 +154,7 @@ require([
                 ,'common/main/lib/controller/Chat'
                 ,'common/main/lib/controller/Plugins'
                 ,'common/main/lib/controller/Shortcuts'
+                ,'common/main/lib/controller/ZenMode'
             ], function() {
                 app.postLaunchScripts = [
                     'common/main/lib/controller/ScreenReaderFocus',

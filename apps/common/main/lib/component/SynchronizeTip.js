@@ -258,6 +258,7 @@ define([
             //     next: '' // show next tooltip on close
             //     prev: '' // don't show tooltip if the prev was not shown
             //     automove: false // applyPlacement on window resize
+            //     fallbackToBody: false // false by default, return false when the target is hidden; true to show the tip at the top of the page instead (e.g. #toolbar status messages in zen mode)
             //     maxwidth: 250 // number or string '123px/none/...', 250 by default,
             //     extCls: '' //
             //     noHighlight: false // false by default,
@@ -343,6 +344,8 @@ define([
                     return true;
 
                 var targetVisible = !!(targetEl && targetEl.length && targetEl.is(':visible'));
+                if (!targetVisible && !props.fallbackToBody)
+                    return false;
 
                 var placement = props.placement || 'bottom';
                 if (Common.UI.isRTL()) {

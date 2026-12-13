@@ -142,6 +142,7 @@ require([
             ,'Common.Controllers.Protection'
             ,'Common.Controllers.Shortcuts'
             ,'Common.Controllers.ReviewChanges'
+            ,'Common.Controllers.ZenMode'
         ]
     });
 
@@ -184,6 +185,7 @@ require([
                 ,'common/main/lib/controller/Protection'
                 ,'common/main/lib/controller/Shortcuts'
                 ,'common/main/lib/controller/ReviewChanges'
+                ,'common/main/lib/controller/ZenMode'
             ], function() {
                 app.postLaunchScripts = [
                     'common/main/lib/controller/ScreenReaderFocus',

@@ -40,6 +40,7 @@ define([
             this.overlay = null;
             this.api = null;
             this._rulers = undefined;
+            this._hiddenRulersSetting = undefined;
             this._exitHint = null;
             // same localStorage pattern as the sync tip in Toolbar.js ('de-hide-synch')
             this.showExitHint = !Common.localStorage.getBool('zenmode-exit-hint');
@@ -94,6 +95,12 @@ define([
                 this._rulers = this.api.asc_GetViewRulers();
                 this.api.asc_SetViewRulers(false);
             }
+
+            // Keep the positioning flag in sync: while the rulers are hidden, the
+            // paste button and equation toolbar must not be shifted by the ruler
+            // size (DocumentHolderExt reads this flag). In-memory only, restored on exit.
+            this._hiddenRulersSetting = Common.Utils.InternalSettings.get("de-hidden-rulers");
+            Common.Utils.InternalSettings.set("de-hidden-rulers", true);
 
             // Collapse an open toolbar "More" panel (narrow screens) so it does not
             // stay expanded after the toolbars are hidden and Zen mode is left again
@@ -173,6 +180,12 @@ define([
             if (this.api && this.api.asc_SetViewRulers && this._rulers !== undefined) {
                 this.api.asc_SetViewRulers(this._rulers);
                 this._rulers = undefined;
+            }
+
+            // Restore the positioning flag saved on enter
+            if (this._hiddenRulersSetting !== undefined) {
+                Common.Utils.InternalSettings.set("de-hidden-rulers", this._hiddenRulersSetting);
+                this._hiddenRulersSetting = undefined;
             }
 
             // Trigger window resize event to ensure all UI components update their layout
