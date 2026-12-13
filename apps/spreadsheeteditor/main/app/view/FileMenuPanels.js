@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 define([], function () {
     'use strict';
 
@@ -1435,9 +1440,11 @@ define([], function () {
                 showSave: this.mode.showSaveButton && Common.UI.LayoutManager.isElementVisible('header-save'),
                 showPrint: this.mode.canPrint && this.mode.twoLevelHeader,
                 showQuickPrint: this.mode.canQuickPrint && this.mode.twoLevelHeader,
+                showSavePdf: Common.Views.Header.canSavePdfQuick(this.mode, 'sse-'),
                 mode: this.mode,
                 props: {
                     save: Common.localStorage.getBool('sse-quick-access-save', true),
+                    savePdf: Common.localStorage.getBool('sse-quick-access-save-pdf', true),
                     print: Common.localStorage.getBool('sse-quick-access-print', true),
                     quickPrint: Common.localStorage.getBool('sse-quick-access-quick-print', true),
                     undo: Common.localStorage.getBool('sse-quick-access-undo', true),
