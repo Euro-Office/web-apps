@@ -382,7 +382,8 @@
     "uploadDocSizeMessage": "Den maksimale dokumentstørrelse er overskredet.",
     "uploadImageExtMessage": "Ukendt billedformat.",
     "uploadImageFileCountMessage": "Der er ikke overført nogen billeder.",
-    "uploadImageSizeMessage": "Billedet er for stort. Den maksimale størrelse er 25 MB."
+    "uploadImageSizeMessage": "Billedet er for stort. Den maksimale størrelse er 25 MB.",
+    "errorPasteSizeLimit": "Det, du indsætter, er for stort. Åbn i stedet selve kildefilen, eller indsæt dataene i mindre dele."
   },
   "LongActions": {
     "advDRMPassword": "Adgangskode",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Angiv redigeringstilstand…",
     "uploadImageTextText": "Overfører billede…",
     "uploadImageTitleText": "Overfører billede",
-    "waitText": "Vent…"
+    "waitText": "Vent…",
+    "confirmLargePaste": "Du indsætter ca. %1 celler. Det tager mindst %2 sekunder, og editoren reagerer ikke, før det er færdigt. På langsomme computere kan forbindelsen til serveren gå tabt. Ved så store datamængder bør du i stedet åbne selve kildefilen frem for at indsætte indholdet.<br>Vil du indsætte alligevel?",
+    "textPaste": "Indsæt"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Advarsel",
