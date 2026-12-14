@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ReviewChanges.js
  *
@@ -1021,7 +1026,8 @@ define([
 
                 if (me.view && me.view.btnMailRecepients) {
                     Common.Utils.lockControls(Common.enumLock.mmergeLock, !!me._state.mmdisable, {array: [me.view.btnMailRecepients]});
-                    me.view.mnuMailRecepients.items[2].setVisible(me.appConfig.fileChoiceUrl || me.appConfig.canRequestSelectSpreadsheet || me.appConfig.canRequestMailMergeRecipients);
+                    me.view.mnuMailRecepients.items[1].setVisible(!me.appConfig.isOffline);
+                    me.view.mnuMailRecepients.items[2].setVisible(!me.appConfig.isOffline && (me.appConfig.fileChoiceUrl || me.appConfig.canRequestSelectSpreadsheet || me.appConfig.canRequestMailMergeRecipients));
                 }
 
                 me.view && me.view.onAppReady(config);
