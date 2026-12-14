@@ -171,7 +171,7 @@ define([
                     me.fireEvent('darkmode:change', [e.pressed]);
                 }, me));
                 me.btnZenMode.on('click', _.bind(function (e) {
-                    me.fireEvent('zenmode:request');
+                    Common.NotificationCenter.trigger('zenmode:request', true);
                 }, me));
                 me.btnMultiplePages.on('click', _.bind(function (e) {
                     me.fireEvent('pages:multiple', [e.pressed]);

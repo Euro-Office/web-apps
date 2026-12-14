@@ -157,7 +157,7 @@ define([
                     me.fireEvent('rulers:change', [state === 'checked']);
                 }, me));
                 me.btnZenMode.on('click', _.bind(function (e) {
-                    me.fireEvent('zenmode:request');
+                    Common.NotificationCenter.trigger('zenmode:request', true);
                 }, me));
                 me.chNotes && me.chNotes.on('change', _.bind(function (checkbox, state) {
                     me.fireEvent('notes:change', [me.chNotes, state === 'checked']);

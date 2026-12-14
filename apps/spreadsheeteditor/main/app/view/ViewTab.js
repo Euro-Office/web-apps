@@ -156,7 +156,7 @@ define([
                 }
             });
             me.btnZenMode.on('click', _.bind(function (e) {
-                me.fireEvent('zenmode:request');
+                Common.NotificationCenter.trigger('zenmode:request', true);
             }, me));
             this.chFormula.on('change', function (field, value) {
                 me.fireEvent('viewtab:formula', [0, value=='checked']);

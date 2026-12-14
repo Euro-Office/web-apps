@@ -96,8 +96,7 @@ define([
                     'zoom:changedbefore': _.bind(this.onZoomChanged, this),
                     'zoom:changedafter': _.bind(this.onZoomChanged, this),
                     'zoom:toslide': _.bind(this.onBtnZoomTo, this, 'toslide'),
-                    'zoom:towidth': _.bind(this.onBtnZoomTo, this, 'towidth'),
-                    'zenmode:request': _.bind(this.onChangeZenMode, this)
+                    'zoom:towidth': _.bind(this.onBtnZoomTo, this, 'towidth')
                 },
                 'Toolbar': {
                     'view:compact': _.bind(function (toolbar, state) {
@@ -209,12 +208,6 @@ define([
                 });
             }
         },
-
-        onChangeZenMode: function () {
-            Common.NotificationCenter.trigger('zenmode:request', true);
-            // return the focus to the document: the Zen Mode button keeps it and is then hidden
-            Common.NotificationCenter.trigger('edit:complete', this.view);
-        }
 
     }, VE.Controllers.ViewTab || {}));
 });

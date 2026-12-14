@@ -154,6 +154,9 @@ define([
 
             // Notify that Zen mode has been entered
             Common.NotificationCenter.trigger('zenmode:changed', true);
+
+            // Return the focus to the document: the Zen Mode button keeps it and is then hidden
+            Common.NotificationCenter.trigger('edit:complete');
         },
 
         /**
