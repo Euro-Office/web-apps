@@ -320,7 +320,10 @@
       "textAllCaps": "Läbivad suurtähed",
       "textColor": "Värv",
       "textOpacity": "Läbipaistmatus",
-      "textSlide": "Slaid"
+      "textSlide": "Slaid",
+      "textType": "Tüüp",
+      "textBorder": "Ääris",
+      "textSize": "Suurus"
     },
     "Add": {
       "textCancel": "Katkesta",
