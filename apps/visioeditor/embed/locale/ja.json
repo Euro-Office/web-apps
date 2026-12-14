@@ -55,5 +55,6 @@
   "VE.ApplicationView.txtFullScreen": "全画面表示",
   "VE.ApplicationView.txtPrint": "印刷",
   "VE.ApplicationView.txtSearch": "検索",
-  "VE.ApplicationView.txtShare": "共有"
+  "VE.ApplicationView.txtShare": "共有",
+  "VE.ApplicationController.errorCopyDisabled": "セキュリティ上の理由により、この文書の内容はコピーできません。"
 }

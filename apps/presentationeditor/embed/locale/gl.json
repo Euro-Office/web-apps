@@ -40,5 +40,9 @@
   "PE.ApplicationView.txtFullScreen": "Pantalla completa",
   "PE.ApplicationView.txtPrint": "Imprimir",
   "PE.ApplicationView.txtSearch": "Buscar",
-  "PE.ApplicationView.txtShare": "Compartir"
+  "PE.ApplicationView.txtShare": "Compartir",
+  "PE.ApplicationController.errorEditingDownloadas": "Ocorreu un erro ao traballar no documento.<br>Utilice a opción 'Descargar como' para gardar unha copia do ficheiro no seu computador.",
+  "PE.ApplicationController.errorToken": "O token de seguridade do documento non está formado correctamente. <br> Póñase en contacto co administrador do servidor de documentos.",
+  "PE.ApplicationController.txtNo": "Non",
+  "PE.ApplicationController.txtYes": "Si"
 }

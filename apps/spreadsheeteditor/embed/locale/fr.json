@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Plein écran",
   "SSE.ApplicationView.txtPrint": "Imprimer",
   "SSE.ApplicationView.txtSearch": "Rechercher",
-  "SSE.ApplicationView.txtShare": "Partager"
+  "SSE.ApplicationView.txtShare": "Partager",
+  "SSE.ApplicationController.errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
+  "SSE.ApplicationController.errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
 }

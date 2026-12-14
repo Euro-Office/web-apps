@@ -4372,5 +4372,6 @@
   "DE.Views.ViewTab.tipRecMacro": "Nagraj makro",
   "DE.Views.ViewTab.tipResumeMacro": "Wznów nagrywanie",
   "DE.Views.ViewTab.tipStopMacro": "Zatrzymaj nagrywanie",
-  "DE.Views.ViewTab.tipZoom100": "Powiększ do 100%"
+  "DE.Views.ViewTab.tipZoom100": "Powiększ do 100%",
+  "DE.Views.Statusbar.txtSelectionOf": "{0} z {1}"
 }

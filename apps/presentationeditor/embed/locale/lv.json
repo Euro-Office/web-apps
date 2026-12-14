@@ -45,5 +45,9 @@
   "PE.ApplicationView.txtFullScreen": "Pilnekrāna",
   "PE.ApplicationView.txtPrint": "Printēt",
   "PE.ApplicationView.txtSearch": "Meklēt",
-  "PE.ApplicationView.txtShare": "Dalīties"
+  "PE.ApplicationView.txtShare": "Dalīties",
+  "PE.ApplicationController.errorEditingDownloadas": "Radās kļūda darba laikā ar dokumentu.<br>Izmantojiet opciju Lejupielādēt kā, lai saglabātu faila dublējumkopiju diskā.",
+  "PE.ApplicationController.errorToken": "Nav pareizi noformēts dokumenta drošības marķieris.<br>Lūdzu, sazinieties ar savu dokumenta servera administratoru.",
+  "PE.ApplicationController.txtNo": "Nē",
+  "PE.ApplicationController.txtYes": "Jā"
 }

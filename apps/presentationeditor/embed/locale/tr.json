@@ -50,5 +50,7 @@
   "PE.ApplicationView.txtFullScreen": "Tam Ekran",
   "PE.ApplicationView.txtPrint": "Yazdır",
   "PE.ApplicationView.txtSearch": "Bul",
-  "PE.ApplicationView.txtShare": "Paylaş"
+  "PE.ApplicationView.txtShare": "Paylaş",
+  "PE.ApplicationController.txtNo": "Hayır",
+  "PE.ApplicationController.txtYes": "Evet"
 }

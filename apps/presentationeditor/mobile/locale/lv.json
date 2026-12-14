@@ -54,6 +54,12 @@
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
       "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+    },
+    "Themes": {
+      "dark": "Tumšs",
+      "light": "Gaišs",
+      "system": "Tāds pats kā sistēma",
+      "textTheme": "Tēma"
     }
   },
   "ContextMenu": {
@@ -112,7 +118,10 @@
         "Table": "Tabula",
         "X Axis": "X ass XAS",
         "Y Axis": "Y ass",
-        "Your text here": "Ievadiet savu tekstu"
+        "Your text here": "Ievadiet savu tekstu",
+        "Blue": "Zils",
+        "Green": "Zaļš",
+        "Red": "Sarkans"
       },
       "textAnonymous": "Anonīms",
       "textBuyNow": "Apmeklēt vietni",
@@ -140,7 +149,8 @@
       "warnLicenseLimitedRenewed": "Licence ir jāatjauno. Jums ir ierobežota piekļuve dokumentu rediģēšanas funkcionalitātei.<br>Sazinieties ar savu administratoru, lai iegūtu pilnu piekļuvi",
       "warnNoLicense": "Jūs sasniedzāt vienlaicīgu savienojumu ierobežojumu ar %1 redaktoriem. Šis dokuments tiks atvērts tikai skatīšanai. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
       "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
-      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu."
+      "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu.",
+      "textOk": "OK"
     }
   },
   "Error": {
@@ -187,7 +197,11 @@
     "unknownErrorText": "Nezināma kļūda.",
     "uploadImageExtMessage": "Nezināms attēla formāts.",
     "uploadImageFileCountMessage": "Nav augšupielādēto attēlu.",
-    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB."
+    "uploadImageSizeMessage": "Attēls ir pārāk liels. Maksimālais izmērs ir 25 MB.",
+    "errorComboSeries": "Lai izveidotu kombinēto diagrammu, atlasiet vismaz divas datu sērijas.",
+    "errorForceSave": "Saglabājot failu, radās kļūda. Izmantojiet opciju 'Lejupielādēt kā', lai saglabātu failu datora cietajā diskā, vai vēlāk mēģiniet vēlreiz.",
+    "errorSetPassword": "Nevarēja iestatīt paroli.",
+    "textOk": "Labi"
   },
   "LongActions": {
     "applyChangesTextText": "Ielādē datus...",
@@ -228,7 +242,8 @@
     "dlgLeaveTitleText": "Jūs pametat lietotni",
     "leaveButtonText": "Pamest lapu",
     "stayButtonText": "Palikt šajā lapā",
-    "textCloseHistory": "Aizvērt vēsturi"
+    "textCloseHistory": "Aizvērt vēsturi",
+    "textOk": "Labi"
   },
   "View": {
     "Add": {
@@ -430,7 +445,17 @@
       "textZoom": "Palielināšana",
       "textZoomIn": "Palielināt",
       "textZoomOut": "Samazināt",
-      "textZoomRotate": "Palielināt un rotēt"
+      "textZoomRotate": "Palielināt un rotēt",
+      "textBackground": "Fons",
+      "textBaseline": "Pamatlīnija",
+      "textCellSize": "Šūnas izmērs",
+      "textHorizontalText": "Horizontāls teksts",
+      "textInvalidName": "Faila nosaukums nedrīkst saturēt šādas zīmes: ",
+      "textRotateTextDown": "Rotēt tekstu lejup",
+      "textRotateTextUp": "Rotēt tekstu augšup",
+      "textTextOrientation": "Teksta orientācija",
+      "txtHeight": "Augstums",
+      "txtWidth": "Platums"
     },
     "Settings": {
       "mniSlideStandard": "Standarta (4:3)",
@@ -493,7 +518,16 @@
       "textUnitOfMeasurement": "Mērvienība",
       "textUploaded": "Augšupielādēts",
       "textVersion": "Versija",
-      "textVersionHistory": "Versiju vēsture"
+      "textVersionHistory": "Versiju vēsture",
+      "textClose": "Aizvērt",
+      "textDark": "Tumšs",
+      "textLight": "Gaišs",
+      "textTheme": "Tēma"
     }
+  },
+  "Draw": {
+    "textColor": "Krāsa",
+    "textCustomColor": "Pielāgota krāsa",
+    "textOpacity": "Necaurredzamība"
   }
 }

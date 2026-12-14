@@ -36,5 +36,11 @@
   "PE.ApplicationView.txtFullScreen": "Skrin penuh",
   "PE.ApplicationView.txtPrint": "Cetak",
   "PE.ApplicationView.txtSearch": "Carian",
-  "PE.ApplicationView.txtShare": "Kongsi"
+  "PE.ApplicationView.txtShare": "Kongsi",
+  "common.view.modals.txtIncorrectPwd": "Kata laluan tidak betul",
+  "common.view.modals.txtOpenFile": "Masukkan kata laluan untuk membuka fail",
+  "common.view.modals.txtTitleProtected": "Fail Dilindungi",
+  "PE.ApplicationController.titleLicenseExp": "Lesen tamat tempoh",
+  "PE.ApplicationController.txtNo": "Tidak",
+  "PE.ApplicationController.txtYes": "Ya"
 }

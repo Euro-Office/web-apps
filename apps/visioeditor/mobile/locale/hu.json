@@ -17,7 +17,8 @@
       "textCollaboration": "Együttműködés",
       "textOk": "OK",
       "textSharingSettings": "Megosztási beállítások",
-      "textUsers": "Felhasználók"
+      "textUsers": "Felhasználók",
+      "textEditUser": "A fájlt szerkesztő felhasználók:"
     },
     "Themes": {
       "dark": "Sötét",
@@ -61,7 +62,14 @@
       "warnLicenseLimitedNoAccess": "A licenc lejárt. Nincs hozzáférése a dokumentumszerkesztési funkciókhoz. Vegye fel a kapcsolatot a rendszergazdával.",
       "warnLicenseLimitedRenewed": "A licencet meg kell újítani. Korlátozott hozzáférése van a dokumentumszerkesztési funkciókhoz.<br>A teljes hozzáférés érdekében vegye fel a kapcsolatot rendszergazdával",
       "warnNoLicense": "Elérte a(z) %1 szerkesztővel való egyidejű kapcsolódási korlátot. Ez a dokumentum csak megtekintésre nyílik meg. Lépjen kapcsolatba a(z) %1 értékesítési csapatával a személyes bővíthető feltételekért.",
-      "warnNoLicenseUsers": "Elérte a(z) %1 szerkesztőhöz tartozó felhasználói korlátját. Vegye fel a kapcsolatot a(z) %1 értékesítési csapattal a személyes frissítési feltételekért."
+      "warnNoLicenseUsers": "Elérte a(z) %1 szerkesztőhöz tartozó felhasználói korlátját. Vegye fel a kapcsolatot a(z) %1 értékesítési csapattal a személyes frissítési feltételekért.",
+      "errorAccessDeny": "Olyan műveletet próbál végrehajtani, amelyhez nincs jogosultsága.<br>Kérjük, forduljon a rendszergazdához.",
+      "errorServerVersion": "A szerkesztő verziója frissült. Az oldal újratöltésre kerül a módosítások alkalmazásához.",
+      "errorUpdateVersion": "A dokumentum verziója megváltozott. Az oldal újratöltődik.",
+      "tipLicenseExceeded": "A dokumentum írásvédett módban van megnyitva, mivel a licenc által megengedett egyidejű kapcsolatok maximális száma elérte a megengedett legnagyobb számot.<br><br>Kérjük, próbálja újra később, vagy vegye fel a kapcsolatot a dokumentum tulajdonosával, ha szerkesztési hozzáférésre van szüksége.",
+      "tipLicenseUsersExceeded": "A dokumentum írásvédett módban van megnyitva, mivel elérte a licenc által a dokumentumok szerkesztésére engedélyezett felhasználók maximális számát.<br><br>Kérjük, próbálja meg később, vagy vegye fel a kapcsolatot a dokumentum tulajdonosával, ha szerkesztési hozzáférésre van szüksége.",
+      "warnLicenseExp": "Az Ön licence lejárt. Kérjük, frissítse licencét majd frissítse az oldalt.",
+      "warnProcessRightsChange": "Nincs engedélye a fájl szerkesztésére."
     }
   },
   "Error": {
@@ -91,7 +99,27 @@
     "openErrorText": "Hiba történt a fájl megnyitásakor",
     "scriptLoadError": "A kapcsolat túl lassú, egyes összetevőket nem sikerült betölteni. Töltse újra az oldalt.",
     "textOk": "OK",
-    "unknownErrorText": "Ismeretlen hiba."
+    "unknownErrorText": "Ismeretlen hiba.",
+    "errorAccessDeny": "Olyan műveletet próbál végrehajtani, amelyhez nincs jogosultsága.<br>Kérjük, forduljon a rendszergazdához.",
+    "errorConnectToServer": "Ezt a dokumentumot nem lehet menteni. Ellenőrizze a kapcsolat beállításait, vagy forduljon a rendszergazdához.<br>Ha az \"OK\" gombra kattint, a rendszer felkéri a dokumentum letöltésére.",
+    "errorCopyDisabled": "Biztonsági okokból a dokumentum tartalma nem másolható.",
+    "errorEditingDownloadas": "Hiba történt a dokumentummal végzett munka során.<br>A fájl biztonsági másolatának helyi mentéséhez használja a „Letöltés” lehetőséget.",
+    "errorFilePassProtect": "A fájl jelszóval védett, és nem lehetett megnyitni.",
+    "errorFileSizeExceed": "A fájl mérete meghaladja a kiszolgáló korlátját.<br>Vegye fel a kapcsolatot a rendszergazdával.",
+    "errorForceSave": "Hiba történt a fájl mentése közben. Kérjük, használja a 'Letöltés másként' opciót, hogy a fájlt a számítógépére mentse, vagy próbálkozzon később.",
+    "errorInconsistentExt": "Hiba történt a fájl megnyitásakor.<br>A fájl tartalma nem felel meg a fájlkiterjesztésnek.",
+    "errorInconsistentExtDocx": "Hiba történt a fájl megnyitásakor.<br>A fájl tartalma szöveges dokumentumnak (pl. docx) felel meg, de kiterjesztése nem megfelelő: %1.",
+    "errorInconsistentExtXlsx": "Hiba történt a fájl megnyitásakor.<br>A fájl tartalma megfelel a táblázatoknak (pl. xlsx), de kiterjesztése nem megfelelő: %1.",
+    "errorKeyEncrypt": "Ismeretlen kulcsleíró",
+    "errorSaveWatermark": "Ez a fájl egy másik domainhez kapcsolt vízjelképet tartalmaz.<br>Ahhoz, hogy PDF-ben látható legyen, frissítse a vízjelképet úgy, hogy ugyanarról a domainről mutasson, mint a dokumentum, vagy töltse fel a számítógépéről.",
+    "errorToken": "A dokumentum biztonsági tokenje nem megfelelő.<br>Vegye fel a kapcsolatot a dokumentumkiszolgáló rendszergazdájával.",
+    "errorTokenExpire": "A dokumentum biztonsági tokenje lejárt.<br>Vegye fel a kapcsolatot a dokumentumkiszolgáló rendszergazdájával.",
+    "errorUserDrop": "A dokumentum jelenleg nem érhető el.",
+    "errorUsersExceed": "Túllépte a csomagja által engedélyezett felhasználók számát",
+    "saveErrorText": "Hiba történt a fájl mentése közben",
+    "uploadImageExtMessage": "Ismeretlen képformátum.",
+    "uploadImageFileCountMessage": "Nincs kép feltöltve.",
+    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB."
   },
   "LongActions": {
     "applyChangesTextText": "Adatok betöltése...",
@@ -130,13 +158,15 @@
     "stayButtonText": "Maradjon ezen az oldalon",
     "textEnterNewFileName": "Adjon meg egy új fájlnevet",
     "textRenameFile": "Fájl átnevezése",
-    "textSwitchToDesktop": "Váltás asztali módra"
+    "textSwitchToDesktop": "Váltás asztali módra",
+    "dlgLeaveTitleText": "Elhagyja az alkalmazást"
   },
   "View": {
     "Edit": {
       "notcriticalErrorTitle": "Figyelmeztetés",
       "textCancel": "Mégse",
-      "textOk": "OK"
+      "textOk": "OK",
+      "textInvalidName": "A fájlnév nem tartalmazhatja a következő karaktereket: "
     },
     "Settings": {
       "notcriticalErrorTitle": "Figyelmeztetés",
