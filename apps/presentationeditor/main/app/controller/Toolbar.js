@@ -315,7 +315,7 @@ define([
                                 automove: true, maxwidth: 300, closable: false, isNewFeature: true},
                 'chartElements' : {name: 'help-tip-chart-elements', placement: 'bottom', text: this.helpChartElements, header: this.helpChartElementsHeader, target: '#id-document-holder-btn-chart-element', maxwidth: 300,
                     automove: true, noHighlight: true, noArrow: true, closable: false, isNewFeature: true},
-                'gifPlayback' : {name:'pe-help-tip-gif-payback', placement: 'bottom', text: this.helpGifPlayback, header: this.helpGifPlaybackHeader, target: '#toolbar', fallbackToBody: true, maxwidth: 300,
+                'gifPlayback' : {name:'pe-help-tip-gif-payback', placement: 'bottom', text: this.helpGifPlayback, header: this.helpGifPlaybackHeader, target: '#toolbar', maxwidth: 300,
                     automove: true, noArrow: true, noHighlight: true, closable: false, isNewFeature: true}
             });
             Common.UI.TooltipManager.addTips({
