@@ -4377,5 +4377,7 @@
   "Common.Views.SmartPickerMenu.txtAnyLink": "Jakikolwiek link",
   "Common.Views.SmartPickerMenu.txtNoResults": "Nie znaleziono sugestii",
   "DE.Views.Statusbar.txtSelectionOf": "{0} z {1}",
-  "DE.Views.ViewTab.tipPageless": "Wyświetl dokument jako jedną, ciągłą stronę"
+  "DE.Views.ViewTab.tipPageless": "Wyświetl dokument jako jedną, ciągłą stronę",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "Edytor jest zajęty, więc wynik pracy Asystenta nie mógł być wstawiony. Spróbuj wstawić ponownie.",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Inteligentny wybieracz nie mógł się otworzyć."
 }

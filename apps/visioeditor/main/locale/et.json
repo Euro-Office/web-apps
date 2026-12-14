@@ -300,5 +300,9 @@
   "Common.Views.Plugins.groupCaption": "Lisamoodulid",
   "Common.Views.Plugins.strPlugins": "Lisamoodulid",
   "VE.Views.LeftMenu.tipPlugins": "Lisamoodulid",
-  "VE.Views.FileMenuPanels.ViewSaveAs.textDownloadAs": "Laadi alla kui"
+  "VE.Views.FileMenuPanels.ViewSaveAs.textDownloadAs": "Laadi alla kui",
+  "Common.Views.Chat.textClosePanel": "Sulge vestlus",
+  "Common.Views.Chat.textEnterMessage": "Sisesta oma sõnum siia",
+  "Common.Views.Chat.textSend": "Saada",
+  "Common.Views.DocumentAccessDialog.textTitle": "Jagamise seadistused"
 }
