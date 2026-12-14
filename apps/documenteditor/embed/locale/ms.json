@@ -49,5 +49,13 @@
   "DE.ApplicationView.txtFullScreen": "Skrin penuh",
   "DE.ApplicationView.txtPrint": "Cetak",
   "DE.ApplicationView.txtSearch": "Carian",
-  "DE.ApplicationView.txtShare": "Kongsi"
+  "DE.ApplicationView.txtShare": "Kongsi",
+  "common.view.modals.txtIncorrectPwd": "Kata laluan tidak betul",
+  "common.view.modals.txtOpenFile": "Masukkan kata laluan untuk membuka fail",
+  "common.view.modals.txtTitleProtected": "Fail Dilindungi",
+  "DE.ApplicationController.textCancel": "Batalkan",
+  "DE.ApplicationController.textOk": "Okey",
+  "DE.ApplicationController.titleLicenseExp": "Lesen tamat tempoh",
+  "DE.ApplicationController.txtNo": "Tidak",
+  "DE.ApplicationController.txtYes": "Ya"
 }

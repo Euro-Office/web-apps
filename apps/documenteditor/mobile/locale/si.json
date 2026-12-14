@@ -415,7 +415,14 @@
     "textWe": "අපි",
     "textWrap": "වෙළීම",
     "textWrappingStyle": "දවටන ශෛලිය",
-    "textYourOption": "ඔබගේ විකල්පය"
+    "textYourOption": "ඔබගේ විකල්පය",
+    "textCellOptions": "කෝෂයේ විකල්ප",
+    "textCellSize": "පේළි හා තීරුවල ප්‍රමාණය",
+    "textLtrTextDirection": "වම සිට දකුණට",
+    "textRtlTextDirection": "දකුණ සිට වමට",
+    "textWrapText": "පෙළ දවටන්න",
+    "txtHeight": "උස",
+    "txtWidth": "පළල"
   },
   "Error": {
     "convertationTimeoutText": "අනුවර්තන කාලය ඉක්මවා ඇත.",
@@ -663,7 +670,8 @@
     "warnLicenseLimitedRenewed": "බලපත්‍රය අළුත් කළ යුතුයි. ඔබට ලේඛන සංස්කරණයට සීමිත ප්‍රවේශයක් තිබේ.<br>පූර්ණ ප්‍රවේශය ලබා ගැනීමට ඔබගේ පරිපාලක අමතන්න",
     "warnNoLicense": "%1 සංස්කරක සමකාල සම්බන්ධතා සීමාවට ළඟා වී ඇත. මෙම ලේඛනය දැකීමට පමණක් විවෘත වේ. පුද්ගලික උත්ශ්‍රේණි නියම සඳහා %1 අලෙවි කණ්ඩායම අමතන්න.",
     "warnNoLicenseUsers": "ඔබ %1 සංස්කරක වල පරිශ්‍රීලක සීමාවට ළඟා වී ඇත. පුද්ගලික උත්ශ්‍රේණි නියම සඳහා %1 අලෙවි කණ්ඩායම අමතන්න.",
-    "warnProcessRightsChange": "ඔබට මෙම ගොනුව සංස්කරණයට අවසර නැත."
+    "warnProcessRightsChange": "ඔබට මෙම ගොනුව සංස්කරණයට අවසර නැත.",
+    "txtSignedForm": "මෙම ලේඛනය අත්සන් කර ඇති අතර සංස්කරණයට නොහැකිය."
   },
   "Settings": {
     "advDRMOptions": "රක්‍ෂිත ගොනුවකි",

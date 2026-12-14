@@ -15,7 +15,7 @@
       "textAddComment": "Yorum Ekle",
       "textAddReply": "Cevapla",
       "textBack": "Geri",
-      "textCancel": "Vazgeç",
+      "textCancel": "İptal",
       "textCollaboration": "Ortak çalışma",
       "textComments": "Yorumlar",
       "textDeleteComment": "Yorumu sil",
@@ -53,12 +53,12 @@
       "notcriticalErrorTitle": "Uyarı",
       "textAnonymous": "Anonim",
       "textBack": "Geri",
-      "textCancel": "İptal Et",
-      "textCurrent": "Şuanki",
+      "textCancel": "İptal",
+      "textCurrent": "Mevcut",
       "textOk": "Tamam",
-      "textRestore": "Eskiye döndür ",
+      "textRestore": "Geri yükle",
       "textVersion": "Sürüm",
-      "textVersionHistory": "Sürüm Geçmişi ",
+      "textVersionHistory": "Sürüm Geçmişi",
       "textWarningRestoreVersion": "Mevcut dosya sürüm geçmişine kaydedilecektir.",
       "titleWarningRestoreVersion": "Bu versiyonu eskiye dönürmek istiyor musun?",
       "txtErrorLoadHistory": "Geçmiş yüklemesi başarısız"
@@ -68,7 +68,7 @@
     "errorCopyCutPaste": "Context menüyü kullanarak yapılacak kopyalama, kesme ve yapıştırma işlemleri sadece bu dosya özelinde yapılabilecektir.",
     "menuAddComment": "Yorum Ekle",
     "menuAddLink": "Bağlantı Ekle",
-    "menuCancel": "Vazgeç",
+    "menuCancel": "İptal",
     "menuDelete": "Sil",
     "menuDeleteTable": "Tabloyu Sil",
     "menuEdit": "Düzenle",
@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "Tekrar gösterme",
     "textOk": "Tamam",
     "textRows": "Satırlar",
-    "txtWarnUrl": "Bu bağlantıyı tıklamak cihazınıza ve verilerinize zarar verebilir.<br>Devam etmek istediğinizden emin misiniz?"
+    "txtWarnUrl": "Bu bağlantıyı tıklamak cihazınıza ve verilerinize zarar verebilir.<br>Devam etmek istediğinizden emin misiniz?",
+    "menuDuplicate": "Çoğalt"
   },
   "Controller": {
     "Main": {
@@ -93,8 +94,8 @@
       "criticalErrorTitle": "Hata",
       "errorAccessDeny": "Haklarınız olmayan bir işlemi gerçekleştirmeye çalışıyorsunuz.<br>Lütfen yöneticinizle iletişime geçin.",
       "errorOpensource": "Ücretsiz Topluluk sürümünü kullanarak belgeleri yalnızca görüntüleme için açabilirsiniz. Mobil web editörlerine erişmek için ticari bir lisans gereklidir.",
-      "errorServerVersion": "Editör versiyonu güncellendi. Değişikliklerin uygulanabilmesi için sayfa yenilenecek.",
-      "errorUpdateVersion": "Dosya versiyonu değiştirildi. Sayfa yenilenecek.",
+      "errorServerVersion": "Editör versiyonu güncellendi. Sayfa yenilenerek değişiklikler uygulanacaktır.",
+      "errorUpdateVersion": "Dosya versiyonu değiştirildi. Sayfa yenilenecektir.",
       "leavePageText": "Bu belgede kaydedilmemiş değişiklikleriniz var. Otomatik kaydetmeyi beklemek için 'Bu Sayfada Kal' seçeneğini tıklayın. Kaydedilmemiş tüm değişiklikleri atmak için 'Bu Sayfadan Ayrıl'ı tıklayın.",
       "notcriticalErrorTitle": "Uyarı",
       "SDK": {
@@ -162,17 +163,17 @@
       "textRemember": "Seçimimi hatırla",
       "textReplaceSkipped": "Değişim yapıldı. {0} olay atlandı.",
       "textReplaceSuccess": "Arama yapıldı. Değişiklikler: {0}",
-      "textRequestMacros": "Bir makro, uzantıya istekte bulunuyor.  %1 isteğine izin vermek istiyor musunuz?",
+      "textRequestMacros": "Bir makro, URL'ye istekte bulunur.  %1 isteğine izin vermek istiyor musunuz?",
       "textYes": "Evet",
       "titleLicenseExp": "Lisans süresi doldu",
-      "titleLicenseNotActive": "Lisans aktif değil ",
+      "titleLicenseNotActive": "Lisans aktif değil",
       "titleServerVersion": "Editör güncellendi",
       "titleUpdateVersion": "Sürüm değiştirildi",
       "txtIncorrectPwd": "Şifre yanlış",
       "txtProtected": "Şifreyi girip dosyayı açtığınızda, dosya şifresi sıfırlanacaktır.",
       "warnLicenseAnonymous": "Erişim anonim kullanıcılar için engellendi.<br>Bu doküman sadece görüntüleme için açılacaktır.",
       "warnLicenseBefore": "Lisans aktif değil. <br>Lütfen yöneticinizle görüşün.",
-      "warnLicenseExp": "Lisansınızın süresi doldu. Lütfen güncelleyiniz ve sayfayı yenileyiniz.",
+      "warnLicenseExp": "Lisansınızın süresi doldu. Lütfen lisansınızı güncelleyin ve sayfayı yenileyin.",
       "warnLicenseLimitedNoAccess": "Lisans süresi doldu. Belge düzenleme işlevine erişiminiz yok. Lütfen yöneticinize başvurun.",
       "warnLicenseLimitedRenewed": "Lisansın yenilenmesi gerekiyor. Belge düzenleme işlevine sınırlı erişiminiz var.<br>Tam erişim için lütfen yöneticinizle iletişime geçin.",
       "warnNoLicense": "%1 düzenleyiciye eşzamanlı bağlantı sınırına ulaştınız. Bu belge yalnızca görüntüleme için açılacaktır. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
@@ -199,10 +200,10 @@
     "errorFilePassProtect": "Dosya parola korumalı ve açılamadı.",
     "errorFileSizeExceed": "Dosya boyutu sunucu sınırlamanızı aşıyor.<br>Lütfen yöneticinizle iletişime geçin.",
     "errorForceSave": "Dosya kaydedilirken bir hata oluştu. Dosyayı bilgisayarınıza kaydetmek için lütfen 'Farklı İndir' seçeneğini kullanın veya daha sonra tekrar deneyin.",
-    "errorInconsistentExt": "Dosya açılırken bir hata oldu.<br>Dosya içeriği, dosya uzantısıyla eşleşmiyor.",
+    "errorInconsistentExt": "Dosya açılırken bir hata oluştu.<br>Dosya içeriği, dosya uzantısıyla eşleşmiyor.",
     "errorInconsistentExtDocx": "Dosya açılırken bir hata oluştu.<br>Dosya içeriği metin belgelerine (örn. docx) karşılık geliyor, ancak dosyanın uzantısı tutarsız: %1.",
-    "errorInconsistentExtPdf": "Dosya açılırken bir hata oldu.<br>Dosya içeriği şu biçimlerden birine karşılık geliyor: pdf/djvu/xps/oxps, ancak dosyanın uzantısı tutarsız: %1.",
-    "errorInconsistentExtPptx": "Dosya açılırken bir hata oldu.<br>Dosya içeriği sunumlara karşılık geliyor (örn. pptx), ancak dosyanın uzantısı tutarsız: %1.",
+    "errorInconsistentExtPdf": "Dosya açılırken bir hata oluştu.<br>Dosya içeriği şu biçimlerden birine karşılık geliyor: pdf/djvu/xps/oxps, ancak dosyanın uzantısı tutarsız: %1.",
+    "errorInconsistentExtPptx": "Dosya açılırken bir hata oluştu.<br>Dosya içeriği sunumlara karşılık geliyor (ör. pptx), ancak dosyanın uzantısı tutarsız: %1.",
     "errorInconsistentExtXlsx": "Dosya açılırken bir hata oluştu.<br>Dosya içeriği e-tablolara (örn. xlsx) karşılık geliyor, ancak dosyanın uzantısı tutarsız: %1.",
     "errorKeyEncrypt": "Bilinmeyen anahtar tanımlayıcı",
     "errorKeyExpire": "Anahtar tanımlayıcının süresi doldu",
@@ -212,16 +213,16 @@
     "errorSessionToken": "Sunucuyla bağlantı kesildi. Lütfen sayfayı yenileyin.",
     "errorSetPassword": "Şifre ayarlanamadı.",
     "errorStockChart": "Yanlış satır sırası. Bir hisse senedi grafiği oluşturmak için tablodaki verileri aşağıdaki sırayla yerleştirin:<br> açılış fiyatı, maksimum fiyat, minimum fiyat, kapanış fiyatı.",
-    "errorToken": "Belge güvenlik belirteci doğru şekilde oluşturulmamış <br> <br> Lütfen Document Server yöneticinize başvurun.",
+    "errorToken": "Belge güvenlik belirteci doğru şekilde oluşturulmamış.<br>Lütfen Belge Sunucu yöneticinize başvurun.",
     "errorTokenExpire": "Belge güvenlik belirtecinin süresi doldu.<br>Lütfen Belge Sunucusu yöneticinize başvurun.",
     "errorUpdateVersionOnDisconnect": "İnternet bağlantısı geri geldi ve dosya sürümü değiştirildi.<br>Çalışmaya devam etmeden önce, hiçbir şeyin kaybolmadığından emin olmak için dosyayı indirin veya içeriğini kopyalayın ve ardından bu sayfayı yeniden yükleyin.",
     "errorUserDrop": "Belgeye şu an erişilemiyor.",
     "errorUsersExceed": "Fiyat planının izin verdiği kullanıcı sayısı aşıldı",
-    "errorViewerDisconnect": "Bağlantı kesildi. Dokümanı hala görebilirsiniz,<br> ancak Bağlantı tekrar sağlanıncaya kadar ve sayfa yüklenmeden, dosyayı indirmek veya çıktısını almak mümkün olmayacaktır. ",
+    "errorViewerDisconnect": "Bağlantı kesildi. Dokümanı hala görebilirsiniz,<br> ancak Bağlantı tekrar sağlanıncaya kadar ve sayfa yüklenmeden, dosyayı indirmek veya çıktısını almak mümkün olmayacaktır.",
     "notcriticalErrorTitle": "Uyarı",
-    "openErrorText": "Dosya açılırken bir hata meydana geldi",
-    "saveErrorText": "Bir hata meydana geldi",
-    "scriptLoadError": "Bağlantı çok yavaş, bazı bileşenler yüklenemedi. Lütfen sayfayı yeniden yükleyin",
+    "openErrorText": "Dosya açılırken bir hata oluştu.",
+    "saveErrorText": "Dosya kaydedilirken bir hata oluştu",
+    "scriptLoadError": "Bağlantı çok yavaş, bazı bileşenler yüklenemedi. Lütfen sayfayı yenileyin.",
     "splitDividerErrorText": "Satır sayısı %1'in böleni olmalıdır",
     "splitMaxColsErrorText": "Sütun sayısı %1 geçmemelidir",
     "splitMaxRowsErrorText": "Satır sayısı %1'den az olmalıdır",
@@ -229,7 +230,8 @@
     "unknownErrorText": "Bilinmeyen hata.",
     "uploadImageExtMessage": "Bilinmeyen resim formatı.",
     "uploadImageFileCountMessage": "Resim yüklenmedi.",
-    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir."
+    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir.",
+    "errorSaveWatermark": "Bu dosya başka bir etki alanına bağlı bir filigran resmi içeriyor.<br>PDF'de görünür hale getirmek için, filigran resmini belgenizle aynı etki alanından bağlanacak şekilde güncelleyin veya bilgisayarınızdan yükleyin."
   },
   "LongActions": {
     "applyChangesTextText": "Veri yükleniyor...",
@@ -272,7 +274,10 @@
     "stayButtonText": "Bu Sayfada Kal",
     "textCloseHistory": "Geçmişi kapat",
     "textEnterNewFileName": "Bir dosya ismi girin",
-    "textRenameFile": "Dosyayı yeniden adlandır."
+    "textRenameFile": "Dosyayı yeniden adlandır.",
+    "btnRestartNow": "Şimdi Yeniden Başlat",
+    "textOk": "Tamam",
+    "textSwitchToDesktop": "Masaüstüne Geç"
   },
   "View": {
     "Add": {
@@ -285,7 +290,7 @@
       "textComment": "Yorum",
       "textDefault": "Seçili metin",
       "textDisplay": "Görüntüle",
-      "textDone": "Tamamdır",
+      "textDone": "Bitti",
       "textEmptyImgUrl": "Resim URL'sini belirtmeniz gerekir.",
       "textExternalLink": "Harici Bağlantı",
       "textFirstSlide": "İlk Slayt",
@@ -315,7 +320,8 @@
       "textSlideNumber": "Slayt numarası",
       "textTable": "Tablo",
       "textTableSize": "Tablo Boyutu",
-      "txtNotUrl": "Bu alan, \"http://www.example.com\" biçiminde bir URL olmalıdır."
+      "txtNotUrl": "Bu alan, \"http://www.example.com\" biçiminde bir URL olmalıdır.",
+      "textDrawing": "Çizim"
     },
     "Edit": {
       "notcriticalErrorTitle": "Uyarı",
@@ -349,7 +355,7 @@
       "textBringToForeground": "Öne getir",
       "textBullets": "İmler",
       "textBulletsAndNumbers": "madde imleri ve numaralandırma",
-      "textCancel": "İptal Et",
+      "textCancel": "İptal",
       "textCaseSensitive": "Büyük küçük harfe duyarlı",
       "textCellMargins": "Hücre Kenar Boşluğu",
       "textChangeShape": "Şekli değiştir",
@@ -401,7 +407,7 @@
       "textImage": "Resim",
       "textImageURL": "Resim URL'si",
       "textInsertImage": "Görsel Ekle",
-      "textInvalidName": "Dosya adı aşağıdaki karakterlerden herhangi birini içeremez:",
+      "textInvalidName": "Dosya adı aşağıdaki karakterlerden herhangi birini içeremez: ",
       "textLastColumn": "Son Sütun",
       "textLastSlide": "Son Slayt",
       "textLayout": "Tasarım",
@@ -480,12 +486,16 @@
       "textZoom": "Büyütme",
       "textZoomIn": "Yakınlaştır",
       "textZoomOut": "Uzaklaştır",
-      "textZoomRotate": "Büyüt ve Döndür"
+      "textZoomRotate": "Büyüt ve Döndür",
+      "textBackground": "Arka Plan",
+      "textCellSize": "Hücre boyutu",
+      "txtHeight": "Yükseklik",
+      "txtWidth": "Genişlik"
     },
     "Settings": {
       "mniSlideStandard": "Standart (4:3)",
       "mniSlideWide": "Geniş Ekran (16:9)",
-      "notcriticalErrorTitle": "Uyarı ",
+      "notcriticalErrorTitle": "Uyarı",
       "textAbout": "Hakkında",
       "textAddress": "adres:",
       "textApplication": "Uygulama",
@@ -498,7 +508,7 @@
       "textCollaboration": "Ortak çalışma",
       "textColorSchemes": "Renk Şemaları",
       "textComment": "Yorum",
-      "textCreated": "Olusturuldu",
+      "textCreated": "Oluşturuldu",
       "textDark": "Karanlık",
       "textDarkTheme": "Koyu Tema",
       "textDisableAll": "Tümünü Devre Dışı Bırak",
@@ -534,7 +544,7 @@
       "textPrint": "Yazdır",
       "textReplace": "Değiştir",
       "textReplaceAll": "Tümünü Değiştir",
-      "textRestartApplication": "Değişiklerin harekete geçmesi için lütfen uygulamayı tekrar başlatın.",
+      "textRestartApplication": "Değişikliklerin geçerli olması için lütfen uygulamayı yeniden başlatın",
       "textSameAsSystem": "Sistemle aynı",
       "textSearch": "Arama",
       "textSettings": "Ayarlar",
@@ -548,7 +558,13 @@
       "textUnitOfMeasurement": "Ölçüm birimi",
       "textUploaded": "Yüklendi",
       "textVersion": "Sürüm",
-      "textVersionHistory": "Sürüm Geçmişi "
+      "textVersionHistory": "Sürüm Geçmişi"
     }
+  },
+  "Draw": {
+    "textColor": "Renk",
+    "textCustomColor": "Özel Renk",
+    "textLineSize": "Çizgi boyutu",
+    "textOpacity": "Opaklık"
   }
 }

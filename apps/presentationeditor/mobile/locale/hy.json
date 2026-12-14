@@ -83,7 +83,8 @@
     "textDoNotShowAgain": "Այլևս ցույց չտալ",
     "textOk": "Լավ",
     "textRows": "Տողեր",
-    "txtWarnUrl": "Այս հղմանը հետևելը կարող է վնասել ձեր սարքավորումն ու տվյալները:<br>Վստա՞հ եք, որ ցանկանում եք շարունակել:"
+    "txtWarnUrl": "Այս հղմանը հետևելը կարող է վնասել ձեր սարքավորումն ու տվյալները:<br>Վստա՞հ եք, որ ցանկանում եք շարունակել:",
+    "menuDuplicate": "Կրկնօրինակել"
   },
   "Controller": {
     "Main": {
@@ -240,7 +241,8 @@
     "unknownErrorText": "Անհայտ սխալ։",
     "uploadImageExtMessage": "Նկարի անհայտ ձևաչափ։",
     "uploadImageFileCountMessage": "Ոչ մի նկար չի բեռնվել։",
-    "uploadImageSizeMessage": "Պատկերը չափազանց մեծ է:Առավելագույն չափը 25 ՄԲ է:"
+    "uploadImageSizeMessage": "Պատկերը չափազանց մեծ է:Առավելագույն չափը 25 ՄԲ է:",
+    "errorCopyDisabled": "Անվտանգության նկատառումներից ելնելով, այս փաստաթղթի բովանդակությունը չի կարող պատճենվել։"
   },
   "LongActions": {
     "applyChangesTextText": "Տվյալների բեռնում...",
@@ -500,7 +502,10 @@
       "textZoomOut": "Փոքրացնել",
       "textZoomRotate": "Դիտափոխում և պտտում",
       "txtHeight": "Բարձրություն",
-      "txtWidth": "Լայնք"
+      "txtWidth": "Լայնք",
+      "textBackground": "Խորք",
+      "textLtrTextDirection": "Ձախից աջ",
+      "textRtlTextDirection": "Աջից ձախ"
     },
     "Settings": {
       "mniSlideStandard": "Ստանդարտ (4:3)",

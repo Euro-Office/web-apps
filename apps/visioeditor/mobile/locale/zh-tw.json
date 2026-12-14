@@ -120,7 +120,8 @@
     "unknownErrorText": "未知錯誤。",
     "uploadImageExtMessage": "圖片格式未知。",
     "uploadImageFileCountMessage": "沒有上傳圖片。",
-    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。"
+    "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。",
+    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
   },
   "LongActions": {
     "applyChangesTextText": "加載數據中...",

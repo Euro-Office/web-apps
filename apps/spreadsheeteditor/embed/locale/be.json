@@ -44,5 +44,9 @@
   "SSE.ApplicationView.txtFullScreen": "Поўнаэкранны рэжым",
   "SSE.ApplicationView.txtPrint": "Друкаванне",
   "SSE.ApplicationView.txtSearch": "Пошук",
-  "SSE.ApplicationView.txtShare": "Падзяліцца"
+  "SSE.ApplicationView.txtShare": "Падзяліцца",
+  "common.view.modals.txtTitleProtected": "Абаронены файл",
+  "SSE.ApplicationController.errorEditingDownloadas": "Падчас працы з дакументам адбылася памылка.<br>Выкарыстайце параметр \"Спампаваць як\", каб захаваць рэзервовую копію файла на цвёрды дыск камп’ютара.",
+  "SSE.ApplicationController.txtNo": "Не",
+  "SSE.ApplicationController.txtYes": "Так"
 }

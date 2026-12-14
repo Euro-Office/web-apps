@@ -58,5 +58,9 @@
   "DE.ApplicationView.txtFullScreen": "Поўнаэкранны рэжым",
   "DE.ApplicationView.txtPrint": "Друкаванне",
   "DE.ApplicationView.txtSearch": "Пошук",
-  "DE.ApplicationView.txtShare": "Падзяліцца"
+  "DE.ApplicationView.txtShare": "Падзяліцца",
+  "DE.ApplicationController.textCancel": "Скасаваць",
+  "DE.ApplicationController.textOk": "Добра",
+  "DE.ApplicationController.txtNo": "Не",
+  "DE.ApplicationController.txtYes": "Так"
 }

@@ -58,5 +58,10 @@
   "DE.ApplicationView.txtFullScreen": "Pilnekrāna",
   "DE.ApplicationView.txtPrint": "Printēt",
   "DE.ApplicationView.txtSearch": "Meklēt",
-  "DE.ApplicationView.txtShare": "Dalīties"
+  "DE.ApplicationView.txtShare": "Dalīties",
+  "DE.ApplicationController.errorToken": "Nav pareizi noformēts dokumenta drošības marķieris.<br>Lūdzu, sazinieties ar savu dokumenta servera administratoru.",
+  "DE.ApplicationController.textCancel": "Atcelt",
+  "DE.ApplicationController.textOk": "Labi",
+  "DE.ApplicationController.txtNo": "Nē",
+  "DE.ApplicationController.txtYes": "Jā"
 }

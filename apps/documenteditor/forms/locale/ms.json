@@ -172,5 +172,13 @@
   "DE.Views.ApplicationView.txtPrint": "Cetak",
   "DE.Views.ApplicationView.txtSearch": "Carian",
   "DE.Views.ApplicationView.txtShare": "Kongsi",
-  "DE.Views.ApplicationView.txtTheme": "Tema antara muka"
+  "DE.Views.ApplicationView.txtTheme": "Tema antara muka",
+  "Common.UI.SynchronizeTip.textDontShow": "Jangan tunjukkan mesej ini semula",
+  "Common.UI.SynchronizeTip.textGotIt": "Faham",
+  "Common.UI.SynchronizeTip.textNew": "Baharu",
+  "DE.Controllers.ApplicationController.criticalErrorExtText": "Tekan \"OK\" untuk kembali ke senarai dokumen.",
+  "DE.Views.ApplicationView.textClose": "Tutup Fail",
+  "DE.Views.ApplicationView.textMultiplePages": "Pelbagai halaman",
+  "DE.Views.ApplicationView.tipRedo": "Buat Semula",
+  "DE.Views.ApplicationView.tipSubmit": "Serah borang"
 }
