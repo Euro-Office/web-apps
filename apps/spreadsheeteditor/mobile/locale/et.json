@@ -135,7 +135,8 @@
     "textYes": "Jah",
     "textCancel": "Katkesta",
     "notcriticalErrorTitle": "Hoiatus",
-    "textContinue": "Jätka"
+    "textContinue": "Jätka",
+    "textPaste": "Aseta"
   },
   "Toolbar": {
     "btnRestartNow": "Taaskäivita kohe",
@@ -280,7 +281,8 @@
       "txtComma": "Koma",
       "textVersionHistory": "Versioonide ajalugu",
       "textWorkbook": "Töövihik",
-      "textDownloadAs": "Laadi alla kui"
+      "textDownloadAs": "Laadi alla kui",
+      "textSheet": "Leht"
     },
     "Edit": {
       "textFillColor": "Täitevärv",
@@ -336,7 +338,23 @@
       "textAuto": "Automaatne",
       "textAllCaps": "Läbivad suurtähed",
       "textColor": "Värv",
-      "textOpacity": "Läbipaistmatus"
+      "textOpacity": "Läbipaistmatus",
+      "textType": "Tüüp",
+      "textValue": "Väärtus",
+      "textBorder": "Ääris",
+      "textNoBorder": "Äärist pole",
+      "textAllBorders": "Kõik äärised",
+      "textBorderStyle": "Äärise stiil",
+      "textBottomBorder": "Alumine ääris",
+      "textLeftBorder": "Vasak ääris",
+      "textRightBorder": "Parem ääris",
+      "textTopBorder": "Ülemine ääris",
+      "textInsideBorders": "Sisemised äärised",
+      "textOutsideBorders": "Välised äärised",
+      "textVerticalAxis": "Püstloodis telg",
+      "textHorizontalAxis": "Rõhtloodis telg",
+      "textSize": "Suurus",
+      "textSheet": "Leht"
     },
     "Add": {
       "textChart": "Diagramm",
@@ -362,7 +380,8 @@
       "textRequired": "Nõutav",
       "textScreenTip": "Ekraanivihje",
       "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
-      "sCatDateAndTime": "Kuupäev ja kellaaeg"
+      "sCatDateAndTime": "Kuupäev ja kellaaeg",
+      "textSheet": "Leht"
     }
   },
   "Statusbar": {
@@ -373,7 +392,8 @@
     "notcriticalErrorTitle": "Hoiatus",
     "textContinue": "Jätka",
     "textHide": "Peida",
-    "textErrorLastSheet": "Töövihikus peab olema vähemalt üks nähtav leht."
+    "textErrorLastSheet": "Töövihikus peab olema vähemalt üks nähtav leht.",
+    "textSheet": "Leht"
   },
   "Draw": {
     "textColor": "Värv",
