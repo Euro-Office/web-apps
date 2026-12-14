@@ -1,26 +1,41 @@
 /*
- * (c) Copyright Ascensio System SIA 2010-2024
+ * Copyright (C) Ascensio System SIA, 2009-2026
  *
  * This program is a free software product. You can redistribute it and/or
  * modify it under the terms of the GNU Affero General Public License (AGPL)
- * version 3 as published by the Free Software Foundation. In accordance with
- * Section 7(a) of the GNU AGPL its Section 15 shall be amended to the effect
- * that Ascensio System SIA expressly excludes the warranty of non-infringement
- * of any third-party rights.
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
  *
  * This program is distributed WITHOUT ANY WARRANTY; without even the implied
- * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR  PURPOSE. For
- * details, see the GNU AGPL at: http://www.gnu.org/licenses/agpl-3.0.html
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
  *
- * The  interactive user interfaces in modified source and object code versions
- * of the Program must display Appropriate Legal Notices, as required under
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
  * Section 5 of the GNU AGPL version 3.
  *
- * All the Product's GUI elements, including illustrations and icon sets, as
- * well as technical writing content are licensed under the terms of the
- * Creative Commons Attribution-ShareAlike 4.0 International. See the License
- * terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
+ * No trademark rights are granted under this License.
  *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
 /**
  *  Animation.js
@@ -175,6 +190,7 @@ define([
                     ClickOf:        1
                 };
                 this.startIndexParam = 2;
+                this._textSequence = null; // null - no text sequence items in the parameters menu
                 this.allEffects = [{group:'none', value: AscFormat.ANIM_PRESET_NONE, iconCls: 'animation-none', displayValue: this.textNone}].concat(Common.define.effectData.getEffectFullData());
                 Common.UI.BaseView.prototype.initialize.call(this, options);
                 this.toolbar = options.toolbar;
@@ -597,6 +613,7 @@ define([
             setMenuParameters: function (effectId, effectGroup, option) // option = undefined - for add new effect or when selected 2 equal effects with different option (subtype)
             {
                 var arrEffectOptions,selectedElement;
+                this.removeMenuTextSequence(); // the text sequence items always stay at the end of the menu
                 var effect = _.findWhere(this.allEffects, {group: effectGroup, value: effectId}),
                     updateFamilyEffect = true;
                 if (effect) {
@@ -662,7 +679,60 @@ define([
                 this._effectId = effectId;
                 this._groupName = effectGroup;
                 this._familyEffect = effect ? effect.familyEffect : undefined;
+                this.addMenuTextSequence();
                 return selectedElement ? selectedElement.value : undefined;
+            },
+
+            clearMenuParameters: function () // no effect options to show (e.g. different effects selected): only the text sequence items stay
+            {
+                var menu = this.btnParameters && this.btnParameters.menu;
+                if (!menu || !menu.items) return;
+                this.removeMenuTextSequence();
+                menu.getItemsLength() > this.startIndexParam && menu.removeItems(this.startIndexParam, menu.getItemsLength() - this.startIndexParam);
+                menu.items[0].hide();
+                menu.items[1].hide();
+                this.isColor = false;
+                // the next setMenuParameters builds the effect items again
+                this._effectId = this._groupName = this._familyEffect = undefined;
+                this.addMenuTextSequence();
+            },
+
+            setMenuTextSequence: function (value) // value: AscFormat.TEXT_SEQUENCE_*, undefined - mixed selection, null - no text to animate
+            {
+                this._textSequence = value;
+                this.removeMenuTextSequence();
+                this.addMenuTextSequence();
+            },
+
+            hasMenuTextSequence: function () {
+                return this._textSequence !== null;
+            },
+
+            removeMenuTextSequence: function () {
+                var menu = this.btnParameters && this.btnParameters.menu;
+                if (!menu || !menu.items) return;
+                for (var i = menu.items.length - 1; i >= 0; i--) {
+                    menu.items[i].options.textSequence && menu.removeItem(menu.items[i]);
+                }
+            },
+
+            addMenuTextSequence: function () {
+                var menu = this.btnParameters && this.btnParameters.menu;
+                if (!menu || !menu.items || this._textSequence === null || !window.AscFormat || AscFormat.TEXT_SEQUENCE_BY_PARAGRAPH === undefined) return;
+                (menu.items.length > this.startIndexParam) && menu.addItem({caption: '--', textSequence: true});
+                [
+                    {caption: this.textAsOneObject, value: AscFormat.TEXT_SEQUENCE_AS_ONE_OBJECT},
+                    {caption: this.textByParagraph, value: AscFormat.TEXT_SEQUENCE_BY_PARAGRAPH}
+                ].forEach(function (opt) {
+                    menu.addItem({
+                        caption: opt.caption,
+                        value: opt.value,
+                        checkable: true,
+                        toggleGroup: 'textsequence',
+                        checked: opt.value === this._textSequence,
+                        textSequence: true
+                    });
+                }, this);
             },
 
             setColor: function (color){
@@ -706,7 +776,9 @@ define([
             str2: '2 s (Medium)',
             str1: '1 s (Fast)',
             str0_5: '0.5 s (Very Fast)',
-            textAutoPreview: 'AutoPreview'
+            textAutoPreview: 'AutoPreview',
+            textAsOneObject: 'As One Object',
+            textByParagraph: 'By Paragraph'
         }
     }()), PE.Views.Animation || {}));
 

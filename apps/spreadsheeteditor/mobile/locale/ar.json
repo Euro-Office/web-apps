@@ -443,7 +443,8 @@
     "textSheetName": "اسم ورقة العمل",
     "textTabColor": "لون التبويبة",
     "textUnhide": "إظهار",
-    "textWarnDeleteSheet": "ربما تحتوي ورقة العمل على بيانات. هل تريد متابعة العملية؟"
+    "textWarnDeleteSheet": "ربما تحتوي ورقة العمل على بيانات. هل تريد متابعة العملية؟",
+    "textContinue": "متابعة"
   },
   "Toolbar": {
     "btnRestartNow": "إعادة التشغيل الآن",
@@ -714,7 +715,20 @@
       "textYen": "ين",
       "txtNotUrl": "هذا الحقل يجب ان يحتوي علي رابط بنفس تنسيق\"http://www.example.com\"  ",
       "txtSortHigh2Low": "الترتيب من الأعلى إلى الأقل",
-      "txtSortLow2High": "الترتيب من الأقل إلى الأعلى"
+      "txtSortLow2High": "الترتيب من الأقل إلى الأعلى",
+      "textBaseline": "خط الأساس",
+      "textLtrTextDirection": "من اليسار إلى اليمين",
+      "textRtlTextDirection": "من اليمين إلى اليسار",
+      "textAdditional": "إضافي",
+      "textAdditionalFormatting": "تنسيق إضافي",
+      "textAllCaps": "كل الاحرف الاستهلالية",
+      "textContextTextDirection": "ضمن السياق",
+      "textDoubleStrikethrough": "يتوسطه خطان",
+      "textLetterSpacing": "تباعد الأحرف",
+      "textSmallCaps": "أحرف استهلالية صغيرة",
+      "textStrikethrough": "يتوسطه خط",
+      "textSubscript": "نص منخفض",
+      "textSuperscript": "نص مرتفع"
     },
     "Settings": {
       "advCSVOptions": "اختر خيارات CSV",

@@ -206,5 +206,7 @@
   "DE.Views.ApplicationView.txtPrint": "列印",
   "DE.Views.ApplicationView.txtSearch": "搜尋",
   "DE.Views.ApplicationView.txtShare": "分享",
-  "DE.Views.ApplicationView.txtTheme": "介面主題"
+  "DE.Views.ApplicationView.txtTheme": "介面主題",
+  "DE.Controllers.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。",
+  "DE.Views.ApplicationView.textMultiplePages": "多頁"
 }

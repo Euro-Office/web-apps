@@ -52,5 +52,9 @@
   "DE.ApplicationView.txtFullScreen": "Tam ekran",
   "DE.ApplicationView.txtPrint": "Çap",
   "DE.ApplicationView.txtSearch": "Axtar",
-  "DE.ApplicationView.txtShare": "Paylaş"
+  "DE.ApplicationView.txtShare": "Paylaş",
+  "DE.ApplicationController.errorToken": "Sənədin təhlükəsizlik nişanı düzgün formalaşmayıb.<br>Sənəd Server inzibatçısı ilə əlaqə saxlayın.",
+  "DE.ApplicationController.textCancel": "Ləğv edin",
+  "DE.ApplicationController.txtNo": "Xeyr",
+  "DE.ApplicationController.txtYes": "Bəli"
 }

@@ -1,9 +1,50 @@
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
+ *
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, {Component} from 'react';
 import { f7 } from 'framework7-react';
 import {Device} from '../../../../../common/mobile/utils/device';
 import {observer, inject} from "mobx-react";
 
 import { EditChart } from '../../view/edit/EditChart';
+import { getChartStylePreviews, syncChartStyles } from '../../lib/chartStyles.js';
 
 class EditChartController extends Component {
     constructor (props) {
@@ -30,16 +71,7 @@ class EditChartController extends Component {
         this.onHorAxisTickMinor = this.onHorAxisTickMinor.bind(this);
         this.onHorAxisLabelPos = this.onHorAxisLabelPos.bind(this);
 
-        const type = props.storeFocusObjects.chartObject.get_ChartProperties().getType();
-        if (type==Asc.c_oAscChartTypeSettings.comboBarLine ||
-            type==Asc.c_oAscChartTypeSettings.comboBarLineSecondary ||
-            type==Asc.c_oAscChartTypeSettings.comboAreaBar ||
-            type==Asc.c_oAscChartTypeSettings.comboCustom) {
-            props.storeChartSettings.clearChartStyles();
-        } else {
-            const api = Common.EditorApi.get();
-            props.storeChartSettings.updateChartStyles(api.asc_getChartPreviews(type));
-        }
+        syncChartStyles(props.storeChartSettings, props.storeFocusObjects.chartObject, Common.EditorApi.get());
     }
 
     closeModal() {
@@ -75,7 +107,7 @@ class EditChartController extends Component {
         chart.changeType(type);
 
         // Force update styles
-        this.props.storeChartSettings.updateChartStyles(api.asc_getChartPreviews(chart.getType()));
+        this.props.storeChartSettings.setChartStyles(chart.getType(), getChartStylePreviews(chart.getType(), api));
 
         // me.updateAxisProps(type);
     }

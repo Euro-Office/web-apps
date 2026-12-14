@@ -50,5 +50,7 @@
   "PE.ApplicationView.txtFullScreen": "Celozaslonski",
   "PE.ApplicationView.txtPrint": "Natisni",
   "PE.ApplicationView.txtSearch": "Iskanje",
-  "PE.ApplicationView.txtShare": "Deli"
+  "PE.ApplicationView.txtShare": "Deli",
+  "PE.ApplicationController.txtNo": "Ne",
+  "PE.ApplicationController.txtYes": "Da"
 }

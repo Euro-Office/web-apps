@@ -38,6 +38,20 @@
       "textCustomColors": "ກຳນົດສີເອງ",
       "textStandartColors": "ສີມາດຕະຖານ",
       "textThemeColors": " ຮູບແບບສີ"
+    },
+    "Themes": {
+      "dark": "ມືດ",
+      "light": "ແຈ້ງ"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "ແຈ້ງເຕືອນ",
+      "textAnonymous": "ບໍ່ລະບຸຊື່",
+      "textBack": "ກັບຄືນ",
+      "textCancel": "ຍົກເລີກ",
+      "textCurrent": "ປະຈຸບັນ",
+      "textOk": "ຕົກລົງ",
+      "textRestore": "ກູ້ຄືນ",
+      "textVersion": "ລຸ້ນ"
     }
   },
   "ContextMenu": {
@@ -100,7 +114,57 @@
       "warnLicenseLimitedRenewed": "ໃບອະນຸຍາດຕ້ອງໄດ້ຮັບການຕໍ່ອາຍຸ. ທ່ານຈະຖືກຈຳກັດສິດໃນການເຂົ້າເຖິ່ງການແກ້ໄຂເອກະສານ.<br> ກະລຸນາຕິດຕໍ່ແອດມີນຂອງທ່ານເພື່ອຕໍ່ອາຍຸ",
       "warnNoLicense": "ທ່ານໄດ້ຖືກຈຳກັດສິດພຽງເທົ່ານີ້ສຳຫລັບການເຊື່່ອມພ້ອມກັນກັບເຄື່ອງມືແກ້ໄຂ %1 ແລ້ວເອກະສານນີ້ຈະເປີດໃຫ້ເບີ່ງເທົ່ານັ້ນ ຕິດຕໍ່ທີມຂາຍ %1 ສຳຫລັບເງື່ອນໄຂການອັບເກດສ່ວນບຸກຄົນ",
       "warnNoLicenseUsers": "ຈໍານວນ ການເຊື່ອມຕໍ່ພ້ອມກັນກັບບັນນາທິການ ແມ່ນເກີນກໍານົດ % 1. ຕິດຕໍ່  ທີມຂາຍ% 1 ສຳ ລັບຂໍ້ ກຳນົດການຍົກລະດັບສິດ",
-      "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້."
+      "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້.",
+      "SDK": {
+        "Green": "ສີຂຽວ",
+        "Office": "ຫ້ອງການ",
+        "%1 of %2": "%1 ຈາກ %2",
+        "%1 or %2": "%1 ຫຼື %2",
+        "(All)": "(ທັງໝົດ)",
+        "(blank)": "(ວ່າງ)",
+        "Calculation": "ການຄຳນວນ",
+        "Check Cell": "ກວດສອບເຊວ",
+        "Column": "ຖັນ",
+        "Confidential": "ທີ່ເປັນຄວາມລັບ",
+        "Currency": "ສະກຸນເງິນ",
+        "Date": "ວັນທີ",
+        "Days": "ວັນ",
+        "Good": "ດີ",
+        "Grand Total": "ຜົນລວມທັງໝົດ",
+        "Group": "ກຸ່ມ",
+        "Heading 2": "ຫົວເລື່ອງ 2",
+        "Heading 3": "ຫົວເລື່ອງ 3",
+        "Heading 4": "ຫົວເລື່ອງ4",
+        "Hours": "ຊົ່ວໂມງ",
+        "Input": "ການປ້ອນຂໍ້ມູນ",
+        "Linked Cell": "ເຊື່ອມຕໍ່ເຊວ",
+        "Minutes": "ນາທີ",
+        "Months": "ເດືອນ",
+        "Neutral": "ທາງກາງ",
+        "Normal": "ປົກກະຕິ",
+        "Output": "ຜົນໄດ້ຮັບ",
+        "Page": "ໜ້າ",
+        "Page %1 of %2": "ໜ້າ %1 ຈາກ %2",
+        "Pages": "ໜ້າ",
+        "Prepared by": "ກະກຽມໂດຍ",
+        "Qtr": "ໄຕມາດ",
+        "Quarters": "ໄຕມາດ",
+        "Row": "ແຖວ",
+        "Row Labels": "ປ້າຍແຖວ",
+        "Seconds": "ວິນາທີ",
+        "Series": "ຊຸດ",
+        "Tab": "ແທບ",
+        "Table": "ຕາຕະລາງ",
+        "Time": "ເວລາ",
+        "Title": "ຫົວຂໍ້",
+        "Total": "ຈຳນວນທັງໝົດ",
+        "Values": "ຄ່າ",
+        "Warning Text": "ຂໍ້ຄວາມແຈ້ງເຕືອນ",
+        "X Axis": "ແກນ X",
+        "Y Axis": "ແກນ Y",
+        "Years": "ປີ",
+        "Your text here": "ເນື້ອຫາຂອງທ່ານຢູ່ນີ້"
+      }
     }
   },
   "Error": {
@@ -176,7 +240,27 @@
     "unknownErrorText": "ມີຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ສາເຫດ",
     "uploadImageExtMessage": "ບໍ່ຮູ້ສາເຫດຂໍ້ຜິພາດຮູບແບບຂອງຮູບ",
     "uploadImageFileCountMessage": "ບໍ່ມີຮູບພາບອັບໂຫລດ",
-    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB."
+    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB.",
+    "errorDirectUrl": "ກະລຸນາກວດສອບເອກະສານທີ່ຢູ່ໃນເອກະສານ.<br>ລິ້ງນີ້ຕ້ອງແມ່ນລິ້ງເຊື່ອມຕໍ່ໂດຍກົງກັບເອກະສານເພື່ອດາວໂຫລດ.",
+    "errorSetPassword": "ບໍ່ສາມາດຕັ້ງລະຫັດຜ່ານໄດ້",
+    "errorToken": "ເຄື່ອງໝາຍຄວາມປອດໄພເອກະສານບໍ່ຖືກຕ້ອງ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "errorTokenExpire": "ເຄື່ອງໝາຍຄວາມປອດໄພຂອງເອກະສານໄດ້ໝົດອາຍຸແລ້ວ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "uploadDocExtMessage": "ຮູບແບບເອກະສານທີ່ບໍ່ຮູ້.",
+    "uploadDocFileCountMessage": "ບໍ່ມີເອກະສານຖືກອັບໂຫລດ.",
+    "errNoDuplicates": "ບໍ່ພົບເຫັນຄ່າທີ່ຊ້ຳກັນ.",
+    "errorCannotUngroup": "ບໍ່ສາມາດຍົກເລີກການຈັດກຸ່ມໄດ້, ໃນການເລີ້ມໂຄງຮ່າງໃຫ້ເລືອກລາຍລະອຽດຂອງແຖວຫຼືຄໍລັມແລ້ວຈັດກຸ່ມ",
+    "errorChangeFilteredRange": "ການດຳເນີນການໃນຄັ້ງນີ້ຈະປ່ຽນແປງຊ່ວງການກັ່ນຕອງເທິງເວີກຊີດຂອງທ່ານ <br> ເພື່ອໃຫ້ວຽກນີ້ສຳເລັດສົມບູນ, ກະລຸນາລົບຕົວກັ່ນຕອງແບບອັດຕະໂນມັດ.",
+    "errorEditView": "ບໍ່ສາມາດແກ້ໄຂມຸມມອງແຜ່ນວຽກທີ່ມີຢູ່ແລ້ວໄດ້ ແລະ ບໍ່ສາມາດສ້າງມຸມມອງໃໝ່ໄດ້ໃນຂະນະນີ້ເນື່ອງຈາກມີບາງສ່ວນກຳລັງແກ້ໄຂ.",
+    "errorLocationOrDataRangeError": "ການອ້າງອີງສະຖານທີ່ ຫຼືໄລຍະຂໍ້ມູນບໍ່ຖືກຕ້ອງ.",
+    "errorMoveSlicerError": "ບໍ່ສາມາດສຳເນົາຕົວແບ່ງຂໍ້ມູນຕາຕະລາງຈາກງານໜື່ງໄປອີກງານໜື່ງ. <br> ກະລຸນາລອງອີກຄັ້ງໂດຍການເລືອກທັງຕາຕະລາງ ແລະ ຕົວແບ່ງຂໍ້ມູນ.",
+    "errorNoDataToParse": "ບໍ່ໄດ້ເລືອກຂໍ້ມູນທີ່ຈະແຍກວິເຄາະ",
+    "errorPasteMultiSelect": "ການດໍາເນີນການນີ້ບໍ່ສາມາດເຮັດໄດ້ໃນການເລືອກຫຼາຍຊ່ອງ <br> ໃຫ້ທ່ານເລືອກຊ່ອງດຽວ ແລະ ລອງໃຫມ່ອີກຄັ້ງ",
+    "errorPasteSlicerError": "ບໍ່ສາມາດສຳເນົາຕົວແບ່ງຂໍ້ມູນຕາຕະລາງຈາກງານໜື່ງໄປຍັງງານອື່ນ.",
+    "errorSingleColumnOrRowError": "ການອ້າງອີງຕຳແໜ່ງທີ່ບໍ່ຖືກຕ້ອງ ເພາະວ່າຕາລາງທັງໝົດບໍ່ແມ່ນຢູ່ໃນຖັນ ຫຼື ແຖວດຽວກັນ.<br>ກະລຸນາ ເລືອກຕາລາງທີ່ຢູ່ໃນຖັນ ຫຼື ແຖວດຽວ.",
+    "errRemDuplicates": "ພົບຄ່າທີ່ຊ້ຳກັນ ແລະ ຖືກລົບ {0},ຄ່າທີ່ບໍ່ຊ້ຳກັນ {1}.",
+    "textClose": "ປິດ",
+    "textFillOtherRows": "ຕື່ມຂໍ້ມູນໃສ່ແຖວອື່ນ",
+    "textInformation": "ຂໍ້ມູນ"
   },
   "LongActions": {
     "advDRMPassword": "ລະຫັດຜ່ານ",
@@ -218,7 +302,8 @@
     "txtEditingMode": "ຕັ້ງຄ່າຮູບແບບການແກ້ໄຂ...",
     "uploadImageTextText": "ກໍາລັງອັບໂຫລດຮູບພາບ...",
     "uploadImageTitleText": "ກໍາລັງອັບໂຫລດຮູບພາບ",
-    "waitText": "ກະລຸນາລໍຖ້າ..."
+    "waitText": "ກະລຸນາລໍຖ້າ...",
+    "textUndo": "ກັບຄືນ"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "ເຕືອນ",
@@ -243,13 +328,15 @@
     "textSheetName": "ຊື່ແຜ່ນເຈ້ຍ",
     "textTabColor": "ສີຫຍໍ້ໜ້າ",
     "textUnhide": "ເປີດເຜີຍ",
-    "textWarnDeleteSheet": "ແຜ່ນວຽກອາດມີຂໍ້ມູນ. ດໍາເນີນການດໍາເນີນງານບໍ?"
+    "textWarnDeleteSheet": "ແຜ່ນວຽກອາດມີຂໍ້ມູນ. ດໍາເນີນການດໍາເນີນງານບໍ?",
+    "textContinue": "ສືບຕໍ່"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "ທ່ານມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໄວ້ໃນເອກະສານນີ້. ຄລິກທີ່ 'ຢູ່ໃນໜ້ານີ້' ເພື່ອລໍຖ້າການບັນທຶກອັດຕະໂນມັດ. ຄລິກ 'ອອກຈາກໜ້ານີ້' ເພື່ອຍົກເລີກການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້ທັງໝົດ.",
     "dlgLeaveTitleText": "ເຈົ້າອອກຈາກລະບົບ",
     "leaveButtonText": "ອອກຈາກໜ້ານີ້",
-    "stayButtonText": "ຢູ່ໃນໜ້ານີ້"
+    "stayButtonText": "ຢູ່ໃນໜ້ານີ້",
+    "textOk": "ຕົກລົງ"
   },
   "View": {
     "Add": {
@@ -312,7 +399,8 @@
       "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\"",
       "txtSorting": "ການລຽງລຳດັບ",
       "txtSortSelected": "ຈັດລຽງທີ່ເລືອກ",
-      "txtYes": "ແມ່ນແລ້ວ"
+      "txtYes": "ແມ່ນແລ້ວ",
+      "sCustom": "ກຳນົດເອງ"
     },
     "Edit": {
       "notcriticalErrorTitle": "ເຕືອນ",
@@ -495,7 +583,19 @@
       "textYen": "ເງິນເຢັນ",
       "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\"",
       "txtSortHigh2Low": "ລຽງລຳດັບຈາກສູງສຸດໄປຫາຕ່ຳສຸດ",
-      "txtSortLow2High": "ລຽງລຳດັບແຕ່ຕ່ຳສຸດໄປຫາສູງສຸດ"
+      "txtSortLow2High": "ລຽງລຳດັບແຕ່ຕ່ຳສຸດໄປຫາສູງສຸດ",
+      "textBaseline": "ເສັ້ນພື້ນ",
+      "textInvalidName": "ຊື່ແຟ້ມບໍ່ສາມາດມີຕົວອັກສອນຕໍ່ໄປນີ້: ",
+      "textAdditional": "ເພີ່ມເຕີມ",
+      "textAdditionalFormatting": "ຈັດຮູບແບບເພີ່ມເຕີມ",
+      "textAllCaps": "ໂຕໃຫຍ່ທັງໝົດ",
+      "textContextTextDirection": "ສະພາບການ",
+      "textDoubleStrikethrough": "ຂີດທັບສອງຄັ້ງ",
+      "textLetterSpacing": "ໄລຍະຫ່າງລະຫວ່າງຕົວອັກສອນ",
+      "textSave": "ບັນທຶກ",
+      "textStrikethrough": "ຂີດທັບ",
+      "textSubscript": "ຕົວຫ້ອຍ",
+      "textSuperscript": "ຕົວຍົກ"
     },
     "Settings": {
       "advCSVOptions": "ເລືອກຕົວເລືອກຂອງ CSV",
@@ -503,7 +603,7 @@
       "advDRMOptions": "ຟຮາຍມີການປົກປ້ອງ",
       "advDRMPassword": "ລະຫັດຜ່ານ",
       "closeButtonText": "ປິດຟຮາຍເອກະສານ",
-      "notcriticalErrorTitle": "ເຕືອນ",
+      "notcriticalErrorTitle": "ແຈ້ງເຕືອນ",
       "strFuncLocale": "ຕຳລາພາສາ",
       "textAbout": "ກ່ຽວກັບ",
       "textAddress": "ທີ່ຢູ່",
@@ -638,7 +738,15 @@
       "txtUk": "ພາສາຢູເຄນ",
       "txtVi": "ພາສາຫວຽດນາມ",
       "txtZh": "ພາສາຈີນ",
-      "warnDownloadAs": "ຖ້າທ່ານສືບຕໍ່ບັນທຶກໃນຮູບແບບນີ້ທຸກລັກສະນະ ຍົກເວັ້ນຂໍ້ຄວາມຈະຫາຍໄປ. <br> ທ່ານແນ່ໃຈບໍ່ວ່າທ່ານຕ້ອງການດໍາເນີນຕໍ່?"
+      "warnDownloadAs": "ຖ້າທ່ານສືບຕໍ່ບັນທຶກໃນຮູບແບບນີ້ທຸກລັກສະນະ ຍົກເວັ້ນຂໍ້ຄວາມຈະຫາຍໄປ. <br> ທ່ານແນ່ໃຈບໍ່ວ່າທ່ານຕ້ອງການດໍາເນີນຕໍ່?",
+      "textClose": "ປິດ",
+      "textDark": "ມືດ",
+      "textFeedback": "ຄຳຄິດເຫັນ ແລະ ການສະໜັບສະໜູນ",
+      "textLight": "ແຈ້ງ",
+      "txtDe": "ພາສາເຢຍລະມັນ"
     }
+  },
+  "Draw": {
+    "textColor": "ສີ"
   }
 }

@@ -5276,5 +5276,10 @@
   "SSE.Views.WBProtection.txtSheetUnlockDescription": "Εισάγετε συνθηματικό για άρση προστασίας φύλλου",
   "SSE.Views.WBProtection.txtSheetUnlockTitle": "Άρση προστασίας φύλλου",
   "SSE.Views.WBProtection.txtWBUnlockDescription": "Εισάγετε συνθηματικό για άρση προστασίας βιβλίου εργασίας",
-  "SSE.Views.WBProtection.txtWBUnlockTitle": "Άρση προστασίας βιβλίου εργασίας"
+  "SSE.Views.WBProtection.txtWBUnlockTitle": "Άρση προστασίας βιβλίου εργασίας",
+  "SSE.Controllers.Toolbar.helpSolverHeader": "Επιλύτης",
+  "SSE.Views.CheckBoxSettingsDialog.textCellLink": "Αναφορά κελιού",
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Αφαίρεση Πλαισίου Επιλογής",
+  "SSE.Views.Toolbar.capInsertCheckBox": "Πλαίσιο ελέγχου",
+  "SSE.Views.Toolbar.tipInsertCheckBox": "Εισαγωγή πλαισίου επιλογής"
 }

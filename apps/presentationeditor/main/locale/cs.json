@@ -3565,5 +3565,7 @@
   "PE.Views.ViewTab.tipResumeMacro": "Obnovit záznam",
   "PE.Views.ViewTab.tipSelectTool": "Zvolit nástroj",
   "PE.Views.ViewTab.tipSlideMaster": "Předloha snímků",
-  "PE.Views.ViewTab.tipStopMacro": "Zastavit záznam"
+  "PE.Views.ViewTab.tipStopMacro": "Zastavit záznam",
+  "PE.Controllers.Main.errorFileNotAssembled": "Tento soubor je otevřen ze záložní kopie na serveru a není uložený na úložišti.<br>Použijte volbu „Uložit jako…“ pro uložení na jednotku.",
+  "PE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování."
 }

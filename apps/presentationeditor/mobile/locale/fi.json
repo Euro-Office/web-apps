@@ -2,7 +2,9 @@
   "About": {
     "textAbout": "Tietoa",
     "textAddress": "Osoite",
-    "textVersion": "Versio"
+    "textVersion": "Versio",
+    "textEmail": "Sähköposti",
+    "textBack": "Takaisin"
   },
   "Common": {
     "Collaboration": {
@@ -17,7 +19,11 @@
       "textNoComments": "Ei kommentteja",
       "textResolve": "Ratkaise",
       "textSharingSettings": "Jakamisen asetukset",
-      "textUsers": "Käyttäjät"
+      "textUsers": "Käyttäjät",
+      "textBack": "Takaisin",
+      "textAddComment": "Lisää kommentti",
+      "textEdit": "Muokkaa",
+      "textTryUndoRedo": "Kumoa/Tee uudelleen -toiminnot eivät ole käytössä nopeassa yhteismuokkaustilassa."
     },
     "ThemeColorPalette": {
       "textStandartColors": "Vakiovärit",
@@ -35,7 +41,12 @@
       "textCurrent": "Nykyinen",
       "textRestore": "Palauta",
       "textVersion": "Versio",
-      "textVersionHistory": "Versiohistoria"
+      "textVersionHistory": "Versiohistoria",
+      "textAnonymous": "Anonyymi",
+      "textBack": "Takaisin"
+    },
+    "HighlightColorPalette": {
+      "textNoFill": "Ei täyttöä"
     }
   },
   "ContextMenu": {
@@ -47,7 +58,12 @@
     "menuOpenLink": "Avoin linkki",
     "menuSplit": "Jaa",
     "textRows": "Rivit",
-    "txtWarnUrl": "Tämän linkin avaaminen voi vahingoittaa laitetta ja tietoja.<br>Haluatko varmasti jatkaa?"
+    "txtWarnUrl": "Tämän linkin avaaminen voi vahingoittaa laitetta ja tietoja.<br>Haluatko varmasti jatkaa?",
+    "menuMore": "Muut vaihtoehdot",
+    "menuAddComment": "Lisää kommentti",
+    "menuDelete": "Poista",
+    "menuDuplicate": "Monista",
+    "menuEdit": "Muokkaa"
   },
   "Controller": {
     "Main": {
@@ -87,7 +103,14 @@
         "Y Axis": "Y akseli",
         "Yellow": "Keltainen",
         "Yellow Orange": "Keltaoranssi",
-        "Your text here": "Tekstisi tähän"
+        "Your text here": "Tekstisi tähän",
+        "Aspect": "Aspekti",
+        "Date and time": "Päivä ja aika",
+        "Footer": "Alatunniste",
+        "Grayscale": "Harmaasävyinen",
+        "Header": "Ylätunniste",
+        "None": "Ei mitään",
+        "Series": "Sarja"
       },
       "textClose": "Sulje",
       "textGuest": "Vierailija",
@@ -101,7 +124,20 @@
       "titleServerVersion": "Editori päivitetty",
       "txtIncorrectPwd": "Väärä salasana",
       "warnLicenseAnonymous": "Pääsy tuntemattomilta käyttäjiltä estetty.<br>Tämä asiakirja avataan vain-luku -tilassa.",
-      "warnNoLicenseUsers": "Olet saavuttanut käyttäjärajan %1 muokkaustyökalussa. Ota yhteyttä %1 myyntiosastoon käyttöoikeuden laajentamiseksi."
+      "warnNoLicenseUsers": "Olet saavuttanut käyttäjärajan %1 muokkaustyökalussa. Ota yhteyttä %1 myyntiosastoon käyttöoikeuden laajentamiseksi.",
+      "errorServerVersion": "Editori on päivitetty. Sivu ladataan uudelleen, jotta muutokset voidaan tehdä.",
+      "textAnonymous": "Anonyymi",
+      "textBuyNow": "Vieraile sivustolla",
+      "textContactUs": "Ota yhteyttä myyntiin",
+      "textHasMacros": "Tiedosto sisältää automaattisia makroja.<br>Haluatko suorittaa makrot?",
+      "textNoLicenseTitle": "Lisenssin raja saavutettu.",
+      "textOpenFile": "Kirjoita tiedoston avauksen salasana",
+      "tipLicenseExceeded": "Asiakirja on avoinna vain luku-tilassa, koska lisenssinmukainen sallittujen yhteyksien maksimilukumäärä on saavutettu.<br><br>Yritä uudelleen myöhemmin tai ota yhteys asiakirjan omistajaan saadaksesi muokkausoikeudet.",
+      "tipLicenseUsersExceeded": "Asiakirja on avoinna vain luku-tilassa, koska lisenssinmukainen sallittujen muokkaavien käyttäjien lukumäärä on saavutettu.<br><br>Yritä uudelleen myöhemmin tai ota yhteys asiakirjan omistajaan saadaksesi muokkausoikeudet.",
+      "titleLicenseNotActive": "Lisenssi ei ole aktiivinen",
+      "titleReadOnly": "Kirjoitussuojattu tila",
+      "titleUpdateVersion": "Versio muuttunut",
+      "warnLicenseBefore": "Lisenssi ei ole aktiivinen.<br>Ota yhteyttä ylläpitäjään."
     }
   },
   "Draw": {
@@ -136,7 +172,14 @@
     "splitMaxRowsErrorText": "Rivien määrä tulee olla vähemmän kuin %1",
     "unknownErrorText": "Tuntematon virhe.",
     "uploadImageFileCountMessage": "Ei ladattuja kuvia.",
-    "uploadImageSizeMessage": "Kuvatiedosto on liian suuri. Tiedoston maksimikoko on 25 MB."
+    "uploadImageSizeMessage": "Kuvatiedosto on liian suuri. Tiedoston maksimikoko on 25 MB.",
+    "convertationTimeoutText": "Muunnoksen aikaraja saavutettiin.",
+    "errorDataRange": "Virheellinen tietoalue",
+    "errorToken": "Asiakirjan turvatunnus ei ole oikeassa muodossa.<br>Ole hyvä ja ota yhteyttä asiakirjan palvelimen pääkäyttäjään.",
+    "errorTokenExpire": "Asiakirjan turvatunnus on erääntynyt.<br>Ole hyvä ja ota yhteyttä asiakirjan palvelimen pääkäyttäjään.",
+    "uploadImageExtMessage": "Tuntematon kuvan formaatti.",
+    "errorDirectUrl": "Ole hyvä ja tarkasta asiakirjan linkki.<br>Sen tulee olla suora linkki ladattavaan asiakirjaan.",
+    "errorUserDrop": "Tiedostoon ei tällä hetkellä pääse."
   },
   "LongActions": {
     "applyChangesTextText": "Ladataan tietoa...",
@@ -169,7 +212,8 @@
     "txtEditingMode": "Aseta muokkauksen tila...",
     "uploadImageTextText": "Ladataan kuvaa...",
     "uploadImageTitleText": "Ladataan kuvaa",
-    "waitText": "Ole hyvä ja odota..."
+    "waitText": "Ole hyvä ja odota...",
+    "textContinue": "Jatka"
   },
   "Toolbar": {
     "leaveButtonText": "Jätä tämä sivu",
@@ -206,7 +250,11 @@
       "textSlideInThisPresentation": "Dia tässä Esityksessä",
       "textSlideNumber": "Dian numero",
       "textTable": "Taulukko",
-      "textTableSize": "Taulukon koko"
+      "textTableSize": "Taulukon koko",
+      "textBack": "Takaisin",
+      "textLink": "Linkki",
+      "textOther": "Muu",
+      "textRequired": "Vaaditaan"
     },
     "Edit": {
       "notcriticalErrorTitle": "Varoitus",
@@ -271,7 +319,7 @@
       "textImage": "Kuva",
       "textImageURL": "Kuvan verkko-osoite",
       "textInsertImage": "Lisää Kuva",
-      "textInvalidName": "Tiedoston nimessä ei voi olla seuraavia merkkejä:",
+      "textInvalidName": "Tiedoston nimessä ei voi olla seuraavia merkkejä: ",
       "textLastColumn": "Viimeinen sarake",
       "textLastSlide": "Viimeinen dia",
       "textLayout": "Asettelu",
@@ -329,7 +377,25 @@
       "textWipe": "Pyyhkiä",
       "textZoomIn": "Lähennä",
       "textZoomOut": "Loitonna",
-      "textZoomRotate": "Suurenna ja Käännä"
+      "textZoomRotate": "Suurenna ja Käännä",
+      "textActualSize": "Todellinen koko",
+      "textAlignMiddle": "Tasaa keskelle",
+      "textAuto": "Automaattinen",
+      "textBack": "Takaisin",
+      "textBackground": "Tausta",
+      "textBaseline": "Perusviiva",
+      "textCellMargins": "Solun marginaalit",
+      "textCellSize": "Solun koko",
+      "textFinalMessage": "Dian esikatselun loppu. Klikkaa poistuaksesi.",
+      "textHyperlink": "Linkki",
+      "textLink": "Linkki",
+      "textMorphWords": "Sanat",
+      "textNone": "Ei mitään",
+      "textRequired": "Vaaditaan",
+      "textStrikethrough": "Yliviivaus",
+      "textZoom": "Suurennos",
+      "txtHeight": "Korkeus",
+      "txtWidth": "Leveys"
     },
     "Settings": {
       "mniSlideStandard": "Vakio (4:3)",
@@ -375,7 +441,14 @@
       "textTheme": "Teema",
       "textUnitOfMeasurement": "Mittausyksikkö",
       "textVersion": "Versio",
-      "textVersionHistory": "Versiohistoria"
+      "textVersionHistory": "Versiohistoria",
+      "textAuthor": "Kirjoittaja",
+      "textBack": "Takaisin",
+      "textDisableAll": "Poista kaikki käytöstä",
+      "textEnableAll": "Ota käyttöön kaikki",
+      "textHelp": "Tuki",
+      "textTitle": "Otsikko",
+      "textUploaded": "Ladattu"
     }
   }
 }

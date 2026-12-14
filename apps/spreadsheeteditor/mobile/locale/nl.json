@@ -6,7 +6,8 @@
     "textEmail": "E-mail",
     "textPoweredBy": "Aangedreven door",
     "textTel": "Tel.",
-    "textVersion": "Versie"
+    "textVersion": "Versie",
+    "textEditor": "Spreadsheet-editor"
   },
   "Common": {
     "Collaboration": {
@@ -31,7 +32,8 @@
       "textReopen": "Heropenen",
       "textResolve": "Oplossen",
       "textTryUndoRedo": "De functies Ongedaan maken/Annuleren zijn uitgeschakeld in de Modus Gezamenlijk bewerken.",
-      "textUsers": "Gebruikers"
+      "textUsers": "Gebruikers",
+      "textSharingSettings": "Instellingen voor delen"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Aangepaste kleuren",
@@ -49,7 +51,14 @@
       "textAnonymous": "Anoniem",
       "textCurrent": "Huidig",
       "textVersion": "Versie",
-      "txtErrorLoadHistory": "Laden geschiedenis is mislukt"
+      "txtErrorLoadHistory": "Laden geschiedenis is mislukt",
+      "textBack": "Terug",
+      "textOk": "OK",
+      "textCancel": "Annuleren",
+      "textRestore": "Herstellen",
+      "textVersionHistory": "Versiegeschiedenis",
+      "textWarningRestoreVersion": "Huidig bestand wordt in de versiegeschiedenis opgeslagen",
+      "titleWarningRestoreVersion": "Deze versie terugzetten?"
     }
   },
   "ContextMenu": {
@@ -76,7 +85,9 @@
     "notcriticalErrorTitle": "Waarschuwing",
     "textCopyCutPasteActions": "Acties Kopiëren, Knippen en Plakken",
     "textDoNotShowAgain": "Niet meer laten zien.",
-    "warnMergeLostData": "Alleen de gegevens in de cel linksboven blijven behouden in de samengevoegde cel.<br>Wilt u doorgaan?"
+    "warnMergeLostData": "Alleen de gegevens in de cel linksboven blijven behouden in de samengevoegde cel.<br>Wilt u doorgaan?",
+    "textOk": "OK",
+    "txtWarnUrl": "Het klikken op deze link kan schadelijk zijn voor je apparaat en data. Deze locatie kan onveilig zijn:<br>{0}<br>Weet je zeker dat je door wilt gaan?"
   },
   "Controller": {
     "Main": {
@@ -131,7 +142,35 @@
         "X Axis": "X-as",
         "Y Axis": "Y-as",
         "Years": "Jaren",
-        "Your text here": "Hier tekst invoeren"
+        "Your text here": "Hier tekst invoeren",
+        "%1 or %2": "%1 of %2",
+        "Bad": "Slecht",
+        "Blue Green": "Blauw groen",
+        "Blue II": "Blauw II",
+        "Blue Warm": "Warm blauw",
+        "Comma": "Komma",
+        "Confidential": "Vertrouwelijk",
+        "Currency": "Valuta",
+        "Good": "Goed",
+        "Grayscale": "Grijswaarden",
+        "Green": "Groen",
+        "Green Yellow": "Groen geel",
+        "Heading 1": "Kop 1",
+        "Heading 2": "Kop 2",
+        "Heading 3": "Kop 3",
+        "Heading 4": "Kop 4",
+        "Hours": "uren",
+        "Median": "Mediaan",
+        "Minutes": "minuten",
+        "Months": "Maanden",
+        "Orange": "Oranje",
+        "Orange Red": "Oranje rood",
+        "Red": "Rood",
+        "Red Orange": "Rood oranje",
+        "Red Violet": "Rood violet",
+        "Title": "Titel",
+        "Yellow": "Geel",
+        "Yellow Orange": "Geel oranje"
       },
       "textAnonymous": "Anoniem",
       "textBuyNow": "Website bezoeken",
@@ -157,12 +196,24 @@
       "warnLicenseLimitedRenewed": "Licentie moet worden vernieuwd. U heeft beperkte toegang tot de documentbewerking functionaliteit.<br>Neem contact op met uw administrator om volledige toegang te krijgen",
       "warnNoLicense": "U hebt de limiet bereikt voor gelijktijdige verbindingen met %1 gelijktijdige gebruikers. Dit document wordt alleen geopend om te bekijken. Neem contact op met %1 verkoopteam voor persoonlijke upgradevoorwaarden.",
       "warnNoLicenseUsers": "U heeft de gebruikerslimiet voor %1 gelijktijdige gebruikers bereikt. Neem contact op met de verkoopafdeling voor persoonlijke upgradevoorwaarden.",
-      "warnProcessRightsChange": "Je hebt geen toestemming om het bestand te bewerken."
+      "warnProcessRightsChange": "Je hebt geen toestemming om het bestand te bewerken.",
+      "textOk": "OK",
+      "textDontUpdate": "Niet bijwerken",
+      "textUpdate": "Bijwerken",
+      "tipLicenseExceeded": "Dit document is geopend in alleen-lezenmodus, omdat het maximum aantal gelijktijdige verbindingen, toegestaan onder deze licentie, is bereikt.<br><br>Probeer het later nog eens of neem contact op met de documenteigenaar als je wilt bewerken.",
+      "tipLicenseUsersExceeded": "Dit document is geopend in alleen-lezenmodus, omdat het maximum aantal gebruikers dat mag bewerken, toegestaan onder deze licentie, is bereikt.<br><br>Probeer het later nog eens of neem contact op met de documenteigenaar als je wilt bewerken.",
+      "titleLicenseExp": "Licentie vervallen",
+      "titleReadOnly": "Alleen-lezenmodus",
+      "warnLicenseAnonymous": "Toegang geweigerd voor anonieme gebruikers.<br>Dit document zal alleen ter inzage worden geopend.",
+      "warnLicenseBefore": "Licentie niet actief.<br>Neem contact op met uw beheerder.",
+      "warnLicenseExp": "Je licentie is verlopen. Gelieve je licentie bij te werken en de pagina te vernieuwen."
     }
   },
   "Draw": {
     "textColor": "Kleur",
-    "textCustomColor": "Aangepaste kleur"
+    "textCustomColor": "Aangepaste kleur",
+    "textOpacity": "Ondoorzichtigheid",
+    "textLineSize": "Lijngrootte"
   },
   "Error": {
     "convertationTimeoutText": "Time-out voor conversie overschreden.",
@@ -261,7 +312,36 @@
     "uploadDocSizeMessage": "Maximale documentgrootte overschreden.",
     "uploadImageExtMessage": "Onbekende afbeeldingsindeling.",
     "uploadImageFileCountMessage": "Geen afbeeldingen geüpload.",
-    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB."
+    "uploadImageSizeMessage": "De afbeelding is te groot. De maximale grootte is 25MB.",
+    "errorFileNotAssembled": "Dit bestand is geopend vanuit een back-upkopie op de server en is niet opgeslagen in de opslag.<br>Gebruik de optie 'Opslaan als...' om het op een schijf op te slaan.",
+    "errorForcedViewMode": "Dit bestand is geopend in de weergavemodus.<br>Het bestand is vergrendeld voor bewerking of uw toegangsrechten staan bewerking niet toe.",
+    "criticalErrorExtTextClose": "Druk op OK om de editor te sluiten.",
+    "errorCannotUseCommandProtectedSheet": "U kunt deze opdracht niet gebruiken op een beveiligd werkblad. Als u deze opdracht wilt gebruiken, verwijdert u de beveiliging van het werkblad.<br>U wordt mogelijk gevraagd een wachtwoord in te voeren.",
+    "errorCircularReference": "Er zijn een of meer kringverwijzingen waarbij een formule direct of indirect naar zijn eigen cel verwijst.<br>Probeer deze verwijzingen te verwijderen of te wijzigen, of verplaats de formules naar andere cellen.",
+    "errorCopyDisabled": "Om veiligheidsredenen kan de inhoud van dit document niet worden gekopieerd.",
+    "errorDependentsNoFormulas": "De opdracht Afhankelijken traceren heeft geen formules gevonden die naar de actieve cel verwijzen.",
+    "errorEditView": "De bestaande bladweergave kan niet worden bewerkt en nieuwe kunnen op dit moment niet worden gemaakt omdat sommige worden bewerkt.",
+    "errorEmailClient": "E-mailprogramma kan niet worden gevonden",
+    "errorForceSave": "Er is een fout opgetreden bij het opslaan van het bestand. Gebruik de 'Download als' knop om het bestand lokaal op te slaan op je computer of probeer het later nog eens.",
+    "errorFormulaInPivotFieldName": "U kunt geen formule invoeren voor een item of veldnaam in een draaitabelrapport.",
+    "errorInconsistentExt": "Er is een fout opgetreden bij het openen van het bestand.<br>De inhoud van het bestand komt niet overeen met de bestandsextensie.",
+    "errorInconsistentExtDocx": "Er is een fout opgetreden bij het openen van het bestand.<br>De inhoud van het bestand komt overeen met tekstdocumenten (bijv. docx), maar het bestand heeft de inconsistente extensie: %1.",
+    "errorInconsistentExtPdf": "Er is een fout opgetreden bij het openen van het bestand.<br>De inhoud van het bestand komt overeen met een van de volgende formaten: pdf/djvu/xps/oxps, maar het bestand heeft de inconsistente extensie: %1.",
+    "errorInconsistentExtPptx": "Er is een fout opgetreden bij het openen van het bestand.<br>De bestandsinhoud komt overeen met presentaties (bijv. pptx), maar het bestand heeft de inconsistente extensie: %1.",
+    "errorInconsistentExtXlsx": "Er is een fout opgetreden bij het openen van het bestand.<br>De bestandsinhoud komt overeen met spreadsheets (bijv. xlsx), maar het bestand heeft de inconsistente extensie: %1.",
+    "errorMacroUnavailableWarning": "Kan de macro %1 niet uitvoeren. De macro is mogelijk niet beschikbaar in deze werkmap of alle macro's zijn uitgeschakeld.",
+    "errorPasteInPivot": "We kunnen deze wijziging niet doorvoeren voor de geselecteerde cellen omdat dit gevolgen heeft voor een draaitabel.<br>Gebruik de veldenlijst om het rapport te wijzigen.",
+    "errorPivotFieldNameExists": "De naam van het draaitabelveld bestaat al.",
+    "errorPivotWithoutUnderlying": "Het rapport van de draaitabel is opgeslagen zonder de onderliggende gegevens. <br>Gebruik de 'Verversen' knop om het rapport bij te werken.",
+    "errorPrecedentsNoValidRef": "Voor de opdracht Precedenten traceren moet de actieve cel een formule bevatten met een geldige verwijzing.",
+    "errorProtectedRange": "Dit bereik mag niet worden bewerkt.",
+    "errorSaveWatermark": "Het bestand bevat een watermerk-afbeelding die verwijst naar een ander domein.<br>Om het zichtbaar te maken in PDF, update je de watermerk-afbeelding zodat het verwijst naar hetzelfde domein als je document of upload je de afbeelding vanuit je computer.",
+    "errorToken": "Het token voor de documentbeveiliging heeft niet de juiste indeling.<br>Neem alstublieft contact op met de beheerder van de documentserver.",
+    "errorTokenExpire": "Het token voor de documentbeveiliging is vervallen.<br>Neem alstublieft contact op met de beheerder van de documentserver.",
+    "textCancel": "Annuleren",
+    "textClose": "Sluiten",
+    "textOk": "OK",
+    "uploadDocFileCountMessage": "Geen documenten geüpload."
   },
   "LongActions": {
     "advDRMPassword": "Wachtwoord",
@@ -302,7 +382,10 @@
     "txtEditingMode": "Bewerkmodus instellen...",
     "uploadImageTextText": "Afbeelding wordt geüpload...",
     "uploadImageTitleText": "Afbeelding wordt geüpload",
-    "waitText": "Een moment geduld..."
+    "waitText": "Een moment geduld...",
+    "textUndo": "Ongedaan maken",
+    "confirmMaxChangesSize": "De omvang van de acties overschrijdt de limiet die voor uw server is ingesteld.<br>Druk op \"Ongedaan maken\" om uw laatste actie te annuleren of druk op \"Doorgaan\" om de actie lokaal te bewaren (u moet het bestand downloaden of de inhoud kopiëren om te zorgen dat er niets verloren gaat).",
+    "textContinue": "Doorgaan"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Waarschuwing",
@@ -327,13 +410,21 @@
     "textSheetName": "Bladnaam",
     "textTabColor": "Tabkleur",
     "textUnhide": "Verbergen ongedaan maken",
-    "textWarnDeleteSheet": "Het werkblad heeft misschien gegevens. Verder gaan met de bewerking?"
+    "textWarnDeleteSheet": "Het werkblad heeft misschien gegevens. Verder gaan met de bewerking?",
+    "textContinue": "Doorgaan",
+    "warnAddSheetCsv": "De CSV-indeling ondersteunt het opslaan van een bestand met meerdere werkbladen niet. Alleen het actieve werkblad wordt opgeslagen. Als u alle werkbladen wilt behouden, sla het bestand dan op in een andere indeling."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "U hebt niet-opgeslagen wijzigingen in dit document. Klik op 'Blijf op deze pagina' om te wachten op automatisch opslaan. Klik op 'Verlaat deze pagina' om alle niet-opgeslagen wijzigingen te verwijderen.",
     "dlgLeaveTitleText": "U verlaat de applicatie",
     "leaveButtonText": "Pagina verlaten",
-    "stayButtonText": "Op deze pagina blijven"
+    "stayButtonText": "Op deze pagina blijven",
+    "textOk": "Ok",
+    "btnRestartNow": "Nu opnieuw starten",
+    "textCloseHistory": "Sluit geschiedenis",
+    "textEnterNewFileName": "Vul een nieuwe bestandsnaam in",
+    "textRenameFile": "Bestand hernoemen",
+    "textSwitchToDesktop": "Omschakelen naar desktopweergave"
   },
   "View": {
     "Add": {
@@ -391,7 +482,14 @@
       "txtNotUrl": "Dit veld moet een URL bevatten in de notatie \"http://www.internet.nl\"",
       "txtSorting": "Sorteren",
       "txtSortSelected": "Geselecteerde sorteren",
-      "txtYes": "Ja"
+      "txtYes": "Ja",
+      "textDrawing": "Tekenen",
+      "textAllTableHint": "Geeft de volledige inhoud van de tabel of opgegeven tabelkolommen terug, inclusief kolomkoppen, gegevens en totaalrijen",
+      "textDataTableHint": "Geeft de gegevenscellen van de tabel of opgegeven tabelkolommen terug",
+      "textHeadersTableHint": "Geeft de kolomkoppen voor de tabel of opgegeven tabelkolommen terug",
+      "textOk": "OK",
+      "textPasteImageUrl": "Plak de URL van een afbeelding",
+      "textTotalsTableHint": "Geeft de totaalrijen voor de tabel of opgegeven tabelkolommen terug"
     },
     "Edit": {
       "notcriticalErrorTitle": "Waarschuwing",
@@ -576,7 +674,24 @@
       "textYen": "Yen",
       "txtNotUrl": "Dit veld moet een URL bevatten in de notatie \"http://www.internet.nl\"",
       "txtSortHigh2Low": "Sorteren van hoogste naar laagste",
-      "txtSortLow2High": "Sorteren van laagste naar hoogste"
+      "txtSortLow2High": "Sorteren van laagste naar hoogste",
+      "textCapitalization": "Hoofdletters",
+      "textAdditional": "Extra",
+      "textAdditionalFormatting": "Aanvullende opmaak",
+      "textAllCaps": "Allemaal hoofdletters",
+      "textBaseline": "Basislijn",
+      "textCancel": "Annuleren",
+      "textDeleteImage": "Afbeelding verwijderen",
+      "textDeleteLink": "Koppeling verwijderen",
+      "textDoubleStrikethrough": "Dubbel doorhalen",
+      "textInvalidName": "De bestandsnaam mag geen van de volgende tekens bevatten: ",
+      "textLetterSpacing": "Letterafstand",
+      "textLtrTextDirection": "Van links naar rechts",
+      "textOk": "OK",
+      "textRtlTextDirection": "Van rechts naar links",
+      "textSmallCaps": "Kleine hoofdletters",
+      "textStrikethrough": "Doorhalen",
+      "textTextDirection": "Tekstrichting"
     },
     "Settings": {
       "advCSVOptions": "CSV-opties kiezen",
@@ -724,7 +839,17 @@
       "txtUk": "Oekraïens",
       "txtVi": "Vietnamees",
       "txtZh": "Chinees",
-      "warnDownloadAs": "Als u doorgaat met opslaan in dit formaat, gaat alle opmaak verloren en blijft alleen de tekst behouden.<br>Wilt u doorgaan?"
+      "warnDownloadAs": "Als u doorgaat met opslaan in dit formaat, gaat alle opmaak verloren en blijft alleen de tekst behouden.<br>Wilt u doorgaan?",
+      "textClose": "Sluiten",
+      "textFeedback": "Feedback en Support",
+      "textRestartApplication": "Herstart de applicatie om de wijzigingen door te voeren",
+      "textRightToLeft": "Rechts naar links",
+      "textVersionHistory": "Versiegeschiedenis",
+      "txtDe": "Duits",
+      "txtSrcyrl": "Servisch (Cyrillisch)",
+      "txtZhtw": "Chinees (Traditioneel)",
+      "warnDownloadCsv": "De CSV-indeling ondersteunt het opslaan van een bestand met meerdere werkbladen en alle elementen, behalve tekst, niet.<br>Druk op OK om alleen het actieve werkblad als CSV op te slaan.<br>Klik op Annuleren en selecteer een andere indeling om de volledige spreadsheet met alle functies op te slaan.",
+      "warnDownloadOds": "Het opslaan van dit bestand kan leiden tot het verlies van bepaalde formules, celopmaak of ingesloten objecten vanwege beperkte ondersteuning van de indeling.<br>Weet u zeker dat u wilt doorgaan?"
     }
   }
 }

@@ -50,5 +50,10 @@
   "SSE.ApplicationView.txtFullScreen": "Ամբողջ էկրանով",
   "SSE.ApplicationView.txtPrint": "Տպել",
   "SSE.ApplicationView.txtSearch": "Գտնել",
-  "SSE.ApplicationView.txtShare": "Տարածել"
+  "SSE.ApplicationView.txtShare": "Տարածել",
+  "SSE.ApplicationController.errorCopyDisabled": "Անվտանգության նկատառումներից ելնելով, այս փաստաթղթի բովանդակությունը չի կարող պատճենվել։",
+  "SSE.ApplicationController.txtNo": "Ոչ",
+  "SSE.ApplicationController.txtOpenWarning": "Այս հղմանը սեղմելը կարող է վնաս հասցնել ձեր սարքին և տվյալներին։ Ձեր համակարգիչը պաշտպանելու համար սեղմեք միայն վստահելի աղբյուրներից ստացված հիպերհղումները։ Այս լոկացիան կարող է չլինել անվտանգ՝ <br>%1<br>Վստահ՞ եք, որ ցանկանում եք շարունակել:",
+  "SSE.ApplicationController.txtPressLink": "Սեղմեք հղմանը՝ բացելու համար",
+  "SSE.ApplicationController.txtYes": "Այո"
 }

@@ -494,7 +494,9 @@
     "uploadDocSizeMessage": "La taille du fichier dépasse la limite autorisée.",
     "uploadImageExtMessage": "Format d'image inconnu.",
     "uploadImageFileCountMessage": "Aucune image chargée.",
-    "uploadImageSizeMessage": "L'image est trop grande. La taille limite est de 25 Mo."
+    "uploadImageSizeMessage": "L'image est trop grande. La taille limite est de 25 Mo.",
+    "errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
+    "errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
   },
   "LongActions": {
     "applyChangesTextText": "Chargement des données en cours...",

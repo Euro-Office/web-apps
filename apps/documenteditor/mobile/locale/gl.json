@@ -176,7 +176,9 @@
     },
     "Themes": {
       "light": "Claro",
-      "system": "Igual que o sistema"
+      "system": "Igual que o sistema",
+      "dark": "Escuro",
+      "textTheme": "Tema"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Aviso",
@@ -389,7 +391,20 @@
     "textType": "Tipo",
     "textWe": "Me",
     "textWrap": "Axuste",
-    "textWrappingStyle": "Axuste do texto"
+    "textWrappingStyle": "Axuste do texto",
+    "textBaseline": "Liña de base",
+    "textCellOptions": "Opcións de celda",
+    "textCellSize": "Tamaño de filas e columnas",
+    "textChooseAnItem": "Escolla un elemento",
+    "textHorizontalText": "Texto horizontal",
+    "textPlaceholder": "Marcador da posición",
+    "textRotateTextDown": "Xirar texto cara abaixo",
+    "textRotateTextUp": "Xirar texto cara enriba",
+    "textSave": "Gardar",
+    "textTextOrientation": "Orientación do texto",
+    "textWrapText": "Axustar texto",
+    "txtHeight": "Altura",
+    "txtWidth": "Largura"
   },
   "Error": {
     "convertationTimeoutText": "Excedeu o tempo límite de conversión.",
@@ -439,7 +454,10 @@
     "uploadDocFileCountMessage": "Non hai documentos subidos.",
     "uploadImageExtMessage": "Formato de imaxe descoñecido.",
     "uploadImageFileCountMessage": "Non hai imaxes subidas.",
-    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB."
+    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
+    "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde.",
+    "textOk": "Aceptar",
+    "uploadDocSizeMessage": "Límite de tamaño máximo do documento excedido."
   },
   "LongActions": {
     "applyChangesTextText": "Cargando datos...",
@@ -545,7 +563,8 @@
       "X Axis": "Eixo X XAS",
       "Y Axis": "Eixo Y",
       "Your text here": "O teu texto aquí",
-      "Zero Divide": "División por cero"
+      "Zero Divide": "División por cero",
+      "Green": "Verde"
     },
     "textAnonymous": "Anónimo",
     "textBuyNow": "Visitar sitio web",
@@ -573,7 +592,9 @@
     "warnLicenseLimitedRenewed": "A licenza necesita renovación. Ten acceso limitado á funcionalidade de edición de documentos.<br>Por favor, póñase en contacto co seu administrador para obter acceso completo",
     "warnNoLicense": "Alcanzou o límite de conexións simultáneas con %1 editores. Este documento abrirase para as úa visualización. Póñase en contacto co equipo de vendas de %1 para coñecer as condicións de actualización persoal.",
     "warnNoLicenseUsers": "Alcanzou o límite de usuarios para os editores de %1.<br>Contacte co equipo de vendas de %1 para coñecer os termos de actualización persoal.",
-    "warnProcessRightsChange": "Non ten permiso para editar este ficheiro."
+    "warnProcessRightsChange": "Non ten permiso para editar este ficheiro.",
+    "textCancel": "Cancelar",
+    "textSaveAsPdf": "Gardar como PDF"
   },
   "Settings": {
     "advDRMOptions": "Ficheiro protexido",
@@ -691,7 +712,12 @@
     "txtDownloadTxt": "Descargar TXT",
     "txtIncorrectPwd": "O contrasinal é incorrecto",
     "txtOk": "Aceptar",
-    "txtProtected": "Unha vez que introduza o contrasinal e abra o ficheiro, restablecerase o contrasinal actual"
+    "txtProtected": "Unha vez que introduza o contrasinal e abra o ficheiro, restablecerase o contrasinal actual",
+    "textClearAllFields": "Borrar todos os campos",
+    "textClose": "Pechar",
+    "textDark": "Escuro",
+    "textRemoveFromFavorites": "Eliminar dos Favoritos",
+    "textTheme": "Tema"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Ten cambios sen gardar. Prema en \"Permanecer nesta páxina\" para esperar a que se garde automaticamente. Prema en \"Saír desta páxina\" para descartar todos os cambios non gardados.",
@@ -700,6 +726,12 @@
     "stayButtonText": "Quedarse nesta páxina",
     "textCloseHistory": "Pechar historial",
     "textOk": "Aceptar",
-    "warnEmptyRequiredField": "Encha todos os campos obrigatorios para poder enviar o formulario."
+    "warnEmptyRequiredField": "Encha todos os campos obrigatorios para poder enviar o formulario.",
+    "btnSend": "Enviar"
+  },
+  "Draw": {
+    "textColor": "Cor",
+    "textCustomColor": "Personalizar cor",
+    "textOpacity": "Opacidade"
   }
 }

@@ -49,6 +49,11 @@
       "textRestore": "Bərpa et",
       "textVersion": "Versiya",
       "textVersionHistory": "Versiya tarixçəsi"
+    },
+    "Themes": {
+      "dark": "Tünd",
+      "light": "Açıq",
+      "textTheme": "Mövzu"
     }
   },
   "ContextMenu": {
@@ -114,7 +119,61 @@
       "warnLicenseLimitedRenewed": "Lisenziya yenilənməlidir. Sənəd redaktə funksiyasına girişiniz məhduddur.<br>Tam giriş əldə etmək üçün inzibatçınızla əlaqə saxlayın",
       "warnNoLicense": "Siz 1% redaktorlarına eyni vaxtda qoşulma limitinə çatdınız. Bu sənəd yalnız baxmaq üçün açılacaq. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
       "warnNoLicenseUsers": "1% redaktor üçün istifadəçi limitinə çatdınız. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
-      "warnProcessRightsChange": "Faylı redaktə etmək icazəniz yoxdur."
+      "warnProcessRightsChange": "Faylı redaktə etmək icazəniz yoxdur.",
+      "SDK": {
+        "Green": "Yaşıl",
+        "Office": "Ofis",
+        "(All)": "(Hamısı)",
+        "(blank)": "(boş)",
+        "Accent": "Vurğulama",
+        "Bad": "Pis",
+        "Calculation": "Hesablama",
+        "Check Cell": "İşarələmə Xanası",
+        "Column": "Sütun",
+        "Comma": "Vergül",
+        "Confidential": "Məxfi",
+        "Currency": "Valyuta",
+        "Date": "Tarix",
+        "Days": "Günlər",
+        "Diagram Title": "Diaqram Başlığı",
+        "Explanatory Text": "Aydınlaşdırıcı Mətn",
+        "File": "Fayl",
+        "Good": "Yaxşı",
+        "Grand Total": "Yekun Cəm",
+        "Group": "Qrup",
+        "Heading 1": "Başlıq 1",
+        "Heading 2": "Başlıq 2",
+        "Heading 3": "Başlıq 3",
+        "Heading 4": "Başlıq 4",
+        "Hours": "Saatlar",
+        "Input": "Giriş",
+        "Linked Cell": "Əlaqəli Xana",
+        "Minutes": "Dəqiqələr",
+        "Months": "Aylar",
+        "Neutral": "Neytral",
+        "Note": "Qeyd",
+        "Output": "Çıxış",
+        "Page": "Səhifə",
+        "Pages": "Səhifələr",
+        "Percent": "Faiz",
+        "Print_Area": "Çap_Sahəsi",
+        "Qtr": "Rüb",
+        "Quarters": "Rüblər",
+        "Row": "Sətir",
+        "Row Labels": "Sətir Nişanları",
+        "Seconds": "Saniyələr",
+        "Series": "Sıra",
+        "Table": "Cədvəl",
+        "Time": "Vaxt",
+        "Title": "Başlıq",
+        "Total": "Yekun",
+        "Values": "Dəyərlər",
+        "Warning Text": "Xəbərdarlıq Mətni",
+        "X Axis": "X Oxu",
+        "Y Axis": "Y Oxu",
+        "Years": "İllər",
+        "Your text here": "Mətniniz buradadır"
+      }
     }
   },
   "Error": {
@@ -287,7 +346,8 @@
     "textSheetName": "Vərəq Adı",
     "textTabColor": "Tab Rəngi",
     "textUnhide": "Gizlətməni ləğv et",
-    "textWarnDeleteSheet": "İş vərəqində məlumat ola bilər. Əməliyyat davam etdirilsin?"
+    "textWarnDeleteSheet": "İş vərəqində məlumat ola bilər. Əməliyyat davam etdirilsin?",
+    "textContinue": "Davam et"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Bu sənəddə saxlanmamış dəyişiklikləriniz var. Avtomatik saxlanmanı gözləmək üçün \"Bu Səhifədə Qalın\" hissəsinin üzərinə klikləyin. Bütün saxlanmamış dəyişiklikləri ləğv etmək üçün \"Bu səhifədən Çıxın\" hissəsinin üzərinə klikləyin.",
@@ -352,7 +412,8 @@
       "txtNotUrl": "Bu sahədə \"http://www.example.com\" formatında URL olmalıdır",
       "txtSorting": "Sıralama",
       "txtSortSelected": "Seçilmiş sıralama",
-      "txtYes": "Bəli"
+      "txtYes": "Bəli",
+      "sCustom": "Fərdi"
     },
     "Edit": {
       "notcriticalErrorTitle": "Xəbərdarlıq",
@@ -539,7 +600,18 @@
       "textYen": "Yen",
       "txtNotUrl": "Bu sahədə \"http://www.example.com\" formatında URL olmalıdır",
       "txtSortHigh2Low": "Ən Böyükdən ən Kiçiyə doğru Çeşidləyin.",
-      "txtSortLow2High": "Ən Kiçikdən ən Böyüyə doğru Çeşidləyin."
+      "txtSortLow2High": "Ən Kiçikdən ən Böyüyə doğru Çeşidləyin.",
+      "textBaseline": "Əsas xətt",
+      "textInvalidName": "Fayl adında aşağıdakı simvollar ola bilməz: ",
+      "textAdditional": "Əlavə",
+      "textAdditionalFormatting": "Əlavə Formatlaşdırma",
+      "textContextTextDirection": "Kontekst",
+      "textDoubleStrikethrough": "İkiqat Üstüxətli",
+      "textLetterSpacing": "Hərf Aralığı",
+      "textSmallCaps": "Kiçik Baş hərflər",
+      "textStrikethrough": "Üstüxətli",
+      "textSubscript": "Aşağı İndeks",
+      "textSuperscript": "Yuxarı İndeks"
     },
     "Settings": {
       "advCSVOptions": "CSV seçimlərini seçin",
@@ -686,7 +758,15 @@
       "txtUk": "Ukraynalı",
       "txtVi": "Vyetnamlı",
       "txtZh": "Çinli",
-      "warnDownloadAs": "Bu formatda yadda saxlamağa davam etsəniz, mətndən başqa bütün funksiyalar itiriləcək.<br>Davam etmək istədiyinizdən əminsiniz?"
+      "warnDownloadAs": "Bu formatda yadda saxlamağa davam etsəniz, mətndən başqa bütün funksiyalar itiriləcək.<br>Davam etmək istədiyinizdən əminsiniz?",
+      "textClose": "Bağla",
+      "textDark": "Tünd",
+      "textLight": "Açıq",
+      "textTheme": "Mövzu"
     }
+  },
+  "Draw": {
+    "textColor": "Rəng",
+    "textCustomColor": "Fərdi Rəng"
   }
 }

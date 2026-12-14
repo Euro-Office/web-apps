@@ -1,3 +1,8 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
 /**
  * Gate contracts for the mobile browser floor — DATA, consumed by
  * build/scripts/verify-browser-target.mjs (which is a generic runner).

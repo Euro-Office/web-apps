@@ -31,7 +31,8 @@
       "textReopen": "ເປີດຄືນ",
       "textResolve": "ແກ້ໄຂ",
       "textTryUndoRedo": "ໜ້າທີ່ ກັບຄືນ ຫຼື ທວນຄືນ ຖືກປິດໃຊ້ງານ ສຳລັບໂໝດການແກ້ໄຂຮ່ວມກັນດ່ວນ.",
-      "textUsers": "ຜຸ້ໃຊ້"
+      "textUsers": "ຜຸ້ໃຊ້",
+      "textSharingSettings": "ຕັ້ງຄ່າການແບ່ງປັນ"
     },
     "HighlightColorPalette": {
       "textNoFill": "ບໍ່ມີການຕື່ມຂໍ້ມູນໃສ່"
@@ -40,6 +41,20 @@
       "textCustomColors": "ກຳນົດສີເອງ",
       "textStandartColors": "ສີມາດຕະຖານ",
       "textThemeColors": " ຮູບແບບສີ"
+    },
+    "Themes": {
+      "dark": "ມືດ",
+      "light": "ແຈ້ງ"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "ແຈ້ງເຕືອນ",
+      "textAnonymous": "ບໍ່ລະບຸຊື່",
+      "textBack": "ກັບຄືນ",
+      "textCancel": "ຍົກເລີກ",
+      "textCurrent": "ປະຈຸບັນ",
+      "textOk": "ຕົກລົງ",
+      "textRestore": "ກູ້ຄືນ",
+      "textVersion": "ລຸ້ນ"
     }
   },
   "ContextMenu": {
@@ -58,7 +73,10 @@
     "textColumns": "ຖັນ",
     "textCopyCutPasteActions": "ປະຕິບັດການ ສໍາເນົາ, ຕັດ ແລະ ວາງ",
     "textDoNotShowAgain": "ບໍ່ສະແດງອີກ",
-    "textRows": "ແຖວ"
+    "textRows": "ແຖວ",
+    "menuEditLink": "ແກ້ໄຂ ລີ້ງ",
+    "menuDuplicate": "ສຳເນົາ",
+    "textOk": "ຕົກລົງ"
   },
   "Controller": {
     "Main": {
@@ -95,7 +113,9 @@
         "Table": "ຕາຕະລາງ",
         "X Axis": "X Axis XAS",
         "Y Axis": "ແກນ Y",
-        "Your text here": "ເນື້ອຫາຂອງທ່ານຢູ່ນີ້"
+        "Your text here": "ເນື້ອຫາຂອງທ່ານຢູ່ນີ້",
+        "Green": "ສີຂຽວ",
+        "Office": "ຫ້ອງການ"
       },
       "textAnonymous": "ບໍ່ລະບຸຊື່",
       "textBuyNow": "ເຂົ້າໄປຍັງເວັບໄຊ",
@@ -122,7 +142,8 @@
       "warnLicenseLimitedRenewed": "ໃບອະນຸຍາດຕ້ອງໄດ້ຮັບການຕໍ່ອາຍຸ. ທ່ານຈະຖືກຈຳກັດສິດໃນການເຂົ້າເຖິ່ງການແກ້ໄຂເອກະສານ.<br> ກະລຸນາຕິດຕໍ່ແອດມີນຂອງທ່ານເພື່ອຕໍ່ອາຍຸ",
       "warnNoLicense": "ທ່ານໄດ້ຖືກຈຳກັດສິດພຽງເທົ່ານີ້ສຳຫລັບການເຊື່່ອມພ້ອມກັນກັບເຄື່ອງມືແກ້ໄຂ %1 ແລ້ວເອກະສານນີ້ຈະເປີດໃຫ້ເບີ່ງເທົ່ານັ້ນ ຕິດຕໍ່ທີມຂາຍ %1 ສຳຫລັບເງື່ອນໄຂການອັບເກດສ່ວນບຸກຄົນ",
       "warnNoLicenseUsers": "ຈໍານວນການເຊື່ອມຕໍ່ພ້ອມກັນກັບບັນນາທິການ ແມ່ນເກີນກໍານົດ % 1. ຕິດຕໍ່ ທີມຂາຍ %1 ສຳລັບຂໍ້ກຳນົດການຍົກລະດັບສິດ",
-      "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້."
+      "warnProcessRightsChange": "ທ່ານບໍ່ມີສິດໃນການແກ້ໄຂໄຟລ໌ນີ້.",
+      "textOk": "ຕົກລົງ"
     }
   },
   "Error": {
@@ -161,7 +182,12 @@
     "unknownErrorText": "ມີຂໍ້ຜິດພາດທີ່ບໍ່ຮູ້ສາເຫດ",
     "uploadImageExtMessage": "ບໍ່ຮູ້ສາເຫດຂໍ້ຜິດຜາດຮູບແບບຂອງຮູບ",
     "uploadImageFileCountMessage": "ບໍ່ມີຮູບພາບອັບໂຫລດ",
-    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB."
+    "uploadImageSizeMessage": "ຮູບພາບໃຫຍ່ເກີນໄປ. ຂະຫນາດສູງສຸດແມ່ນ 25 MB.",
+    "errorDirectUrl": "ກະລຸນາກວດສອບເອກະສານທີ່ຢູ່ໃນເອກະສານ.<br>ລິ້ງນີ້ຕ້ອງແມ່ນລິ້ງເຊື່ອມຕໍ່ໂດຍກົງກັບເອກະສານເພື່ອດາວໂຫລດ.",
+    "errorSetPassword": "ບໍ່ສາມາດຕັ້ງລະຫັດຜ່ານໄດ້",
+    "errorToken": "ເຄື່ອງໝາຍຄວາມປອດໄພເອກະສານບໍ່ຖືກຕ້ອງ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "errorTokenExpire": "ເຄື່ອງໝາຍຄວາມປອດໄພຂອງເອກະສານໄດ້ໝົດອາຍຸແລ້ວ. <br> ກະລຸນາຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບເອກະສານຂອງທ່ານ.",
+    "textOk": "ຕົກລົງ"
   },
   "LongActions": {
     "applyChangesTextText": "ກຳລັງດາວໂຫຼດຂໍ້ມູນ...",
@@ -192,13 +218,16 @@
     "txtEditingMode": "ຕັ້ງຄ່າຮູບແບບການແກ້ໄຂ...",
     "uploadImageTextText": "ກໍາລັງອັບໂຫລດຮູບພາບ...",
     "uploadImageTitleText": "ກໍາລັງອັບໂຫລດຮູບພາບ",
-    "waitText": "ກະລຸນາລໍຖ້າ..."
+    "waitText": "ກະລຸນາລໍຖ້າ...",
+    "textContinue": "ສືບຕໍ່",
+    "textUndo": "ກັບຄືນ"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "ທ່ານມີການປ່ຽນແປງທີ່ຍັງບໍ່ໄດ້ບັນທຶກໄວ້ໃນເອກະສານນີ້. ຄລິກທີ່ 'ຢູ່ໃນໜ້ານີ້' ເພື່ອລໍຖ້າການບັນທຶກອັດຕະໂນມັດ. ຄລິກ 'ອອກຈາກໜ້ານີ້' ເພື່ອຍົກເລີກການປ່ຽນແປງທີ່ບໍ່ໄດ້ບັນທຶກໄວ້ທັງໝົດ.",
     "dlgLeaveTitleText": "ເຈົ້າອອກຈາກລະບົບ",
     "leaveButtonText": "ອອກຈາກໜ້ານີ້",
-    "stayButtonText": "ຢູ່ໃນໜ້ານີ້"
+    "stayButtonText": "ຢູ່ໃນໜ້ານີ້",
+    "textOk": "ຕົກລົງ"
   },
   "View": {
     "Add": {
@@ -237,7 +266,9 @@
       "textSlideNumber": "ຮູບແບບເລກສະໄລ້",
       "textTable": "ຕາຕະລາງ",
       "textTableSize": "ຂະໜາດຕາຕະລາງ",
-      "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\""
+      "txtNotUrl": "ຊ່ອງຂໍ້ມູນນີ້ຄວນຈະເປັນ URL ໃນຮູບແບບ \"http://www.example.com\"",
+      "textDone": "ສໍາເລັດ",
+      "textRequired": "ຕ້ອງການ"
     },
     "Edit": {
       "notcriticalErrorTitle": "ເຕືອນ",
@@ -362,7 +393,7 @@
       "textSmoothly": "ຮູບແບບລາຍລື້ນ",
       "textSplit": "ແຍກ",
       "textStartOnClick": "ເລີ່ມຕົ້ນກົດ",
-      "textStrikethrough": "ຂີດຂ້າອອກ",
+      "textStrikethrough": "ຂີດທັບ",
       "textStyle": "ແບບ",
       "textStyleOptions": "ທາງເລືອກ ປະເພດ",
       "textSubscript": "ຕົວຫ້ອຍ",
@@ -384,7 +415,21 @@
       "textZoom": "ຂະຫຍາຍ ເຂົ້າ-ອອກ",
       "textZoomIn": "ຊຸມເຂົ້າ",
       "textZoomOut": "ຂະຫຍາຍອອກ",
-      "textZoomRotate": "ຂະຫຍາຍ ແລະ ໝຸນ"
+      "textZoomRotate": "ຂະຫຍາຍ ແລະ ໝຸນ",
+      "textArrange": "ຈັດແຈງ",
+      "textBackground": "ພື້ນຫຼັງ",
+      "textBaseline": "ເສັ້ນພື້ນ",
+      "textCancel": "ຍົກເລີກ",
+      "textCellSize": "ຂະໜາດແຊວ",
+      "textHorizontalText": "ຂໍ້ຄວາມແນວນອນ",
+      "textInsertImage": "ເພີ່ມຮູບພາບ",
+      "textInvalidName": "ຊື່ແຟ້ມບໍ່ສາມາດມີຕົວອັກສອນຕໍ່ໄປນີ້: ",
+      "textRequired": "ຕ້ອງການ",
+      "textRotateTextDown": "ປິ່ນຫົວຂໍ້ຄວາມລົງ",
+      "textRotateTextUp": "ປິ່ນຫົວຂໍ້ຄວາມຂື້ນ",
+      "textTextOrientation": "ທິດທາງຂໍ້ຄວາມ",
+      "txtHeight": "ລວງສູງ",
+      "txtWidth": "ລວງກວ້າງ"
     },
     "Settings": {
       "mniSlideStandard": "ມາດຕະຖານ (4:3)",
@@ -441,7 +486,16 @@
       "textTitle": "ຫົວຂໍ້",
       "textUnitOfMeasurement": "ຫົວຫນ່ວຍວັດແທກ",
       "textUploaded": "ອັບໂຫລດສຳເລັດ",
-      "textVersion": "ລຸ້ນ"
+      "textVersion": "ລຸ້ນ",
+      "notcriticalErrorTitle": "ແຈ້ງເຕືອນ",
+      "textClose": "ປິດ",
+      "textDark": "ມືດ",
+      "textFeedback": "ຄຳຄິດເຫັນ ແລະ ການສະໜັບສະໜູນ",
+      "textLight": "ແຈ້ງ",
+      "textOk": "ຕົກລົງ"
     }
+  },
+  "Draw": {
+    "textColor": "ສີ"
   }
 }

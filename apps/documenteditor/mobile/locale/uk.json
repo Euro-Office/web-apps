@@ -3,7 +3,7 @@
     "textAbout": "Про програму",
     "textAddress": "Адреса",
     "textBack": "Назад",
-    "textEmail": "Email",
+    "textEmail": "Ел.пошта",
     "textPoweredBy": "Розроблено",
     "textTel": "Телефон",
     "textVersion": "Версія"
@@ -58,11 +58,15 @@
     "textTable": "Таблиця",
     "textTableSize": "Розмір таблиці",
     "textWithPageNumbers": "З номерами сторінок",
-    "txtNotUrl": "Це поле має бути URL-адресою у форматі \"http://www.example.com\""
+    "txtNotUrl": "Це поле має бути URL-адресою у форматі \"http://www.example.com\"",
+    "textDone": "Готово",
+    "textRecommended": "Рекомендовані",
+    "textRequired": "Обов'язково",
+    "textTableContents": "Зміст"
   },
   "Common": {
     "Collaboration": {
-      "notcriticalErrorTitle": "Увага",
+      "notcriticalErrorTitle": "Попередження",
       "textAccept": "Прийняти",
       "textAcceptAllChanges": "Прийняти всі зміни",
       "textAddComment": "Додати коментар",
@@ -80,7 +84,7 @@
       "textCaps": "Всі великі",
       "textCenter": "По центру",
       "textChart": "Діаграма",
-      "textCollaboration": "Спільна робота",
+      "textCollaboration": "Співпраця",
       "textColor": "Колір шрифту",
       "textComments": "Коментарі",
       "textContextual": "Не додавати інтервал між абзацами одного стилю",
@@ -169,7 +173,10 @@
       "textThemeColors": "Кольори теми"
     },
     "Themes": {
-      "textTheme": "Тема"
+      "textTheme": "Тема",
+      "dark": "Темна",
+      "light": "Світла",
+      "system": "Системна"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Попередження",
@@ -177,7 +184,11 @@
       "textCurrent": "Поточний",
       "textVersion": "Версія",
       "textVersionHistory": "Історія версій",
-      "textWarningRestoreVersion": "Поточний файл буде збережено до історії версій."
+      "textWarningRestoreVersion": "Поточний файл буде збережено до історії версій.",
+      "textAnonymous": "Анонімний користувач",
+      "textBack": "Назад",
+      "textOk": "Ок",
+      "textRestore": "Відновити"
     }
   },
   "ContextMenu": {
@@ -206,7 +217,8 @@
     "textDoNotShowAgain": "Більше не показувати",
     "textNumberingValue": "Початкове значення",
     "textOk": "Ок",
-    "textRows": "Рядки"
+    "textRows": "Рядки",
+    "menuEditLink": "Редагувати посилання"
   },
   "Edit": {
     "notcriticalErrorTitle": "Увага",
@@ -346,10 +358,39 @@
     "textTu": "Вт",
     "textType": "Тип",
     "textWe": "Ср",
-    "textWrap": "Стиль обтікання"
+    "textWrap": "Стиль обтікання",
+    "textArrange": "Порядок",
+    "textBaseline": "Базова лінія",
+    "textCellOptions": "Параметри комірки",
+    "textCellSize": "Розміри рядків і стовпчиків",
+    "textCentered": "По центру",
+    "textChooseAnItem": "Оберіть елемент",
+    "textClassic": "Класичний",
+    "textDistinctive": "Вишуканий",
+    "textDone": "Готово",
+    "textFormal": "Офіційний",
+    "textInvalidName": "Ім'я файлу не може містити жодного з наступних символів: ",
+    "textLeader": "Заповнювач",
+    "textLevels": "Рівні",
+    "textLtrTextDirection": "Зліва направо",
+    "textModern": "Сучасний",
+    "textNextParagraphStyle": "Наступний стиль параграфу",
+    "textOnline": "Онлайн",
+    "textPlaceholder": "Заповнювач",
+    "textRecommended": "Рекомендовані",
+    "textRemoveTableContent": "Вилучити зміст",
+    "textRequired": "Обов'язково",
+    "textRotateTextDown": "Повернути текст вниз",
+    "textRotateTextUp": "Повернути текст вгору",
+    "textRtlTextDirection": "Справа наліво",
+    "textSameCreatedNewStyle": "Такий самий, як створюваний стиль",
+    "textSimple": "Простий",
+    "textStandard": "Стандартний",
+    "txtHeight": "Висота",
+    "txtWidth": "Ширина"
   },
   "Error": {
-    "convertationTimeoutText": "Перевищено час очікування конверсії.",
+    "convertationTimeoutText": "Перевищено час очікування конвертування.",
     "criticalErrorExtText": "Натисніть 'OK', щоб повернутися до списку документів.",
     "criticalErrorTitle": "Помилка",
     "downloadErrorText": "Завантаження не вдалося",
@@ -360,7 +401,7 @@
     "errorDatabaseConnection": "Зовнішня помилка. <br> Помилка підключення до бази даних. Будь ласка, зв'яжіться зі службою підтримки.",
     "errorDataEncrypted": "Отримані зашифровані зміни, їх неможливо розшифрувати.",
     "errorDataRange": "Неправильний діапазон даних.",
-    "errorDefaultMessage": "Код помилки: %1 ",
+    "errorDefaultMessage": "Код помилки: %1",
     "errorEditingDownloadas": "Під час роботи з документом сталася помилка.<br>Звантажте документ, щоб зберегти резервну копію файлу локально.",
     "errorEmptyTOC": "Почати створювати таблицю зі змістом із застосуванням стилю заголовку до обраного тексту зі Стилю галереї.",
     "errorFilePassProtect": "Файл захищений паролем і не може бути відкритим.",
@@ -376,9 +417,9 @@
     "errorStockChart": "Неправильний порядок рядків. Щоб створити біржову діаграму, розташуйте дані на аркуші в наступному порядку: ціна відкриття, максимальна ціна, мінімальна ціна, ціна закриття.",
     "errorUpdateVersionOnDisconnect": "Підключення до Інтернету було відновлено, а версія файлу змінена. <br> Перш ніж продовжувати роботу, потрібно завантажити файл або скопіювати його вміст, щоб переконатися, що нічого не втрачено, а потім перезавантажити цю сторінку.",
     "errorUserDrop": "На цю мить файл недоступний.",
-    "errorUsersExceed": "Перевищено кількість користувачів, дозволених тарифним планом",
+    "errorUsersExceed": "Перевищено кількість користувачів, дозволених планом ціноутворення",
     "errorViewerDisconnect": "Підключення перервано. Ви можете переглядати документ, але не зможете завантажити або надрукувати його до відновлення підключення та оновлення сторінки.",
-    "notcriticalErrorTitle": "Увага",
+    "notcriticalErrorTitle": "Попередження",
     "openErrorText": "Під час відкриття файлу сталася помилка",
     "saveErrorText": "Під час збереження файлу сталася помилка",
     "scriptLoadError": "Занадто повільне підключення, деякі компоненти не вдалося завантажити. Будь ласка, оновіть сторінку.",
@@ -389,7 +430,25 @@
     "uploadDocExtMessage": "Невідомий формат документу.",
     "uploadImageExtMessage": "Невідомий формат зображення.",
     "uploadImageFileCountMessage": "Жодного зображення не завантажено.",
-    "uploadImageSizeMessage": "Занадто велике зображення. Максимальний розмір – 25 MB."
+    "uploadImageSizeMessage": "Занадто велике зображення. Максимальний розмір – 25 MB.",
+    "errorCopyDisabled": "З міркувань безпеки вміст цього документу неможливо скопіювати.",
+    "errorFileNotAssembled": "Цей файл відкрито з резервної копії на сервері, його не збережено на диску.<br>Щоб зберегти цей файл, натисніть \"Зберегти як...\".",
+    "errorForcedViewMode": "Файл відкрито у режимі перегляду.<br>Цей файл заблоковано від редагування або у вас відсутній доступ для редагування.",
+    "errorDirectUrl": "Перевірте посилання на документ.<br>Посилання має бути прямим посиланням на файл для звантаження.",
+    "errorInconsistentExt": "Помилка під час відкриття файлу.<br>Вміст файлу не відповідає розширенню файлу.",
+    "errorInconsistentExtDocx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату документу (напр., docx), але має несумісне розширення: %1.",
+    "errorInconsistentExtPdf": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає одному з таких форматів: pdf/djvu/xps/oxps, але має несумісне розширення: %1.",
+    "errorInconsistentExtPptx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату презентації (напр., pptx), але має несумісне розширення: %1.",
+    "errorInconsistentExtXlsx": "Помилка під час відкриття файлу.<br>Вміст файлу відповідає формату табличного документу (напр., xlsx), але має несумісне розширення: %1.",
+    "errorNoTOC": "Відсутня таблиця змісту, яку потрібно оновити. Ви можете вставити таку таблицю у вкладці Посилання.",
+    "errorSetPassword": "Не вдалось задати пароль.",
+    "errorSubmit": "Не вдалося відправити.",
+    "errorTextFormWrongFormat": "Введене значення не відповідає формату поля.",
+    "errorToken": "Токен безпеки документа не правильно сформовано.<br>Будь ласка, сконтактуйте з адміністратором вашого сервера документів.",
+    "errorTokenExpire": "Термін дії токену безпеки документа закінчився. <br> Будь ласка, зв'яжіться з адміністратором сервера документів.",
+    "textOk": "Ок",
+    "uploadDocFileCountMessage": "Жодного документу не завантажено.",
+    "uploadDocSizeMessage": "Перевищений максимальний розмір документу"
   },
   "LongActions": {
     "applyChangesTextText": "Завантаження даних...",
@@ -407,12 +466,12 @@
     "loadImageTextText": "Завантаження зображення...",
     "loadImageTitleText": "Завантаження зображення",
     "loadingDocumentTextText": "Завантаження документа...",
-    "loadingDocumentTitleText": "Завантаження документа",
+    "loadingDocumentTitleText": "Завантаження",
     "mailMergeLoadFileText": "Завантаження джерела даних...",
     "mailMergeLoadFileTitle": "Завантаження джерела даних",
     "openTextText": "Відкриття документа...",
     "openTitleText": "Відкриття документа",
-    "printTextText": "Друк документа",
+    "printTextText": "Друк документа...",
     "printTitleText": "Друк документа",
     "savePreparingText": "Підготовка до збереження",
     "savePreparingTitle": "Підготовка до збереження. Будь ласка, зачекайте...",
@@ -422,12 +481,13 @@
     "sendMergeText": "Надсилання результатів злиття...",
     "sendMergeTitle": "Надсилання результатів злиття",
     "textContinue": "Продовжити",
-    "textLoadingDocument": "Завантаження документа",
-    "textUndo": "Повернути",
+    "textLoadingDocument": "Завантаження",
+    "textUndo": "Скасувати",
     "txtEditingMode": "Встановити режим редагування ...",
     "uploadImageTextText": "Завантаження зображення...",
     "uploadImageTitleText": "Завантаження зображення",
-    "waitText": "Будь ласка, зачекайте..."
+    "waitText": "Будь ласка, зачекайте...",
+    "confirmMaxChangesSize": "Кількість дій перевищує обмеження, які було налаштовано на вашому сервері.<br>Натисніть \"Повернути\", щоб скасувати останню дію або \"Продовжити\", щоб зберегти дію локально. Після цього звантажте файл або копію його вмісту, щоби пересвідчитися, що нічого не втрачено."
   },
   "Main": {
     "criticalErrorTitle": "Помилка",
@@ -497,7 +557,14 @@
       "X Axis": "Вісь X (XAS)",
       "Y Axis": "Вісь Y",
       "Your text here": "Введіть ваш текст",
-      "Zero Divide": "Ділення на нуль"
+      "Zero Divide": "Ділення на нуль",
+      "Blue": "Синій",
+      "Green": "Зелений",
+      "Office": "Офіс",
+      "Orange": "Оранжевий",
+      "Red": "Червоний",
+      "Violet": "Фіолетовий",
+      "Yellow": "Жовтий"
     },
     "textAnonymous": "Анонімний користувач",
     "textBuyNow": "Перейти на сайт",
@@ -523,7 +590,12 @@
     "warnLicenseLimitedRenewed": "Потрібно оновити ліцензію. У вас обмежений доступ до функцій редагування документів.<br>Будь ласка, зверніться до адміністратора, щоб отримати повний доступ",
     "warnNoLicense": "Ви досягли ліміту на одночасне підключення до редакторів %1. Цей документ буде відкрито для перегляду. Напишіть у відділ продажу %1, щоб обговорити індивідуальні умови оновлення.",
     "warnNoLicenseUsers": "Ви досягли ліміту на одночасне підключення до редакторів %1.<br>Напишіть у відділ продаж %1, для обговорення індивідуальних умов ліцензування.",
-    "warnProcessRightsChange": "У вас немає прав на редагування цього файлу."
+    "warnProcessRightsChange": "У вас немає прав на редагування цього файлу.",
+    "textDownloadPdf": "Звантажити PDF",
+    "textOk": "Ок",
+    "titleLicenseNotActive": "Неактивна ліцензія",
+    "warnLicenseAnonymous": "Доступ заборонено для неавторизованих користувачів.<br>Документ буде відкрито тільки для перегляду.",
+    "warnLicenseBefore": "Неактивна ліцензія.<br>Будь ласка, сконтактуйте з адміністратором."
   },
   "Settings": {
     "advDRMOptions": "Захищений файл",
@@ -624,7 +696,28 @@
     "txtDownloadTxt": "Завантажити TXT",
     "txtIncorrectPwd": "Невірний пароль",
     "txtOk": "Ок",
-    "txtProtected": "Як тільки ви введете пароль та відкриєте файл, поточний пароль до файлу буде скинуто"
+    "txtProtected": "Як тільки ви введете пароль та відкриєте файл, поточний пароль до файлу буде скинуто",
+    "textBeginningDocument": "Початок документа",
+    "textClearAllFields": "Очистити всі поля",
+    "textDark": "Темна",
+    "textDialogUnprotect": "Зазначте пароль для зняття захисту документу",
+    "textDirection": "Напрямок",
+    "textEmptyHeading": "Порожній заголовок",
+    "textFeedback": "Відгуки і підтримка",
+    "textFillingForms": "Заповнення форм",
+    "textHyphenation": "Перенесення слів",
+    "textLight": "Світла",
+    "textNavigation": "Навігація",
+    "textNoChanges": "Без змін (тільки для читання)",
+    "textPageSize": "Розмір сторінки",
+    "textPassword": "Пароль",
+    "textPdfTagged": "PDF з мітками",
+    "textProtectDocument": "Захистити документ",
+    "textProtection": "Захист",
+    "textRemoveFromFavorites": "Видалити з вибраного",
+    "textRequired": "Обов'язково",
+    "textSameAsSystem": "Системна",
+    "textTrackedChanges": "Відслідковувати зміни"
   },
   "Toolbar": {
     "btnSend": "Надіслати",
@@ -632,6 +725,11 @@
     "dlgLeaveTitleText": "Ви виходите з програми",
     "leaveButtonText": "Залишити цю сторінку",
     "stayButtonText": "Залишитися на сторінці",
-    "warnEmptyRequiredField": "Заповніть всі обов'язкові поля для відправлення форми."
+    "warnEmptyRequiredField": "Заповніть всі обов'язкові поля для відправлення форми.",
+    "textOk": "Ок"
+  },
+  "Draw": {
+    "textColor": "Колір",
+    "textOpacity": "Непрозорість"
   }
 }

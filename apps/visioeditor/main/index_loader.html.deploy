@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Euro-Office contributors
+  Modified by Euro-Office contributors, see MODIFICATIONS.txt
+-->
+
 <html style="width:100%; height:100%;">
 <head>
     <title>{{APP_TITLE_TEXT}} Visio Editor</title>
@@ -204,6 +209,9 @@
                 allfonts:      "../../sdkjs/common/AllFonts",
                 coapisettings: "coapisettings",
                 api:           "api/documents/api"
+            },
+            shim: {
+                sdk: { deps: ["jquery", "allfonts", "xregexp", "socketio"] }
             },
             callback: function(){
                 clearTimeout(requireTimeoutID);

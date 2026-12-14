@@ -474,5 +474,7 @@
   "VE.Views.ViewTab.textZoom": "תקריב",
   "VE.Views.ViewTab.tipFitPage": "התאמה לדף",
   "VE.Views.ViewTab.tipFitWidth": "התאמה לרוחב",
-  "VE.Views.ViewTab.tipInterfaceTheme": "ערכת נושא של הממשק"
+  "VE.Views.ViewTab.tipInterfaceTheme": "ערכת נושא של הממשק",
+  "VE.Controllers.Main.errorCopyDisabled": "לא ניתן להעתיק את התוכן של המסמך מסיבות אבטחה",
+  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "מחכה למדפסות"
 }

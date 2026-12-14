@@ -1,21 +1,123 @@
 {
   "About": {
     "textAbout": "Giới thiệu",
-    "textAddress": "Địa chỉ"
+    "textAddress": "Địa chỉ",
+    "textBack": "Quay lại"
   },
   "Controller": {
     "Main": {
-      "warnLicenseAnonymous": "Truy cập bị từ chối cho người dùng ẩn danh.<br>Tải liệu này sẽ được mở ở dạng chỉ xem."
+      "warnLicenseAnonymous": "Truy cập bị từ chối cho người dùng ẩn danh.<br>Tải liệu này sẽ được mở ở dạng chỉ xem.",
+      "criticalErrorTitle": "Lỗi",
+      "errorServerVersion": "Phiên bản trình chỉnh sửa này đã được cập nhật. Trang sẽ được tải lại để áp dụng các thay đổi.",
+      "errorUpdateVersion": "Phiên bản file này đã được thay đổi. Trang này sẽ được tải lại.",
+      "notcriticalErrorTitle": "Cảnh báo",
+      "textAnonymous": "Ẩn danh",
+      "textBuyNow": "Truy cập trang web",
+      "textClose": "Đóng",
+      "textContactUs": "Liên hệ bộ phận bán hàng",
+      "textGuest": "Khách",
+      "textNo": "Không",
+      "textYes": "Có",
+      "titleLicenseExp": "Giấy phép hết hạn",
+      "titleLicenseNotActive": "Giấy phép không có hiệu lực",
+      "titleServerVersion": "Đã cập nhật trình chỉnh sửa",
+      "titleUpdateVersion": "Đã thay đổi phiên bản",
+      "advDRMPassword": "Mật khẩu",
+      "textOpenFile": "Nhập mật khẩu để mở tệp",
+      "txtIncorrectPwd": "Mật khẩu không đúng"
     }
   },
   "Error": {
-    "errorInconsistentExtPdf": "Đã xảy ra lỗi khi mở tệp.<br>Nội dung tệp tương ứng với một trong các định dạng sau: pdf/djvu/xps/oxps, nhưng tệp có phần mở rộng không nhất quán: %1.",
-    "openErrorText": "Đã xảy ra lỗi khi mở tệp"
+    "errorInconsistentExtPdf": "Xảy ra lỗi khi mở tệp.<br>Nội dung tệp tương ứng với một trong các định dạng sau: pdf/djvu/xps/oxps, nhưng tệp có phần mở rộng không nhất quán: %1.",
+    "openErrorText": "Đã xảy ra lỗi khi mở tệp",
+    "convertationTimeoutText": "Đã quá thời gian chờ chuyển đổi.",
+    "criticalErrorTitle": "Lỗi",
+    "downloadErrorText": "Tải về không thành công.",
+    "errorBadImageUrl": "URL hình ảnh không chính xác",
+    "errorDataEncrypted": "Những thay đổi được mã hóa đã được nhận, chúng không thể được giải mã.",
+    "errorDataRange": "Phạm vi dữ liệu không chính xác.",
+    "errorDefaultMessage": "Mã lỗi: %1",
+    "errorForceSave": "Đã xảy ra lỗi khi lưu tệp. Vui lòng sử dụng tùy chọn 'Tải xuống dưới dạng' để lưu tệp vào ổ cứng máy tính của bạn hoặc thử lại sau.",
+    "errorInconsistentExt": "Đã xảy ra lỗi khi mở tệp.<br>Nội dung tệp không khớp với phần mở rộng tệp.",
+    "errorInconsistentExtDocx": "Đã xảy ra lỗi khi mở tệp.<br>Nội dung tệp tương ứng với tài liệu văn bản (ví dụ: docx), nhưng tệp có phần mở rộng không nhất quán: %1.",
+    "errorInconsistentExtPptx": "Đã xảy ra lỗi khi mở tệp.<br>Nội dung tệp tương ứng với bản trình bày (ví dụ: pptx), nhưng tệp có phần mở rộng không nhất quán: %1.",
+    "errorInconsistentExtXlsx": "Đã xảy ra lỗi khi mở tệp.<br>Nội dung tệp tương ứng với bảng tính (ví dụ: xlsx), nhưng tệp có phần mở rộng không nhất quán: %1.",
+    "errorLoadingFont": "Phông chữ không được tải.<br>Vui lòng liên hệ với quản trị viên Máy Chủ Tài Liệu của bạn.",
+    "errorToken": "Token bảo mật tài liệu không được định dạng chính xác.<br>Vui lòng liên hệ với quản trị viên Máy Chủ Tài Liệu của bạn.",
+    "errorTokenExpire": "Token bảo mật tài liệu đã hết hạn.<br>Vui lòng liên hệ với quản trị viên Máy Chủ Tài Liệu của bạn.",
+    "errorUserDrop": "Không thể truy cập file ngay lúc này.",
+    "errorUsersExceed": "Đã vượt quá số người dùng được phép của gói dịch vụ này",
+    "notcriticalErrorTitle": "Cảnh báo",
+    "unknownErrorText": "Lỗi không xác định.",
+    "uploadImageExtMessage": "Định dạng hình ảnh không xác định.",
+    "uploadImageFileCountMessage": "Không có hình ảnh được tải lên.",
+    "uploadImageSizeMessage": "Đã vượt quá giới hạn kích thước tối đa của hình ảnh."
   },
   "View": {
     "Settings": {
       "textAbout": "Giới thiệu",
-      "textAddress": "địa chỉ:"
+      "textAddress": "địa chỉ:",
+      "notcriticalErrorTitle": "Cảnh báo",
+      "textAuthor": "Tác giả",
+      "textBack": "Quay lại",
+      "textClose": "Đóng",
+      "textCollaboration": "Cộng tác",
+      "textComment": "Nhận xét",
+      "textDark": "Tối",
+      "textDownload": "Tải về",
+      "textFeedback": "Phản hồi & Hỗ trợ",
+      "textHelp": "Trợ giúp",
+      "textLocation": "Địa điểm",
+      "textPrint": "In",
+      "textSearch": "Tìm kiếm",
+      "textTitle": "Tiêu đề",
+      "textUploaded": "Đã tải lên",
+      "textLoading": "Đang tải..."
+    },
+    "Edit": {
+      "notcriticalErrorTitle": "Cảnh báo",
+      "textCancel": "Hủy",
+      "textInvalidName": "Tên file không được chứa bất kỳ ký tự nào sau đây: "
     }
+  },
+  "Common": {
+    "Collaboration": {
+      "notcriticalErrorTitle": "Cảnh báo",
+      "textBack": "Quay lại",
+      "textCancel": "Hủy",
+      "textCollaboration": "Cộng tác"
+    },
+    "Themes": {
+      "dark": "Tối"
+    }
+  },
+  "ContextMenu": {
+    "menuCancel": "Hủy"
+  },
+  "LongActions": {
+    "applyChangesTextText": "Đang tải dữ liệu...",
+    "applyChangesTitleText": "Đang tải Dữ liệu",
+    "downloadTextText": "Đang tải tài liệu...",
+    "loadFontsTextText": "Đang tải dữ liệu...",
+    "loadFontsTitleText": "Đang tải Dữ liệu",
+    "loadFontTextText": "Đang tải dữ liệu...",
+    "loadFontTitleText": "Đang tải Dữ liệu",
+    "loadImagesTextText": "Đang tải hình ảnh...",
+    "loadImagesTitleText": "Đang tải hình ảnh",
+    "loadImageTextText": "Đang tải hình ảnh...",
+    "loadImageTitleText": "Đang tải hình ảnh",
+    "loadingDocumentTextText": "Đang tải tài liệu...",
+    "loadingDocumentTitleText": "Đang tải",
+    "openTextText": "Đang mở tài liệu...",
+    "printTextText": "Đang in Tài liệu...",
+    "printTitleText": "Đang in Tài liệu",
+    "saveTextText": "Đang lưu tài liệu...",
+    "textLoadingDocument": "Đang tải",
+    "txtEditingMode": "Đặt chế độ chỉnh sửa...",
+    "uploadImageTextText": "Đang tải lên hình ảnh...",
+    "uploadImageTitleText": "Đang tải lên hình ảnh",
+    "waitText": "Vui lòng chờ...",
+    "loadThemeTextText": "Đang tải theme...",
+    "loadThemeTitleText": "Đang tải Theme"
   }
 }

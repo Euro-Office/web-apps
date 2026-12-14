@@ -103,7 +103,7 @@
       "textEdit": "Szerkeszt",
       "textEditComment": "Hozzászólás szerkesztése",
       "textEditReply": "Válasz szerkesztése",
-      "textEditUser": "A fájl szerkesztésében részt vevő felhasználók:",
+      "textEditUser": "A fájlt szerkesztő felhasználók:",
       "textEquation": "Egyenlet",
       "textExact": "pontosan",
       "textFinal": "Végső",
@@ -491,7 +491,7 @@
     "uploadDocFileCountMessage": "Nincs feltöltött dokumentum.",
     "uploadDocSizeMessage": "A maximális dokumentum méret elérve.",
     "uploadImageExtMessage": "Ismeretlen képformátum.",
-    "uploadImageFileCountMessage": "Nincsenek feltöltött képek.",
+    "uploadImageFileCountMessage": "Nincs kép feltöltve.",
     "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB."
   },
   "LongActions": {

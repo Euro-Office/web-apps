@@ -5276,5 +5276,19 @@
   "SSE.Views.WBProtection.txtSheetUnlockDescription": "Introduceți parola pentru dezactivarea protejării a foii de calcul",
   "SSE.Views.WBProtection.txtSheetUnlockTitle": "Anularea protecției foii de calcul",
   "SSE.Views.WBProtection.txtWBUnlockDescription": "Introduceți parola pentru dezactivarea protejării a registrului de calcul",
-  "SSE.Views.WBProtection.txtWBUnlockTitle": "Dezactivarea protejării registrului de calcul"
+  "SSE.Views.WBProtection.txtWBUnlockTitle": "Dezactivarea protejării registrului de calcul",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "Editorul este ocupat, astfel încât rezultatul Asistentului nu a putut fi inserat. Încercați să îl inserați din nou.",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Orice legătură",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nu s-a găsit nicio sugestie",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Selectorul inteligent nu s-a putut deschide.",
+  "SSE.Controllers.Main.errorFileNotAssembled": "Acest fișier este deschis dintr-o copie de rezervă de pe server și nu este salvat în spațiul de stocare.<br>Folosiți opțiunea 'Salvare ca...' pentru a-l salva pe o unitate.",
+  "SSE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
+  "SSE.Controllers.Toolbar.helpSolverHeader": "Rezolvitor",
+  "SSE.Views.CheckBoxSettingsDialog.textCellLink": "Referință de celulă",
+  "SSE.Views.DocumentHolder.txtNcAssistant": "Întreabă Asistentul Nextcloud",
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Eliminare control casetă de selectare",
+  "SSE.Views.Toolbar.capSmartPicker": "Selector inteligent",
+  "SSE.Views.Toolbar.tipSmartPicker": "Selector inteligent",
+  "SSE.Views.Toolbar.capInsertCheckBox": "Caseta de selectare",
+  "SSE.Views.Toolbar.tipInsertCheckBox": "Inserare casetă de selectare"
 }

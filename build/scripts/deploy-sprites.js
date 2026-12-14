@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
 // Replaces build/sprites/Gruntfile.js + sprites.sh — no grunt, no npm install per run.
 //
 // Produces:

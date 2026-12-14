@@ -4,22 +4,31 @@
     "textAddress": "Endereço",
     "textBack": "Recuar",
     "textEmail": "Email",
-    "textVersion": "Versão"
+    "textVersion": "Versão",
+    "textPoweredBy": "Disponibilizado por"
   },
   "Common": {
     "Collaboration": {
       "textBack": "Recuar",
       "textCancel": "Cancelar",
-      "textCollaboration": "Colaboração"
+      "textCollaboration": "Colaboração",
+      "notcriticalErrorTitle": "Aviso",
+      "textEditUser": "Utilizadores que estão a editar o ficheiro:",
+      "textOk": "OK",
+      "textSharingSettings": "Definições de partilha",
+      "textUsers": "Utilizadores"
     },
     "Themes": {
       "dark": "Escuro",
-      "light": "Claro"
+      "light": "Claro",
+      "system": "O mesmo que o sistema",
+      "textTheme": "Tema"
     }
   },
   "ContextMenu": {
     "menuCancel": "Cancelar",
-    "txtWarnUrl": "Clicar nesta ligação pode ser prejudicial ao seu dispositivo e dados.<br>Deseja continuar?"
+    "txtWarnUrl": "Clicar nesta ligação pode ser prejudicial ao seu dispositivo e dados.<br>Deseja continuar?",
+    "textOk": "OK"
   },
   "Controller": {
     "Main": {
@@ -36,7 +45,28 @@
       "titleUpdateVersion": "Versão alterada",
       "warnLicenseAnonymous": "Acesso negado a utilizadores anónimos.<br>Este documento será aberto apenas para visualização.",
       "warnLicenseExp": "A sua licença caducou. Renove a sua licença e recarregue a página.",
-      "warnLicenseLimitedNoAccess": "A licença caducou. Não tem acesso à edição de documentos. Por favor contacte o seu administrador."
+      "warnLicenseLimitedNoAccess": "A licença caducou. Não tem acesso à edição de documentos. Por favor contacte o seu administrador.",
+      "titleReadOnly": "Modo de Leitura",
+      "advDRMPassword": "Palavra-passe",
+      "errorAccessDeny": "Está a tentar realizar uma ação para a qual não tem autorização.<br>Por favor, contacte o seu administrador.",
+      "errorOpensource": "Utilizando a versão comunitária gratuita, pode abrir documentos apenas para visualização. Para aceder aos editores da web móvel, é necessária uma licença comercial.",
+      "errorServerVersion": "A versão do editor foi atualizada. A página será recarregada para aplicar as alterações.",
+      "errorUpdateVersion": "A versão do ficheiro foi alterada. A página será recarregada.",
+      "notcriticalErrorTitle": "Aviso",
+      "textBuyNow": "Visitar site",
+      "textCustomLoader": "Desculpe mas não tem o direito de mudar o carregador. Por favor, contacte o nosso departamento de vendas para obter um orçamento.",
+      "textNo": "Não",
+      "textNoLicenseTitle": "Atingiu o limite da licença",
+      "textOk": "OK",
+      "textPaidFeature": "Funcionalidade paga",
+      "textYes": "Sim",
+      "titleLicenseExp": "Licença caducada",
+      "titleLicenseNotActive": "Licença inativa",
+      "txtIncorrectPwd": "A palavra-passe está incorreta",
+      "warnLicenseBefore": "Licença inativa.<br>Contacte o administrador de sistemas.",
+      "warnLicenseLimitedRenewed": "Tem que renovar a sua licença. A edição de documentos está com funcionalidades limitadas.<br>Contacte o administrador para obter acesso total.",
+      "warnNoLicenseUsers": "Atingiu o limite de utilizadores para os editores %1. Contacte a equipa comercial %1 para obter mais informações.",
+      "warnProcessRightsChange": "Não tem permissões para editar este ficheiro."
     }
   },
   "Error": {
@@ -61,20 +91,76 @@
     "errorUpdateVersionOnDisconnect": "A ligação à Internet foi restaurada e a versão do ficheiro foi alterada.<br>Antes de continuar a trabalhar, descarregue o ficheiro ou copie o seu conteúdo para garantir que nada seja perdido e, depois, recarregue a página.",
     "errorViewerDisconnect": "Ligação perdida. Ainda pode ver o documento mas não será<br>possível descarregar ou imprimir o documento se a ligação não for restaurada e a página recarregada.",
     "openErrorText": "Ocorreu um erro ao abrir o ficheiro",
-    "saveErrorText": "Ocorreu um erro ao guardar o ficheiro"
+    "saveErrorText": "Ocorreu um erro ao guardar o ficheiro",
+    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados.",
+    "criticalErrorExtText": "Clique em \"OK\" para voltar à lista de documentos.",
+    "errorDataRange": "Intervalo de dados inválido.",
+    "errorDirectUrl": "Verifique a ligação ao documento.<br>Deve ser uma ligação direta para o ficheiro a descarregar.",
+    "errorFilePassProtect": "Este ficheiro está protegido por palavra-passe e não pode ser aberto.",
+    "errorFileSizeExceed": "O tamanho do ficheiro excede o limite permitido pelo servidor.<br>Contacte o seu administrador.",
+    "errorKeyEncrypt": "Descritor de chave desconhecido",
+    "errorKeyExpire": "Descritor de chave caducado",
+    "errorSessionAbsolute": "A sessão de edição de documentos caducou. Recarregue a página.",
+    "errorSessionIdle": "O documento não foi editado durante muito tempo. Por favor, recarregue a página.",
+    "errorSessionToken": "A ligação ao servidor foi interrompida. Por favor, recarregue a página.",
+    "errorSetPassword": "Não foi possível definir a palavra-passe.",
+    "errorToken": "O 'token' de segurança do documento não está formatado corretamente.<br>Contacte o administrador do servidor de documentos.",
+    "errorTokenExpire": "O 'token' de segurança do documento caducou.<br>Contacte o administrador do servidor de documentos.",
+    "errorUserDrop": "De momento, não é possível aceder ao ficheiro.",
+    "errorUsersExceed": "Excedeu o número máximo de utilizadores permitidos pelo seu plano",
+    "notcriticalErrorTitle": "Aviso",
+    "scriptLoadError": "A ligação está demasiado lenta e não foi possível carregar alguns dos componentes. Por favor, recarregue a página.",
+    "textOk": "Ok",
+    "unknownErrorText": "Erro desconhecido.",
+    "uploadImageExtMessage": "Formato de imagem desconhecido.",
+    "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
+    "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB."
   },
   "LongActions": {
     "downloadTextText": "A descarregar documento...",
-    "downloadTitleText": "A descarregar documento"
+    "downloadTitleText": "A descarregar documento",
+    "applyChangesTextText": "A carregar dados...",
+    "applyChangesTitleText": "A carregar dados",
+    "loadFontsTextText": "A carregar dados...",
+    "loadFontsTitleText": "A carregar dados",
+    "loadFontTextText": "A carregar dados...",
+    "loadFontTitleText": "A carregar dados",
+    "loadImagesTextText": "A carregar imagens...",
+    "loadImagesTitleText": "A carregar imagens",
+    "loadImageTextText": "A carregar imagem...",
+    "loadImageTitleText": "A carregar imagem",
+    "loadingDocumentTextText": "A carregar documento...",
+    "loadingDocumentTitleText": "A carregar",
+    "loadThemeTextText": "A carregar tema...",
+    "loadThemeTitleText": "A carregar tema",
+    "openTextText": "A abrir documento...",
+    "openTitleText": "A abrir documento",
+    "printTextText": "A imprimir documento...",
+    "printTitleText": "A imprimir documento",
+    "savePreparingText": "A preparar para guardar",
+    "savePreparingTitle": "A preparar para guardar. Por favor aguarde...",
+    "saveTextText": "A guardar documento...",
+    "saveTitleText": "A guardar documento",
+    "textLoadingDocument": "A carregar",
+    "txtEditingMode": "Definir modo de edição...",
+    "uploadImageTextText": "A carregar imagem...",
+    "uploadImageTitleText": "A carregar imagem",
+    "waitText": "Aguarde..."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Este documento tem alterações não guardadas. Clique 'Ficar na página' para que o documento seja guardado automaticamente. Clique 'Sair da página' para rejeitar todas as alterações.",
     "dlgLeaveTitleText": "Saiu da aplicação",
-    "textEnterNewFileName": "Introduza o nome para o ficheiro"
+    "textEnterNewFileName": "Introduza o nome para o ficheiro",
+    "leaveButtonText": "Sair da página",
+    "stayButtonText": "Ficar na página",
+    "textRenameFile": "Mudar nome do ficheiro"
   },
   "View": {
     "Edit": {
-      "textCancel": "Cancelar"
+      "textCancel": "Cancelar",
+      "notcriticalErrorTitle": "Aviso",
+      "textInvalidName": "O nome do ficheiro não pode ter qualquer um dos seguintes caracteres: ",
+      "textOk": "OK"
     },
     "Settings": {
       "textAbout": "Sobre",
@@ -97,7 +183,23 @@
       "textHelp": "Ajuda",
       "textLight": "Claro",
       "textSearch": "Pesquisar",
-      "textVersion": "Versão"
+      "textVersion": "Versão",
+      "notcriticalErrorTitle": "Aviso",
+      "textLastModified": "Última modificação",
+      "textLastModifiedBy": "Última modificação por",
+      "textLoading": "A carregar...",
+      "textLocation": "Localização",
+      "textOk": "OK",
+      "textOwner": "Proprietário",
+      "textPoweredBy": "Disponibilizado por",
+      "textPrint": "Imprimir",
+      "textRestartApplication": "Reinicie a aplicação para aplicar as alterações",
+      "textSameAsSystem": "O mesmo que o sistema",
+      "textSettings": "Definições",
+      "textSubject": "Assunto",
+      "textTheme": "Tema",
+      "textTitle": "Título",
+      "textUploaded": "Carregado"
     }
   }
 }

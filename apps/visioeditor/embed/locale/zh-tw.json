@@ -55,5 +55,6 @@
   "VE.ApplicationView.txtFullScreen": "全螢幕",
   "VE.ApplicationView.txtPrint": "打印",
   "VE.ApplicationView.txtSearch": "尋找",
-  "VE.ApplicationView.txtShare": "分享"
+  "VE.ApplicationView.txtShare": "分享",
+  "VE.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
 }

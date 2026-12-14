@@ -440,7 +440,8 @@
     "textSheetName": "කොළයේ නම",
     "textTabColor": "පටිත්තේ පාට",
     "textUnhide": "නොසඟවන්න",
-    "textWarnDeleteSheet": "පත්‍රියේ දත්ත තිබීමට හැකිය. මෙහෙයුම කරගෙන යන්නද?"
+    "textWarnDeleteSheet": "පත්‍රියේ දත්ත තිබීමට හැකිය. මෙහෙයුම කරගෙන යන්නද?",
+    "textContinue": "ඉදිරියට"
   },
   "Toolbar": {
     "btnRestartNow": "යළි අරඹන්න",
@@ -711,7 +712,19 @@
       "textYen": "යෙන්",
       "txtNotUrl": "මෙම ක්‍ෂේත්‍රය \"http://උපවසම.උදාහරණය.ලංකා\" ආකෘතියේ ඒ.ස.නි. ක් විය යුතුය.",
       "txtSortHigh2Low": "වැඩිතමයේ සිට අඩුතමයට වර්ගනය",
-      "txtSortLow2High": "අඩුතමයේ සිට වැඩිතමයට වර්ගනය"
+      "txtSortLow2High": "අඩුතමයේ සිට වැඩිතමයට වර්ගනය",
+      "textLtrTextDirection": "වම සිට දකුණට",
+      "textRtlTextDirection": "දකුණ සිට වමට",
+      "textAdditional": "අතිරේක",
+      "textAdditionalFormatting": "අතිරේක ආකෘතිකරණය",
+      "textAllCaps": "සියල්ල ලොකුඅකුරු",
+      "textContextTextDirection": "සන්දර්භය",
+      "textDoubleStrikethrough": "ද්විත්ව මැදින් කැපිඉර",
+      "textLetterSpacing": "අකුරු පරතරය",
+      "textSmallCaps": "කුඩා ලොකු අකුරු",
+      "textStrikethrough": "මැදින් කැපිඉර",
+      "textSubscript": "යටකුර",
+      "textSuperscript": "උඩකුර"
     },
     "Settings": {
       "advCSVOptions": "CSV විකල්ප තෝරන්න",
