@@ -217,7 +217,7 @@ define([
                 this.btnZenMode = new Common.UI.Button({
                     cls: 'btn-toolbar x-huge icon-top',
                     iconCls: 'toolbar__icon btn-fullscreen',
-                    lock: [_set.lostConnect, _set.disableOnStart],
+                    lock: [_set.disableOnStart],
                     caption: this.textZenMode,
                     dataHint: '1',
                     dataHintDirection: 'bottom',
