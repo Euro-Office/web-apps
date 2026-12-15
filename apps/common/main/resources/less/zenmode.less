@@ -61,6 +61,9 @@ body.zen-mode {
 // The rulers (#id_panel_top / #id_panel_left) are not listed here: the ZenMode
 // controller hides and restores them through asc_SetViewRulers, which also
 // makes the viewer reclaim their space.
-.zen-mode .zen-mode-hideable {
+body.zen-mode .zen-mode-hideable {
+  display: none !important;
+}
+body.zen-mode:not(.desktop-singlewindow) .zen-mode-hideable-except-desktop-singlewindow {
   display: none !important;
 }
