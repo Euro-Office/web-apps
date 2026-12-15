@@ -408,18 +408,26 @@ define([
 
         const _onDocumentReady = function () {
             if ( config.isEdit ) {
-                function get_locked_message (t) {
+                function get_locked_message (t, owner) {
                     switch (t) {
                         // case Asc.c_oAscLocalRestrictionType.Nosafe:
                         case Asc.c_oAscLocalRestrictionType.ReadOnly:
                             return Common.Locale.get("tipFileReadOnly",{name:"Common.Translation", default: "Document is read only. You can make changes and save its local copy later."});
-                        default: return Common.Locale.get("tipFileLocked",{name:"Common.Translation", default: "Document is locked for editing. You can make changes and save its local copy later."});
+                        default:
+                            if ( owner ) {
+                                // the tip shows its text as HTML, and the name comes from a lock file anyone may write
+                                const name = Common.Utils.String.htmlEncode(owner);
+                                return Common.Locale.get("tipFileLockedBy",{name:"Common.Translation", default: "Document is locked for editing by %1. You can make changes and save it as local copy later."})
+                                            .replace('%1', function () { return name; });
+                            }
+                            return Common.Locale.get("tipFileLocked",{name:"Common.Translation", default: "Document is locked for editing. You can make changes and save its local copy later."});
                     }
                 }
 
                 const header = webapp.getController('Viewport').getView('Common.Views.Header');
                 const api = webapp.getController('Main').api;
                 const locktype = api.asc_getLocalRestrictions ? api.asc_getLocalRestrictions() : Asc.c_oAscLocalRestrictionType.None;
+                const lockowner = api.asc_getLocalRestrictionsOwner ? api.asc_getLocalRestrictionsOwner() : '';
                 if ( Asc.c_oAscLocalRestrictionType.None !== locktype ) {
                     features.readonly = true;
 
@@ -430,7 +438,7 @@ define([
                         extCls: 'no-arrow',
                         placement: 'bottom',
                         target: $('.toolbar'),
-                        text: get_locked_message(locktype),
+                        text: get_locked_message(locktype, lockowner),
                         showLink: false,
                     })).on('closeclick', function () {
                         this.close();
