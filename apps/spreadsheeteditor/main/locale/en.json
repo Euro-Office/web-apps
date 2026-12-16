@@ -678,6 +678,7 @@
   "Common.UI.Calendar.textYears": "Years",
   "Common.UI.ComboBorderSize.txtNoBorders": "No borders",
   "Common.UI.ComboBorderSizeEditable.txtNoBorders": "No borders",
+  "Common.UI.ComboBoxFonts.txtShowAllFonts": "Show all fonts",
   "Common.UI.ComboDataView.emptyComboText": "No styles",
   "Common.UI.ExtendedColorDialog.addButtonText": "Add",
   "Common.UI.ExtendedColorDialog.textCurrent": "Current",
