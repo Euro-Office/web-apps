@@ -275,7 +275,7 @@ define([
                     me.btnFitToSlide.updateHint(me.tipFitPage);
                     me.btnFitToWidth.updateHint(me.tipFitWidth);
                     me.btnInterfaceTheme.updateHint(me.tipInterfaceTheme);
-                    me.btnZenMode.updateHint(me.tipZenMode);
+                    me.btnZenMode.updateHint(me.tipZenMode + VE.getController('Common.Controllers.ZenMode').getToggleShortcutHint());
                     if (!Common.UI.Themes.available()) {
                         me.btnInterfaceTheme.$el.closest('.group').remove();
                         me.$el.find('.separator-theme').remove();

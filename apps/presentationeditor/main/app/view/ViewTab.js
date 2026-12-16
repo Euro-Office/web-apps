@@ -553,7 +553,7 @@ define([
                     me.btnFitToSlide.updateHint(me.tipFitToSlide);
                     me.btnFitToWidth.updateHint(me.tipFitToWidth);
                     me.btnInterfaceTheme.updateHint(me.tipInterfaceTheme);
-                    me.btnZenMode.updateHint(me.tipZenMode);
+                    me.btnZenMode.updateHint(me.tipZenMode + PE.getController('Common.Controllers.ZenMode').getToggleShortcutHint());
                     me.btnGuides.updateHint(me.tipGuides);
                     me.btnGridlines.updateHint(me.tipGridlines);
                     me.btnMacros && me.btnMacros.updateHint(me.tipMacros);

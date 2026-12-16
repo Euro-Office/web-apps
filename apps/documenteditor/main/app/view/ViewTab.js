@@ -528,7 +528,7 @@ define([
                 this.btnDarkDocument.updateHint(this.tipDarkDocument);
                 this.btnMultiplePages.updateHint(this.tipMultiplePages);
                 this.btnPageless.updateHint(this.tipPageless);
-                this.btnZenMode.updateHint(this.tipZenMode);
+                this.btnZenMode.updateHint(this.tipZenMode + DE.getController('Common.Controllers.ZenMode').getToggleShortcutHint());
                 this.btnZoom100.updateHint(this.tipZoom100);
                 this.btnsFitToPage.forEach(function (btn) {
                     btn.updateHint(me.tipFitToPage);

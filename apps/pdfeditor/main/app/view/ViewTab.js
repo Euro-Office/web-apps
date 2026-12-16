@@ -368,7 +368,7 @@ define([
                 var me = this;
                 this.btnNavigation && this.btnNavigation.updateHint(this.tipHeadings);
                 this.btnInterfaceTheme.updateHint(this.tipInterfaceTheme);
-                this.btnZenMode.updateHint(this.tipZenMode);
+                this.btnZenMode.updateHint(this.tipZenMode + PDFE.getController('Common.Controllers.ZenMode').getToggleShortcutHint());
                 this.btnDarkDocument.updateHint(this.tipDarkDocument);
                 this.btnsFitToPage.forEach(function (btn) {
                     btn.updateHint(me.tipFitToPage);

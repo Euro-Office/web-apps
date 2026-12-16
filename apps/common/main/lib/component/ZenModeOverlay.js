@@ -32,7 +32,7 @@ define([
                 cls: 'btn-toolbar zen-mode-exit-btn',
                 iconCls: 'btn-preview-exit-fullscreen',
                 caption: exitCaption,
-                hint: exitCaption + ' (Esc)',
+                hint: exitCaption + Common.Utils.String.platformKey('Esc'),
                 hintAnchor: 'top',
                 dataHint: '0',
                 dataHintDirection: 'top'

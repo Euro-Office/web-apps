@@ -29,6 +29,7 @@ define([
     'jquery',
     'underscore',
     'backbone',
+    'common/main/lib/util/Shortcuts',
     'common/main/lib/component/ZenModeOverlay',
     'common/main/lib/component/SynchronizeTip',
     'common/main/lib/util/ScreenReaderHelper'
@@ -53,6 +54,11 @@ define([
             // Listen for Zen mode requests
             Common.NotificationCenter.on('zenmode:request', _.bind(this._onZenModeRequest, this));
 
+            // Shortcut registration
+            var shortcuts = {};
+            shortcuts[this.getToggleShortcutKeys()] = _.bind(this._onToggleShortcut, this);
+            Common.util.Shortcuts.delegateShortcuts({shortcuts: shortcuts});
+
             // Escape exits Zen mode; the handler is bound while Zen mode is active
             // so that handlers registered earlier (the editor itself) see the key first
             this._onKeyDown = _.bind(this._onKeyDown, this);
@@ -60,6 +66,25 @@ define([
 
         setApi: function(api) {
             this.api = api;
+        },
+
+        // Single source of truth for the Zen mode toggle shortcut: the keymaster
+        // binding is derived from it and the ViewTab button hint is rendered from it
+        toggleShortcut: 'Ctrl+Shift+Z',
+
+        /**
+         * Keymaster key string(s) for the toggle shortcut, e.g. 'command+shift+z,ctrl+shift+z'
+         */
+        getToggleShortcutKeys: function() {
+            var keys = this.toggleShortcut.toLowerCase(); // 'ctrl+shift+z'
+            return Common.Utils.isMac ? keys.replace('ctrl', 'command') + ',' + keys : keys;
+        },
+
+        /**
+         * Platform-formatted hint suffix for the toggle shortcut, e.g. ' (Ctrl+Shift+Z)' / ' (⌘⇧Z)'
+         */
+        getToggleShortcutHint: function() {
+            return Common.Utils.String.platformKey(this.toggleShortcut);
         },
 
         onLaunch: function() {
@@ -80,6 +105,18 @@ define([
             } else {
                 this.exit();
             }
+        },
+
+        /**
+         * Handler for the Ctrl+Shift+Z / Cmd+Shift+Z shortcut: toggles Zen mode
+         */
+        _onToggleShortcut: function(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            this._onZenModeRequest(!this.isZenMode);
+            return false;
         },
 
         /**

@@ -523,7 +523,7 @@ define([
                     }
                     me.btnMacros && me.btnMacros.updateHint(me.tipMacros);
                     me.btnInterfaceTheme.updateHint(me.tipInterfaceTheme);
-                    me.btnZenMode.updateHint(me.tipZenMode);
+                    me.btnZenMode.updateHint(me.tipZenMode + SSE.getController('Common.Controllers.ZenMode').getToggleShortcutHint());
                     me.btnRecMacro && me.btnRecMacro.updateHint(me.tipRecMacro);
                     me.btnPauseMacro && me.btnPauseMacro.updateHint(me.tipPauseMacro);
 
