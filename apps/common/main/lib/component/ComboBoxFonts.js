@@ -314,7 +314,7 @@ define([
             };
         }
 
-        return {
+        return _.extend({
             template: _.template([
                 '<div class="input-group combobox fonts <%= cls %>" id="<%= id %>" style="<%= style %>">',
                     '<input dir="ltr" type="text" class="form-control" spellcheck="false" role="combobox" aria-controls="<%= id %>-menu" aria-expanded="false" data-hint="<%= dataHint %>" data-hint-direction="<%= dataHintDirection %>" data-move-focus-only-tab="true"> ',
@@ -387,9 +387,9 @@ define([
             },
 
             // The store keeps every font, as dialogs read it and a font can be picked by typing its name.
-            // Only the list leaves out fonts made for other scripts.
+            // Only the list leaves out fonts for other scripts, formulas and emoji.
             isFontVisible: function(font) {
-                return this._showAllFonts || !isLatinUI || !font.otherScript || font.type === FONT_TYPE_RECENT;
+                return this._showAllFonts || !isLatinUI || !font.specialized || font.type === FONT_TYPE_RECENT;
             },
 
             getListHtml: function(items) {
@@ -397,7 +397,7 @@ define([
 
                 return this.listTemplate({
                     items: _.filter(items, this.isFontVisible, this),
-                    canFilter: isLatinUI && _.some(items, function(font) { return font.otherScript; }),
+                    canFilter: isLatinUI && _.some(items, function(font) { return font.specialized; }),
                     showAll: this._showAllFonts,
                     scope: this
                 });
@@ -873,6 +873,6 @@ define([
                     }
                 }
             }
-        }
+        }, Common.UI.ComboBoxFonts || {}); // the translated texts, set before this module loads
     })());
 });

@@ -61,7 +61,7 @@ define([
                 cloneid : null,
                 imgidx  : 0,
                 type    : 0,
-                otherScript: false // made for another script than Latin, Greek or Cyrillic
+                specialized: false // for another script than Latin, Greek or Cyrillic, for formulas or for emoji
             }
         }
     });

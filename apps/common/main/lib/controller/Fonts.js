@@ -123,7 +123,7 @@ define([
 //                    displayValue: font.asc_getFontName(),
                     imgidx      : font.asc_getFontThumbnail(),
                     type        : font.asc_getFontType(),
-                    otherScript : !!font.asc_isOtherScript && font.asc_isOtherScript()
+                    specialized : !!font.asc_isSpecialized && font.asc_isSpecialized()
                 });
             });
 

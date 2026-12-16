@@ -9,9 +9,10 @@ define(function () {
         var fixture, stored, saved, combo;
 
         // The component reads the UI language when it loads, so load it again for each language
-        function load(language, done) {
+        function load(language, done, texts) {
             Common.Locale.getCurrentLanguage = function () { return language; };
             require.undef('common/main/lib/component/ComboBoxFonts');
+            Common.UI.ComboBoxFonts = texts; // what Common.Locale.apply leaves there
             require(['common/main/lib/util/utils', 'common/main/lib/component/ComboBox'], function () {
                 require(['common/main/lib/component/ComboBoxFonts'], function () {
                     var thumb = function () { return document.createElement('canvas'); };
@@ -23,9 +24,9 @@ define(function () {
                     combo = new Common.UI.ComboBoxFonts({ cls: 'input-group-nr', store: new Backbone.Collection(), editable: true });
                     combo.render(fixture);
                     combo.fillFonts(new Backbone.Collection([
-                        { id: 'carlito', name: 'Carlito', imgidx: 0, type: 1, otherScript: false },
-                        { id: 'lohit', name: 'Lohit Tamil', imgidx: 1, type: 1, otherScript: true },
-                        { id: 'ubuntu', name: 'Ubuntu', imgidx: 2, type: 1, otherScript: false }
+                        { id: 'carlito', name: 'Carlito', imgidx: 0, type: 1, specialized: false },
+                        { id: 'lohit', name: 'Lohit Tamil', imgidx: 1, type: 1, specialized: true },
+                        { id: 'ubuntu', name: 'Ubuntu', imgidx: 2, type: 1, specialized: false }
                     ]));
                     done();
                 });
@@ -82,6 +83,13 @@ define(function () {
                 assert.isFalse(stored[KEY]);
                 done();
             });
+        });
+
+        it('uses the translated text', function (done) {
+            load('da', function () {
+                assert.equal(combo.cmpEl.find('.show-all-fonts a').text(), 'Vis alle skrifttyper');
+                done();
+            }, { txtShowAllFonts: 'Vis alle skrifttyper' });
         });
 
         it('lists a recently used font for another script', function (done) {
