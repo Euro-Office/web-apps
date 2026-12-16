@@ -3,16 +3,20 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-// Run: node --test scripts/verify-sprites.test.mjs
+// Run from web-apps/build/: npm run test:scripts
 // Each test builds a throwaway apps/ tree, so the check is exercised on cases
 // main does not currently contain. The tree is removed when the test ends.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { verify } from './verify-sprites.mjs';
+import { fileURLToPath } from 'url';
+import { verify } from '../verify-sprites.mjs';
+
+const SCRIPT = fileURLToPath(new URL('../verify-sprites.mjs', import.meta.url));
 
 // <tmp>/apps/… so a test can also place a file next to apps/
 function tree(t, files) {
@@ -98,6 +102,13 @@ test('ignores icons in commented-out code', t => {
     assert.equal(r.failed, false, r.err.join('\n'));
 });
 
+test('skips an id that is completed by a variable', t => {
+    const src = "define([], function () { new Common.UI.Button({ iconCls: 'toolbar__icon btn-text-' + dir }); new Common.UI.Button({ iconCls: `toolbar__icon btn-align-${dir}` }); new Common.UI.Button({ iconCls: 'btn-b' }); });";
+    const r = run(t, { 'ed/main/index.html.deploy': page('sprite.svg'), 'ed/main/app/view/Toolbar.js': src });
+    assert.match(r.err.join('\n'), /btn-b/, 'a whole id in the same file still counts');
+    assert.doesNotMatch(r.err.join('\n'), /btn-text-|btn-align-/);
+});
+
 test('skips svgicon classes, which templateBtnIcon draws from another sheet', t => {
     const r = run(t, { 'ed/main/index.html.deploy': page('sprite.svg'), 'ed/main/app/view/Toolbar.js': view('svgicon chart-bar btn-x') });
     assert.deepEqual(r.warn, []);
@@ -169,10 +180,24 @@ test('a stale gate warns, without failing, when its condition disappears, anothe
     const files = { ...gatedFiles, 'ed/main/sprite.svg': sprite('btn-gated'), 'ed/main/index.html.deploy': page('sprite.svg') };
     const cond = run(t, { ...files, 'common/main/lib/view/Shared.js': "define([], function () { new Common.UI.Button({ iconCls: 'btn-gated' }); });" }, { gated: [gate] });
     assert.match(cond.warn.join('\n'), /WARN STALE_GATE .*no longer appears/);
+    const commented = run(t, { ...files, 'common/main/lib/view/Shared.js': "define([], function () {\n// if (this.appConfig.canX)\nnew Common.UI.Button({ iconCls: 'btn-gated' }); });" }, { gated: [gate] });
+    assert.match(commented.warn.join('\n'), /WARN STALE_GATE .*no longer appears/);
     const flag = run(t, { ...files, 'other/main/app/controller/Main.js': 'this.appOptions.canX = true;' }, { gated: [gate] });
     assert.equal(flag.failed, false, flag.err.join('\n'));
     assert.match(flag.warn.join('\n'), /WARN STALE_GATE .*canX is now also set in other/);
     const dead = run(t, { ...files, 'common/main/lib/view/Shared.js': 'define([], function () { if (this.appConfig.canX) {} });' }, { gated: [gate] });
     assert.equal(dead.failed, false, dead.err.join('\n'));
     assert.match(dead.warn.join('\n'), /WARN STALE_GATE btn-gated — no longer requested/);
+});
+
+test('runs when started through a symlink', t => {
+    const root = tree(t, { ...base, 'ed/main/index.html.deploy': page('sprite.svg'), 'ed/main/app/view/Toolbar.js': view('btn-gone') });
+    const tmp = path.dirname(root);
+    const scripts = path.join(tmp, 'build', 'scripts');
+    fs.mkdirSync(scripts, { recursive: true });
+    fs.copyFileSync(SCRIPT, path.join(scripts, 'verify-sprites.mjs'));
+    fs.symlinkSync(scripts, path.join(tmp, 'link'), 'junction');   // junction: no admin rights needed on Windows
+    const r = spawnSync(process.execPath, [path.join(tmp, 'link', 'verify-sprites.mjs')], { encoding: 'utf8' });
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /MISSING ed\/main\/index\.html\.deploy[\s\S]*btn-gone/);
 });

@@ -31,7 +31,6 @@ A preflight audit, then five phases. Wall clock is dominated by webpack.
 ```
 Preflight
   verify-replacements.mjs     fail early if load-bearing string-replace idioms drifted
-  verify-sprites.test.mjs     fixture tests for the Phase 5 sprite gate (node --test)
 
 Phase 1 — all in parallel
   deploy-sprites.js           generate SVG sprite sheets into source tree
@@ -172,8 +171,7 @@ Preflight + Phase 5. Fail the build loudly rather than ship a silent defect:
   others print `WARN`. Icons that a shared view only shows in some editors are listed in
   `EDITOR_GATED`, and `WARN STALE_GATE` says when an entry no longer matches the source.
   Icons swapped at runtime or built from a variable are not picked up (see the header comment).
-  Fixture tests in `verify-sprites.test.mjs` run in preflight
-  (`node --test scripts/verify-sprites.test.mjs`).
+  Fixture tests are in `scripts/tests/verify-sprites.test.mjs` (`npm run test:scripts`).
 
 ### `browser-floor.mjs` (config, not a script)
 Single source of truth for the mobile browser floor — `BROWSERSLIST` + `ESBUILD_TARGET`

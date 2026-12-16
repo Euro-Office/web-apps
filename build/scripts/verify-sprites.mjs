@@ -58,13 +58,14 @@
  * symbol for them is not reported:
  *   - an icon swapped at runtime with changeIcon or setIconCls (btn-play,
  *     btn-preview-pause, the fullscreen buttons),
- *   - a class built from a variable, e.g. createTitleButton('… ' + save_icon),
+ *   - a class or id built from a variable, e.g. createTitleButton('… ' + save_icon)
+ *     or iconCls: 'btn-text-' + dir,
  *   - a #btn-… reference written directly in a template.
  *
  * Runs in the gates phase, after the Sprites phase has regenerated the
  * per-editor toolbar/icons.svg in the source tree. It reads only the source
  * tree, so it can also be run on its own: node scripts/verify-sprites.mjs
- * Tests: node --test scripts/verify-sprites.test.mjs
+ * Tests: npm run test:scripts (scripts/tests/verify-sprites.test.mjs)
  *
  * Exit 0 with a summary per page and any WARN lines. Warnings go to stdout,
  * which build-pipeline.js shows for passing steps too.
@@ -93,7 +94,8 @@ const INLINE_RE = /<inline.+?src=["']([^"']+?)["']\s*?\/>/g;
 // page whose modules request it.
 //
 // Each entry is checked against the source, so it cannot go stale silently:
-//   - `when` must still appear in `file` (the condition that gates the icon),
+//   - `when` must still appear in the code of `file`, not just in a comment
+//     (the condition that gates the icon),
 //   - `flag`, when given, may only be assigned in the code of the `editors`
 //     listed (apps/<editor>/** for every editor with a deploy page).
 //     apps/common and apps/api are not editors: the shared controllers only
@@ -213,7 +215,9 @@ export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
                 for (const cls of stringsInExpression(src, m.index + m[0].length)) {
                     if (/svgicon/.test(cls)) continue;
                     const icon = /btn-[^\s]+/.exec(cls);
-                    if (icon && !icons.has(icon[0])) icons.set(icon[0], rel(file));
+                    // 'btn-text-' + dir or `btn-text-${dir}`: only part of an id
+                    if (!icon || icon[0].endsWith('-') || icon[0].includes('${')) continue;
+                    if (!icons.has(icon[0])) icons.set(icon[0], rel(file));
                 }
             }
             moduleIcons.set(file, icons);
@@ -332,7 +336,7 @@ export function verify(apps, { gated = EDITOR_GATED, hard = HARD } = {}) {
             report('STALE_GATE', `${label} — ${g.file} no longer exists`);
             continue;
         }
-        if (!fs.readFileSync(file, 'utf8').includes(g.when)) {
+        if (!source(file).includes(g.when)) {
             report('STALE_GATE', `${label} — '${g.when}' no longer appears in ${g.file}`);
         }
         if (g.flag) {
@@ -359,7 +363,8 @@ function jsFiles(dir, acc = []) {
     return acc;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+// import.meta.url has symlinks resolved, argv[1] doesn't
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
     const { failed, out, err, warn } = verify(path.resolve(__dirname, '../../apps'));
     for (const line of out) console.log(line);
     // stdout, not stderr: build-pipeline.js only shows stderr for failing steps
