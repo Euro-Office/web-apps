@@ -10,7 +10,7 @@ ARG BUILD_ROOT
 #### BASE ####
 FROM ubuntu:26.04 AS web-base
     RUN apt-get update && \
-        apt-get install -y ca-certificates curl gnupg openjdk-21-jdk wget zip brotli bzip2 && \
+        apt-get install -y ca-certificates curl gnupg wget zip brotli bzip2 && \
         curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
         apt-get install -y nodejs && \
         npm install -g @yao-pkg/pkg && \
