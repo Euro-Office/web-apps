@@ -1934,6 +1934,8 @@ define([], function () {
 
         updateStatisticInfo: function() {
             if ( this.api && this.doc ) {
+                // the word count in the status bar may be counting: the engine supports only one count at a time
+                this.api.stopGetDocInfo();
                 this.api.startGetDocInfo();
             }
         },
