@@ -1515,7 +1515,8 @@ section .field-styles {
             margin-inline-start: var(--eo-space-2);
         }
 
-        &:empty {
+        &:empty,
+        &:has(> .slot-lbl-zoom, > #slot-lbl-zoom) {
             display: none;
         }
     }
