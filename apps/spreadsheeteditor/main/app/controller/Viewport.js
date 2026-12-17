@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    Viewport.js
  *
@@ -257,7 +262,7 @@ define([
             case 'leftmenu':
                 var panel = this.viewport.hlayout.getItem('left');
                 if (panel.resize.el) {
-                    if (panel.el.width() > 40) {
+                    if (panel.el.width() > SCALE_MIN) {
                         this.boxSdk.css('border-left', '');
                         this.boxFormula.css('border-left', '');
                         panel.resize.el.show();

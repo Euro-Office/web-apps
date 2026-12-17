@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    LeftMenu.js
  *
@@ -59,7 +64,7 @@ define([
 ], function (menuTemplate, $, _, Backbone) {
     'use strict';
 
-    var SCALE_MIN = 40;
+    var SCALE_MIN = 52;
     var MENU_SCALE_PART = 300;
 
     PDFE.Views.LeftMenu = Common.UI.SideMenu.extend(_.extend({
