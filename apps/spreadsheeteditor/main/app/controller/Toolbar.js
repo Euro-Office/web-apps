@@ -5226,7 +5226,7 @@ define([
                 if ( !config.isEditDiagram && !config.isEditMailMerge && !config.isEditOle ) {
                     var drawtab = me.getApplication().getController('Common.Controllers.Draw');
                     drawtab.setApi(me.api).setMode(config);
-                    if (drawtab.createMenuButton(me.toolbar.$el.find('.panel[data-tab=ins]'), me.toolbar.textTabDraw)) {
+                    if (drawtab.createMenuButton(me.toolbar.$el.find('.panel[data-tab=ins]'), me.toolbar.textDraw || me.toolbar.textTabDraw)) {
                         Array.prototype.push.apply(me.toolbar.lockControls, drawtab.getView().getButtons());
                     }
 

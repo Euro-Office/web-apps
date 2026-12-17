@@ -2853,7 +2853,7 @@ define([
 
                 var drawtab = me.getApplication().getController('Common.Controllers.Draw');
                 drawtab.setApi(me.api).setMode(config);
-                if (drawtab.createMenuButton(me.toolbar.$el.find('.panel[data-tab=ins]'), me.toolbar.textTabDraw)) {
+                if (drawtab.createMenuButton(me.toolbar.$el.find('.panel[data-tab=ins]'), me.toolbar.textDraw || me.toolbar.textTabDraw)) {
                     me.btnsDrawTab = drawtab.getView().getButtons();
                     Array.prototype.push.apply(me.toolbar.lockControls, me.btnsDrawTab);
                     Array.prototype.push.apply(me.toolbar.slideOnlyControls, me.btnsDrawTab);
