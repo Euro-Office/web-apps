@@ -70,6 +70,8 @@ define([], function () {
             Common.localStorage = saved.storage;
             Common.Locale.getDefaultLanguage = saved.locale;
             Common.Locale.getCurrentLanguage = saved.localeCurrent;
+            // Other suites load Desktop.js with their own stubs, so they must run it again.
+            require.undef('common/main/lib/controller/Desktop');
         });
 
         it('starts the autosave timer when the document is ready', function () {
