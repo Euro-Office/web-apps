@@ -1420,8 +1420,10 @@ section .field-styles {
                 opacity: 1;
             }
 
+            // The app colour stays on the tint and the underline, the caption
+            // keeps the normal text colour for 4.5:1 with every app colour
             > a {
-                color: var(--eo-accent);
+                color: @text-normal;
             }
         }
     }

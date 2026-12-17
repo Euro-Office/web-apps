@@ -193,8 +193,8 @@ define([
                     $hl = $('<div class="eo-tab-highlight" aria-hidden="true"></div>').appendTo($section);
 
                 $boxTabs.on('mouseenter focusin click', '> .ribtab', function() {
-                    var box = $section[0].getBoundingClientRect(),
-                        r = this.getBoundingClientRect(),
+                    var box = Common.Utils.getBoundingClientRect($section[0]),
+                        r = Common.Utils.getBoundingClientRect(this),
                         shown = $hl.hasClass('visible');
                     // snap into place when (re)appearing, slide when moving between tabs
                     $hl.toggleClass('animated', shown)
