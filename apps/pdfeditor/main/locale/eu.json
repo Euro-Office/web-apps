@@ -2417,5 +2417,8 @@
   "Common.Controllers.Shortcuts.txtDescriptionBigMoveObjectDown": "Erabili teklatuko gezia hautatutako objektua urrats handi batean behera mugitzeko.",
   "Common.Controllers.Shortcuts.txtDescriptionBigMoveObjectLeft": "Erabili teklatuko gezia hautatutako objektua urrats handi bat ezkerrera mugitzeko.",
   "Common.Controllers.Shortcuts.txtDescriptionBigMoveObjectRight": "Erabili teklatuko gezia hautatutako objektua urrats handi bat eskuinera mugitzeko.",
-  "Common.Controllers.Shortcuts.txtDescriptionBigMoveObjectUp": "Erabili teklatuko gezia hautatutako objektua urrats handi bat gora mugitzeko."
+  "Common.Controllers.Shortcuts.txtDescriptionBigMoveObjectUp": "Erabili teklatuko gezia hautatutako objektua urrats handi bat gora mugitzeko.",
+  "Common.Controllers.Shortcuts.txtDescriptionCenterPara": "Aldatu paragrafo bat zentratuta eta ezkerrera lerrokatuaren artean.",
+  "Common.Controllers.Shortcuts.txtDescriptionChooseNextComboBoxOption": "Aukeratu hurrengo konbinazio-koadroaren aukera inprimakian.",
+  "Common.Controllers.Shortcuts.txtDescriptionChoosePreviousComboBoxOption": "Aukeratu aurreko konbinazio-koadroaren aukera inprimakian."
 }

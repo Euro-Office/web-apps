@@ -2423,5 +2423,7 @@
   "Common.Controllers.Shortcuts.txtDescriptionInsertFootnoteNow": "Inseriu una nota al peu.",
   "Common.Controllers.Shortcuts.txtDescriptionInsertLineBreakMultilineForm": "Afegeix un salt de línia en el formulari multilínia.",
   "Common.Controllers.Shortcuts.txtDescriptionInsertPageBreak": "Insereix un salt de pàgina a la posició actual del cursor.",
-  "Common.Controllers.Shortcuts.txtDescriptionInsertPageNumber": "Afegeix el número de pàgina actual a la posició actual del cursor."
+  "Common.Controllers.Shortcuts.txtDescriptionInsertPageNumber": "Afegeix el número de pàgina actual a la posició actual del cursor.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenExistingFile": "Obriu el quadre de diàleg estàndard que permet seleccionar un fitxer existent. Si seleccioneu el fitxer en aquest quadre de diàleg i feu clic a Obre, el fitxer s'obrirà en una nova pestanya o finestra d'editors d'escriptori.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenFindAndReplaceMenu": "Obriu el menú (panell) Cercar i Substituïu amb el camp de substitució per reemplaçar una o més aparicions dels caràcters trobats."
 }
