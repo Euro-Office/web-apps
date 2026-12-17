@@ -4447,5 +4447,7 @@
   "Common.Controllers.Plugins.textRunPlugin": "Executar connector",
   "Common.Controllers.Shortcuts.txtDescriptionEditRedo": "Repetiu l’última acció desfeta.",
   "Common.Controllers.Shortcuts.txtDescriptionEditUndo": "Reverteix l'última acció realitzada.",
-  "Common.Controllers.Shortcuts.txtDescriptionEquationAddPlaceholder": "Afegir un nou marcador de posició a l'argument de l'equació."
+  "Common.Controllers.Shortcuts.txtDescriptionEquationAddPlaceholder": "Afegir un nou marcador de posició a l'argument de l'equació.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenExistingFile": "Obriu el quadre de diàleg estàndard que permet seleccionar un fitxer existent. Si seleccioneu el fitxer en aquest quadre de diàleg i feu clic a Obre, el fitxer s'obrirà en una nova pestanya o finestra d'editors d'escriptori.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenFindAndReplaceMenu": "Obriu el menú (panell) Cercar i Substituïu amb el camp de substitució per reemplaçar una o més aparicions dels caràcters trobats."
 }
