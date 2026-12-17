@@ -48,4 +48,44 @@ define([
             assert.closeTo(hl.left, tab.left, 1);
         });
     });
+    describe('Common.UI.Mixtbar single-row toolbar overflow', function () {
+        var fixture, bar;
+
+        beforeEach(function () {
+            $(document.body).addClass('eo-toolbar-one-row');
+            fixture = $('<div>').appendTo(document.body);
+            bar = new Common.UI.Mixtbar({
+                template: _.template(
+                    '<div><%= tabsmarkup %>' +
+                        '<div class="box-controls" style="width: 200px; overflow: hidden;">' +
+                            '<div class="box-panels">' +
+                                '<section class="panel active" data-tab="home" style="display: inline-flex; white-space: nowrap;">' +
+                                    '<div class="group flex" style="display: none; width: 300px; min-width: 50px;"></div>' +
+                                    '<span class="btn-slot" style="width: 80px;"><button class="x-huge"></button></span>' +
+                                    '<span class="btn-slot" style="width: 80px;"><button class="x-huge"></button></span>' +
+                                    '<span class="btn-slot" style="width: 80px;"><button class="x-huge"></button></span>' +
+                                    '<span class="btn-slot" style="width: 80px;"><button class="x-huge"></button></span>' +
+                                    '<div class="more-box" style="display: none;"></div>' +
+                                '</section>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>'),
+                tabs: [{caption: 'Home', action: 'home'}]
+            });
+            bar.setElement(bar.$layout.appendTo(fixture));
+            bar.afterRender();
+            bar.resizeToolbar = function () {};
+        });
+
+        afterEach(function () {
+            clearInterval(bar._timer_id);
+            $(document.body).removeClass('eo-toolbar-one-row');
+            fixture.remove();
+        });
+
+        it('compacts the buttons instead of waiting for the hidden style gallery to shrink', function () {
+            bar.processPanelVisible(null, false, true);
+            assert.isAbove(bar.$('.btn-slot.compactwidth').length, 0);
+        });
+    });
 });
