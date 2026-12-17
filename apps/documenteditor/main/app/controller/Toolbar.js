@@ -492,8 +492,9 @@ define([
 
             if (this.mode.isEdit) {
                 this.toolbar.setApi(api);
-                // Render style previews wider than the 104x40 tile and scale them down, so names like "Heading 1" fit
-                this.api.asc_setParagraphStylesSizes && this.api.asc_setParagraphStylesSizes(140, 46);
+                // Render style previews as wide as the dropdown list; the tiles scale wider names down
+                // to fit, so translated names like "Overskrift 1" are not cut off
+                this.api.asc_setParagraphStylesSizes && this.api.asc_setParagraphStylesSizes(240, 46);
 
                 this.api.asc_registerCallback('asc_onFontSize', _.bind(this.onApiFontSize, this));
                 this.api.asc_registerCallback('asc_onBold', _.bind(this.onApiBold, this));
