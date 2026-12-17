@@ -827,7 +827,9 @@
     "txtDownloadTxt": "Hent TXT",
     "txtIncorrectPwd": "Adgangskoden er forkert.",
     "txtOk": "OK",
-    "txtProtected": "Når du indtaster adgangskoden og åbner filen, nulstilles den nuværende adgangskode."
+    "txtProtected": "Når du indtaster adgangskoden og åbner filen, nulstilles den nuværende adgangskode.",
+    "textHidePassword": "Skjul adgangskode",
+    "textShowPassword": "Vis adgangskode"
   },
   "Toolbar": {
     "btnRestartNow": "Genstart nu",
