@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  Viewport.js
  *
@@ -72,7 +77,8 @@ define([
             // Workaround Safari's scrolling problem
             if (Common.Utils.isSafari) {
                 $('body').addClass('safari');
-                $('body').mousewheel(function(e){
+                $('body').on('wheel', function(e){
+                    if ($(e.target).closest('.eo-scroller').length) return;
                     e.preventDefault();
                     e.stopPropagation();
                 });

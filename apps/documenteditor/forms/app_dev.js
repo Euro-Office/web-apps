@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 'use strict';
 var reqerr;
 require.config({
@@ -44,8 +49,6 @@ require.config({
         underscore      : '../vendor/underscore/underscore',
         backbone        : '../vendor/backbone/backbone',
         text            : '../vendor/requirejs-text/text',
-        perfectscrollbar: 'common/main/lib/mods/perfect-scrollbar',
-        jmousewheel     : '../vendor/perfect-scrollbar/src/jquery.mousewheel',
         xregexp         : '../vendor/xregexp/xregexp-all-min',
         socketio        : '../vendor/socketio/socket.io.min',
         api             : 'api/documents/api',
@@ -67,11 +70,6 @@ require.config({
                 'jquery'
             ],
             exports: 'Backbone'
-        },
-        perfectscrollbar: {
-            deps: [
-                'jmousewheel'
-            ]
         },
         notification: {
             deps: [
