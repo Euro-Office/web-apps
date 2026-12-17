@@ -294,7 +294,7 @@
                     trackChanges: undefined // true/false - open editor with track changes mode on/off,  // must be deprecated. use customization.review.trackChanges instead
                     hideRulers: false // hide or show rulers on first loading (presentation or document editor)
                     hideNotes: false // hide or show notes panel on first loading (presentation editor)
-                    uiTheme: 'theme-dark' // set interface theme: id or default-dark/default-light
+                    uiTheme: 'theme-night' // set interface theme: theme-system, theme-white, theme-night, theme-eo-contrast-light, theme-eo-contrast-dark or default-dark/default-light; older ids map to these
                     integrationMode: "embed" // turn off scroll to frame
                     pointerMode: 'select'/'hand' // set cursor mode in presentation/document viewer, select by default
                     mobile: {

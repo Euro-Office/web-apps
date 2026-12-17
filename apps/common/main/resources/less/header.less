@@ -723,3 +723,19 @@
 body.desktop-singlewindow #box-document-title .btn-current-user {
     visibility: hidden;
 }
+
+// High contrast: a pressed or open header button gets the accent background,
+// so its caption and icons switch to the toolbar background to stay readable
+.theme-eo-contrast-light,
+.theme-eo-contrast-dark {
+    .btn-header,
+    .btn-users {
+        &:active, &.active {
+            &:not(.disabled) {
+                --text-toolbar-header: var(--background-toolbar);
+                --icon-toolbar-header: var(--background-toolbar);
+                color: var(--background-toolbar);
+            }
+        }
+    }
+}
