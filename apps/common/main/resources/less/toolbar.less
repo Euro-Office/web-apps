@@ -1521,6 +1521,12 @@ section .field-styles {
         }
     }
 
+    // Some templates set display: flex inline on a row, which stacks it again
+    .elset[style*="display: flex"],
+    .elset[style*="display:flex"] {
+        display: inline-flex !important;
+    }
+
     .group.flex,
     .group.flex + .separator {
         display: none;
