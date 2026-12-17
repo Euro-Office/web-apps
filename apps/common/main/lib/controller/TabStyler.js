@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  * Created on 28/08/2024.
  */
@@ -57,7 +62,7 @@ define([
             var value = Common.UI.FeaturesManager.getInitValue('tabStyle', true);
             if ( _canChangeStyle && Common.localStorage.itemExists("settings-tab-style")) { // get from local storage
                 var themeid = Common.UI.Themes.currentThemeId(),
-                    isNew = themeid==='theme-system' || themeid==='theme-white' || themeid==='theme-night';
+                    isNew = themeid==='theme-system' || themeid==='theme-white' || themeid==='theme-night' || /^theme-eo-contrast-/.test(themeid);
                 value = isNew && !Common.localStorage.itemExists("settings-tab-style-newtheme") ? 'line' : Common.localStorage.getItem("settings-tab-style");
             } else if (value === undefined) {
                 value = (_customization && (typeof _customization === 'object') && _customization.toolbarNoTabs) ? 'line' : Common.UI.Themes.getThemeProps('tab-style');
@@ -112,7 +117,7 @@ define([
                 style = Common.UI.FeaturesManager.getInitValue('tabStyle', true);
                 if ( _canChangeStyle && Common.localStorage.itemExists("settings-tab-style")) { // get from local storage
                     var themeid = Common.UI.Themes.currentThemeId(),
-                        isNew = themeid==='theme-system' || themeid==='theme-white' || themeid==='theme-night';
+                        isNew = themeid==='theme-system' || themeid==='theme-white' || themeid==='theme-night' || /^theme-eo-contrast-/.test(themeid);
                     style = isNew && !Common.localStorage.itemExists("settings-tab-style-newtheme") ? 'line' : Common.localStorage.getItem("settings-tab-style");
                 } else if (style === undefined) {
                     style = (_customization && (typeof _customization === 'object') && _customization.toolbarNoTabs) ? 'line' : Common.UI.Themes.getThemeProps('tab-style');
