@@ -369,7 +369,7 @@
   "Common.Controllers.Shortcuts.txtLabelSubscript": "Subguión",
   "Common.Controllers.Shortcuts.txtLabelSuperscript": "Superguión",
   "Common.Controllers.Shortcuts.txtLabelToggleAutoFilter": "ToggleAutoFilter",
-  "Common.Controllers.Shortcuts.txtLabelTranspose": "Transpose",
+  "Common.Controllers.Shortcuts.txtLabelTranspose": "Transponer",
   "Common.Controllers.Shortcuts.txtLabelUnderline": "Subrayado",
   "Common.Controllers.Shortcuts.txtLabelVisitHyperlink": "VisitLink",
   "Common.Controllers.Shortcuts.txtLabelZoom100": "Zoom100",
@@ -2834,7 +2834,7 @@
   "SSE.Views.DataTab.capDataExternalLinks": "Enlaces externos",
   "SSE.Views.DataTab.capDataFromText": "Obtener datos",
   "SSE.Views.DataTab.capGoalSeek": "Buscar Objetivo",
-  "SSE.Views.DataTab.capSolver": "Solver",
+  "SSE.Views.DataTab.capSolver": "Solucionador",
   "SSE.Views.DataTab.mniFromFile": "Desde un archivo TXT/CSV local",
   "SSE.Views.DataTab.mniFromUrl": "Desde una dirección web con un archivo TXT/CSV",
   "SSE.Views.DataTab.mniFromXMLFile": "Desde un XML local",
@@ -5181,7 +5181,7 @@
   "SSE.Views.ViewManagerDlg.textViews": "Vistas de hoja",
   "SSE.Views.ViewManagerDlg.tipIsLocked": "Este elemento está siendo editado por otro usuario.",
   "SSE.Views.ViewManagerDlg.txtTitle": "Administrador de vista de hoja",
-  "SSE.Views.ViewManagerDlg.warnDeleteAnotherView": "¿Está seguro de que desea eliminar esta vista de hoja?",
+  "SSE.Views.ViewManagerDlg.warnDeleteAnotherView": "¿Está seguro que desea eliminar esta vista de hoja?",
   "SSE.Views.ViewManagerDlg.warnDeleteView": "Está tratando de eliminar la vista actualmente habilitada '%1'. ¿Cerrar esta vista y eliminarla?",
   "SSE.Views.ViewTab.capBtnFreeze": "Congelar paneles",
   "SSE.Views.ViewTab.capBtnSheetView": "Vista de hoja",
@@ -5302,5 +5302,7 @@
   "SSE.Views.Toolbar.textCellCheckbox": "Celda de marcador",
   "SSE.Views.Toolbar.textFormControlCheckbox": "Casilla de control del formulario",
   "SSE.Views.Toolbar.tipInsertCheckBox": "Insertar casilla de verificación",
-  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros",
+  "SSE.Controllers.Main.confirmLargePaste": "Estás pegando aproximadamente %1 celdas. Esto llevará al menos %2 segundos, y el editor no responderá hasta que termine. En equipos más lentos, es posible que se pierda la conexión con el servidor. Para un volumen de datos tan grande, abre el archivo de origen en lugar de pegar su contenido.<br>¿Deseas pegar de todos modos?",
+  "SSE.Controllers.Main.errorPasteSizeLimit": "Este contenido es demasiado grande para pegarlo. Abre el archivo de origen o pega los datos en partes más pequeñas."
 }

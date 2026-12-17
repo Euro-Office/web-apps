@@ -3079,5 +3079,9 @@
   "PDFE.Controllers.Main.errorForcedViewMode": "Este archivo se abre en modo de vista.<br>El archivo está bloqueado para la edición o sus derechos de acceso no permiten la edición.",
   "PDFE.Controllers.Toolbar.helpCreateLink": "Agregue fácilmente enlaces a un recurso externo o a una página dentro del archivo actual.",
   "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Crear y editar enlaces",
-  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros",
+  "PDFE.Views.Toolbar.tipCommentNext": "Al comentario siguiente",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Al comentario anterior",
+  "PDFE.Views.Toolbar.txtCommentNext": "Siguiente comentario",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Anterior comentario"
 }
