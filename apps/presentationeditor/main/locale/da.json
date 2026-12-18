@@ -3579,5 +3579,9 @@
   "Common.Controllers.Shortcuts.txtLabelZoomOut": "ZoomOut",
   "PE.Views.Animation.textAsOneObject": "Som ét objekt",
   "PE.Views.Animation.textByParagraph": "Ét afsnit ad gangen",
-  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer"
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer",
+  "Common.Translation.tipFileLockedBy": "Dokumentet er låst for redigering af %1. Du kan foretage ændringer og gemme det som en lokal kopi senere.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Gem filen automatisk med",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutters mellemrum",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Gemmer filen der, hvor den ligger, som med Ctrl+S. Kun til Office-filer (docx, xlsx, pptx) og PDF. En ny fil skal gemmes én gang først."
 }

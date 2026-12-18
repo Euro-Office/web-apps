@@ -479,5 +479,6 @@
   "VE.Views.ViewTab.textZoom": "Zoom",
   "VE.Views.ViewTab.tipFitPage": "Tilpas til side",
   "VE.Views.ViewTab.tipFitWidth": "Tilpas til bredde",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Brugerflade-tema"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Brugerflade-tema",
+  "Common.Translation.tipFileLockedBy": "Dokumentet er låst for redigering af %1. Du kan foretage ændringer og gemme det som en lokal kopi senere."
 }
