@@ -72,21 +72,15 @@ define([
     describe('DE.Views.Statusbar word count', function () {
         var view, calls;
 
-        var rows = [
-            {getter: 'get_PageCount'},
-            {getter: 'get_ParagraphCount'},
-            {getter: 'get_WordsCount'},
-            {getter: 'get_SymbolsCount'},
-            {getter: 'get_SymbolsWSCount'},
-            {getter: 'get_AddedWordsCount', optional: true},
-            {getter: 'get_DeletedWordsCount', optional: true}
-        ];
+        // the rows the view itself uses, so a change to them is tested too
+        var rows = DE.Views.Statusbar.prototype.docInfoRowList;
 
         function menuItem(visible) {
             return {
                 options: {value: 0},
                 visible: visible,
                 rendered: 0,
+                isVisible: function () { return this.visible; },
                 setVisible: function (state) { this.visible = state; },
                 template: function () { this.rendered++; return ''; }
             };
@@ -111,7 +105,8 @@ define([
                 menu: {
                     items: rows.map(function (row) { return menuItem(!row.optional); })
                         .concat([menuItem(true), menuItem(true)]),
-                    isVisible: function () { return true; }
+                    isVisible: function () { return true; },
+                    alignPosition: function () { calls.push(['alignPosition']); }
                 }
             };
             view.api = {
@@ -168,6 +163,18 @@ define([
             assert.isTrue(items[6].visible, 'deleted words shown');
             assert.strictEqual(items[5].options.value, 3);
             assert.strictEqual(items[6].options.value, 0);
+        });
+
+        it('places the open menu again when rows are shown or hidden, and only then', function () {
+            var counts = docInfo({get_PageCount: 1, get_ParagraphCount: 1, get_WordsCount: 10,
+                get_SymbolsCount: 50, get_SymbolsWSCount: 60, get_AddedWordsCount: 3, get_DeletedWordsCount: 0});
+
+            view.onDocInfo(counts);
+            assert.deepEqual(calls, [['alignPosition']], 'the menu grew by two rows');
+
+            calls = [];
+            view.onDocInfo(counts);
+            assert.deepEqual(calls, [], 'nothing changed');
         });
 
         it('fills every statistic row and leaves the options alone', function () {

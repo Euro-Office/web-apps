@@ -334,18 +334,10 @@ define([
                     // '</a>'
                 );
 
-                // the statistic rows come first in the word count menu, in this order;
-                // getter is the CDocInfoProp method that gives the row its value
-                this.docInfoRows = [
-                    { getter: 'get_PageCount', caption: this.txtPages },
-                    { getter: 'get_ParagraphCount', caption: this.txtParagraphs },
-                    { getter: 'get_WordsCount', caption: this.txtWords },
-                    { getter: 'get_SymbolsCount', caption: this.txtSymbols },
-                    { getter: 'get_SymbolsWSCount', caption: this.txtSpaces },
-                    // older sdkjs builds have no tracked-change counters, so these rows stay hidden until a count arrives
-                    { getter: 'get_AddedWordsCount', caption: this.txtAddedWords, optional: true },
-                    { getter: 'get_DeletedWordsCount', caption: this.txtDeletedWords, optional: true }
-                ];
+                var me = this;
+                this.docInfoRows = this.docInfoRowList.map(function(row) {
+                    return _.extend({}, row, {caption: me[row.caption]});
+                });
                 var countOptions = DE.Views.WordCountOptions;
 
                 this.btnDocInfo = new Common.UI.Button({
@@ -611,18 +603,24 @@ define([
                 if (obj && this.btnDocInfo && this.btnDocInfo.menu) {
                     var me = this,
                         items = this.btnDocInfo.menu.items,
-                        sel = this._selInfo;
+                        sel = this._selInfo,
+                        shownRows = false;
                     this.docInfoRows.forEach(function(row, i) {
                         var getter = row.getter,
                             available = !!obj[getter];
                         // a row whose counter this sdkjs build lacks is hidden rather than left showing 0
-                        row.optional && items[i].setVisible(available);
+                        if (row.optional && items[i].isVisible() !== available) {
+                            items[i].setVisible(available);
+                            shownRows = true;
+                        }
                         if (!available) return;
                         var total = obj[getter](),
                             part = sel && sel[getter] ? sel[getter]() : -1;
                         if (total>-1)
                             items[i].options.value = part>-1 ? Common.Utils.String.format(me.txtSelectionOf, part, total) : total;
                     });
+                    // the menu was placed above the button before these rows were shown, so place it again
+                    shownRows && this.btnDocInfo.menu.isVisible() && this.btnDocInfo.menu.alignPosition();
                     if (!this.timerDocInfo) { // start timer for filling info
                         this.timerDocInfo = setInterval(function(){
                             me.fillDocInfo();
@@ -666,6 +664,19 @@ define([
             tipSelectTool       : 'Select tool',
             tipHandTool         : 'Hand tool',
             txtWordCount: 'Word count',
+            // the statistic rows come first in the word count menu, in this order; getter is the CDocInfoProp
+            // method that gives the row its value, caption the name of the text. Older sdkjs builds have no
+            // tracked-change counters, so the optional rows stay hidden until a count arrives
+            docInfoRowList: [
+                { getter: 'get_PageCount', caption: 'txtPages' },
+                { getter: 'get_ParagraphCount', caption: 'txtParagraphs' },
+                { getter: 'get_WordsCount', caption: 'txtWords' },
+                { getter: 'get_SymbolsCount', caption: 'txtSymbols' },
+                { getter: 'get_SymbolsWSCount', caption: 'txtSpaces' },
+                { getter: 'get_AddedWordsCount', caption: 'txtAddedWords', optional: true },
+                { getter: 'get_DeletedWordsCount', caption: 'txtDeletedWords', optional: true }
+            ],
+
             txtPages: 'Pages',
             txtWords: 'Words',
             txtParagraphs: 'Paragraphs',
