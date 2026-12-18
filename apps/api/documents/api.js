@@ -375,7 +375,7 @@
                 'onRequestRefreshFile': <request new file version> // send when file version is updated. use instead of onOutdatedVersion
                 'onUserActionRequired': <user action callback> // send if the user needs to enter a password or select encoding/delimiters when opening a file
                 'onRequestFillingStatus': <request filling status for current role> // used in pdf-form fill forms mode
-                'onRequestSmartPicker': <request to open the Nextcloud Smart Picker>
+                'onRequestSmartPicker': <request to open the Nextcloud Smart Picker> // must call insertLink or setSmartPickerCancel method. data: {selectedText, source, providerId}; a pick from the "/" menu of the document editor adds contextText (what the user wrote in front of the "/", without it; '' when unknown) and linkLabel (true: insertLink also takes {url, text})
                 'onStartFilling': <send when can start filling (form is completed and users are disconnected)> // send after startFilling method, used in pdf-form editing
                 'onUserActivity': <user is working in the editor> // send on keyboard, pointer or wheel input, at most every 10 seconds; for hosts with an idle logout
             }
@@ -830,6 +830,10 @@
             });
         };
 
+        // data: a url, or {url, text} when the link should read as something
+        // other than its address. Send the object only to an editor whose
+        // onRequestSmartPicker carried linkLabel: true; any other editor
+        // reads data as the url.
         var _insertLink = function(data) {
             _sendCommand({
                 command: 'insertLink',

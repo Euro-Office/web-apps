@@ -547,12 +547,20 @@ if (window.Common === undefined) {
             // providerId targets one Nextcloud picker provider directly, so the
             // editor can present the provider list itself instead of showing
             // the Nextcloud provider-selection modal.
-            requestSmartPicker: function(selectedText, source, providerId) {
-                _postMessage({event: 'onRequestSmartPicker', data: {
+            //
+            // extra is optional and says what the editor that asks can do with
+            // the answer; an editor leaves out what it cannot do, so a host can
+            // tell. contextText is what the user wrote in front of the "/"
+            // trigger, without the trigger, '' when the editor could not tell.
+            // linkLabel: insertLink also takes {url, text}.
+            requestSmartPicker: function(selectedText, source, providerId, extra) {
+                var data = {
                     selectedText: selectedText || '',
                     source: source || 'smartpicker',
                     providerId: providerId || ''
-                }});
+                };
+                Object.assign(data, extra);
+                _postMessage({event: 'onRequestSmartPicker', data: data});
             },
 
             // onUserActivity handler for editors nested in this frame (chart, OLE, merge), so their
