@@ -2025,6 +2025,15 @@ interface EditorConfigNormal {
          * @default true
          */
         suggestFeature?: boolean;
+
+        /**
+         * Defines whether a PDF that opens in commenting mode in the **PDF Editor** switches to viewing once it is loaded.
+         * Commenting and editing stay available in the mode switch in the header. Applied on every load. Does nothing
+         * for forms or without permission to edit.
+         *
+         * @default false
+         */
+        pdfOpenInViewMode?: boolean;
     };
 
     /**
