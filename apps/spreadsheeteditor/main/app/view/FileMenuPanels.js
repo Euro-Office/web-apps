@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 define([], function () {
     'use strict';
 
@@ -1478,7 +1483,7 @@ define([], function () {
         strCoAuthMode: 'Co-editing mode',
         strFast: 'Fast',
         strStrict: 'Strict',
-        textAutoRecover: 'Autorecover',
+        textAutoRecover: 'Document recovery',
         txtInch: 'Inch',
         textForceSave: 'Save to Server',
         textRefStyle: 'Reference Style',

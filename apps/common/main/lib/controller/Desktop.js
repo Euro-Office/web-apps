@@ -417,24 +417,32 @@ define([
                     }
                 }
 
+                const show_tip = function (text) {
+                    (new Common.UI.SynchronizeTip({
+                        extCls: 'no-arrow',
+                        placement: 'bottom',
+                        target: $('.toolbar'),
+                        text: text,
+                        showLink: false,
+                    })).on('closeclick', function () {
+                        this.close();
+                    }).show();
+                }
+
                 const header = webapp.getController('Viewport').getView('Common.Views.Header');
                 const api = webapp.getController('Main').api;
                 const locktype = api.asc_getLocalRestrictions ? api.asc_getLocalRestrictions() : Asc.c_oAscLocalRestrictionType.None;
+                // opened from the changes left by an editor that didn't close properly, as the original file
+                const recovered = !!native.LocalFileGetRecovered && native.LocalFileGetRecovered();
                 if ( Asc.c_oAscLocalRestrictionType.None !== locktype ) {
                     features.readonly = true;
 
                     header.setDocumentReadOnly(true);
                     api.asc_setLocalRestrictions(Asc.c_oAscLocalRestrictionType.None);
 
-                    (new Common.UI.SynchronizeTip({
-                        extCls: 'no-arrow',
-                        placement: 'bottom',
-                        target: $('.toolbar'),
-                        text: get_locked_message(locktype),
-                        showLink: false,
-                    })).on('closeclick', function () {
-                        this.close();
-                    }).show();
+                    show_tip(recovered ?
+                        Common.Locale.get("tipFileRecoveredReadOnly",{name:"Common.Translation", default: "This document was recovered after the editor closed unexpectedly. The original file is read-only or locked, so save your changes with a new name or in a different location."}) :
+                        get_locked_message(locktype));
 
                     native.execCommand('webapps:features', JSON.stringify(features));
 
@@ -447,6 +455,8 @@ define([
                             }
                         }
                     });
+                } else if ( recovered ) {
+                    show_tip(Common.Locale.get("tipFileRecovered",{name:"Common.Translation", default: "This document was recovered after the editor closed unexpectedly. Saving it will overwrite the original file."}));
                 }
             }
         }
