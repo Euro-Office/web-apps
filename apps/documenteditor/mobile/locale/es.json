@@ -827,7 +827,9 @@
     "txtDownloadTxt": "Descargar TXT",
     "txtIncorrectPwd": "La contraseña es incorrecta",
     "txtOk": "Aceptar",
-    "txtProtected": "Una vez que introduzca la contraseña y abra el archivo, se restablecerá la contraseña actual"
+    "txtProtected": "Una vez que introduzca la contraseña y abra el archivo, se restablecerá la contraseña actual",
+    "textHidePassword": "Ocultar contraseña",
+    "textShowPassword": "Mostrar contraseña"
   },
   "Toolbar": {
     "btnRestartNow": "Reiniciar ahora",
