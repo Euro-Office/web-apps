@@ -192,6 +192,17 @@ define([
                 assert.strictEqual(controller.processAllShown(true), -1);
             });
 
+            it('offers no accept all for all authors with review groups, but still for one author', function () {
+                controller.mode.canUseReviewPermissions = true;
+                documentChanges = [change('Anna'), change('Bernd')];
+                assert.isFalse(controller.canProcessAll([model(), model()], full), 'all authors');
+                assert.strictEqual(controller.processAllShown(true), 0);
+                assert.deepEqual(calls, []);
+
+                controller._author = 'Anna';
+                assert.isTrue(controller.canProcessAll([model()], full), 'one author');
+            });
+
             it('uses the call by author with an author chosen, also for an author without a name', function () {
                 documentChanges = [change('Anna'), change('', {editable: true}), change('Bernd', {editable: false})];
                 controller._author = '';

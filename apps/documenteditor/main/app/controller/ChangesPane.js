@@ -119,9 +119,17 @@ define([
         // the call by author do not check the author themselves
         canProcessAll: function(models, rights) {
             var me = this;
+            if (this.isAllAuthorsBlocked())
+                return false;
             return !!rights.review && models.length > 0 && _.every(models, function(model) {
                 return me.getChangeAction(model, rights) === 'review';
             });
+        },
+
+        // With review groups the Review tab has no accept / reject all: accept all touches changes the list doesn't
+        // show (moves), so "All authors" can't be checked change by change. One author is still possible
+        isAllAuthorsBlocked: function() {
+            return this._author === null && !!(this.mode && this.mode.canUseReviewPermissions);
         },
 
         // what the list compares to see whether a redraw is needed; no JSON.stringify, the value is compared only when
@@ -241,7 +249,10 @@ define([
             !force && panel.changesList.scroller && panel.changesList.scroller.scrollTop(scrollTop);
 
             panel.lblCount.text(this.getCountText(panel, shown.length, changes.length, this._author !== null));
-            var canAll = this.canProcessAll(models, rights);
+            var canAll = this.canProcessAll(models, rights),
+                showAll = !this.isAllAuthorsBlocked();
+            panel.btnAcceptAll.setVisible(showAll);
+            panel.btnRejectAll.setVisible(showAll);
             panel.btnAcceptAll.setDisabled(!canAll);
             panel.btnRejectAll.setDisabled(!canAll);
         },
