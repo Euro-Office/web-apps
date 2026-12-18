@@ -319,7 +319,7 @@
                         url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme suggest url is used; if invalid, the entry is hidden
                     },
                     suggestFeature: true/false, // shorthand for { visible: true/false }
-                    pdfOpenInViewMode: false // true - a PDF that opens in commenting mode switches to viewing once it is loaded (pdf editor only, not for forms)
+                    pdfOpenInViewMode: false // true - a PDF that opens in commenting mode switches to viewing once it is loaded (pdf editor only, not for forms; does nothing without permission to edit)
                                              // applied on every load: after a reload the PDF opens in viewing again, even if the user switched to commenting or editing before
                 },
                  coEditing: {
