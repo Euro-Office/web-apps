@@ -89,7 +89,11 @@
       "textCaps": "Läbivad suurtähed",
       "textReject": "Hülga",
       "textRejectAllChanges": "Hülga kõik muudatused",
-      "textSpacing": "Vahed"
+      "textSpacing": "Vahed",
+      "textFirstLine": "Esimene rida",
+      "textLineSpacing": "Reavahe: ",
+      "textSpacingAfter": "Lõigu all",
+      "textSpacingBefore": "Lõigu kohal"
     },
     "VersionHistory": {
       "textBack": "Tagasi",
@@ -183,7 +187,10 @@
     "textAllCaps": "Läbivad suurtähed",
     "textColor": "Värv",
     "textOpacity": "Läbipaistmatus",
-    "textPlaceholder": "Kohatäitja"
+    "textPlaceholder": "Kohatäitja",
+    "textType": "Tüüp",
+    "textBorder": "Ääris",
+    "textSize": "Suurus"
   },
   "Settings": {
     "textBack": "Tagasi",
@@ -355,7 +362,8 @@
     "textSwitchToDesktop": "Asu kasutama töölauarakendust",
     "textOk": "Sobib",
     "warnEmptyRequiredField": "Enne vormi edastamist täida kõik kohustuslikud väljad.",
-    "textCloseHistory": "Sulge ajalugu"
+    "textCloseHistory": "Sulge ajalugu",
+    "btnSend": "Saada"
   },
   "Main": {
     "SDK": {

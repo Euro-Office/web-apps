@@ -9,11 +9,18 @@ ARG BUILD_ROOT
 
 #### BASE ####
 FROM ubuntu:26.04 AS web-base
-    RUN apt-get update && \
-        apt-get install -y ca-certificates curl gnupg openjdk-21-jdk wget zip brotli bzip2 && \
-        curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
-        apt-get install -y nodejs && \
-        npm install -g @yao-pkg/pkg && \
+    # apt doesn't retry a 404 or a size mismatch, which a mirror server that
+    # lags behind the index gives for a while: try again on a fresh index
+    RUN for attempt in 1 2 3 4 5; do \
+            apt-get update && \
+            apt-get install -y ca-certificates curl gnupg openjdk-21-jdk wget zip brotli bzip2 && \
+            curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+            apt-get install -y nodejs && \
+            npm install -g @yao-pkg/pkg && \
+            break; \
+            [ "$attempt" -lt 5 ] || exit 1; \
+            sleep 60; \
+        done && \
         rm -rf /var/lib/apt/lists/*
 
 #### WEB-APPS ####
