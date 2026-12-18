@@ -27,6 +27,7 @@
                 <button class="btn normal dlg-btn primary btn-inner-edit" id="id-comments-change-popover">textEdit</button>
             <% } %>
             <button class="btn normal dlg-btn btn-inner-close">textCancel</button>
+            <div class="comments-hint">textCtrlEnterHint</div>
         </div>
     <% } %>
 
@@ -114,6 +115,7 @@
             <textarea class="msg-reply user-select" placeholder="textMentionReply" maxlength="maxCommLength" spellcheck="false" aria-label="textReply"></textarea>
             <button class="btn normal dlg-btn primary btn-reply" id="id-comments-change-popover">textReply</button>
             <button class="btn normal dlg-btn btn-close">textClose</button>
+            <div class="comments-hint">textCtrlEnterHint</div>
         </div>
     <% } %>
 
