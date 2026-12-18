@@ -1,9 +1,10 @@
 name: E2E (overlay on nightly)
 
 # Builds web-apps, overlays the fresh build onto the published
-# ghcr.io/euro-office/documentserver:nightly image, and runs the DocumentServer
-# Playwright e2e suite against it. Fast feedback on a web-apps change against
-# the full stack without rebuilding core/server/sdkjs.
+# ghcr.io/euro-office/documentserver:nightly image (on a stable-X.Y branch, the
+# newest X.Y release), and runs the DocumentServer Playwright e2e suite against
+# it. Fast feedback on a web-apps change against the full stack without
+# rebuilding core/server/sdkjs.
 on:
   push:
     branches:
@@ -19,7 +20,6 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NIGHTLY_IMAGE: ghcr.io/euro-office/documentserver:nightly
   OVERLAY_IMAGE: euro-office/documentserver:e2e-web-apps
 
 jobs:
@@ -34,7 +34,8 @@ jobs:
           path: web-apps
 
       # The e2e suite lives in the DocumentServer repo. Prefer a same-named
-      # branch (so tests can be co-developed with the change), else main.
+      # branch (so tests can be co-developed with the change), else the PR's
+      # base branch: main's suite has tests for features a stable release lacks.
       - name: Check out DocumentServer e2e (current branch)
         id: docserver
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,13 +44,13 @@ jobs:
           repository: Euro-Office/DocumentServer
           path: documentserver
           ref: ${{ github.head_ref || github.ref_name }}
-      - name: Check out DocumentServer e2e (main)
+      - name: Check out DocumentServer e2e (base branch)
         if: steps.docserver.outcome != 'success'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Euro-Office/DocumentServer
           path: documentserver
-          ref: main
+          ref: ${{ github.base_ref || 'main' }}
 
       - name: Use Node.js 20
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -66,25 +67,41 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y openjdk-21-jre-headless brotli zip bzip2
 
-      - name: Pull nightly image
-        run: docker pull ${{ env.NIGHTLY_IMAGE }}
+      # The nightly image is built from main, so its editors and server don't
+      # match web-apps from a stable-X.Y branch. There, use the newest X.Y release.
+      - name: Pull base image
+        env:
+          BRANCH: ${{ github.base_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          tag=nightly
+          if [[ "$BRANCH" =~ ^stable-([0-9]+\.[0-9]+)$ ]]; then
+            v=${BASH_REMATCH[1]}
+            # Releases only (v9.3.8, v9.3.7-1, v9.3.4-hotfix.1), no rc/beta/tp tags
+            tag=$(git ls-remote --tags --refs https://github.com/Euro-Office/DocumentServer "refs/tags/v$v.*" \
+              | sed 's|.*refs/tags/||' | { grep -E "^v${v//./\\.}\.[0-9]+(-[0-9]+|-hotfix\.[0-9]+)?$" || true; } \
+              | sort -V | tail -n1)
+            [ -n "$tag" ] || { echo "No v$v.x release of DocumentServer found" >&2; exit 1; }
+          fi
+          echo "E2E_BASE_IMAGE=ghcr.io/euro-office/documentserver:$tag" >> "$GITHUB_ENV"
+          docker pull "ghcr.io/euro-office/documentserver:$tag"
 
       # The editor reports a build version to docservice, which rejects the
       # document if it differs from its own (services gate on an exact match).
-      # The fresh build must therefore carry the SAME PRODUCT_VERSION the nightly
+      # The fresh build must therefore carry the SAME PRODUCT_VERSION the base
       # image was built with — otherwise the editor loads but the document never
       # opens. Read it from the image so this tracks version bumps automatically.
-      - name: Read nightly product version
+      - name: Read base image product version
         id: ver
         run: |
           set -euo pipefail
-          VER=$(docker run --rm --entrypoint sh ${{ env.NIGHTLY_IMAGE }} -c \
+          VER=$(docker run --rm --entrypoint sh "$E2E_BASE_IMAGE" -c \
             "grep -A2 'DocsAPI.DocEditor.version = function' \
               \$(find /var/www -maxdepth 8 -path '*api/documents/api.js' | head -n1) \
               | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1")
           test -n "$VER"
           echo "product_version=$VER" >> "$GITHUB_OUTPUT"
-          echo "nightly PRODUCT_VERSION=$VER"
+          echo "$E2E_BASE_IMAGE PRODUCT_VERSION=$VER"
 
       - name: Build web-apps
         working-directory: web-apps/build
@@ -101,8 +118,8 @@ jobs:
         run: |
           set -euo pipefail
           cat > overlay.Dockerfile <<'EOF'
-          ARG NIGHTLY_IMAGE
-          FROM ${NIGHTLY_IMAGE}
+          ARG BASE_IMAGE
+          FROM ${BASE_IMAGE}
           COPY . /tmp/new-web-apps/
           # The install path is brand-derived (/var/www/<brand>/documentserver);
           # locate it via the sdkjs dir, then overlay the fresh web-apps over it.
@@ -113,7 +130,7 @@ jobs:
               rm -rf /tmp/new-web-apps
           EOF
           docker build \
-            --build-arg NIGHTLY_IMAGE=${{ env.NIGHTLY_IMAGE }} \
+            --build-arg BASE_IMAGE="$E2E_BASE_IMAGE" \
             -t ${{ env.OVERLAY_IMAGE }} \
             -f overlay.Dockerfile \
             web-apps/deploy/web-apps
