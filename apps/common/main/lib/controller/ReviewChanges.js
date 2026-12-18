@@ -1003,7 +1003,9 @@ define([
                         if (val===null) {
                             val = me.appConfig.customization && me.appConfig.customization.review ? me.appConfig.customization.review.reviewDisplay : undefined;
                             !val && (val = me.appConfig.customization ? me.appConfig.customization.reviewDisplay : undefined);
-                            val = /^(original|final|markup|simple)$/i.test(val) ? val.toLocaleLowerCase() : (config.isEdit || config.isRestrictedEdit ? 'markup' : 'original');
+                            val = /^(original|final|markup|simple|finaledit)$/i.test(val) ? val.toLocaleLowerCase() : (config.isEdit || config.isRestrictedEdit ? 'markup' : 'original');
+                            // "Final, editable" keeps editing on, so a user who can't edit gets the plain final view
+                            (val === 'finaledit' && !config.isEdit) && (val = 'final');
                         }
                         me.turnDisplayMode(val);
                         me.view.turnDisplayMode(val);

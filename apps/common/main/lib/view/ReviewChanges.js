@@ -422,7 +422,7 @@ define([
                                         toggleGroup: 'menuReviewView',
                                         checked: false,
                                         template: menuTemplate,
-                                        description: this.txtFinalEdit,
+                                        description: Common.Utils.String.format(this.txtFinalEdit, '(' + this.txtEditing + ')'),
                                         value: 'finaledit',
                                         visible: !!(this.appConfig.isEdit && Asc.c_oAscDisplayModeInReview && Asc.c_oAscDisplayModeInReview.FinalEditable !== undefined)
                                     },
@@ -1039,7 +1039,7 @@ define([
             txtMarkupCap: 'Markup',
             txtFinalCap: 'Final',
             txtFinalEditCap: 'Final, editable',
-            txtFinalEdit: 'All changes accepted (editing)<br>The changes are kept, only hidden',
+            txtFinalEdit: 'All changes accepted {0}<br>The changes are kept, only hidden',
             txtOriginalCap: 'Original',
             strFastDesc: 'Real-time co-editing. All changes are saved automatically.',
             strStrictDesc: 'Use the \'Save\' button to sync the changes you and others make.',
