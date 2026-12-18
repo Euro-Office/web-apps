@@ -5304,5 +5304,9 @@
   "Common.Controllers.Shortcuts.txtLabelTranspose": "Transpose",
   "Common.Views.MacrosDialog.tipMacrosDelete": "Slet makroer",
   "SSE.Controllers.Main.confirmLargePaste": "Du indsætter ca. %1 celler. Det tager mindst %2 sekunder, og editoren reagerer ikke, før det er færdigt. På langsomme computere kan forbindelsen til serveren gå tabt. Ved så store datamængder bør du i stedet åbne selve kildefilen frem for at indsætte indholdet.<br>Vil du indsætte alligevel?",
-  "SSE.Controllers.Main.errorPasteSizeLimit": "Det, du indsætter, er for stort. Åbn i stedet selve kildefilen, eller indsæt dataene i mindre dele."
+  "SSE.Controllers.Main.errorPasteSizeLimit": "Det, du indsætter, er for stort. Åbn i stedet selve kildefilen, eller indsæt dataene i mindre dele.",
+  "Common.Translation.tipFileLockedBy": "Dokumentet er låst for redigering af %1. Du kan foretage ændringer og gemme det som en lokal kopi senere.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Gem filen automatisk med",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutters mellemrum",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Gemmer filen der, hvor den ligger, som med Ctrl+S. Kun til Office-filer (docx, xlsx, pptx) og PDF. En ny fil skal gemmes én gang først."
 }
