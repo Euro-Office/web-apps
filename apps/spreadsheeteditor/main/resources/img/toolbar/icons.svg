@@ -376,8 +376,8 @@
 </symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" id="btn-save-copy">
     <path d="m17.5 7.5-3-3m3 3h-2.9a.1.1 0 0 1-.1-.1V4.5m3 3v8a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1h4m0 14a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1" class="icon-stroke-gray-primary"/>
 </symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" id="btn-save-pdf">
-    <path d="M13.5 4.5h-6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-10m-4-4 4 4m-4-4v3a1 1 0 0 0 1 1h3" class="icon-stroke-gray-primary"/>
-    <path d="M12 11v5.5m0 0-2-2m2 2 2-2" class="icon-stroke-gray-primary"/>
+    <path d="M6.5 11V5.5a1 1 0 0 1 1-1h6l4 4V11m-4-6.5v3a1 1 0 0 0 1 1h3" class="icon-stroke-gray-primary"/>
+    <path d="M4.75 20v-6h1.75a1.5 1.5 0 0 1 0 3H4.75M10 14v6h1.5a2.5 2.5 0 0 0 2.5-2.5v-1a2.5 2.5 0 0 0-2.5-2.5zm9 0h-3v6m0-3h2.5" class="icon-stroke-gray-primary"/>
 </symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" id="btn-save">
     <path d="M8.502 5.504H6.504a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1.998m0-13v1.998a1 1 0 0 0 1 1h3.002a1 1 0 0 0 1-1V5.504m-5.002 0h5.002m0 0h1.582a1 1 0 0 1 .707.292L18.21 8.21a1 1 0 0 1 .294.708v8.587a1 1 0 0 1-1 1H15.5m-6.998 0v-5a1 1 0 0 1 1-1H14.5a1 1 0 0 1 1 1v5m-6.998 0H15.5" class="icon-stroke-gray-primary"/>
 </symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" id="btn-select-all">

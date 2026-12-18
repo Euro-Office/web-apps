@@ -1127,7 +1127,10 @@ define([
                         }
                     }
                     if ( Common.Views.Header.canSavePdfQuick(config, me.appPrefix) ) {
-                        me.btnSavePdf = createTitleButton('toolbar__icon icon--inverse btn-save-pdf', $html.findById('#slot-btn-dt-save-pdf'), true); // no fixed key tip: HintManager assigns a free letter
+                        // No fixed key tip: every letter is taken by some tab or button in one of the editors.
+                        // HintManager assigns it a free one after all the others, so the existing tips keep their letters.
+                        me.btnSavePdf = createTitleButton('toolbar__icon icon--inverse btn-save-pdf', $html.findById('#slot-btn-dt-save-pdf'), true);
+                        me.btnSavePdf.cmpEl.find('[data-hint]').addBack('[data-hint]').attr('data-hint-order', 'last');
                         !Common.localStorage.getBool(me.appPrefix + 'quick-access-save-pdf', true) && me.btnSavePdf.hide();
                     }
                     me.btnUndo = createTitleButton('toolbar__icon icon--inverse btn-undo icon-rtl', $html.findById('#slot-btn-dt-undo'), true, undefined, undefined, 'Z',
@@ -1530,8 +1533,10 @@ define([
 
     // Quick-access "Save as PDF" button: desktop app, local files, text/spreadsheet/presentation editors only.
     // In this mode asc_DownloadAs(PDF) opens the native "Save as" dialog with PDF preselected.
+    // The button shares the Print lock, so it is left out when printing is not allowed
+    // instead of being shown greyed out for good.
     Common.Views.Header.canSavePdfQuick = function (config, appPrefix) {
-        return !!(config && config.isDesktopApp && config.isOffline && config.canDownload && config.twoLevelHeader &&
-                  /^(de|sse|pe)-$/.test(appPrefix || ''));
+        return !!(config && config.isDesktopApp && config.isOffline && config.canDownload && config.canPrint &&
+                  config.twoLevelHeader && /^(de|sse|pe)-$/.test(appPrefix || ''));
     };
 });
