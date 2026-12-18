@@ -76,8 +76,11 @@ define([
             thumbIdx = 0,
             listItemHeight  = 28,
             spriteCols     = 1,
-            // UI languages in another script than Latin see the whole list
-            isLatinUI       = !/^(ar|be|bg|el|fa|he|hi|hy|ja|ka|kk|ko|lo|mk|mn|ru|si|sr-cyrl|ta|th|uk|ur|zh)(-|$)/i.test(Common.Locale.getCurrentLanguage()),
+            // UI languages in another script than Latin see the whole list. The language asked for counts, as a
+            // language without a translation, such as Thai, falls back to English.
+            requestedLanguage = (/[?&]lang=([^&#]*)/.exec(window.location.search) || [])[1],
+            isLatinUI       = !/^(ar|be|bg|el|fa|he|hi|hy|ja|ka|kk|ko|lo|mk|mn|ru|si|sr-cyrl|ta|th|uk|ur|zh)(-|_|$)/i.test(
+                                  requestedLanguage ? decodeURIComponent(requestedLanguage) : Common.Locale.getCurrentLanguage()),
             applicationPixelRatio = Common.Utils.applicationPixelRatio();
 
         if ( Common.Controllers.Desktop.isActive() ) {
@@ -389,7 +392,8 @@ define([
             // The store keeps every font, as dialogs read it and a font can be picked by typing its name.
             // Only the list leaves out fonts for other scripts, formulas and emoji.
             isFontVisible: function(font) {
-                return this._showAllFonts || !isLatinUI || !font.specialized || font.type === FONT_TYPE_RECENT;
+                return this._showAllFonts || !isLatinUI || !font.specialized || font.type === FONT_TYPE_RECENT ||
+                       !!(this._keptFonts && this._keptFonts[font.name]);
             },
 
             getListHtml: function(items) {
@@ -507,7 +511,7 @@ define([
                     }, 10);
                 } else if (e.keyCode != Common.UI.Keys.RETURN && e.keyCode != Common.UI.Keys.CTRL && e.keyCode != Common.UI.Keys.SHIFT && e.keyCode != Common.UI.Keys.ALT && e.keyCode != Common.UI.Keys.TAB){
                     if (!this.isMenuOpen() && !e.ctrlKey) {
-                        this.openMenu();
+                        this.openMenu(0, function() { me.updateVisibleFontsTiles(); });
                         (this.recent > 0) && this.flushVisibleFontsTiles();
                     }
 
@@ -663,6 +667,11 @@ define([
 
                     if (record) {
                         this.setRawValue(record.get(this.displayField));
+                        // a font that comes in later, e.g. from a co-author, stays listed from now on
+                        if (!this.isFontVisible(record.attributes)) {
+                            (this._keptFonts = this._keptFonts || {})[record.get('name')] = true;
+                            this.refreshList();
+                        }
                         var itemNode = $('#' + record.get('id'), $(this.el)),
                             menuNode = $('ul.dropdown-menu', this.cmpEl);
 
@@ -794,9 +803,12 @@ define([
                 if (!this._fontsArray)
                     this._fontsArray = this.store.toJSON();
 
-                var font = _.find(this._fontsArray, function(font) {
+                var matches = function(font) {
                     return (full) ? (font[me.displayField].toLowerCase() == inputVal) : (font[me.displayField].toLowerCase().indexOf(inputVal) == 0)
-                });
+                };
+                // a listed font first, so the completion is one the user can see; a hidden one only by its own name
+                var font = _.find(this._fontsArray, function(font) { return me.isFontVisible(font) && matches(font); }) ||
+                           _.find(this._fontsArray, matches);
 
                 if (font) {
                     this._selectedItem = this.store.findWhere({
@@ -824,6 +836,8 @@ define([
                             menuEl.scrollTop(menuTop + itemTop);
                     }
                 }
+                // the list may not scroll, e.g. when it was left scrolled to the end, so draw the tiles here too
+                this.tiles && this.updateVisibleFontsTiles();
             },
 
             updateVisibleFontsTiles: function(e, scrollY) {
@@ -838,7 +852,8 @@ define([
                     }
                 }
 
-                if (_.isUndefined(scrollY)) scrollY = parseInt($(me.el).find('.ps-scrollbar-x-rail').css('bottom'));
+                // read the list itself: the scrollbar rail is only moved after a scroll, so it can be out of date
+                if (_.isUndefined(scrollY)) scrollY = -$(me.el).find('ul.dropdown-menu').scrollTop();
 
                 var scrollH = $(me.el).find('.dropdown-menu').height(),
                     count = Math.max(Math.floor(scrollH / listItemHeight) + 3, 0),

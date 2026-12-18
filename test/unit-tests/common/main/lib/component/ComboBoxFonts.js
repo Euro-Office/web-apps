@@ -9,7 +9,13 @@ define(function () {
         var fixture, stored, saved, combo;
 
         // The component reads the UI language when it loads, so load it again for each language
-        function load(language, done, texts) {
+        var FONTS = [
+            { id: 'carlito', name: 'Carlito', imgidx: 0, type: 1, specialized: false },
+            { id: 'lohit', name: 'Lohit Tamil', imgidx: 1, type: 1, specialized: true },
+            { id: 'ubuntu', name: 'Ubuntu', imgidx: 2, type: 1, specialized: false }
+        ];
+
+        function load(language, done, texts, fonts) {
             Common.Locale.getCurrentLanguage = function () { return language; };
             require.undef('common/main/lib/component/ComboBoxFonts');
             Common.UI.ComboBoxFonts = texts; // what Common.Locale.apply leaves there
@@ -23,11 +29,7 @@ define(function () {
                     fixture = $('<div>').appendTo(document.body);
                     combo = new Common.UI.ComboBoxFonts({ cls: 'input-group-nr', store: new Backbone.Collection(), editable: true });
                     combo.render(fixture);
-                    combo.fillFonts(new Backbone.Collection([
-                        { id: 'carlito', name: 'Carlito', imgidx: 0, type: 1, specialized: false },
-                        { id: 'lohit', name: 'Lohit Tamil', imgidx: 1, type: 1, specialized: true },
-                        { id: 'ubuntu', name: 'Ubuntu', imgidx: 2, type: 1, specialized: false }
-                    ]));
+                    combo.fillFonts(new Backbone.Collection(fonts || FONTS));
                     done();
                 });
             });
@@ -61,7 +63,14 @@ define(function () {
             Common.Locale.getCurrentLanguage = saved.getCurrentLanguage;
             window.Asc = saved.Asc;
             fixture = combo = null;
+            if (saved.search !== undefined) history.replaceState(null, '', saved.search || location.pathname);
         });
+
+        function type(text, full) {
+            combo._input.val(text);
+            combo.selectCandidate(full);
+            return combo._selectedItem && combo._selectedItem.get('name');
+        }
 
         it('leaves out fonts for other scripts in a Latin-script language, but keeps them in the store', function (done) {
             load('da', function () {
@@ -107,6 +116,44 @@ define(function () {
                     assert.equal(combo.cmpEl.find('.show-all-fonts').length, 0);
                     done();
                 });
+            });
+        });
+
+        it('asks the language from the URL, as a language without a translation falls back to English', function (done) {
+            saved.search = location.search;
+            history.replaceState(null, '', '?lang=th-TH');
+            load('en', function () {
+                assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
+                done();
+            });
+        });
+
+        it('completes a typed name with a listed font first', function (done) {
+            load('da', function () {
+                assert.equal(type('Cam'), 'Cambria', 'a listed font, not the hidden math font before it');
+                assert.equal(type('cambria math', true), 'Cambria Math', 'a hidden font by its whole name');
+                done();
+            }, undefined, [{ id: 'math', name: 'Cambria Math', imgidx: 3, type: 1, specialized: true }].concat(FONTS)
+                .concat([{ id: 'cambria', name: 'Cambria', imgidx: 4, type: 1, specialized: false }]));
+        });
+
+        it('draws the font names when typing, also if the list does not scroll', function (done) {
+            load('da', function () {
+                combo.cmpEl.find('.show-all-fonts a').click();
+                combo.cmpEl.find('.show-all-fonts a').click();
+                combo.flushVisibleFontsTiles();
+                type('Ubu');
+                assert.isAbove(combo.cmpEl.find('a.font-item canvas').length, 0);
+                done();
+            });
+        });
+
+        it('keeps a hidden font listed once the cursor has been in text with it', function (done) {
+            load('da', function () {
+                combo.onApiChangeFontInternal('Lohit Tamil');
+                assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
+                assert.equal(combo.getRawValue(), 'Lohit Tamil');
+                done();
             });
         });
     });
