@@ -123,10 +123,14 @@ jobs:
           COPY . /tmp/new-web-apps/
           # The install path is brand-derived (/var/www/<brand>/documentserver);
           # locate it via the sdkjs dir, then overlay the fresh web-apps over it.
+          # The copied files keep the owner web-apps has in the image: a 9.3
+          # release writes api.js at startup as ds and stops if it can't.
           RUN set -eux; \
               root="$(dirname "$(find /var/www -maxdepth 5 -type d -name sdkjs -path '*documentserver*' | head -n1)")"; \
               test -n "$root"; \
+              owner="$(stat -c %u:%g "$root/web-apps")"; \
               cp -a /tmp/new-web-apps/. "$root/web-apps/"; \
+              chown -R "$owner" "$root/web-apps"; \
               rm -rf /tmp/new-web-apps
           EOF
           docker build \
