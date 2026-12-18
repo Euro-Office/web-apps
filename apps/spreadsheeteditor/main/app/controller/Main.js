@@ -738,7 +738,8 @@ define([
             },
 
             onSuggest: function() {
-                window.open('{{SUGGEST_URL}}', "_blank");
+                // url resolved by Common.Utils.resolveCustomizationExternalLink into externalLinks; the menu item is hidden when no url resolves
+                window.open(this.appOptions.externalLinks.suggest.url, "_blank", "noopener");
             },
 
             closeEditor: function() {
@@ -1056,6 +1057,7 @@ define([
 
                 me.api.asc_registerCallback('asc_onStartAction',        _.bind(me.onLongActionBegin, me));
                 me.api.asc_registerCallback('asc_onConfirmAction',      _.bind(me.onConfirmAction, me));
+                me.api.asc_registerCallback('asc_onConfirmLargePaste',  _.bind(me.onConfirmLargePaste, me));
                 me.api.asc_registerCallback('asc_onActiveSheetChanged', _.bind(me.onActiveSheetChanged, me));
                 me.api.asc_registerCallback('asc_onPrint',              _.bind(me.onPrint, me));
 
@@ -1516,7 +1518,11 @@ define([
                 this.appOptions.isRestrictedEdit = !this.appOptions.isEdit && this.appOptions.canComments;
                 this.appOptions.canSaveToFile = this.appOptions.isEdit || this.appOptions.isRestrictedEdit;
                 this.appOptions.showSaveButton = this.appOptions.isEdit;
-                this.appOptions.canSuggest     = !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.suggestFeature===false);
+                this.appOptions.externalLinks = {
+                    feedback: Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.feedback, '{{SUPPORT_URL}}'),
+                    suggest:  Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.suggestFeature, '{{SUGGEST_URL}}')
+                };
+                this.appOptions.canSuggest     = this.appOptions.externalLinks.suggest.visible;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
                 this.appOptions.compactHeader = this.appOptions.customization && (typeof (this.appOptions.customization) == 'object') && !!this.appOptions.customization.compactHeader;
@@ -2008,6 +2014,10 @@ define([
                         config.msg = this.errorPasteMaxRange;
                         break;
 
+                    case Asc.c_oAscError.ID.PasteSizeLimitError:
+                        config.msg = this.errorPasteSizeLimit;
+                        break;
+
                     case Asc.c_oAscError.ID.LockedAllError:
                         config.msg = this.errorLockedAll;
                         break;
@@ -2300,7 +2310,7 @@ define([
                         break;
 
                     case Asc.c_oAscError.ID.MacroUnavailableWarning:
-                        config.msg = this.errorMacroUnavailableWarning.replace('%1', errData ? "'" + errData + "'" : '');
+                        config.msg = this.errorMacroUnavailableWarning.replace('%1', function() { return errData ? "'" + Common.Utils.String.htmlEncode(errData) + "'" : ''; });
                         config.maxwidth = 600;
                         break;
 
@@ -2529,6 +2539,8 @@ define([
                             this.appOptions.customization.about = true;
                     }
                     Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationElements);
+                    // externalLinks is not set yet when an error is reported before the editor permissions arrive
+                    this.appOptions.externalLinks && !this.appOptions.externalLinks.feedback.visible && $(mapCustomizationElements.feedback).hide();
                     if (this.appOptions.canBrandingExt) {
                         Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationExtElements);
                         Common.UI.LayoutManager.applyCustomization();
@@ -2790,6 +2802,46 @@ define([
                             }, this)
                         });
                         break;
+                }
+            },
+
+            onConfirmLargePaste: function(cellCount, minSeconds, apiCallback) {
+                var me = this,
+                    lang = (this.appOptions.lang || 'en').replace('_', '-').toLowerCase(),
+                    cells;
+                try {
+                    cells = cellCount.toLocaleString(lang);
+                } catch (e) {
+                    cells = cellCount.toLocaleString('en');
+                }
+                try {
+                    // Enter presses the first button, so the safe choice goes first
+                    Common.UI.warning({
+                        title: this.notcriticalErrorTitle,
+                        msg: this.confirmLargePaste.replace('%1', cells).replace('%2', minSeconds),
+                        buttons: ['cancel', {value: 'ok', caption: SSE.Controllers.Toolbar.prototype.txtPaste}],
+                        primary: 'cancel',
+                        maxwidth: 600,
+                        callback: function(btn) {
+                            // Answer before anything else here can throw
+                            if (btn !== 'ok') {
+                                apiCallback(false);
+                            } else {
+                                // The paste blocks the tab. The dialog is removed after this callback returns, so wait until
+                                // a frame without it has been drawn: the second animation frame comes after that one.
+                                requestAnimationFrame(function() {
+                                    requestAnimationFrame(function() {
+                                        apiCallback(true);
+                                    });
+                                });
+                            }
+                            me.onEditComplete(me.application.getController('DocumentHolder').getView('DocumentHolder'));
+                        }
+                    });
+                } catch (e) {
+                    // Thrown out of here, the error would skip the end of the paste event and leave the editor ignoring
+                    // every later paste until reload
+                    apiCallback(false);
                 }
             },
 
@@ -3498,7 +3550,7 @@ define([
                     this.onMacrosPermissionRequest();
                 } else {
                     Common.UI.warning({
-                        msg: this.textRequestMacros.replace('%1', url),
+                        msg: this.textRequestMacros.replace('%1', function() { return Common.Utils.String.htmlEncode(url); }),
                         buttons: ['yes', 'no'],
                         primary: 'yes',
                         dontshow: true,
@@ -3879,7 +3931,10 @@ define([
                 data && this.api.asc_openDocumentFromBytes(new Uint8Array(data));
             },
 
-            errorLang: 'The interface language is not loaded.<br>Please contact your Document Server administrator.'
+            errorLang: 'The interface language is not loaded.<br>Please contact your Document Server administrator.',
+            // English until a locale file provides them; a build that skips merging en into the locales leaves them out
+            confirmLargePaste: 'You are pasting about %1 cells. This will take at least %2 seconds, and the editor won\'t respond until it\'s done. On slower machines the connection to the server may be lost. For data this large, open the source file itself instead of pasting its contents.<br>Paste anyway?',
+            errorPasteSizeLimit: 'This paste is too large. Open the source file itself instead, or paste the data in smaller parts.'
         }
     })(), SSE.Controllers.Main || {}))
 });

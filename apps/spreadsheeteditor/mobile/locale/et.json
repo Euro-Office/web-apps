@@ -97,7 +97,8 @@
     "textCancel": "Katkesta",
     "criticalErrorTitle": "Viga",
     "notcriticalErrorTitle": "Hoiatus",
-    "errorUpdateVersionOnDisconnect": "Ühendus on taastunud ja faili versioon on muutunud.<br>Enne, kui saad tööd jätkata ja tagada, et mitte midagi ei lähe kaotsi, pead laadima faili alla või kopeerima tema sisu ning seejärel laadima selle lehe."
+    "errorUpdateVersionOnDisconnect": "Ühendus on taastunud ja faili versioon on muutunud.<br>Enne, kui saad tööd jätkata ja tagada, et mitte midagi ei lähe kaotsi, pead laadima faili alla või kopeerima tema sisu ning seejärel laadima selle lehe.",
+    "uploadDocSizeMessage": "Dokumendi suuruse ülempiir on ületatud."
   },
   "LongActions": {
     "downloadTextText": "Laadin dokumenti alla...",
@@ -134,7 +135,8 @@
     "textYes": "Jah",
     "textCancel": "Katkesta",
     "notcriticalErrorTitle": "Hoiatus",
-    "textContinue": "Jätka"
+    "textContinue": "Jätka",
+    "textPaste": "Aseta"
   },
   "Toolbar": {
     "btnRestartNow": "Taaskäivita kohe",
@@ -144,7 +146,8 @@
     "stayButtonText": "Jää sellele lehele",
     "textSwitchToDesktop": "Asu kasutama töölauarakendust",
     "dlgLeaveMsgText": "Sul on selles dokumendis salvestamata muudatusi. Kui kõpsad „Jää sellele lehele“, siis mingil hetkel käivitub automaatne salvestamine. Kui klõpsad „Lahku siit lehelt“, siis loobud kõikidest salvestamata muudatustest.",
-    "textOk": "Sobib"
+    "textOk": "Sobib",
+    "textCloseHistory": "Sulge ajalugu"
   },
   "Controller": {
     "Main": {
@@ -182,7 +185,9 @@
         "Red": "Punane",
         "Accent": "Aktsentvärv",
         "Date": "Kuupäev",
-        "Comma": "Koma"
+        "Comma": "Koma",
+        "Table": "Tabel",
+        "Percent": "Protsent"
       },
       "textOk": "Sobib",
       "textHasMacros": "Selles failis leidub makrosid.<br>Kas sa soovid makrosid käivitada?",
@@ -274,7 +279,10 @@
       "textNoMatches": "Vasteid pole",
       "textColorSchemes": "Värvikombinatsioonid",
       "txtComma": "Koma",
-      "textVersionHistory": "Versioonide ajalugu"
+      "textVersionHistory": "Versioonide ajalugu",
+      "textWorkbook": "Töövihik",
+      "textDownloadAs": "Laadi alla kui",
+      "textSheet": "Leht"
     },
     "Edit": {
       "textFillColor": "Täitevärv",
@@ -313,7 +321,40 @@
       "textDate": "Kuupäev",
       "textInteger": "Täisarv",
       "textGeneral": "Üldine",
-      "textCurrency": "Valuuta"
+      "textCurrency": "Valuuta",
+      "textSubscript": "Alaindeks",
+      "textSuperscript": "Ülaindeks",
+      "textNumber": "Number",
+      "textDoubleStrikethrough": "Kahekordne läbikriipsutus",
+      "textImageURL": "Pildi võrguaadress",
+      "textPictureFromStorage": "Pilt andmeruumist",
+      "textFromLibrary": "Pilt meediumikogust",
+      "textPictureFromLibrary": "Pilt meediumikogust",
+      "textRecommended": "Soovitatud",
+      "textRequired": "Nõutav",
+      "textScreenTip": "Ekraanivihje",
+      "textNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
+      "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
+      "textAuto": "Automaatne",
+      "textAllCaps": "Läbivad suurtähed",
+      "textColor": "Värv",
+      "textOpacity": "Läbipaistmatus",
+      "textType": "Tüüp",
+      "textValue": "Väärtus",
+      "textBorder": "Ääris",
+      "textNoBorder": "Äärist pole",
+      "textAllBorders": "Kõik äärised",
+      "textBorderStyle": "Äärise stiil",
+      "textBottomBorder": "Alumine ääris",
+      "textLeftBorder": "Vasak ääris",
+      "textRightBorder": "Parem ääris",
+      "textTopBorder": "Ülemine ääris",
+      "textInsideBorders": "Sisemised äärised",
+      "textOutsideBorders": "Välised äärised",
+      "textVerticalAxis": "Püstloodis telg",
+      "textHorizontalAxis": "Rõhtloodis telg",
+      "textSize": "Suurus",
+      "textSheet": "Leht"
     },
     "Add": {
       "textChart": "Diagramm",
@@ -331,7 +372,16 @@
       "notcriticalErrorTitle": "Hoiatus",
       "textImage": "Pilt",
       "textFunction": "Funktsioon",
-      "textShape": "Kujund"
+      "textShape": "Kujund",
+      "textImageURL": "Pildi võrguaadress",
+      "textPasteImageUrl": "Aseta pildi võrguaadress",
+      "textPictureFromStorage": "Pilt andmeruumist",
+      "textRecommended": "Soovitatud",
+      "textRequired": "Nõutav",
+      "textScreenTip": "Ekraanivihje",
+      "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
+      "sCatDateAndTime": "Kuupäev ja kellaaeg",
+      "textSheet": "Leht"
     }
   },
   "Statusbar": {
@@ -341,6 +391,12 @@
     "textOk": "Sobib",
     "notcriticalErrorTitle": "Hoiatus",
     "textContinue": "Jätka",
-    "textHide": "Peida"
+    "textHide": "Peida",
+    "textErrorLastSheet": "Töövihikus peab olema vähemalt üks nähtav leht.",
+    "textSheet": "Leht"
+  },
+  "Draw": {
+    "textColor": "Värv",
+    "textOpacity": "Läbipaistmatus"
   }
 }

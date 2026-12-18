@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *
  *  NameManagerDlg.js
@@ -329,7 +334,7 @@ define([
                 var me = this;
                 me._isWarningVisible = true;
                 Common.UI.warning({
-                    msg: Common.Utils.String.format(me.warnDelete, rec.get('name')),
+                    msg: Common.Utils.String.format(me.warnDelete, Common.Utils.String.htmlEncode(rec.get('name'))),
                     buttons: ['ok', 'cancel'],
                     callback: function(btn) {
                         if (btn == 'ok') {

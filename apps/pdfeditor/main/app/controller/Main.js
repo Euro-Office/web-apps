@@ -763,7 +763,8 @@ define([
             },
 
             onSuggest: function() {
-                window.open('{{SUGGEST_URL}}', "_blank");
+                // url resolved by Common.Utils.resolveCustomizationExternalLink into externalLinks; the menu item is hidden when no url resolves
+                window.open(this.appOptions.externalLinks.suggest.url, "_blank", "noopener");
             },
 
             closeEditor: function() {
@@ -1393,7 +1394,11 @@ define([
                 this.appOptions.canDownloadOrigin = false;
                 this.appOptions.canDownload       = this.permissions.download !== false;
                 this.appOptions.showSaveButton = this.appOptions.isEdit && !this.appOptions.isPDFFill && (this.appOptions.canSaveToFile || this.appOptions.canDownload);
-                this.appOptions.canSuggest     = !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.suggestFeature===false);
+                this.appOptions.externalLinks = {
+                    feedback: Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.feedback, '{{SUPPORT_URL}}'),
+                    suggest:  Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.suggestFeature, '{{SUGGEST_URL}}')
+                };
+                this.appOptions.canSuggest     = this.appOptions.externalLinks.suggest.visible;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
                 this.appOptions.compactHeader = this.appOptions.customization && (typeof (this.appOptions.customization) == 'object') && !!this.appOptions.customization.compactHeader;
@@ -2015,13 +2020,19 @@ define([
             },
 
             onOpenLinkPdfForm: function(sURI, onAllow, onCancel) {
+                // onAllow passes the address to window.open, so offer only web and mail addresses.
+                if (!/^(https?|mailto):/i.test(sURI || '')) {
+                    onCancel();
+                    return;
+                }
+
                 var id = 'pdf-link',
                     config = {
                         closable: true,
                         title: this.notcriticalErrorTitle,
                         iconCls: 'warn',
                         buttons: ['ok', 'cancel'],
-                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, sURI || ''),
+                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, Common.Utils.String.htmlEncode(sURI || '')),
                         maxwidth: 600,
                         callback: _.bind(function(btn){
                             if (btn == 'ok') {
@@ -2066,17 +2077,20 @@ define([
                         buttons: ['ok']
                     };
 
+                var encode = Common.Utils.String.htmlEncode,
+                    target = oInfo["target"],
+                    name = encode(target && target["api"] ? target["api"]["name"] : '');
                 if (oInfo["greater"] != null && oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, oInfo["target"]["api"]["name"], oInfo["greater"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, name, encode(oInfo["greater"]), encode(oInfo["less"]));
                 }
                 else if (oInfo["greater"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, oInfo["target"]["api"]["name"], oInfo["greater"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, name, encode(oInfo["greater"]));
                 }
                 else if (oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidLess, oInfo["target"]["api"]["name"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidLess, name, encode(oInfo["less"]));
                 }
                 else {
-                    config.msg = Common.Utils.String.format(this.txtInvalidValue, oInfo["target"]["api"]["name"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidValue, name);
                 }
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
@@ -2092,9 +2106,10 @@ define([
                         buttons: ['ok']
                     };
 
-                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, oInfo["target"]["api"]["name"]);
+                var target = oInfo["target"];
+                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, Common.Utils.String.htmlEncode(target && target["api"] ? target["api"]["name"] : ''));
                 if (oInfo["format"])
-                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, oInfo["format"]);
+                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, Common.Utils.String.htmlEncode(oInfo["format"]));
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
                     Common.UI.alert(config).$window.attr('data-value', id);
@@ -2250,6 +2265,8 @@ define([
                             this.appOptions.customization.about = true;
                     }
                     Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationElements);
+                    // externalLinks is not set yet when an error is reported before the editor permissions arrive
+                    this.appOptions.externalLinks && !this.appOptions.externalLinks.feedback.visible && $(mapCustomizationElements.feedback).hide();
                     if (this.appOptions.canBrandingExt) {
                         Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationExtElements);
                         Common.UI.LayoutManager.applyCustomization();

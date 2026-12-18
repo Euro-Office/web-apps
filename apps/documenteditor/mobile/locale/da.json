@@ -720,9 +720,9 @@
     "textDarkTheme": "Mørkt tema",
     "textDialogUnprotect": "Indtast adgangskoden for at fjerne dokumentbeskyttelsen",
     "textDirection": "Retning",
-    "textDisableAll": "Deaktiver alle",
-    "textDisableAllMacrosWithNotification": "Deaktiver alle makroer med notifikation",
-    "textDisableAllMacrosWithoutNotification": "Deaktiver alle makroer uden notifikation",
+    "textDisableAll": "Deaktivér alle",
+    "textDisableAllMacrosWithNotification": "Deaktivér alle makroer med notifikation",
+    "textDisableAllMacrosWithoutNotification": "Deaktivér alle makroer uden notifikation",
     "textDocumentInfo": "Dokumentoplysninger",
     "textDocumentSettings": "Dokumentindstillinger",
     "textDocumentTitle": "Dokumenttitel",
@@ -827,7 +827,9 @@
     "txtDownloadTxt": "Hent TXT",
     "txtIncorrectPwd": "Adgangskoden er forkert.",
     "txtOk": "OK",
-    "txtProtected": "Når du indtaster adgangskoden og åbner filen, nulstilles den nuværende adgangskode."
+    "txtProtected": "Når du indtaster adgangskoden og åbner filen, nulstilles den nuværende adgangskode.",
+    "textHidePassword": "Skjul adgangskode",
+    "textShowPassword": "Vis adgangskode"
   },
   "Toolbar": {
     "btnRestartNow": "Genstart nu",

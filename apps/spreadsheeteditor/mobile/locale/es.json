@@ -382,7 +382,8 @@
     "uploadImageFileCountMessage": "No hay imágenes subidas.",
     "uploadImageSizeMessage": "La imagen es demasiado grande. El tamaño máximo es de 25 MB.",
     "errorFileNotAssembled": "Este archivo está abierto desde una copia de respaldo del servidor y no está guardado para almacenaje.<br>Utilice la opción 'Guardar como...' para guardarla en una unidad.",
-    "errorForcedViewMode": "Este archivo está abierto en modo de vista.<br>El archivo está bloqueado para editar o sus derechos de acceso no conceden editar."
+    "errorForcedViewMode": "Este archivo está abierto en modo de vista.<br>El archivo está bloqueado para editar o sus derechos de acceso no conceden editar.",
+    "errorPasteSizeLimit": "Este pegado es muy grande. Abra el archivo origen mismo en su lugar, o pegue los datos en partes más pequeñas."
   },
   "LongActions": {
     "advDRMPassword": "Contraseña",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Establecer el modo de edición...",
     "uploadImageTextText": "Subiendo imagen...",
     "uploadImageTitleText": "Subiendo imagen",
-    "waitText": "Por favor, espere..."
+    "waitText": "Por favor, espere...",
+    "confirmLargePaste": "Estás pegando aproximadamente %1 celdas. Esto llevará al menos %2 segundos, y el editor no responderá hasta que el proceso haya concluido. En equipos más lentos, es posible que se pierda la conexión con el servidor. Para datar esto grande, abra el mismo archivo origen en vez de pegar su contenido.<br>¿Pego a pesar de todo?",
+    "textPaste": "Pegar"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Advertencia",

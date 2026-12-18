@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 !window.common && (window.common = {});
 !common.view && (common.view = {});
 common.view.modals = new(function() {
@@ -148,8 +153,10 @@ common.view.modals = new(function() {
     
                 _$dlg = $(tplDialog
                     .replace(/{title}/g, (config && config.title))
-                    .replace(/{body}/g, _tplbody_warning.replace(/{message}/g, (config && config.message)))
-                    .replace(/{footer}/g, footerBtns))
+                    .replace(/{footer}/g, footerBtns)
+                    .replace(/{body}/g, function() {
+                        return _tplbody_warning.replace(/{message}/g, function() { return (config && config.message); });
+                    }))
                         .appendTo(parent)
                         .attr('id', 'dlg-warning');
             }

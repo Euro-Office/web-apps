@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, { Component, useEffect, useState } from 'react';
 import { f7, Page, Navbar, List, ListItem, Popover, View, Link, Sheet, Icon, NavRight, BlockTitle, NavLeft, Popup } from "framework7-react";
 import { Device } from '../../../../common/mobile/utils/device';
@@ -72,6 +77,8 @@ const PageDropdownList = props => {
     const { t } = useTranslation();
 
     const openDlgCustomOption = () => {
+        // the dialog content is HTML, so encode the text for the value attribute
+        const safeValue = String(enteredValue || '').replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
         f7.dialog.create({
             title: t('Edit.textYourOption'),
             content: `
@@ -82,7 +89,7 @@ const PageDropdownList = props => {
                                 <div class="item-content item-input">
                                     <div class="item-inner">
                                         <div class="item-input-wrap">
-                                            <input type="text" id="custom-option-field" placeholder='${t('Edit.textPlaceholder')}' value='${enteredValue}'>
+                                            <input type="text" id="custom-option-field" placeholder='${t('Edit.textPlaceholder')}' value='${safeValue}'>
                                         </div>
                                     </div>
                                 </div>

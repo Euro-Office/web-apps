@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import React, { useEffect } from 'react';
 import { inject } from 'mobx-react';
 import { f7 } from 'framework7-react';
@@ -203,6 +208,11 @@ const ErrorController = inject('storeAppOptions','storeSpreadsheetInfo')(({store
 
             case Asc.c_oAscError.ID.PasteMaxRangeError:
                 config.msg = _t.errorPasteMaxRange;
+                break;
+
+            case Asc.c_oAscError.ID.PasteSizeLimitError:
+                // By key, so that untranslated locales fall back to English
+                config.msg = t('Error.errorPasteSizeLimit');
                 break;
             
             case Asc.c_oAscError.ID.LockedCellPivot:
@@ -543,7 +553,7 @@ const ErrorController = inject('storeAppOptions','storeSpreadsheetInfo')(({store
                 break;
 
             case Asc.c_oAscError.ID.MacroUnavailableWarning:
-                config.msg = t('Error.errorMacroUnavailableWarning').replace('%1', errData ? "'" + errData + "'" : '');
+                config.msg = t('Error.errorMacroUnavailableWarning').replace('%1', () => errData ? "'" + Common.Utils.String.htmlEncode(errData) + "'" : '');
                 break;
 
             case Asc.c_oAscError.ID.CopyDisabled:

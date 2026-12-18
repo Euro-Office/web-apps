@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 SSE.ApplicationController = new(function(){
     var me,
         api,
@@ -671,10 +676,14 @@ SSE.ApplicationController = new(function(){
         if (type===AscCommon.c_oAscUrlType.Http || type===AscCommon.c_oAscUrlType.Email) 
             window.open(url, '_blank');  
         else {
+            // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+            if (!/^[\x00-\x20]*(https?|mailto):/i.test(url || ''))
+                return;
+
             WarningShown = true; 
             common.controller.modals.showWarning({
                     title: me.notcriticalErrorTitle,
-                    message: me.txtOpenWarning.replace('%1', url || ''),
+                    message: me.txtOpenWarning.replace('%1', function() { return common.utils.htmlEncode(url || ''); }),
                     buttons: [me.txtNo, me.txtYes],
                     primary: me.txtNo,
                     callback: function (btn) {

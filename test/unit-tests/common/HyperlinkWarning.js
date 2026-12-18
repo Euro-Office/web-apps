@@ -6,7 +6,7 @@
 // The "open this link?" warning of the document, presentation and spreadsheet
 // editors puts the link target into the message HTML, so it must arrive as text.
 define(['common/main/lib/util/utils'], function () {
-    var PAYLOAD = 'x<img src=1 onerror="window.__linkXss=1">';
+    var PAYLOAD = 'http://a.test/x<img src=1 onerror="window.__linkXss=1">';
 
     var editors = [
         {ns: 'DE', module: 'documenteditor/main/app/controller/DocumentHolderExt', handler: 'onHyperlinkClick'},
@@ -39,7 +39,7 @@ define(['common/main/lib/util/utils'], function () {
         });
 
         editors.forEach(function (editor) {
-            it('shows a non-web link target as text in ' + editor.ns, function (done) {
+            it('shows the link target as text in ' + editor.ns, function (done) {
                 var controller = Object.create(window[editor.ns].Controllers.DocumentHolder.prototype);
                 controller.api = {asc_getUrlType: function () { return AscCommon.c_oAscUrlType.Local; }};
                 controller.txtWarnUrl = 'Open {0}?';
@@ -58,6 +58,29 @@ define(['common/main/lib/util/utils'], function () {
                 };
 
                 controller[editor.handler](PAYLOAD);
+            });
+
+            it('offers no warning for a target that is not a web or mail address in ' + editor.ns, function (done) {
+                var controller = Object.create(window[editor.ns].Controllers.DocumentHolder.prototype);
+                controller.api = {asc_getUrlType: function () { return AscCommon.c_oAscUrlType.Local; }};
+                controller.txtWarnUrl = 'Open {0}?';
+                controller.documentHolder = {txtWarnUrl: 'Open {0}?'};
+                var shown = 0, opened = 0, open = window.open;
+                Common.UI.warning = function () { shown++; };
+                window.open = function () { opened++; };
+
+                controller[editor.handler]('javascript:window.__linkXss=1');
+                // the warning is shown from a timeout, so wait past it
+                setTimeout(function () {
+                    window.open = open;
+                    try {
+                        assert.equal(shown, 0, 'no warning is offered');
+                        assert.equal(opened, 0, 'nothing is opened');
+                        done();
+                    } catch (e) {
+                        done(e);
+                    }
+                }, 50);
             });
         });
     });

@@ -247,11 +247,18 @@ class ContextMenu extends ContextMenuController {
                         newDocumentPage.focus();
                     }
                 } else {
+                    // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+                    if (!/^[\x00-\x20]*(https?|mailto):/i.test(url)) {
+                        return;
+                    }
+
                     const { t } = this.props;
                     const _t = t("ContextMenu", { returnObjects: true });
+                    // the dialog text is HTML, so show the link target as plain text
+                    const safeUrl = url.replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
                     f7.dialog.create({
                         title: t('View.Settings', {returnObjects: true}).notcriticalErrorTitle,
-                        text  : _t.txtWarnUrl.replaceAll('{0}', url),
+                        text  : _t.txtWarnUrl.replaceAll('{0}', () => safeUrl),
                         buttons: [
                             { text: _t.menuCancel, bold: true },
                             {

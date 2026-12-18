@@ -399,11 +399,15 @@ define([
                 if (type===AscCommon.c_oAscUrlType.Http || type===AscCommon.c_oAscUrlType.Email)
                     window.open(url);
                 else {
+                    // Confirming the warning passes the address to window.open, so offer only web and mail addresses.
+                    if (!/^[\x00-\x20]*(https?|mailto):/i.test(url))
+                        return;
+
                     var me = this;
                     setTimeout(function() {
                         Common.UI.warning({
                             maxwidth: 500,
-                            msg: Common.Utils.String.format(this.txtWarnUrl, url),
+                            msg: Common.Utils.String.format(me.documentHolder.txtWarnUrl, Common.Utils.String.htmlEncode(url)),
                             buttons: ['no', 'yes'],
                             primary: 'no',
                             callback: function(btn) {
