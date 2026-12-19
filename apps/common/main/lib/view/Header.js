@@ -155,6 +155,7 @@ define([
                                 '<div class="hedset" role="menubar" aria-label="<%= scope.ariaQuickAccessToolbar %>">' +
                                     '<div class="btn-slot" id="slot-btn-dt-home"></div>' +
                                     '<div class="btn-slot" id="slot-btn-dt-save" data-layout-name="header-save"></div>' +
+                                    '<div class="btn-slot" id="slot-btn-dt-save-pdf"></div>' +
                                     '<div class="btn-slot" id="slot-btn-dt-print"></div>' +
                                     '<div class="btn-slot" id="slot-btn-dt-print-quick"></div>' +
                                     '<div class="btn-slot" id="slot-btn-dt-undo"></div>' +
@@ -349,6 +350,10 @@ define([
                 this.btnSave[props.save ? 'show' : 'hide']();
                 Common.localStorage.setBool(this.appPrefix + 'quick-access-save', props.save);
             }
+            if (props.savePdf !== undefined && this.btnSavePdf) {
+                this.btnSavePdf[props.savePdf ? 'show' : 'hide']();
+                Common.localStorage.setBool(this.appPrefix + 'quick-access-save-pdf', props.savePdf);
+            }
             if (props.print !== undefined) {
                 this.btnPrint[props.print ? 'show' : 'hide']();
                 Common.localStorage.setBool(this.appPrefix + 'quick-access-print', props.print);
@@ -479,6 +484,13 @@ define([
                 });
             }
 
+            if ( me.btnSavePdf ) {
+                me.btnSavePdf.updateHint(me.tipSavePdf);
+                me.btnSavePdf.on('click', function (e) {
+                    me.fireEvent('save-pdf', me);
+                });
+            }
+
             if ( me.btnUndo ) {
                 me.btnUndo.on('click', function (e) {
                     me.fireEvent('undo', me);
@@ -504,6 +516,13 @@ define([
                     arr.push({
                         caption: appConfig.canSaveToFile || appConfig.isDesktopApp && appConfig.isOffline ? me.tipSave : me.textDownload,
                         value: 'save',
+                        checkable: true
+                    });
+                }
+                if (me.btnSavePdf) {
+                    arr.push({
+                        caption: me.tipSavePdf,
+                        value: 'save-pdf',
                         checkable: true
                     });
                 }
@@ -552,6 +571,8 @@ define([
                     menu.items.forEach(function (item) {
                         if (item.value === 'save') {
                             item.setChecked(Common.localStorage.getBool(me.appPrefix + 'quick-access-save', true), true);
+                        } else if (item.value === 'save-pdf') {
+                            item.setChecked(Common.localStorage.getBool(me.appPrefix + 'quick-access-save-pdf', true), true);
                         } else if (item.value === 'print') {
                             item.setChecked(Common.localStorage.getBool(me.appPrefix + 'quick-access-print', true), true);
                         } else if (item.value === 'quick-print') {
@@ -571,6 +592,9 @@ define([
                     switch (item.value) {
                         case 'save':
                             props.save = item.checked;
+                            break;
+                        case 'save-pdf':
+                            props.savePdf = item.checked;
                             break;
                         case 'print':
                             props.print = item.checked;
@@ -1102,6 +1126,13 @@ define([
                             me.btnSave.updateHint(me.tipDownload);
                         }
                     }
+                    if ( Common.Views.Header.canSavePdfQuick(config, me.appPrefix) ) {
+                        // No fixed key tip: every letter is taken by some tab or button in one of the editors.
+                        // HintManager assigns it a free one after all the others, so the existing tips keep their letters.
+                        me.btnSavePdf = createTitleButton('toolbar__icon icon--inverse btn-save-pdf', $html.findById('#slot-btn-dt-save-pdf'), true);
+                        me.btnSavePdf.cmpEl.find('[data-hint]').addBack('[data-hint]').attr('data-hint-order', 'last');
+                        !Common.localStorage.getBool(me.appPrefix + 'quick-access-save-pdf', true) && me.btnSavePdf.hide();
+                    }
                     me.btnUndo = createTitleButton('toolbar__icon icon--inverse btn-undo icon-rtl', $html.findById('#slot-btn-dt-undo'), true, undefined, undefined, 'Z',
                                                     [Common.enumLock.undoLock, Common.enumLock.fileMenuOpened, Common.enumLock.lostConnect]);
                     !Common.localStorage.getBool(me.appPrefix + 'quick-access-undo', true) && me.btnUndo.hide();
@@ -1495,7 +1526,17 @@ define([
             ariaQuickAccessToolbar: 'Quick access toolbar',
             textAnnotateDesc: 'Fill forms or annotate',
             textDownload: 'Download',
-            tipFillStatus: 'Filling status'
+            tipFillStatus: 'Filling status',
+            tipSavePdf: 'Save as PDF'
         }
-    }(), Common.Views.Header || {}))
+    }(), Common.Views.Header || {}));
+
+    // Quick-access "Save as PDF" button: desktop app, local files, text/spreadsheet/presentation editors only.
+    // In this mode asc_DownloadAs(PDF) opens the native "Save as" dialog with PDF preselected.
+    // The button shares the Print lock, so it is left out when printing is not allowed
+    // instead of being shown greyed out for good.
+    Common.Views.Header.canSavePdfQuick = function (config, appPrefix) {
+        return !!(config && config.isDesktopApp && config.isOffline && config.canDownload && config.canPrint &&
+                  config.twoLevelHeader && /^(de|sse|pe)-$/.test(appPrefix || ''));
+    };
 });

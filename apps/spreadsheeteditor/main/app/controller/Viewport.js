@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    Viewport.js
  *
@@ -112,6 +117,8 @@ define([
                             me.header.btnPrint.setDisabled(state);
                         if ( me.header.btnPrintQuick )
                             me.header.btnPrintQuick.setDisabled(state);
+                        if ( me.header.btnSavePdf )
+                            me.header.btnSavePdf.setDisabled(state);
                     },
                     'save:disabled' : function (state) {
                         if ( me.header.btnSave )
@@ -316,6 +323,8 @@ define([
                     this.header.btnEdit.hide();
                 if (this.header.btnPrintQuick && !enableDownload)
                     this.header.btnPrintQuick.hide();
+                if (this.header.btnSavePdf && !enableDownload)
+                    this.header.btnSavePdf.hide();
             }
         },
 
