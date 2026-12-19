@@ -109,6 +109,7 @@ define([
                 },
                 'ViewTab': {
                     'viewtab:navigation': _.bind(this.onShowHideNavigation, this),
+                    'viewtab:pageoverview': _.bind(this.onPageOverview, this),
                     'leftmenu:hide': _.bind(this.onLeftMenuHide, this)
                 },
                 'SearchBar': {
@@ -940,6 +941,94 @@ define([
                 this.leftMenu.btnNavigation.toggle(false, true);
                 this.leftMenu.onBtnMenuClick(this.leftMenu.btnNavigation);
             }
+        },
+
+        // Page Overview (View tab): the page panel almost as wide as the window, with small pages side by side.
+        // Pressed again, or when the page panel is closed in any way, the panel goes back to its width and page size.
+        onPageOverview: function(state) {
+            var leftMenu = this.leftMenu,
+                btn = leftMenu && leftMenu.btnThumbnails;
+            if (!this.api || !btn || !leftMenu.panelThumbnails) return;
+            if (!state) {
+                this.endPageOverview(true);
+                return;
+            }
+            if (this._overview) return;
+
+            var me = this,
+                thumbs = this.getApplication().getController('PageThumbnails'),
+                wasOpen = btn.pressed;
+            if (!this._overviewEvents) {
+                this._overviewEvents = true;
+                // closed with its own button or by opening another panel: the width goes back before the left
+                // menu stores it
+                btn.on('toggle', function(b, pressed) { !pressed && me.endPageOverview(); });
+                // closed in any other way (Left Panel unticked in the View tab, lost connection, a plugin)
+                leftMenu.panelThumbnails.on('hide', function() { me.endPageOverview(); });
+                Common.NotificationCenter.on('window:resize', function() {
+                    me._overview && me.setPageOverviewWidth();
+                });
+            }
+
+            Common.UI.Menu.Manager.hideAll();
+            this.tryToShowLeftMenu();
+            leftMenu.showMenu('thumbnails');
+            if (!btn.pressed || !leftMenu.panelThumbnails.isVisible()) {
+                this.getPageOverviewButton().toggle(false, true);
+                return;
+            }
+            this._overview = {
+                width: leftMenu.$el.width(),
+                wasOpen: wasOpen,
+                size: thumbs.thumbnailsSize
+            };
+            this.setPageOverviewWidth();
+            // small pages, so that most documents fit on one screen; the size slider makes them bigger
+            thumbs.onChangeSize(null, 5);
+        },
+
+        // the page panel as wide as the window allows, next to the right panel when it is shown
+        setPageOverviewWidth: function() {
+            var leftMenu = this.leftMenu,
+                viewport = this.getApplication().getController('Viewport').getView('Viewport'),
+                panel = viewport && viewport.hlayout && viewport.hlayout.getItem('right'),
+                right = panel && panel.el && $(panel.el).is(':visible') ? $(panel.el).outerWidth() : 0;
+            leftMenu.$el.width(Math.max(300, leftMenu.$el.parent().width() - right - 120));
+            Common.NotificationCenter.trigger('layout:changed', 'leftmenu');
+            // the zoom range of the pages depends on the panel width
+            this.api.asc_viewerThumbnailsResize();
+        },
+
+        // Ends the overview: the width and the page size from before, Page Overview not pressed.
+        // byButton: Page Overview pressed again, the page panel closes when it was not open before.
+        endPageOverview: function(byButton) {
+            var saved = this._overview;
+            if (!saved) return;
+            this._overview = null;
+
+            var leftMenu = this.leftMenu,
+                btn = leftMenu.btnThumbnails,
+                thumbs = this.getApplication().getController('PageThumbnails');
+            this.getPageOverviewButton().toggle(false, true);
+            if (leftMenu.$el.width() > saved.width) {
+                leftMenu.$el.width(saved.width);
+                Common.NotificationCenter.trigger('layout:changed', 'leftmenu');
+            }
+            if (byButton && !saved.wasOpen && btn.pressed) {
+                btn.toggle(false, true);
+                leftMenu.onBtnMenuClick(btn);
+            }
+            if (saved.size === undefined) return;
+            if (btn.pressed && leftMenu.panelThumbnails.isVisible()) {
+                this.api.asc_viewerThumbnailsResize();
+                thumbs.onChangeSize(null, saved.size);
+            } else
+                thumbs.pendingSize = saved.size;
+        },
+
+        getPageOverviewButton: function() {
+            var view = this.getApplication().getController('ViewTab').view;
+            return (view && view.btnPageOverview) || {toggle: function() {}};
         },
 
         onShowHideSearch: function (state, findText) {

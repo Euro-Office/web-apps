@@ -59,6 +59,12 @@ define([
                 'PageThumbnails': {
                     'show': _.bind(function () {
                         this.api.asc_viewerThumbnailsResize();
+                        // a size set while the panel was hidden: the zoom range is known only once it is shown
+                        if (this.pendingSize !== undefined) {
+                            var size = this.pendingSize;
+                            this.pendingSize = undefined;
+                            this.onChangeSize(null, size);
+                        }
                         if (this.firstShow) {
                             this.api.asc_setViewerThumbnailsUsePageRect(Common.localStorage.getBool("de-thumbnails-highlight", true));
                             this.firstShow = false;
