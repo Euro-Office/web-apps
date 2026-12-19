@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ComboBoxFonts.js
  *
@@ -71,6 +76,11 @@ define([
             thumbIdx = 0,
             listItemHeight  = 28,
             spriteCols     = 1,
+            // UI languages in another script than Latin see the whole list. The language asked for counts, as a
+            // language without a translation, such as Thai, falls back to English.
+            requestedLanguage = (/[?&]lang=([^&#]*)/.exec(window.location.search) || [])[1],
+            isLatinUI       = !/^(ar|be|bg|el|fa|he|hi|hy|ja|ka|kk|ko|lo|mk|mn|ru|si|sr-cyrl|ta|th|uk|ur|zh)(-|_|$)/i.test(
+                                  requestedLanguage ? decodeURIComponent(requestedLanguage) : Common.Locale.getCurrentLanguage()),
             applicationPixelRatio = Common.Utils.applicationPixelRatio();
 
         if ( Common.Controllers.Desktop.isActive() ) {
@@ -307,7 +317,7 @@ define([
             };
         }
 
-        return {
+        return _.extend({
             template: _.template([
                 '<div class="input-group combobox fonts <%= cls %>" id="<%= id %>" style="<%= style %>">',
                     '<input dir="ltr" type="text" class="form-control" spellcheck="false" role="combobox" aria-controls="<%= id %>-menu" aria-expanded="false" data-hint="<%= dataHint %>" data-hint-direction="<%= dataHintDirection %>" data-move-focus-only-tab="true"> ',
@@ -315,14 +325,26 @@ define([
                     '<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"><span class="caret"></span></button>',
                     '<ul id="<%= id %>-menu" class="dropdown-menu <%= menuCls %>" style="<%= menuStyle %>" role="menu">',
                         '<li class="divider">',
-                    '<% _.each(items, function(item) { %>',
-                        '<li id="<%= item.id %>">',
-                            '<a class="font-item" tabindex="-1" type="menuitem" role="menuitemcheckbox" aria-checked="false" style="height:<%=scope.getListItemHeight()%>px;"></a>',
-                        '</li>',
-                    '<% }); %>',
+                        '<%= scope.getListHtml(items) %>',
                     '</ul>',
                 '</div>'
             ].join('')),
+
+            listTemplate: _.template([
+                '<% _.each(items, function(item) { %>',
+                    '<li id="<%= item.id %>">',
+                        '<a class="font-item" tabindex="-1" type="menuitem" role="menuitemcheckbox" aria-checked="false" style="height:<%=scope.getListItemHeight()%>px;"></a>',
+                    '</li>',
+                '<% }); %>',
+                '<% if (canFilter) { %>',
+                    '<li class="divider"></li>',
+                    '<li class="show-all-fonts">',
+                        '<a tabindex="-1" type="menuitem" role="menuitemcheckbox" aria-checked="<%= showAll %>" class="<%= showAll ? "checked" : "" %>"><%= scope.txtShowAllFonts %></a>',
+                    '</li>',
+                '<% } %>'
+            ].join('')),
+
+            txtShowAllFonts: 'Show all fonts',
 
             initialize : function(options) {
                 Common.UI.ComboBox.prototype.initialize.call(this, _.extend(options, {
@@ -365,6 +387,44 @@ define([
                 this._input.on('compositionend',   _.bind(function() {this._isComposition = false;}, this));
 
                 return this;
+            },
+
+            // The store keeps every font, as dialogs read it and a font can be picked by typing its name.
+            // Only the list leaves out fonts for other scripts, formulas and emoji.
+            isFontVisible: function(font) {
+                return this._showAllFonts || !isLatinUI || !font.specialized || font.type === FONT_TYPE_RECENT ||
+                       !!(this._keptFonts && this._keptFonts[font.name]);
+            },
+
+            getListHtml: function(items) {
+                this._showAllFonts = Common.localStorage.getBool(this.appPrefix + '-settings-show-all-fonts');
+
+                return this.listTemplate({
+                    items: _.filter(items, this.isFontVisible, this),
+                    canFilter: isLatinUI && _.some(items, function(font) { return font.specialized; }),
+                    showAll: this._showAllFonts,
+                    scope: this
+                });
+            },
+
+            toggleShowAllFonts: function() {
+                Common.localStorage.setBool(this.appPrefix + '-settings-show-all-fonts', !this._showAllFonts);
+                this.refreshList();
+                this.updateVisibleFontsTiles();
+                this.cmpEl.find('.show-all-fonts a').focus();
+            },
+
+            refreshList: function() {
+                var $list = this.cmpEl.find('ul.dropdown-menu'),
+                    $divider = $list.children('li.divider').first(),
+                    fonts = this.store.filter(function(record) { return record.get('type') !== FONT_TYPE_RECENT; });
+
+                this.tiles && this.flushVisibleFontsTiles();
+                this.tiles = [];
+                $divider.nextAll('li').remove();
+                $divider.after(this.getListHtml(_.invoke(fonts, 'toJSON')));
+                this._selectedItem && $list.find('#' + this._selectedItem.get('id')).addClass('selected').find('a').attr('aria-checked', true);
+                this.scroller && this.scroller.update();
             },
 
             onAfterKeydownMenu: function(e) {
@@ -451,7 +511,7 @@ define([
                     }, 10);
                 } else if (e.keyCode != Common.UI.Keys.RETURN && e.keyCode != Common.UI.Keys.CTRL && e.keyCode != Common.UI.Keys.SHIFT && e.keyCode != Common.UI.Keys.ALT && e.keyCode != Common.UI.Keys.TAB){
                     if (!this.isMenuOpen() && !e.ctrlKey) {
-                        this.openMenu();
+                        this.openMenu(0, function() { me.updateVisibleFontsTiles(); });
                         (this.recent > 0) && this.flushVisibleFontsTiles();
                     }
 
@@ -607,10 +667,15 @@ define([
 
                     if (record) {
                         this.setRawValue(record.get(this.displayField));
+                        // a font that comes in later, e.g. from a co-author, stays listed from now on
+                        if (!this.isFontVisible(record.attributes)) {
+                            (this._keptFonts = this._keptFonts || {})[record.get('name')] = true;
+                            this.refreshList();
+                        }
                         var itemNode = $('#' + record.get('id'), $(this.el)),
                             menuNode = $('ul.dropdown-menu', this.cmpEl);
 
-                        if (itemNode && menuNode) {
+                        if (itemNode.length && menuNode) {
                             itemNode.addClass('selected');
                             itemNode.find('a').attr('aria-checked', true);
                             if (this.recent<=0)
@@ -623,6 +688,15 @@ define([
             },
 
             itemClicked: function (e) {
+                if ($(e.target).closest('li').hasClass('show-all-fonts')) {
+                    // keep the list open
+                    e.preventDefault();
+                    e.stopPropagation();
+                    this._isMouseDownMenu = false;
+                    this.toggleShowAllFonts();
+                    return;
+                }
+
                 this.__name = undefined;
                 if (this.__nameId) {
                     clearTimeout(this.__nameId);
@@ -656,6 +730,10 @@ define([
                     e.preventDefault();
                     return;
                 }
+                // another font list may have changed it
+                if (this._showAllFonts !== Common.localStorage.getBool(this.appPrefix + '-settings-show-all-fonts'))
+                    this.refreshList();
+
                 Common.UI.ComboBox.prototype.onBeforeShowMenu.apply(this, arguments);
 
                 if (!this.getSelectedRecord() && !!this.getRawValue()) {
@@ -725,9 +803,12 @@ define([
                 if (!this._fontsArray)
                     this._fontsArray = this.store.toJSON();
 
-                var font = _.find(this._fontsArray, function(font) {
+                var matches = function(font) {
                     return (full) ? (font[me.displayField].toLowerCase() == inputVal) : (font[me.displayField].toLowerCase().indexOf(inputVal) == 0)
-                });
+                };
+                // a listed font first, so the completion is one the user can see; a hidden one only by its own name
+                var font = _.find(this._fontsArray, function(font) { return me.isFontVisible(font) && matches(font); }) ||
+                           _.find(this._fontsArray, matches);
 
                 if (font) {
                     this._selectedItem = this.store.findWhere({
@@ -755,10 +836,14 @@ define([
                             menuEl.scrollTop(menuTop + itemTop);
                     }
                 }
+                // the list may not scroll, e.g. when it was left scrolled to the end, so draw the tiles here too
+                this.tiles && this.updateVisibleFontsTiles();
             },
 
             updateVisibleFontsTiles: function(e, scrollY) {
-                var me = this, j = 0, storeCount = me.store.length, index = 0;
+                var me = this, j = 0, index = 0,
+                    fonts = me.store.filter(function(record) { return me.isFontVisible(record.attributes); }),
+                    storeCount = fonts.length;
 
                 if (!me.tiles) me.tiles = [];
                 if (storeCount !== me.tiles.length) {
@@ -767,19 +852,20 @@ define([
                     }
                 }
 
-                if (_.isUndefined(scrollY)) scrollY = parseInt($(me.el).find('.ps-scrollbar-x-rail').css('bottom'));
+                // read the list itself: the scrollbar rail is only moved after a scroll, so it can be out of date
+                if (_.isUndefined(scrollY)) scrollY = -$(me.el).find('ul.dropdown-menu').scrollTop();
 
                 var scrollH = $(me.el).find('.dropdown-menu').height(),
                     count = Math.max(Math.floor(scrollH / listItemHeight) + 3, 0),
                     from = Math.max(Math.floor(-(scrollY / listItemHeight)) - 1, 0),
                     to = from + count;
 
-                var listItems = $(me.el).find('a');
+                var listItems = $(me.el).find('a.font-item');
 
                 for (j = 0; j < storeCount; ++j) {
                     if (from <= j && j < to) {
                         if (null === me.tiles[j]) {
-                            index = Math.floor(me.store.at(j).get('imgidx')/spriteCols);
+                            index = Math.floor(fonts[j].get('imgidx')/spriteCols);
                             var fontImage = me.spriteThumbs.getImage(index);
 
                             me.tiles[j] = fontImage;
@@ -802,6 +888,6 @@ define([
                     }
                 }
             }
-        }
+        }, Common.UI.ComboBoxFonts || {}); // the translated texts, set before this module loads
     })());
 });
