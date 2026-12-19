@@ -32,6 +32,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  *  ReviewPopover.js
  *
@@ -267,6 +273,10 @@ define([
                                 textReply: me.textReply,
                                 textClose: me.textClose,
                                 textComment: me.textComment,
+                                textResolve: me.textResolve,
+                                textViewResolved: me.textViewResolved,
+                                txtEditTip: me.txtEditTip,
+                                txtDeleteTip: me.txtDeleteTip,
                                 maxCommLength: Asc.c_oAscMaxCellOrCommentLength,
                                 textMentionComment: me.canRequestSendNotify ? (me.mentionShare ? me.textMention : me.textMentionNotify) : me.textEnterComment
                             })
@@ -288,6 +298,7 @@ define([
                         });
                         btns = $(view.el).find('.comment-resolved');
                         btns.tooltip({title: me.textOpenAgain, placement: 'cursor'});
+                        btns.attr('aria-label', me.textOpenAgain);
                         btns.each(function (idx, item) {
                             arr.push($(item).data('bs.tooltip').tip());
                         });
