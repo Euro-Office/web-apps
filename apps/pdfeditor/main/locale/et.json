@@ -851,5 +851,6 @@
   "PDFE.Views.ChartSettingsAdvanced.textVertAxis": "Püstloodis telg",
   "PDFE.Views.DocumentHolder.textVertAxis": "Püstloodis telg",
   "PDFE.Views.DocumentHolder.textHorAxis": "Rõhtloodis telg",
-  "PDFE.Views.ChartSettingsAdvanced.textHorAxis": "Rõhtloodis telg"
+  "PDFE.Views.ChartSettingsAdvanced.textHorAxis": "Rõhtloodis telg",
+  "Common.UI.ButtonColored.textAutoColor": "Automaatne"
 }

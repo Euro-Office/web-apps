@@ -1214,5 +1214,6 @@
   "SSE.Views.PrintTitlesDialog.textRepeat": "Korda…",
   "SSE.Views.PrintWithPreview.txtRepeat": "Korda…",
   "SSE.Views.ShapeSettings.textRecentlyUsed": "Hiljuti kasutatud",
-  "SSE.Views.ShapeSettingsAdvanced.textTextBox": "Tekstikast"
+  "SSE.Views.ShapeSettingsAdvanced.textTextBox": "Tekstikast",
+  "Common.UI.ButtonColored.textAutoColor": "Automaatne"
 }

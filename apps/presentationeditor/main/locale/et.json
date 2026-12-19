@@ -884,5 +884,6 @@
   "PE.Views.ChartSettingsAdvanced.textVertAxis": "Püstloodis telg",
   "PE.Views.DocumentHolder.textVertAxis": "Püstloodis telg",
   "PE.Views.DocumentHolder.textHorAxis": "Rõhtloodis telg",
-  "PE.Views.ChartSettingsAdvanced.textHorAxis": "Rõhtloodis telg"
+  "PE.Views.ChartSettingsAdvanced.textHorAxis": "Rõhtloodis telg",
+  "Common.UI.ButtonColored.textAutoColor": "Automaatne"
 }
