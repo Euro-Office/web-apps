@@ -1219,5 +1219,9 @@
   "Common.Views.ReviewChanges.mniSettings": "Võrdluse seadistused",
   "DE.Controllers.Main.txtShape_textRect": "Tekstikast",
   "DE.Controllers.Toolbar.textRecentlyUsed": "Hiljuti kasutatud",
-  "DE.Views.CompareSettingsDialog.textTitle": "Võrdluse seadistused"
+  "DE.Views.CompareSettingsDialog.textTitle": "Võrdluse seadistused",
+  "DE.Views.ChartSettings.txtInFront": "Teksti ees",
+  "DE.Views.ImageSettings.txtInFront": "Teksti ees",
+  "DE.Views.ImageSettings.textCrop": "Kadreeri",
+  "DE.Views.ImageSettings.textCropFit": "Sobita"
 }
