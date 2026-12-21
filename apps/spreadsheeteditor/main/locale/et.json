@@ -1262,5 +1262,7 @@
   "SSE.Views.ShapeSettings.txtBrownPaper": "Pruun paber",
   "SSE.Views.SortDialog.textAuto": "Automaatne",
   "SSE.Views.TextArtSettings.txtBrownPaper": "Pruun paber",
-  "SSE.Views.Toolbar.textAutoColor": "Automaatne"
+  "SSE.Views.Toolbar.textAutoColor": "Automaatne",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvesta fail automaatselt iga",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel"
 }
