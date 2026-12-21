@@ -38,6 +38,12 @@
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
 
+/**
+ * @typedef {import('./config').Config} Config
+ * @typedef {import('./config').ConfigNormal} ConfigNormal
+ * @typedef {import('./config').ConfigEmbedded} ConfigEmbedded
+ */
+
 ;(function(DocsAPI, window, document, undefined) {
 
     /*
@@ -160,8 +166,8 @@
                     },
                     about: true,
                     feedback: {
-                        visible: false,
-                        url: http://...
+                        visible: false, // hide the button, hidden by default
+                        url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme support url is used; if invalid, the entry is hidden
                     },
                     goback: {
                         url: 'http://...',
@@ -308,7 +314,11 @@
                     startFillingForm: {
                         text: 'Share & collect' // caption of the start filling button, used for pdf-forms
                     },
-                    suggestFeature: true/false
+                    suggestFeature: {
+                        visible: false, // hide "Suggest a Feature", also its link in the Solver dialog of the spreadsheet editor
+                        url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme suggest url is used; if invalid, the entry is hidden
+                    },
+                    suggestFeature: true/false // shorthand for { visible: true/false }
                 },
                  coEditing: {
                      mode: 'fast', // <coauthoring mode>, 'fast' or 'strict'. if 'fast' and 'customization.autosave'=false -> set 'customization.autosave'=true. 'fast' - default for editor
@@ -408,6 +418,18 @@
 
     // TODO: allow several instances on one page simultaneously
 
+    /**
+     * Creates editor instance and inject it to the page
+     * 
+     * @param {string} placeholderId Id for html element that editor will be injected in
+     * @param {Config} config Configuration object
+     * @returns The editor
+     * 
+     * @example 
+     * ```
+     * const docEditor = new DocsAPI.DocEditor('iframeEditor', config)
+     * ```
+     */
     DocsAPI.DocEditor = function(placeholderId, config) {
         var _self = this,
             _config = config ? Object.assign ? Object.assign({}, config) : config : {};

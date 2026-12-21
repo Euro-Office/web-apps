@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 import i18n from 'i18next'
 import {initReactI18next} from 'react-i18next'
 import Fetch from 'i18next-fetch-backend'
@@ -41,7 +46,7 @@ i18n.use(initReactI18next)
     .use(Fetch)
     .init({
         lng: Common.Locale.currentLang,
-        fallbackLng: Common.Locale.defaultLang,
+        fallbackLng: {nb: ['no', Common.Locale.defaultLang], default: [Common.Locale.defaultLang]},
         escapeValue: false,
         backend: {
             loadPath: './locale/{{lng}}.json'

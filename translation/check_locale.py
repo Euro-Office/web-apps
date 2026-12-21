@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -174,7 +175,8 @@ def validate(english_path: Path, locale_path: Path) -> LocaleResult:
         if isinstance(english_flat[key], str):
             if value == english_flat[key] and value.strip():
                 result.identical.append(name)
-            if placeholders(english_flat[key]) != placeholders(value):
+            # Sets: a translation may use a repeated placeholder once
+            if set(placeholders(english_flat[key])) != set(placeholders(value)):
                 result.placeholder_mismatches.append(name)
 
     return result
@@ -202,6 +204,19 @@ def locale_pairs(root: Path, language: str) -> list[tuple[Path, Path]]:
     return pairs
 
 
+def base_values(root: Path, ref: str, path: Path) -> dict[str, Any]:
+    """Flat values of ``path`` at git ``ref``; empty if the file is new."""
+    shown = subprocess.run(
+        ["git", "-C", str(root), "show", f"{ref}:{path.relative_to(root).as_posix()}"],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if shown.returncode:
+        return {}
+    return {display_path(k): v for k, v in flatten(json.loads(shown.stdout)).items()}
+
+
 def print_items(label: str, items: list[str]) -> None:
     for item in items:
         print(f"  {label}: {item}")
@@ -227,11 +242,24 @@ def main(argv: list[str] | None = None) -> int:
         "--blocking-only",
         action="store_true",
         help="fail only on values that stop Weblate from loading the file "
-        "and print only failing pairs",
+        "(and, with --since, on broken placeholders) and print only failing pairs",
+    )
+    parser.add_argument(
+        "--since",
+        metavar="REF",
+        help="with --blocking-only, also fail on placeholder mismatches in "
+        "translations that are new or changed since this git ref",
     )
     args = parser.parse_args(argv)
 
-    pairs = locale_pairs(args.root.resolve(), args.language)
+    root = args.root.resolve()
+    changed = set()
+    if args.since:
+        changed = set(subprocess.run(
+            ["git", "-C", str(root), "diff", "--name-only", args.since, "--", "apps"],
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines())
+    pairs = locale_pairs(root, args.language)
     if not pairs:
         print("No English locale files found.", file=sys.stderr)
         return 2
@@ -254,6 +282,16 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.blocking_only:
             blocking = result.weblate_failures
+            if locale_path.relative_to(root).as_posix() in changed:
+                before = base_values(root, args.since, locale_path)
+                current = {
+                    display_path(k): v for k, v in flatten(load_json(locale_path)).items()
+                }
+                blocking = blocking + [
+                    key
+                    for key in result.placeholder_mismatches
+                    if before.get(key) != current[key]
+                ]
         else:
             blocking = list(result.failures)
         if args.fail_on_stale:

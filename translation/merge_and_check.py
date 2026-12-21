@@ -173,9 +173,14 @@ if os.path.exists(f'{path_to_compare}/en.json'):
     editor = os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(f'{path_to_compare}/en.json'))))
     print_table(editor, results)
 else:
+    # mobile is left out: i18next falls back to en.json per key at runtime
     for editor in ['documenteditor','spreadsheeteditor','presentationeditor','pdfeditor','visioeditor']:
         path = f'{path_to_compare}/{editor}/main/locale/en.json'
         if os.path.exists(path):
             results = compareJsonInFolder(path)
             print_table(editor, results)
         else: print(f'wrong path: {path}')
+        for sub in ['embed', 'forms']:
+            path = f'{path_to_compare}/{editor}/{sub}/locale/en.json'
+            if os.path.exists(path):
+                print_table(f'{editor}/{sub}', compareJsonInFolder(path))

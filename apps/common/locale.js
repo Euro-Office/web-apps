@@ -48,7 +48,8 @@ Common.Locale = new(function() {
         apply = false,
         defLang = '{{DEFAULT_LANG}}',
         currentLang = defLang,
-        _4letterLangs = ['pt-pt', 'zh-tw', 'sr-cyrl'];
+        _4letterLangs = ['pt-pt', 'zh-tw', 'sr-cyrl'],
+        _langFallbacks = {nb: 'no'};
     
     if ( defLang[0] == '{' )
         currentLang = defLang = 'en';
@@ -120,12 +121,13 @@ Common.Locale = new(function() {
         lang = lang[0] + (lang.length>1 ? '-' + lang[1] : '');
         var idx4Letters = _4letterLangs.indexOf(lang); // try to load 4 letters language
         lang = (idx4Letters<0) ? lang.split(/[\-]/)[0] : _4letterLangs[idx4Letters];
+        var fallbackLang = (idx4Letters<0) ? _langFallbacks[lang] : lang.split(/[\-]/)[0];
         currentLang = lang;
         fetch('locale/' + lang + '.json')
             .then(function(response) {
                 if (!response.ok) {
-                    if (idx4Letters>=0) { // try to load 2-letters language
-                        throw new Error('4letters error');
+                    if (fallbackLang) { // try the 2-letters or alias language
+                        throw new Error('fallback error');
                     }
                     currentLang = defLang;
                     if (lang != defLang)
@@ -150,9 +152,9 @@ Common.Locale = new(function() {
                 l10n = json || {};
                 apply && _applyLocalization();
             }).catch(function(e) {
-                if ( /4letters/.test(e) ) {
+                if ( /fallback error/.test(e) ) {
                     return setTimeout(function(){
-                        _requireLang(lang.split(/[\-_]/)[0]);
+                        _requireLang(fallbackLang);
                     }, 0);
                 }
 

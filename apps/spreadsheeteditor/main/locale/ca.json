@@ -4433,5 +4433,21 @@
   "SSE.Views.Toolbar.tipInsertCheckBox": "Inserir una casella de selecció",
   "SSE.Views.Toolbar.tipReplace": "Substitueix",
   "SSE.Views.Toolbar.tipTextDir": "Direcció",
-  "SSE.Views.Toolbar.tipTextDirection": "Direcció del text"
+  "SSE.Views.Toolbar.tipTextDirection": "Direcció del text",
+  "Common.Controllers.ExternalLinks.textAddExternalData": "S'ha afegit l'enllaç a una font externa. Podeu actualitzar aquests enllaços a la pestanya Dades.",
+  "Common.Controllers.ExternalLinks.txtErrorExternalLink": "Error: l'actualització ha fallat",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalData": "Aquest llibre de treball conté enllaços a una o més fonts externes que poden ser insegures. <br>Si confies en els enllaços, actualitza'ls per obtenir les dades més recents.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataDE": "Aquest llibre de treball conté enllaços a una o més fonts externes que poden ser insegures. <br>Si confies en els enllaços, actualitza'ls per obtenir les dades més recents.",
+  "Common.Controllers.ExternalLinks.warnUpdateExternalDataPE": "Aquesta presentació conté enllaços a una o més fonts externes que poden ser insegures. <br>Si confies en els enllaços, actualitza'ls per obtenir les dades més recents.",
+  "Common.Controllers.Plugins.helpMoveMacros": "Per començar a treballar amb macros, canvieu a la pestanya Vista.",
+  "Common.Controllers.Plugins.helpMoveMacrosHeader": "El botó Macros mogut",
+  "Common.Controllers.Plugins.helpUseMacros": "Troba el botó Macros aquí",
+  "Common.Controllers.Plugins.helpUseMacrosHeader": "Accés a les macros actualitzat",
+  "Common.Controllers.Plugins.textRunInstalledPlugins": "Executar connectors instal·lats",
+  "Common.Controllers.Plugins.textRunPlugin": "Executar connector",
+  "Common.Controllers.Shortcuts.txtDescriptionEditRedo": "Repetiu l’última acció desfeta.",
+  "Common.Controllers.Shortcuts.txtDescriptionEditUndo": "Reverteix l'última acció realitzada.",
+  "Common.Controllers.Shortcuts.txtDescriptionEquationAddPlaceholder": "Afegir un nou marcador de posició a l'argument de l'equació.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenExistingFile": "Obriu el quadre de diàleg estàndard que permet seleccionar un fitxer existent. Si seleccioneu el fitxer en aquest quadre de diàleg i feu clic a Obre, el fitxer s'obrirà en una nova pestanya o finestra d'editors d'escriptori.",
+  "Common.Controllers.Shortcuts.txtDescriptionOpenFindAndReplaceMenu": "Obriu el menú (panell) Cercar i Substituïu amb el camp de substitució per reemplaçar una o més aparicions dels caràcters trobats."
 }

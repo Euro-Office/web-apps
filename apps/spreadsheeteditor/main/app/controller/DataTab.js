@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  *  DataTab.js
  *
@@ -505,6 +510,7 @@ define([
             (new SSE.Views.SolverDlg({
                 api: me.api,
                 lang: me.toolbar.mode.lang,
+                suggestLink: me.toolbar.mode.externalLinks.suggest,
                 props: me.api.asc_GetSolverParams(),
                 handler: function(result, settings) {
                     res = result;
