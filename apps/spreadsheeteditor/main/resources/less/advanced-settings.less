@@ -155,6 +155,31 @@
 }
 
 #window-hyperlink {
+    // Let the dialog follow viewport changes after Window measures it on open.
+    height: auto !important;
+    max-height: calc(100vh - 2px);
+    display: flex;
+    flex-direction: column;
+
+    > .header {
+        position: relative;
+        flex-shrink: 0;
+    }
+
+    > .body {
+        position: relative;
+        top: auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+
+        @media (max-height: 436px) {
+            > .box {
+                overflow-y: auto;
+            }
+        }
+    }
+
     .get-link {
         display: inline-block;
         position: relative;
