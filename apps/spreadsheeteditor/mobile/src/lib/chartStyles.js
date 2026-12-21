@@ -21,5 +21,11 @@ export function syncChartStyles(storeChartSettings, chartObject, api) {
     if (!chartObject) return;
     const type = chartObject.get_ChartProperties().getType();
     if (type === storeChartSettings.chartStylesType) return;
-    storeChartSettings.setChartStyles(type, getChartStylePreviews(type, api));
+    let previews = null;
+    try {
+        previews = getChartStylePreviews(type, api);
+    } catch {
+        AscCommon.sendClientLog('warn', 'Could not load chart style previews', api);
+    }
+    storeChartSettings.setChartStyles(type, previews);
 }
