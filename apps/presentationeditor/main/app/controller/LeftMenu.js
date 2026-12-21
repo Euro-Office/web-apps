@@ -750,7 +750,7 @@ define([
                     }
                     return false;
                 case 'comments':
-                    if (this.mode.canCoAuthoring && this.mode.canViewComments && !this.mode.isLightVersion && (!previewPanel || !previewPanel.isVisible()) && !this._state.no_slides) {
+                    if (this.mode.canCoAuthoring && this.mode.canViewComments && !this.mode.isLightVersion && (!previewPanel || !previewPanel.isVisible()) && !this._state.no_slides && this.leftMenu.isButtonInMoreMenu(this.leftMenu.btnComments)) {
                         Common.UI.Menu.Manager.hideAll();
                         this.leftMenu.showMenu('comments');
                         this.getApplication().getController('Common.Controllers.Comments').onAfterShow();
@@ -889,12 +889,23 @@ define([
         },
 
         onChangeViewMode: function (mode) {
-            if (mode === 'master') {
-                if (this.leftMenu.btnComments && this.leftMenu.btnComments.pressed) {
-                    this.leftMenu.close();
+            var menu = this.leftMenu,
+                button = menu.btnComments,
+                index = menu.buttons.indexOf(button);
+
+            if (mode === 'master' && index !== -1) {
+                if (button.pressed) {
+                    menu.close();
                 }
+                this.commentsButtonIndex = index;
+                menu.buttons.splice(index, 1);
+                button.hide();
+                menu.setMoreButton();
+            } else if (mode !== 'master' && this.commentsButtonIndex !== undefined) {
+                menu.buttons.splice(this.commentsButtonIndex, 0, button);
+                this.commentsButtonIndex = undefined;
+                menu.setMoreButton();
             }
-            this.leftMenu.btnComments.setDisabled(mode === 'master');
         },
 
         textNoTextFound         : 'Text not found',
