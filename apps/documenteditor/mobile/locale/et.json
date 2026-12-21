@@ -41,7 +41,8 @@
     "textScreenTip": "Ekraanivihje",
     "textTableContents": "Sisukord",
     "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
-    "textPageNumber": "Lehekülje number"
+    "textPageNumber": "Lehekülje number",
+    "textLink": "Link"
   },
   "Common": {
     "Collaboration": {
@@ -190,7 +191,12 @@
     "textPlaceholder": "Kohatäitja",
     "textType": "Tüüp",
     "textBorder": "Ääris",
-    "textSize": "Suurus"
+    "textSize": "Suurus",
+    "textInFront": "Teksti ees",
+    "textHyperlink": "Link",
+    "textLink": "Link",
+    "textAutomatic": "Automaatne",
+    "textRtlTextDirection": "Paremalt vasakule"
   },
   "Settings": {
     "textBack": "Tagasi",
@@ -385,7 +391,9 @@
       "Violet": "Violetne",
       "Yellow": "Kollane",
       "Table of Contents": "Sisukord",
-      "Caption": "Selgitav tekst"
+      "Caption": "Selgitav tekst",
+      "Hyperlink": "Link",
+      "Subtitle": "Alapealkiri"
     },
     "textContactUs": "Võta ühendust müügiosakonnaga",
     "textCustomLoader": "Vabandust, sul pole õigust muuta laadijat. Hinnapakkumise saamiseks võta palun ühendust meie müügiosakonnaga.",
