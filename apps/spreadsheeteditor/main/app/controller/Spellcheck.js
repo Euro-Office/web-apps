@@ -177,7 +177,9 @@ define([
             }
             this._initSettings = false;
 
-            var change = this.panelSpellcheck.cmbDictionaryLanguage.store.length === 0;
+            // the panel is rendered only in edit mode (LeftMenu.initializeSpellcheck)
+            var combo = this.panelSpellcheck && this.panelSpellcheck.cmbDictionaryLanguage,
+                change = !!combo && combo.store.length === 0;
 
             return [this.allLangs, this.langs, change];
         },

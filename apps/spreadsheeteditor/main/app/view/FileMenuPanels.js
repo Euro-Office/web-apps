@@ -1430,10 +1430,10 @@ define([], function () {
         SetDisabled: function(disabled) {
             if ( disabled ) {
                 this.$el.hide();
-            } else {
-                if ( this.mode.isEdit ) {
-                    this.$el.show();
-                }
+            } else if ( this.mode.isEdit && (!this.menu || this.menu.active === 'opts') ) {
+                // only as the open panel: otherwise it covers the one the user has open, such as Print
+                // when the background open ends
+                this.$el.show();
             }
         },
 
@@ -3364,6 +3364,7 @@ define([], function () {
             this.$previewBox = $('#print-preview-box');
             this.$previewEmpty = $('#print-preview-empty');
 
+            this.rendered = true;
             this.applyMode();
 
             if (_.isUndefined(this.scroller)) {
@@ -3561,7 +3562,9 @@ define([], function () {
 
         setMode: function(mode) {
             this.mode = mode;
-            !this._initSettings && this.applyMode();
+            // once rendered, not only once shown (_initSettings): rendered while editing was off (a disconnect, the
+            // background open), it must show the header/footer link when editing comes back (FileMenu.applyMode)
+            this.rendered && this.applyMode();
         },
 
         applyMode: function() {
