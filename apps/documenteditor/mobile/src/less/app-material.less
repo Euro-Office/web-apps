@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 
 // Colors
 @themeColorLight: #a2bdde;
@@ -143,10 +148,10 @@
         }
     }
 
-    // Password input
     .password-field {
         &__wrap {
             display: flex;
+            align-items: center;
             justify-content: space-between;
             position: relative;
         }
@@ -154,6 +159,21 @@
         &__icon {
             min-width: 24px;
             min-height: 24px;
+        }
+
+        &__toggle {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: auto;
+            min-width: 44px;
+            min-height: 44px;
         }
 
         &__input {

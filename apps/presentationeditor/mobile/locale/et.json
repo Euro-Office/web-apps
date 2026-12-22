@@ -323,7 +323,9 @@
       "textSlide": "Slaid",
       "textType": "Tüüp",
       "textBorder": "Ääris",
-      "textSize": "Suurus"
+      "textSize": "Suurus",
+      "textHyperlink": "Link",
+      "textLink": "Link"
     },
     "Add": {
       "textCancel": "Katkesta",
@@ -348,7 +350,8 @@
       "textRequired": "Nõutav",
       "textScreenTip": "Ekraanivihje",
       "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
-      "textSlide": "Slaid"
+      "textSlide": "Slaid",
+      "textLink": "Link"
     }
   },
   "Draw": {

@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 define([
     'text!spreadsheeteditor/main/app/template/LeftMenu.template',
     'jquery',
@@ -100,10 +105,8 @@ define([
                 iconCls: 'btn-menu-support'
             });
             this.btnSupport.on('click', _.bind(function() {
-                var config = this.mode.customization;
-                config && !!config.feedback && !!config.feedback.url ?
-                    window.open(config.feedback.url) :
-                    window.open('{{SUPPORT_URL}}');
+                // url resolved by Common.Utils.resolveCustomizationExternalLink into externalLinks; the button is hidden when no url resolves
+                window.open(this.mode.externalLinks.feedback.url, "_blank", "noopener");
                 Common.NotificationCenter.trigger('edit:complete', this);
             }, this));
 
