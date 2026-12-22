@@ -1433,6 +1433,9 @@ define([], function () {
             } else if ( this.mode.isEdit && (!this.menu || this.menu.active === 'opts') ) {
                 // only as the open panel: otherwise it covers the one the user has open, such as Print
                 // when the background open ends
+                // Fill it again first: shown while editing was off, it skipped the edit-only values (1904 dates,
+                // scroll bars, spellcheck), and Apply would write them back unchecked
+                this.api && this.updateSettings();
                 this.$el.show();
             }
         },
