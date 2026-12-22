@@ -352,6 +352,9 @@ define([
             }
             if (props.savePdf !== undefined && this.btnSavePdf) {
                 this.btnSavePdf[props.savePdf ? 'show' : 'hide']();
+                // A hidden button keeps its old key tip, and HintManager does not hand out new letters
+                // while every visible item has one. Drop it, so the button gets a free letter when shown again.
+                !props.savePdf && this.btnSavePdf.cmpEl.find('[data-hint-title-lang]').addBack('[data-hint-title-lang]').removeAttr('data-hint-title-lang');
                 Common.localStorage.setBool(this.appPrefix + 'quick-access-save-pdf', props.savePdf);
             }
             if (props.print !== undefined) {
