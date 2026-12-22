@@ -1264,5 +1264,10 @@
   "SSE.Views.TextArtSettings.txtBrownPaper": "Pruun paber",
   "SSE.Views.Toolbar.textAutoColor": "Automaatne",
   "Common.Controllers.Desktop.txtAutoSaveFile": "Salvesta fail automaatselt iga",
-  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel"
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel",
+  "Common.Controllers.ExternalLinks.textTurnOff": "Lülita linkide automaatne uuendus välja",
+  "Common.Controllers.Shortcuts.txtDescriptionCellMoveActiveCellLeft": "Tõsta lahtrisse paremal.",
+  "Common.Controllers.Shortcuts.txtDescriptionCellMoveActiveCellRight": "Tõsta lahtrisse vasakul.",
+  "Common.Controllers.Shortcuts.txtDescriptionCellMoveActiveCellUp": "Tõsta lahtrisse ülal.",
+  "Common.Controllers.Shortcuts.txtDescriptionCellMoveActiveCellDown": "Tõsta lahtrisse all."
 }
