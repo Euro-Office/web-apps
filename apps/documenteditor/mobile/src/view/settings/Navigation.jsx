@@ -161,6 +161,9 @@ const NavigationSheet = inject('storeNavigation')(observer(props => {
                                 <ListItem radio key={index} title={header.isEmptyItem ? t('Settings.textBeginningDocument') : header.name} checked={header.index === currentPosition} style={{paddingLeft: header.level * 16}} onClick={() => {
                                     setCurrentPosition(header.index);
                                     props.onSelectItem(header.index);
+                                    if (navigationObject) {
+                                        f7.sheet.close('#view-navigation-sheet');
+                                    }
                                 }}></ListItem>
                             )
                         })}
