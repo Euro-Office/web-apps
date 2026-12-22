@@ -199,7 +199,8 @@ define([
         createPostLoadElements: function() {
             var me = this;
             me.setEvents();
-            me.permissions.isEdit ? me.documentHolder.createDelayedElements() : me.documentHolder.createDelayedElementsViewer();
+            // the user's mode, not the one of a disabled editor (the post-load scripts can arrive during a background open)
+            SSE.getController('LeftMenu').isEditMode(me.permissions) ? me.documentHolder.createDelayedElements() : me.documentHolder.createDelayedElementsViewer();
 
             if (me.type !== 'edit') {
                 return;

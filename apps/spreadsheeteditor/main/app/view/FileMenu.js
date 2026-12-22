@@ -634,6 +634,9 @@ define([
                     item.$el.addClass('active');
 
                     this.$el.find('.content-box:visible').hide();
+                    // before show: showing a panel can end the background open, and its end checks the active panel
+                    // (MainSettingsGeneral.SetDisabled)
+                    this.active = menu;
                     panel.show(opts);
 
                     if (this.scroller) {
@@ -646,8 +649,6 @@ define([
                             this.scroller.scrollTop(height);
                         }
                     }
-                    
-                    this.active = menu;
                 }
             }
         },

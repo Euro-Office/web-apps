@@ -839,8 +839,11 @@ define([
                     this.getApplication().getController('Statusbar').setStatusCaption(this.textReconnect);
                 } else if ( id == Asc.c_oAscAsyncAction['BackgroundOpen']) {
                     this.disableEditing(false, 'background-open');
-                    this.getApplication().getController('Statusbar').setStatusCaption('');
-                    this.getApplication().getController('Statusbar').statusbar.hideStatusMessage();
+                    // The read can end while the connection is lost: keep the disconnect caption, shown again above
+                    if (!this.stackLongActions.exist({id: Asc.c_oAscAsyncAction['Disconnect'], type: Asc.c_oAscAsyncActionType.Information})) {
+                        this.getApplication().getController('Statusbar').setStatusCaption('');
+                        this.getApplication().getController('Statusbar').statusbar.hideStatusMessage();
+                    }
                 } else if (id === Asc.c_oAscAsyncAction['RefreshFile'])  {
                     this.disableEditing(false, 'refresh-file');
                     Common.UI.TooltipManager.closeTip('refreshFile');
@@ -1221,7 +1224,8 @@ define([
             },
 
             onPostLoadComplete: function() {
-                if (this.appOptions.isEdit) {
+                // the user's mode: editing may be disabled for now (background open)
+                if (this.getApplication().getController('LeftMenu').isEditMode(this.appOptions)) {
                     this.setLanguages();
                 }
             },
