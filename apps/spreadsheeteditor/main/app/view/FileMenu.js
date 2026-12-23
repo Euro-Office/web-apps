@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 define([
     'text!spreadsheeteditor/main/app/template/FileMenu.template',
     'underscore',
@@ -634,6 +639,9 @@ define([
                     item.$el.addClass('active');
 
                     this.$el.find('.content-box:visible').hide();
+                    // before show: showing a panel can end the background open, and its end checks the active panel
+                    // (MainSettingsGeneral.SetDisabled)
+                    this.active = menu;
                     panel.show(opts);
 
                     if (this.scroller) {
@@ -646,8 +654,6 @@ define([
                             this.scroller.scrollTop(height);
                         }
                     }
-                    
-                    this.active = menu;
                 }
             }
         },
