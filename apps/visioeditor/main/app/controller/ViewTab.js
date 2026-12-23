@@ -33,11 +33,6 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-/*
- * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
- */
-
 /**
  *  ViewTab.js
  *
@@ -207,7 +202,7 @@ define([
                     item.setChecked(Common.Utils.InternalSettings.get("settings-tab-style")===item.value, true);
                 });
             }
-        },
+        }
 
     }, VE.Controllers.ViewTab || {}));
 });
