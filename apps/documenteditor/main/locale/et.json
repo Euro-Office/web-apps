@@ -1296,5 +1296,9 @@
   "DE.Views.Toolbar.textLeftBorders": "Äärised vasakul",
   "DE.Views.Toolbar.textRightBorders": "Äärised paremal",
   "DE.Views.Toolbar.textTopBorders": "Ülemised äärised",
-  "DE.Views.Toolbar.txtGroupRecent": "Hiljuti kasutatud"
+  "DE.Views.Toolbar.txtGroupRecent": "Hiljuti kasutatud",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvesta fail automaatselt iga",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel",
+  "Common.Controllers.ReviewChanges.textFormatted": "Vormindatud",
+  "Common.Controllers.ReviewChanges.textKeepLines": "Hoia read koos"
 }

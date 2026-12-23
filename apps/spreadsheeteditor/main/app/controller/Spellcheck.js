@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  * Date: 30.07.19
  */
@@ -177,7 +182,9 @@ define([
             }
             this._initSettings = false;
 
-            var change = this.panelSpellcheck.cmbDictionaryLanguage.store.length === 0;
+            // the panel is rendered only in edit mode (LeftMenu.initializeSpellcheck)
+            var combo = this.panelSpellcheck && this.panelSpellcheck.cmbDictionaryLanguage,
+                change = !!combo && combo.store.length === 0;
 
             return [this.allLangs, this.langs, change];
         },
