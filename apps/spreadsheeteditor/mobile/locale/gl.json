@@ -41,7 +41,10 @@
       "textThemeColors": "Cores do tema"
     },
     "Themes": {
-      "system": "Igual que o sistema"
+      "system": "Igual que o sistema",
+      "dark": "Escuro",
+      "textTheme": "Tema",
+      "light": "Claro"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Aviso",
@@ -118,7 +121,62 @@
       "warnLicenseLimitedRenewed": "A licenza necesita renovación. Ten acceso limitado á funcionalidade de edición de documentos.<br>Por favor, póñase en contacto co seu administrador para obter acceso completo",
       "warnNoLicense": "Alcanzou o límite de conexións simultáneas con %1 editores. Este documento abrirase para as úa visualización. Póñase en contacto co equipo de vendas de %1 para coñecer as condicións de actualización persoal.",
       "warnNoLicenseUsers": "Alcanzou o límite de usuarios para os editores de %1.<br>Contacte co equipo de vendas de %1 para coñecer os termos de actualización persoal.",
-      "warnProcessRightsChange": "Non ten permiso para editar o ficheiro."
+      "warnProcessRightsChange": "Non ten permiso para editar o ficheiro.",
+      "SDK": {
+        "Green": "Verde",
+        "%1 of %2": "%1 de %2",
+        "%1 or %2": "%1 ou %2",
+        "(All)": "(Todos)",
+        "(blank)": "(en branco)",
+        "Accent": "Acento",
+        "Bad": "Malo",
+        "Calculation": "Cálculo",
+        "Check Cell": "Celda de comprobación",
+        "Column": "Columna",
+        "Comma": "Coma",
+        "Confidential": "Confidencial",
+        "Currency": "Moeda",
+        "Date": "Data",
+        "Days": "Días",
+        "Diagram Title": "Título do gráfico",
+        "Explanatory Text": "Texto explicativo",
+        "File": "Ficheiro",
+        "Grand Total": "Total xeral",
+        "Group": "Grupo",
+        "Heading 1": "Título 1",
+        "Heading 2": "Título 2",
+        "Heading 3": "Título 3",
+        "Heading 4": "Título 4",
+        "Hours": "Horas",
+        "Input": "Entrada",
+        "Linked Cell": "Celda ligada",
+        "Minutes": "Minutos",
+        "Months": "Meses",
+        "Note": "Nota",
+        "Output": "Saída",
+        "Page": "Páxina",
+        "Page %1 of %2": "Páxina %1 de %2",
+        "Pages": "Páxinas",
+        "Percent": "Por cento",
+        "Prepared by": "Preparado por",
+        "Print_Area": "Área_de_impresión",
+        "Qtr": "Trim",
+        "Quarters": "Trimestres",
+        "Row": "Fila",
+        "Row Labels": "Etiquetas da fila",
+        "Seconds": "Segundos",
+        "Series": "Serie",
+        "Tab": "Lapela",
+        "Table": "Táboa",
+        "Time": "Hora",
+        "Title": "Título",
+        "Values": "Valores",
+        "Warning Text": "Texto de aviso",
+        "X Axis": "Eixo X",
+        "Y Axis": "Eixo Y",
+        "Years": "Anos",
+        "Your text here": "O teu texto aquí"
+      }
     }
   },
   "Error": {
@@ -228,7 +286,8 @@
     "uploadDocSizeMessage": "Límite de tamaño máximo do documento excedido.",
     "uploadImageExtMessage": "Formato de imaxe descoñecido.",
     "uploadImageFileCountMessage": "Non hai imaxes subidas.",
-    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB."
+    "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
+    "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde."
   },
   "LongActions": {
     "advDRMPassword": "Contrasinal",
@@ -302,7 +361,8 @@
     "dlgLeaveTitleText": "Saiu do aplicativo",
     "leaveButtonText": "Saír desta página",
     "stayButtonText": "Quedarse nesta páxina",
-    "textCloseHistory": "Pechar historial"
+    "textCloseHistory": "Pechar historial",
+    "textOk": "Aceptar"
   },
   "View": {
     "Add": {
@@ -365,7 +425,8 @@
       "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\"",
       "txtSorting": "Ordenación",
       "txtSortSelected": "Ordenar os obxectos seleccionados",
-      "txtYes": "Si"
+      "txtYes": "Si",
+      "sCustom": "Personalizado"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -552,7 +613,19 @@
       "textYen": "Ien",
       "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\"",
       "txtSortHigh2Low": "Ordenar de maior a menor",
-      "txtSortLow2High": "Ordenar de menor a maior "
+      "txtSortLow2High": "Ordenar de menor a maior ",
+      "textBaseline": "Liña de base",
+      "textInvalidName": "O nome do ficheiro non debe conter os seguintes símbolos: ",
+      "textAdditional": "Adicional",
+      "textAdditionalFormatting": "Formatación adicional",
+      "textAllCaps": "Todo en maiúsculas",
+      "textContextTextDirection": "Contexto",
+      "textDoubleStrikethrough": "Tachado dobre",
+      "textLetterSpacing": "Espazo entre letras",
+      "textSmallCaps": "Versaletes",
+      "textStrikethrough": "Riscado",
+      "textSubscript": "Subscrito",
+      "textSuperscript": "Sobrescrito"
     },
     "Settings": {
       "advCSVOptions": "Elexir os parámetros de CSV",
@@ -702,7 +775,16 @@
       "txtUk": "Ucraniano",
       "txtVi": "Vietnamita",
       "txtZh": "Chinés",
-      "warnDownloadAs": "Se segue gardando neste formato, todas as características a excepción do texto perderanse.<br>Te na certeza de que desexa continuar?"
+      "warnDownloadAs": "Se segue gardando neste formato, todas as características a excepción do texto perderanse.<br>Te na certeza de que desexa continuar?",
+      "textClose": "Pechar",
+      "textDark": "Escuro",
+      "textLight": "Claro",
+      "textTheme": "Tema"
     }
+  },
+  "Draw": {
+    "textColor": "Cor",
+    "textCustomColor": "Personalizar cor",
+    "textOpacity": "Opacidade"
   }
 }

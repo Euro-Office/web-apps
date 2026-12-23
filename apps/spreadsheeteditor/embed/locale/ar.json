@@ -50,5 +50,9 @@
   "SSE.ApplicationView.txtFullScreen": "شاشة كاملة",
   "SSE.ApplicationView.txtPrint": "طباعة",
   "SSE.ApplicationView.txtSearch": "إيجاد",
-  "SSE.ApplicationView.txtShare": "مشاركة"
+  "SSE.ApplicationView.txtShare": "مشاركة",
+  "SSE.ApplicationController.txtNo": "لا",
+  "SSE.ApplicationController.txtOpenWarning": "قد يكون النقر فوق هذا الرابط ضارًا بجهازك وبياناتك. لحماية حاسوبك، انقر فقط على الروابط التشعبية من مصادر موثوقة. قد يكون هذا الموقع غير آمن:<br>%1<br>أمتأكد أنك تريد المتابعة؟",
+  "SSE.ApplicationController.txtPressLink": "انقروا على الرابط لفتحه",
+  "SSE.ApplicationController.txtYes": "نعم"
 }

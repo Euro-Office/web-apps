@@ -3572,5 +3572,9 @@
   "PE.Views.ViewTab.tipResumeMacro": "Wznów nagrywanie",
   "PE.Views.ViewTab.tipSelectTool": "Wybierz narzędzie",
   "PE.Views.ViewTab.tipSlideMaster": "Mistrz slajdów",
-  "PE.Views.ViewTab.tipStopMacro": "Zatrzymaj nagrywanie"
+  "PE.Views.ViewTab.tipStopMacro": "Zatrzymaj nagrywanie",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Usuń makra",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Jakikolwiek link",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nie znaleziono sugestii",
+  "PE.Views.Animation.textAsOneObject": "Jako jeden obiekt"
 }

@@ -3078,5 +3078,9 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "Ajuster à la largeur",
   "PDFE.Views.ViewTab.tipHeadings": "Titres",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Thème d’interface",
-  "PDFE.Views.ViewTab.tipRecognize": "Modifier le text"
+  "PDFE.Views.ViewTab.tipRecognize": "Modifier le text",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Enregistrer automatiquement le fichier toutes les",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "Minutes",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Sauvegarde le fichier où il est, avec Ctrl+S. Seulement pour les fichiers Office (docx, xlsx, pptx) et PDF; un nouveau fichier doit d'abord être sauvegardé au moins une fois.",
+  "Common.Translation.tipFileLockedBy": "Document est verrouillé pour modification par %1. Vous pouvez le modifier et le sauvegarder en tant que copie locale plus-tard."
 }

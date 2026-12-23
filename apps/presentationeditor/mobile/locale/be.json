@@ -6,7 +6,8 @@
     "textEmail": "Электронная пошта",
     "textPoweredBy": "Распрацавана",
     "textTel": "Тэлефон",
-    "textVersion": "Версія"
+    "textVersion": "Версія",
+    "textEditor": "Рэдактар прэзентацый"
   },
   "Common": {
     "Collaboration": {
@@ -31,7 +32,8 @@
       "textReopen": "Адкрыць зноў",
       "textResolve": "Вырашыць",
       "textTryUndoRedo": "Функцыі скасавання і паўтору дзеянняў выключаныя ў хуткім рэжыме сумеснага рэдагавання.",
-      "textUsers": "Карыстальнікі"
+      "textUsers": "Карыстальнікі",
+      "textSharingSettings": "Налады супольнага доступу"
     },
     "HighlightColorPalette": {
       "textNoFill": "Без заліўкі"
@@ -42,7 +44,22 @@
       "textThemeColors": "Колеры тэмы"
     },
     "Themes": {
-      "system": "Сістэмная"
+      "system": "Сістэмная",
+      "dark": "Цёмная",
+      "light": "Светлая",
+      "textTheme": "Тэма"
+    },
+    "VersionHistory": {
+      "notcriticalErrorTitle": "Увага",
+      "textAnonymous": "Ананімны карыстальнік",
+      "textBack": "Назад",
+      "textCancel": "Скасаваць",
+      "textCurrent": "Бягучы",
+      "textOk": "Добра",
+      "textRestore": "Аднавіць",
+      "textVersion": "Версія",
+      "textVersionHistory": "Гісторыя версій",
+      "txtErrorLoadHistory": "Не атрымалася загрузіць гісторыю"
     }
   },
   "ContextMenu": {
@@ -54,12 +71,15 @@
     "menuDeleteTable": "Выдаліць табліцу",
     "menuEdit": "Рэдагаваць",
     "menuMerge": "Аб’яднаць",
-    "menuMore": "Больш",
+    "menuMore": "Яшчэ",
     "menuOpenLink": "Адкрыць спасылку",
     "menuViewComment": "Праглядзець каментар",
     "textColumns": "Слупкі",
     "textCopyCutPasteActions": "Скапіяваць, выразаць, уставіць",
-    "textRows": "Радкі"
+    "textRows": "Радкі",
+    "menuDuplicate": "Дубляваць",
+    "menuEditLink": "Рэдагаваць спасылку",
+    "textOk": "Добра"
   },
   "Controller": {
     "Main": {
@@ -91,31 +111,39 @@
         "Slide title": "Загаловак слайда",
         "Table": "Табліца",
         "Y Axis": "Вось Y",
-        "Your text here": "Увядзіце ваш тэкст"
+        "Your text here": "Увядзіце ваш тэкст",
+        "Click to add notes": "Пстрыкніце, каб дадаць нататкі",
+        "Green": "Зялёная",
+        "Office": "Офіс"
       },
       "textAnonymous": "Ананімны карыстальнік",
       "textBuyNow": "Наведаць сайт",
       "textClose": "Закрыць",
-      "textContactUs": "Аддзел продажаў",
+      "textContactUs": "Звязацца з аддзелам продажу",
       "textGuest": "Госць",
       "textHasMacros": "Файл змяшчае макрасы з аўтазапускам.<br>Хочаце запусціць макрасы?",
       "textNo": "Не",
       "textNoLicenseTitle": "Ліцэнзійнае абмежаванне",
       "textOpenFile": "Каб адкрыць файл, увядзіце пароль",
       "textPaidFeature": "Платная функцыя",
-      "textReplaceSkipped": "Заменена. Мінута ўваходжанняў - {0}.",
+      "textReplaceSkipped": "Заменена. Прапушчана ўваходжанняў: {0}.",
       "textReplaceSuccess": "Пошук завершаны. Заменена ўваходжанняў: {0}",
       "textYes": "Так",
       "titleLicenseExp": "Тэрмін дзеяння ліцэнзіі сышоў",
       "titleServerVersion": "Рэдактар абноўлены",
       "titleUpdateVersion": "Версія змянілася",
-      "txtProtected": "Калі вы ўвядзеце пароль і адкрыеце файл, бягучы пароль да файла скінецца"
+      "txtProtected": "Калі вы ўвядзеце пароль і адкрыеце файл, бягучы пароль да файла скінецца",
+      "textNoMatches": "Няма супадзенняў",
+      "textOk": "Добра",
+      "textRequestMacros": "Макрас робіць запыт да URL. Хочаце дазволіць запыт да %1?",
+      "titleLicenseNotActive": "Ліцэнзія не дзейнічае",
+      "warnLicenseBefore": "Ліцэнзія не дзейнічае.<br>Звярніцеся да адміністратара."
     }
   },
   "Error": {
-    "convertationTimeoutText": "Час чакання пераўтварэння сышоў.",
+    "convertationTimeoutText": "Час чакання ператварэння скончыўся.",
     "criticalErrorTitle": "Памылка",
-    "downloadErrorText": "Не атрымалася спампаваць.",
+    "downloadErrorText": "Не ўдалося спампаваць.",
     "errorBadImageUrl": "Хібны URL-адрас выявы",
     "errorDatabaseConnection": "Вонкавая памылка.<br>Памылка злучэння з базай даных. Калі ласка, звярніцеся ў службу падтрымкі.",
     "errorDataEncrypted": "Атрыманы зашыфраваныя змены, іх немагчыма расшыфраваць.",
@@ -131,7 +159,19 @@
     "splitMaxRowsErrorText": "Колькасць радкоў павінна быць меншай за %1",
     "unknownErrorText": "Невядомая памылка.",
     "uploadImageExtMessage": "Невядомы фармат выявы.",
-    "uploadImageFileCountMessage": "Выяў не запампавана."
+    "uploadImageFileCountMessage": "Выяў не запампавана.",
+    "errorInconsistentExt": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла не адпавядае пашырэнню файла.",
+    "errorInconsistentExtPdf": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае аднаму з наступных фарматаў: pdf/djvu/xps/oxps, але файл мае несумяшчальнае пашырэнне: %1.",
+    "errorInconsistentExtPptx": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае прэзентацыі (напрыклад, pptx), але файл мае несумяшчальнае пашырэнне: %1.",
+    "errorInconsistentExtXlsx": "Падчас адкрыцця файла адбылася памылка.<br>Змесціва файла адпавядае табліцы (напрыклад, xlsx), але файл мае несумяшчальнае пашырэнне: %1.",
+    "textOk": "Добра",
+    "errorComboSeries": "Каб стварыць камбінаваную дыяграму, абярыце прынамсі два рады даных.",
+    "errorDirectUrl": "Калі ласка, праверце спасылку на дакумент.<br>Гэтая спасылка мусіць быць непасрэднай спасылкай для спампоўвання файла.",
+    "errorForceSave": "Падчас захавання файла адбылася памылка. Калі ласка, выкарыстайце параметр \"Спампаваць як\", каб захаваць файл на цвёрдым дыску камп’ютара, альбо паспрабуйце яшчэ раз пазней.",
+    "errorLoadingFont": "Шрыфты не загрузіліся.<br>Звярніцеся да адміністратара сервера дакументаў.",
+    "errorSetPassword": "Не ўдалося прызначыць пароль.",
+    "errorTokenExpire": "Тэрмін дзеяння токена бяспекі дакумента сышоў.<br>Калі ласка, звярніцеся да адміністратара сервера дакументаў.",
+    "uploadImageSizeMessage": "Занадта вялікая выява. Максімальны памер - 25 МБ."
   },
   "LongActions": {
     "applyChangesTextText": "Загрузка даных…",
@@ -147,7 +187,7 @@
     "loadImageTextText": "Загрузка выявы…",
     "loadImageTitleText": "Загрузка выявы",
     "loadingDocumentTextText": "Загрузка дакумента…",
-    "loadingDocumentTitleText": "Загрузка дакумента",
+    "loadingDocumentTitleText": "Загрузка",
     "loadThemeTextText": "Загрузка тэмы…",
     "loadThemeTitleText": "Загрузка тэмы",
     "openTextText": "Адкрыццё дакумента…",
@@ -158,15 +198,21 @@
     "savePreparingTitle": "Падрыхтоўка да захавання. Калі ласка, пачакайце…",
     "saveTextText": "Захаванне дакумента…",
     "saveTitleText": "Захаванне дакумента",
-    "textLoadingDocument": "Загрузка дакумента",
+    "textLoadingDocument": "Загрузка",
     "txtEditingMode": "Актывацыя рэжыму рэдагавання…",
     "uploadImageTextText": "Запампоўванне выявы…",
     "uploadImageTitleText": "Запампоўванне выявы",
-    "waitText": "Калі ласка, пачакайце..."
+    "waitText": "Калі ласка, пачакайце...",
+    "confirmMaxChangesSize": "Памер зменаў перасягае абмежаванне вашага сервера.<br>Націсніце \"Адрабіць\", каб адрабіць апошняе дзеянне або націсніце \"Працягнуць\", каб захаваць дзеянне лакальна (трэба будзе спампаваць файл або скапіяваць яго змесціва, каб нічога не страцілася).",
+    "textContinue": "Працягнуць",
+    "textUndo": "Адрабіць"
   },
   "Toolbar": {
     "leaveButtonText": "Сысці са старонкі",
-    "stayButtonText": "Застацца на старонцы"
+    "stayButtonText": "Застацца на старонцы",
+    "dlgLeaveTitleText": "Вы выходзіце з праграмы",
+    "textCloseHistory": "Закрыць гісторыю",
+    "textOk": "Добра"
   },
   "View": {
     "Add": {
@@ -186,7 +232,7 @@
       "textInsert": "Уставіць",
       "textInsertImage": "Уставіць выяву",
       "textLastSlide": "Апошні слайд",
-      "textLink": "Спасылка",
+      "textLink": "Гіперспасылка",
       "textLinkSettings": "Налады спасылкі",
       "textLinkTo": "Звязаць з",
       "textLinkType": "Тып спасылкі",
@@ -204,7 +250,10 @@
       "textSlideNumber": "Нумар слайда",
       "textTable": "Табліца",
       "textTableSize": "Памеры табліцы",
-      "txtNotUrl": "Гэтае поле мусіць быць URL-адрасам фармату \"http://www.example.com\""
+      "txtNotUrl": "Гэтае поле мусіць быць URL-адрасам фармату \"http://www.example.com\"",
+      "textDone": "Завершана",
+      "textRecommended": "Рэкамендаваныя",
+      "textRequired": "Патрабуецца"
     },
     "Edit": {
       "notcriticalErrorTitle": "Увага",
@@ -288,7 +337,7 @@
       "textLeft": "Злева",
       "textLetterSpacing": "Прамежак",
       "textLineSpacing": "Прамежак паміж радкамі",
-      "textLink": "Спасылка",
+      "textLink": "Гіперспасылка",
       "textLinkSettings": "Налады спасылкі",
       "textLinkTo": "Звязаць з",
       "textLinkType": "Тып спасылкі",
@@ -325,11 +374,11 @@
       "textSmallCaps": "Малыя прапісныя",
       "textSmoothly": "Плаўна",
       "textStartOnClick": "Запускаць пстрычкай",
-      "textStrikethrough": "Закрэсліванне",
+      "textStrikethrough": "Закрэслены",
       "textStyle": "Стыль",
       "textStyleOptions": "Параметры стылю",
-      "textSubscript": "Падрадковыя",
-      "textSuperscript": "Надрадковыя",
+      "textSubscript": "Ніжні індэкс",
+      "textSuperscript": "Верхні індэкс",
       "textTable": "Табліца",
       "textText": "Тэкст",
       "textTheme": "Тэма",
@@ -346,7 +395,26 @@
       "textZoom": "Маштаб",
       "textZoomIn": "Павелічэнне",
       "textZoomOut": "Памяншэнне",
-      "textZoomRotate": "Павелічэнне і паварочванне"
+      "textZoomRotate": "Павелічэнне і паварочванне",
+      "textArrange": "Парадак",
+      "textBackground": "Фон",
+      "textBaseline": "Базавая лінія",
+      "textCancel": "Скасаваць",
+      "textCellSize": "Памер ячэйкі",
+      "textDeleteLink": "Выдаліць спасылку",
+      "textHorizontalText": "Гарызантальны тэкст",
+      "textInsertImage": "Уставіць выяву",
+      "textInvalidName": "Назва файла не павінна змяшчаць наступныя сімвалы: ",
+      "textMorphLetters": "Літары",
+      "textMorphWords": "Словы",
+      "textNoMatches": "Няма супадзенняў",
+      "textRecommended": "Рэкамендаваныя",
+      "textRequired": "Патрабуецца",
+      "textRotateTextDown": "Павярнуць тэкст уніз",
+      "textRotateTextUp": "Павярнуць тэкст уверх",
+      "textTransitions": "Пераходы",
+      "txtHeight": "Вышыня",
+      "txtWidth": "Шырыня"
     },
     "Settings": {
       "mniSlideStandard": "Стандартны (4:3)",
@@ -362,7 +430,7 @@
       "textCollaboration": "Сумесная праца",
       "textColorSchemes": "Каляровыя схемы",
       "textComment": "Каментар",
-      "textCreated": "Створана",
+      "textCreated": "Створаны",
       "textDisableAll": "Адключыць усе",
       "textDone": "Завершана",
       "textDownload": "Спампаваць",
@@ -385,7 +453,7 @@
       "textPresentationInfo": "Інфармацыя аб прэзентацыі",
       "textPresentationSettings": "Налады прэзентацыі",
       "textPresentationTitle": "Назва прэзентацыі",
-      "textPrint": "Друк",
+      "textPrint": "Друкаванне",
       "textReplace": "Замяніць",
       "textReplaceAll": "Замяніць усе",
       "textSameAsSystem": "Сістэмная",
@@ -398,7 +466,21 @@
       "textTitle": "Назва",
       "textUnitOfMeasurement": "Адзінкі вымярэння",
       "textUploaded": "Запампавана",
-      "textVersion": "Версія"
+      "textVersion": "Версія",
+      "notcriticalErrorTitle": "Увага",
+      "textClose": "Закрыць",
+      "textDark": "Цёмная",
+      "textFeedback": "Зваротная сувязь і падтрымка",
+      "textLight": "Светлая",
+      "textNoMatches": "Няма супадзенняў",
+      "textOk": "Добра",
+      "textTheme": "Тэма",
+      "textVersionHistory": "Гісторыя версій"
     }
+  },
+  "Draw": {
+    "textColor": "Колер",
+    "textCustomColor": "Адвольны колер",
+    "textOpacity": "Непразрыстасць"
   }
 }

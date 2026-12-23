@@ -1,26 +1,41 @@
 /*
- * (c) Copyright Ascensio System SIA 2010-2024
+ * Copyright (C) Ascensio System SIA, 2009-2026
  *
  * This program is a free software product. You can redistribute it and/or
  * modify it under the terms of the GNU Affero General Public License (AGPL)
- * version 3 as published by the Free Software Foundation. In accordance with
- * Section 7(a) of the GNU AGPL its Section 15 shall be amended to the effect
- * that Ascensio System SIA expressly excludes the warranty of non-infringement
- * of any third-party rights.
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
  *
  * This program is distributed WITHOUT ANY WARRANTY; without even the implied
- * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR  PURPOSE. For
- * details, see the GNU AGPL at: http://www.gnu.org/licenses/agpl-3.0.html
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
  *
- * The  interactive user interfaces in modified source and object code versions
- * of the Program must display Appropriate Legal Notices, as required under
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
  * Section 5 of the GNU AGPL version 3.
  *
- * All the Product's GUI elements, including illustrations and icon sets, as
- * well as technical writing content are licensed under the terms of the
- * Creative Commons Attribution-ShareAlike 4.0 International. See the License
- * terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
+ * No trademark rights are granted under this License.
  *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
 /**
  *  Main.js
@@ -514,7 +529,7 @@ define([
                 this.api.asc_registerCallback('asc_onLicenseChanged',       _.bind(this.onLicenseChanged, this));
                 this.api.asc_registerCallback('asc_onRunAutostartMacroses', _.bind(this.onRunAutostartMacroses, this));
                 this.api.asc_setDocInfo(docInfo);
-                this.api.asc_getEditorPermissions(this.editorConfig.licenseUrl, this.editorConfig.customerId);
+                this.api.asc_getEditorPermissions();
 
                 if (data.doc) {
                     appHeader.setDocumentCaption(data.doc.title);
@@ -748,7 +763,8 @@ define([
             },
 
             onSuggest: function() {
-                window.open('{{SUGGEST_URL}}', "_blank");
+                // url resolved by Common.Utils.resolveCustomizationExternalLink into externalLinks; the menu item is hidden when no url resolves
+                window.open(this.appOptions.externalLinks.suggest.url, "_blank", "noopener");
             },
 
             closeEditor: function() {
@@ -1360,11 +1376,6 @@ define([
                 this.appOptions.forcesave      = this.appOptions.canForcesave;
                 this.appOptions.canEditComments= this.appOptions.isOffline || !this.permissions.editCommentAuthorOnly;
                 this.appOptions.canDeleteComments= this.appOptions.isOffline || !this.permissions.deleteCommentAuthorOnly;
-                if ((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.commentAuthorOnly===true) {
-                    console.log("Obsolete: The 'commentAuthorOnly' parameter of the 'customization' section is deprecated. Please use 'editCommentAuthorOnly' and 'deleteCommentAuthorOnly' parameters in the permissions instead.");
-                    if (this.permissions.editCommentAuthorOnly===undefined && this.permissions.deleteCommentAuthorOnly===undefined)
-                        this.appOptions.canEditComments = this.appOptions.canDeleteComments = this.appOptions.isOffline;
-                }
 
                 this.appOptions.trialMode      = params.asc_getLicenseMode();
                 this.appOptions.isBeta         = params.asc_getIsBeta();
@@ -1383,7 +1394,11 @@ define([
                 this.appOptions.canDownloadOrigin = false;
                 this.appOptions.canDownload       = this.permissions.download !== false;
                 this.appOptions.showSaveButton = this.appOptions.isEdit && !this.appOptions.isPDFFill && (this.appOptions.canSaveToFile || this.appOptions.canDownload);
-                this.appOptions.canSuggest     = !((typeof (this.editorConfig.customization) == 'object') && this.editorConfig.customization.suggestFeature===false);
+                this.appOptions.externalLinks = {
+                    feedback: Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.feedback, '{{SUPPORT_URL}}'),
+                    suggest:  Common.Utils.resolveCustomizationExternalLink(this.editorConfig.customization && this.editorConfig.customization.suggestFeature, '{{SUGGEST_URL}}')
+                };
+                this.appOptions.canSuggest     = this.appOptions.externalLinks.suggest.visible;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
                 this.appOptions.compactHeader = this.appOptions.customization && (typeof (this.appOptions.customization) == 'object') && !!this.appOptions.customization.compactHeader;
@@ -2005,13 +2020,19 @@ define([
             },
 
             onOpenLinkPdfForm: function(sURI, onAllow, onCancel) {
+                // onAllow passes the address to window.open, so offer only web and mail addresses.
+                if (!/^(https?|mailto):/i.test(sURI || '')) {
+                    onCancel();
+                    return;
+                }
+
                 var id = 'pdf-link',
                     config = {
                         closable: true,
                         title: this.notcriticalErrorTitle,
                         iconCls: 'warn',
                         buttons: ['ok', 'cancel'],
-                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, sURI || ''),
+                        msg: Common.Utils.String.format(this.txtSecurityWarningLinkOk, Common.Utils.String.htmlEncode(sURI || '')),
                         maxwidth: 600,
                         callback: _.bind(function(btn){
                             if (btn == 'ok') {
@@ -2056,17 +2077,20 @@ define([
                         buttons: ['ok']
                     };
 
+                var encode = Common.Utils.String.htmlEncode,
+                    target = oInfo["target"],
+                    name = encode(target && target["api"] ? target["api"]["name"] : '');
                 if (oInfo["greater"] != null && oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, oInfo["target"]["api"]["name"], oInfo["greater"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreaterLess, name, encode(oInfo["greater"]), encode(oInfo["less"]));
                 }
                 else if (oInfo["greater"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, oInfo["target"]["api"]["name"], oInfo["greater"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidGreater, name, encode(oInfo["greater"]));
                 }
                 else if (oInfo["less"] != null) {
-                    config.msg = Common.Utils.String.format(this.txtInvalidLess, oInfo["target"]["api"]["name"], oInfo["less"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidLess, name, encode(oInfo["less"]));
                 }
                 else {
-                    config.msg = Common.Utils.String.format(this.txtInvalidValue, oInfo["target"]["api"]["name"]);
+                    config.msg = Common.Utils.String.format(this.txtInvalidValue, name);
                 }
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
@@ -2082,9 +2106,10 @@ define([
                         buttons: ['ok']
                     };
 
-                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, oInfo["target"]["api"]["name"]);
+                var target = oInfo["target"];
+                config.msg = Common.Utils.String.format(this.txtInvalidPdfFormat, Common.Utils.String.htmlEncode(target && target["api"] ? target["api"]["name"] : ''));
                 if (oInfo["format"])
-                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, oInfo["format"]);
+                    config.msg += '<br>' + Common.Utils.String.format(this.txtValidPdfFormat, Common.Utils.String.htmlEncode(oInfo["format"]));
 
                 // if (!Common.Utils.ModalWindow.isVisible() || $('.asc-window.modal.alert[data-value=' + id + ']').length<1)
                     Common.UI.alert(config).$window.attr('data-value', id);
@@ -2234,12 +2259,14 @@ define([
                 if (!this._state.customizationDone) {
                     this._state.customizationDone = true;
                     if (this.appOptions.customization) {
-                        if (this.appOptions.isDesktopApp)
+                        if (Common.Controllers.Desktop.isActive())
                             this.appOptions.customization.about = false;
-                        else if (!this.appOptions.canBrandingExt)
+                        else
                             this.appOptions.customization.about = true;
                     }
                     Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationElements);
+                    // externalLinks is not set yet when an error is reported before the editor permissions arrive
+                    this.appOptions.externalLinks && !this.appOptions.externalLinks.feedback.visible && $(mapCustomizationElements.feedback).hide();
                     if (this.appOptions.canBrandingExt) {
                         Common.Utils.applyCustomization(this.appOptions.customization, mapCustomizationExtElements);
                         Common.UI.LayoutManager.applyCustomization();

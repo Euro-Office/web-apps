@@ -14,7 +14,7 @@
   "Common.UI.Calendar.textSeptember": "Syyskuu",
   "Common.UI.Calendar.textShortApril": "Huh",
   "Common.UI.Calendar.textShortAugust": "Elo",
-  "Common.UI.Calendar.textShortDecember": "Dec",
+  "Common.UI.Calendar.textShortDecember": "Jou",
   "Common.UI.Calendar.textShortFebruary": "Hel",
   "Common.UI.Calendar.textShortFriday": "Pe",
   "Common.UI.Calendar.textShortJanuary": "Tam",
@@ -37,7 +37,7 @@
   "Common.UI.SearchBar.tipNextResult": "Seuraava tulos",
   "Common.UI.SearchBar.tipPreviousResult": "Edellinen tulos",
   "Common.UI.SynchronizeTip.textDontShow": "Älä näytä tätä viestiä uudelleen",
-  "Common.UI.SynchronizeTip.textGotIt": "Ymmärretty",
+  "Common.UI.SynchronizeTip.textGotIt": "OK",
   "Common.UI.SynchronizeTip.textNew": "Uusi",
   "Common.UI.Themes.txtThemeClassicLight": "Klassinen vaalea",
   "Common.UI.Themes.txtThemeContrastDark": "Tumma kontrasti",
@@ -205,5 +205,6 @@
   "DE.Views.ApplicationView.txtPrint": "Tulosta",
   "DE.Views.ApplicationView.txtSearch": "Hae",
   "DE.Views.ApplicationView.txtShare": "Jaa",
-  "DE.Views.ApplicationView.txtTheme": "Käyttöliittymän teema"
+  "DE.Views.ApplicationView.txtTheme": "Käyttöliittymän teema",
+  "DE.Views.ApplicationView.textMultiplePages": "Useita sivuja"
 }

@@ -1,26 +1,41 @@
 /*
- * (c) Copyright Ascensio System SIA 2010-2024
+ * Copyright (C) Ascensio System SIA, 2009-2026
  *
  * This program is a free software product. You can redistribute it and/or
  * modify it under the terms of the GNU Affero General Public License (AGPL)
- * version 3 as published by the Free Software Foundation. In accordance with
- * Section 7(a) of the GNU AGPL its Section 15 shall be amended to the effect
- * that Ascensio System SIA expressly excludes the warranty of non-infringement
- * of any third-party rights.
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
  *
  * This program is distributed WITHOUT ANY WARRANTY; without even the implied
- * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR  PURPOSE. For
- * details, see the GNU AGPL at: http://www.gnu.org/licenses/agpl-3.0.html
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
  *
- * The  interactive user interfaces in modified source and object code versions
- * of the Program must display Appropriate Legal Notices, as required under
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
  * Section 5 of the GNU AGPL version 3.
  *
- * All the Product's GUI elements, including illustrations and icon sets, as
- * well as technical writing content are licensed under the terms of the
- * Creative Commons Attribution-ShareAlike 4.0 International. See the License
- * terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
+ * No trademark rights are granted under this License.
  *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
 
 /**
@@ -376,6 +391,101 @@ define([
             assert.isTrue(new Common.Utils.RGBColor('#808080').isDark());
             assert.isFalse(new Common.Utils.RGBColor('#ffffff').isDark());
             assert.isFalse(new Common.Utils.RGBColor('#ffff00').isDark());
+        });
+    });
+
+    describe('Common.Utils.resolveCustomizationExternalLink', function(){
+        var resolve = function (value, themeUrl) { return Common.Utils.resolveCustomizationExternalLink(value, themeUrl); },
+            theme = 'https://theme.example.com/';
+
+        it('Hides when disabled', function(){
+            assert.deepEqual({ visible: false, url: '' }, resolve(false, theme));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ visible: false, url: 'https://x.example.com/' }, theme));
+        });
+
+        it('Uses the theme url when no url is given', function(){
+            assert.deepEqual({ visible: true, url: theme }, resolve(true, theme));
+            assert.deepEqual({ visible: true, url: theme }, resolve(undefined, theme));
+            assert.deepEqual({ visible: true, url: theme }, resolve(null, theme));
+            assert.deepEqual({ visible: true, url: theme }, resolve({}, theme));
+            assert.deepEqual({ visible: true, url: theme }, resolve({ visible: true }, theme));
+            assert.deepEqual({ visible: true, url: theme }, resolve('https://x.example.com/', theme));
+        });
+
+        it('Prefers a valid runtime url', function(){
+            assert.deepEqual({ visible: true, url: 'https://x.example.com/help' }, resolve({ url: 'https://x.example.com/help' }, theme));
+            assert.deepEqual({ visible: true, url: 'http://intranet.local/help' }, resolve({ url: 'http://intranet.local/help' }, theme));
+        });
+
+        it('Accepts mailto urls with an address', function(){
+            assert.deepEqual({ visible: true, url: 'mailto:support@example.com' }, resolve({ url: 'mailto:support@example.com' }, theme));
+            assert.deepEqual({ visible: true, url: 'mailto:support@example.com' }, resolve(true, 'mailto:support@example.com'));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'mailto:' }, theme));
+        });
+
+        it('Hides the entry for a url with another scheme', function(){
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'javascript:alert(1)' }, theme));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'java\nscript:alert(1)' }, theme));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'data:text/html,x' }, theme));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: 123 }, theme));
+            assert.deepEqual({ visible: false, url: '' }, resolve(true, 'javascript:alert(1)'));
+        });
+
+        it('Resolves a runtime url starting with / against the editor page', function(){
+            var base = document.createElement('base');
+            base.href = 'https://editor.example.com/web-apps/apps/main/index.html';
+            document.head.appendChild(base);
+            try {
+                assert.deepEqual({ visible: true, url: 'https://editor.example.com/support' }, resolve({ url: '/support' }, theme));
+                assert.deepEqual({ visible: true, url: 'https://editor.example.com/support' }, resolve({ url: ' /support\n' }, theme));
+                assert.deepEqual({ visible: true, url: 'https://editor.example.com/support' }, resolve({ url: '\t/support' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: '\u00A0/support' }, theme));
+                assert.deepEqual({ visible: true, url: 'https://other.example.com/help' }, resolve({ url: '//other.example.com/help' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'help.html' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: '../help.html' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'www.example.com/support' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'not a url' }, theme));
+                assert.deepEqual({ visible: true, url: theme }, resolve({ url: '   ' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve({ url: 'javascript:alert(1)' }, theme));
+                assert.deepEqual({ visible: false, url: '' }, resolve(true, '{{SUPPORT_URL}}'));
+            } finally {
+                document.head.removeChild(base);
+            }
+        });
+
+        it('Hides when no url resolves', function(){
+            assert.deepEqual({ visible: false, url: '' }, resolve(true, ''));
+            assert.deepEqual({ visible: false, url: '' }, resolve({ url: '' }, ''));
+            assert.deepEqual({ visible: false, url: '' }, resolve(undefined, '{{SUPPORT_URL}}'));
+        });
+
+        it('Warns only when a given integrator url is rejected', function(){
+            var warn = console.warn, calls = [];
+            console.warn = function () { calls.push(arguments); };
+            try {
+                resolve({ url: 'javascript:alert(1)' }, theme);
+                resolve({ url: 123 }, theme);
+                resolve({ url: Object.create(null) }, theme);
+                assert.equal(3, calls.length);
+                assert.equal('javascript:alert(1)', calls[0][1]);
+
+                calls = [];
+                resolve({ url: 'https://x.example.com/' }, theme);
+                resolve({ url: '' }, theme);
+                resolve({ url: '   ' }, theme);
+                resolve(true, theme);
+                resolve(undefined, '{{SUPPORT_URL}}');
+                resolve(false, theme);
+                resolve({ visible: false, url: 'javascript:alert(1)' }, theme);
+                assert.equal(0, calls.length);
+            } finally {
+                console.warn = warn;
+            }
+        });
+
+        it('Returns the normalized url', function(){
+            assert.deepEqual({ visible: true, url: 'https://x.example.com/' }, resolve({ url: ' https://x.example.com\n' }, theme));
+            assert.deepEqual({ visible: true, url: 'https://x.example.com/my%20page' }, resolve({ url: 'https://x.example.com/my page' }, theme));
         });
     });
 });

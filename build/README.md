@@ -57,6 +57,7 @@ Phase 5 — gates (fail the build loudly)
   verify-bundles.mjs          scan built bundles for surviving {{TOKEN}} literals
   verify-deploy.mjs           assert every required artifact exists (incl. mobile)
   verify-browser-target.mjs   no hardcoded browser targets; configs import build/browser-floor.mjs
+  verify-sprites.mjs          fail when a *.html.deploy lacks a sprite its own modules reference
 ```
 
 ---
@@ -94,8 +95,13 @@ table with per-step timing at end.
 ### `deploy-common.js`
 Copies SDK assets (sdkjs), api.js (with
 `{{PRODUCT_VERSION}}` token replacement), apps-common (HTML, SVGs, images),
-and vendor scripts (jQuery, socket.io, xregexp, underscore, iscroll, fetch,
-es6-promise, requirejs-terser, common-embed, monaco).
+and vendor scripts (jQuery, socket.io, xregexp, underscore, iscroll,
+requirejs-terser, common-embed, monaco).
+
+Vendor libraries published on npm are pinned in `package.json` and copied from
+`node_modules` (see `vendor.manifest.mjs`), so Renovate tracks them. The
+`vendor/<lib>` paths used by unbuilt pages and `test/` are symlinks into
+`node_modules`, so run `npm ci` first.
 
 **Requires `PRODUCT_VERSION`** — used in api.js which EuroOffice checks at load time.
 
@@ -157,6 +163,15 @@ Preflight + Phase 5. Fail the build loudly rather than ship a silent defect:
   written by this run (mtime >= `BUILD_STARTED_AT_MS`, set by the pipeline).
 - `verify-browser-target.mjs` — fails if any webpack/babel/postcss config hardcodes a
   browser target instead of importing from `build/browser-floor.mjs`.
+- `verify-sprites.mjs` — follows each `*.html.deploy` page's AMD entry through the source
+  tree and fails if an icon id its modules request (each `btn-*` in an `iconCls` expression
+  or a `createTitleButton` class, as `templateBtnIcon` renders it) is not a `<symbol>` in a
+  sprite the page inlines. Catches a missing `<inline src="….svg" />` tag, which otherwise
+  ships as blank icons (#277, #286). Only that finding (`MISSING`) fails the step; the
+  others print `WARN`. Icons that a shared view only shows in some editors are listed in
+  `EDITOR_GATED`, and `WARN STALE_GATE` says when an entry no longer matches the source.
+  Icons swapped at runtime or built from a variable are not picked up (see the header comment).
+  Fixture tests are in `scripts/tests/verify-sprites.test.mjs` (`npm run test:scripts`).
 
 ### `browser-floor.mjs` (config, not a script)
 Single source of truth for the mobile browser floor — `BROWSERSLIST` + `ESBUILD_TARGET`

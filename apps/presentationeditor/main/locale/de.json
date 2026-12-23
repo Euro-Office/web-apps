@@ -18,7 +18,7 @@
   "Common.Controllers.ExternalOleEditor.warningText": "Das Objekt ist deaktiviert, weil es momentan von einem anderen Benutzer bearbeitet wird.",
   "Common.Controllers.ExternalOleEditor.warningTitle": "Achtung",
   "Common.Controllers.History.notcriticalErrorTitle": "Achtung",
-  "Common.Controllers.History.txtErrorLoadHistory": "Laden der Historie ist fehlgeschlagen ",
+  "Common.Controllers.History.txtErrorLoadHistory": "Laden der Historie ist fehlgeschlagen",
   "Common.Controllers.Plugins.helpMoveMacros": "Um mit Makros zu arbeiten, wechseln Sie auf die Registerkarte Ansicht.",
   "Common.Controllers.Plugins.helpMoveMacrosHeader": "Die verschobene Schaltfläche \"Makros\"",
   "Common.Controllers.Plugins.helpUseMacros": "Die Schaltfläche \"Makros\" finden Sie hier.",

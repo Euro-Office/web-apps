@@ -26,7 +26,6 @@ import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 import { applyThemeLessOverrides, assertBuildEnv, themeDefines, themeFormVars, themeGlobalVars, themeReplacements } from './theme.config.mjs';
-import { LOAD_BEARING } from './replacements.manifest.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -52,6 +51,7 @@ export function editorConfig(editorName, opts = {}) {
 
     const APPS_ROOT   = path.resolve(__dirname, '../apps');
     const VENDOR_ROOT = path.resolve(__dirname, '../vendor');
+    const NODE_MODULES = path.resolve(__dirname, 'node_modules');
     const OUT_DIR     = path.join(BUILD_ROOT, `web-apps/apps/${editorName}/${subpath}`);
 
     const lessEntry = opts.lessEntry
@@ -108,8 +108,8 @@ export function editorConfig(editorName, opts = {}) {
             // baseUrl was '../apps/' in the r.js build config, so paths here
             // are relative to APPS_ROOT.
             alias: {
-                underscore:       path.join(VENDOR_ROOT, 'underscore/underscore-min.js'),
-                backbone:         path.join(VENDOR_ROOT, 'backbone/backbone-min.js'),
+                underscore:       path.join(NODE_MODULES, 'underscore/underscore-min.js'),
+                backbone:         path.join(NODE_MODULES, 'backbone/backbone.js'),
                 perfectscrollbar: path.join(APPS_ROOT,   'common/main/lib/mods/perfect-scrollbar.js'),
                 jmousewheel:      path.join(VENDOR_ROOT, 'perfect-scrollbar/src/jquery.mousewheel.js'),
                 core:             path.join(APPS_ROOT,   'common/main/lib/core/application.js'),
@@ -146,20 +146,6 @@ export function editorConfig(editorName, opts = {}) {
                     include: APPS_ROOT,
                     loader: 'string-replace-loader',
                     options: { multiple: themeReplacements(productVersion) },
-                },
-                {
-                    // locale.js contains a dead fetch/Promise polyfill branch that uses
-                    // require([...], cb) inside an IIFE body, which crashes the AMD parser
-                    // (addPresentationalDependency TypeError). Remove it — fetch and Promise
-                    // are always native in modern browsers.
-                    test: /common[/\\]locale\.js$/,
-                    loader: 'string-replace-loader',
-                    options: {
-                        multiple: (() => {
-                            const e = LOAD_BEARING.find(x => x.id === 'locale-fetch');
-                            return [{ search: e.search, replace: '    _requireLang();', flags: e.flags }];
-                        })(),
-                    },
                 },
                 {
                     test: /(?:main|forms)[/\\]app\.js$/,
@@ -242,7 +228,7 @@ export function editorConfig(editorName, opts = {}) {
                     extractComments: false,
                     terserOptions: {
                         format: {
-                            comments: /AGPL|Copyright|Ascensio|License/i,
+                            comments: /AGPL|Copyright|\(c\)|Ascensio|License/i,
                         },
                         compress: {
                             drop_console: env === 'production',

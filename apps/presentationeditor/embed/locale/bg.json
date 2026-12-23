@@ -26,5 +26,18 @@
   "PE.ApplicationView.txtDownload": "Изтегли",
   "PE.ApplicationView.txtEmbed": "Вграждане",
   "PE.ApplicationView.txtFullScreen": "Цял екран",
-  "PE.ApplicationView.txtShare": "Дял"
+  "PE.ApplicationView.txtShare": "Дял",
+  "common.view.modals.txtOpenFile": "Въведете парола, за да отворите файла",
+  "common.view.modals.txtTitleProtected": "Защитен файл",
+  "common.view.SearchBar.textFind": "Търсене",
+  "PE.ApplicationController.errorForceSave": "При запазването на файла възникна грешка. Моля, използвайте опцията \"Изтегляне като\", за да запишете файла на твърдия диск на компютъра или опитайте отново по-късно.",
+  "PE.ApplicationController.errorToken": "Токенът за защита на документа не е правилно оформен. <br> Моля, свържете се с вашия администратор на сървър за документи.",
+  "PE.ApplicationController.openErrorText": "Възникна грешка при отварянето на файла",
+  "PE.ApplicationController.textAnonymous": "Анонимен",
+  "PE.ApplicationController.textGuest": "Гост",
+  "PE.ApplicationController.titleLicenseExp": "Лицензът е изтекъл",
+  "PE.ApplicationController.txtNo": "Не",
+  "PE.ApplicationController.txtYes": "Да",
+  "PE.ApplicationView.txtPrint": "Печат",
+  "PE.ApplicationView.txtSearch": "Търсене"
 }

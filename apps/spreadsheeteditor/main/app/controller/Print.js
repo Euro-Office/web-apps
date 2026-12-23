@@ -1,26 +1,41 @@
 /*
- * (c) Copyright Ascensio System SIA 2010-2024
+ * Copyright (C) Ascensio System SIA, 2009-2026
  *
  * This program is a free software product. You can redistribute it and/or
  * modify it under the terms of the GNU Affero General Public License (AGPL)
- * version 3 as published by the Free Software Foundation. In accordance with
- * Section 7(a) of the GNU AGPL its Section 15 shall be amended to the effect
- * that Ascensio System SIA expressly excludes the warranty of non-infringement
- * of any third-party rights.
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
  *
  * This program is distributed WITHOUT ANY WARRANTY; without even the implied
- * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR  PURPOSE. For
- * details, see the GNU AGPL at: http://www.gnu.org/licenses/agpl-3.0.html
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
  *
- * The  interactive user interfaces in modified source and object code versions
- * of the Program must display Appropriate Legal Notices, as required under
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
  * Section 5 of the GNU AGPL version 3.
  *
- * All the Product's GUI elements, including illustrations and icon sets, as
- * well as technical writing content are licensed under the terms of the
- * Creative Commons Attribution-ShareAlike 4.0 International. See the License
- * terms at http://creativecommons.org/licenses/by-sa/4.0/legalcode
+ * No trademark rights are granted under this License.
  *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
  */
 define([
     'core'
@@ -309,7 +324,7 @@ define([
             }
         },
 
-        getPageOptions: function(panel, sheet) {
+        getPageOptions: function(panel, sheet, firstPageChanged) {
             var props = this._changedProps[sheet] ? this._changedProps[sheet] : new Asc.asc_CPageOptions();
             props.asc_setGridLines(panel.chPrintGrid.getValue()==='checked');
             props.asc_setHeadings(panel.chPrintRows.getValue()==='checked');
@@ -344,7 +359,12 @@ define([
                 opt.asc_setScale(this.fitScale);
             }
 
-            if (panel.spnFirstPage) {
+            // A sheet without a first page number keeps none until the spinner is edited: the 1 the panel
+            // shows is only a default. Setting it would start the page numbers of the sheet again at 1, where
+            // a workbook from ODS numbers its pages on from the sheet before. A first page number of 0 counts
+            // as none, as in sdkjs (the panel shows it as 1 too).
+            var firstPageSet = !!(this._originalPageSettings && this._originalPageSettings.asc_getFirstPageNumber());
+            if (panel.spnFirstPage && (firstPageChanged || firstPageSet || !!opt.asc_getFirstPageNumber())) {
                 opt.asc_setFirstPageNumber(panel.spnFirstPage.getNumberValue());
             }
 
@@ -597,7 +617,7 @@ define([
             panel.btnPresetsTop.menu.on('item:click', _.bind(this.onPresetSelect, this, panel, 'top'));
             panel.btnPresetsLeft.menu.on('item:click', _.bind(this.onPresetSelect, this, panel, 'left'));
             if (panel.spnFirstPage) {
-                panel.spnFirstPage.on('change', _.bind(this.propertyChange, this, panel));
+                panel.spnFirstPage.on('change', _.bind(this.propertyChange, this, panel, 'firstpage'));
             }
         },
 
@@ -606,7 +626,7 @@ define([
             var setChanges = function () {
                 if (me._changedProps) {
                     var currentSheet = panel.cmbSheet.getValue();
-                    me._changedProps[currentSheet] = me.getPageOptions(panel, currentSheet);
+                    me._changedProps[currentSheet] = me.getPageOptions(panel, currentSheet, property === 'firstpage');
                     me.updatePreview();
                 }
             };

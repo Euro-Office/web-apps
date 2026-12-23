@@ -1,7 +1,47 @@
-/**
- * Copyright (c) Ascensio System SIA 2013. All rights reserved
+/*
+ * Copyright (C) Ascensio System SIA, 2009-2026
  *
- * http://www.onlyoffice.com
+ * This program is a free software product. You can redistribute it and/or
+ * modify it under the terms of the GNU Affero General Public License (AGPL)
+ * version 3 as published by the Free Software Foundation, together with the
+ * additional terms provided in the LICENSE file.
+ *
+ * This program is distributed WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. For
+ * details, see the GNU AGPL at: https://www.gnu.org/licenses/agpl-3.0.html
+ *
+ * You can contact Ascensio System SIA by email at info@onlyoffice.com
+ * or by postal mail at 20A-6 Ernesta Birznieka-Upisha Street, Riga,
+ * LV-1050, Latvia, European Union.
+ *
+ * The interactive user interfaces in modified versions of the Program
+ * are required to display Appropriate Legal Notices in accordance with
+ * Section 5 of the GNU AGPL version 3.
+ *
+ * No trademark rights are granted under this License.
+ *
+ * All non-code elements of the Product, including illustrations,
+ * icon sets, and technical writing content, are licensed under the
+ * Creative Commons Attribution-ShareAlike 4.0 International License:
+ * https://creativecommons.org/licenses/by-sa/4.0/legalcode
+ *
+ * This license applies only to such non-code elements and does not
+ * modify or replace the licensing terms applicable to the Program's
+ * source code, which remains licensed under the GNU Affero General
+ * Public License v3.
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
+/**
+ * @typedef {import('./config').Config} Config
+ * @typedef {import('./config').ConfigNormal} ConfigNormal
+ * @typedef {import('./config').ConfigEmbedded} ConfigEmbedded
  */
 
 ;(function(DocsAPI, window, document, undefined) {
@@ -80,8 +120,6 @@
                 callbackUrl: <url for connection between sdk and portal>,
                 mergeFolderUrl: 'folder for saving merged file', // must be deprecated, use saveAsUrl instead
                 saveAsUrl: 'folder for saving files'
-                licenseUrl: <url for license>,
-                customerId: <customer id>,
                 region: <regional settings> // can be 'en-us' or lang code
 
                 user: {
@@ -128,8 +166,8 @@
                     },
                     about: true,
                     feedback: {
-                        visible: false,
-                        url: http://...
+                        visible: false, // hide the button, hidden by default
+                        url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme support url is used; if invalid, the entry is hidden
                     },
                     goback: {
                         url: 'http://...',
@@ -240,7 +278,6 @@
                     statusBar: true, // must be deprecated. use layout.statusBar instead
                     autosave: true,
                     forcesave: false,
-                    commentAuthorOnly: false, // must be deprecated. use permissions.editCommentAuthorOnly and permissions.deleteCommentAuthorOnly instead
                     showReviewChanges: false, // must be deprecated. use customization.review.showReviewChanges instead
                     help: true,
                     compactHeader: false,
@@ -277,7 +314,11 @@
                     startFillingForm: {
                         text: 'Share & collect' // caption of the start filling button, used for pdf-forms
                     },
-                    suggestFeature: true/false
+                    suggestFeature: {
+                        visible: false, // hide "Suggest a Feature", also its link in the Solver dialog of the spreadsheet editor
+                        url: http://... // opened in a new tab: http(s), mailto, or a url starting with / (resolved against the editor page). If empty, the theme suggest url is used; if invalid, the entry is hidden
+                    },
+                    suggestFeature: true/false // shorthand for { visible: true/false }
                 },
                  coEditing: {
                      mode: 'fast', // <coauthoring mode>, 'fast' or 'strict'. if 'fast' and 'customization.autosave'=false -> set 'customization.autosave'=true. 'fast' - default for editor
@@ -356,8 +397,6 @@
                 isForm: 'pdf form' / false/true
             },
             editorConfig: {
-                licenseUrl: <url for license>,
-                customerId: <customer id>,
                 autostart: 'document',    // action for app's autostart. for presentations default value is 'player'
                 embedded: {
                      embedUrl: 'url',
@@ -379,9 +418,21 @@
 
     // TODO: allow several instances on one page simultaneously
 
+    /**
+     * Creates editor instance and inject it to the page
+     * 
+     * @param {string} placeholderId Id for html element that editor will be injected in
+     * @param {Config} config Configuration object
+     * @returns The editor
+     * 
+     * @example 
+     * ```
+     * const docEditor = new DocsAPI.DocEditor('iframeEditor', config)
+     * ```
+     */
     DocsAPI.DocEditor = function(placeholderId, config) {
         var _self = this,
-            _config = config || {};
+            _config = config ? Object.assign ? Object.assign({}, config) : config : {};
 
         extend(_config, DocsAPI.DocEditor.defaultConfig);
         _config.editorConfig.canUseHistory = _config.events && !!_config.events.onRequestHistory;
@@ -485,8 +536,11 @@
 
         var _checkConfigParams = function() {
             if (_config.document) {
-                if (!_config.document.url || ((typeof _config.document.fileType !== 'string' || _config.document.fileType=='') &&
-                                              (typeof _config.documentType !== 'string' || _config.documentType==''))) {
+                if (!_config.document.url ||
+                    ((typeof _config.document.fileType !== 'string' || _config.document.fileType=='') &&
+                                              (typeof _config.documentType !== 'string' || _config.documentType=='')) ||
+                    (!_config.document.key || typeof _config.document.key !== 'string'))
+                {
                     window.alert("One or more required parameter for the config object is not set");
                     return false;
                 }
@@ -539,13 +593,6 @@
 
                 if (!_config.document.title || _config.document.title=='')
                     _config.document.title = 'Unnamed.' + _config.document.fileType;
-
-                if (!_config.document.key) {
-                    _config.document.key = 'xxxxxxxxxxxxxxxxxxxx'.replace(/[x]/g, function (c) {var r = Math.random() * 16 | 0; return r.toString(16);});
-                } else if (typeof _config.document.key !== 'string') {
-                    window.alert("The \"document.key\" parameter for the config object must be string. Please correct it.");
-                    return false;
-                }
 
                 if (_config.editorConfig.user && _config.editorConfig.user.id && (typeof _config.editorConfig.user.id == 'number')) {
                     _config.editorConfig.user.id = _config.editorConfig.user.id.toString();
@@ -620,7 +667,12 @@
             if (iframe) {
                 _msgDispatcher && _msgDispatcher.unbindEvents();
                 _detachMouseEvents();
+                _msgDispatcher = null;
+                _config = null;
+
+                iframe.src = 'about:blank';
                 iframe.parentNode && iframe.parentNode.replaceChild(target, iframe);
+                iframe = null;
             }
         };
 

@@ -180,5 +180,13 @@
   "DE.Views.ApplicationView.txtPrint": "Printēt",
   "DE.Views.ApplicationView.txtSearch": "Meklēt",
   "DE.Views.ApplicationView.txtShare": "Dalīties",
-  "DE.Views.ApplicationView.txtTheme": "Interfeisa tēma"
+  "DE.Views.ApplicationView.txtTheme": "Interfeisa tēma",
+  "Common.UI.SynchronizeTip.textDontShow": "Vairāk nerādīt šo ziņu",
+  "Common.UI.SynchronizeTip.textGotIt": "Sapratu",
+  "Common.UI.SynchronizeTip.textNew": "Jauns",
+  "DE.Controllers.ApplicationController.criticalErrorExtText": "Nospiediet \"Labi\", lai atgrieztos dokumentu sarakstā.",
+  "DE.Controllers.ApplicationController.textContinue": "Turpināt",
+  "DE.Views.ApplicationView.textClose": "Aizvērt failu",
+  "DE.Views.ApplicationView.textMultiplePages": "Vairākas lapas",
+  "DE.Views.ApplicationView.tipSubmit": "Iesniegt formu"
 }

@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  SPDX-FileCopyrightText: Euro-Office contributors
+  Modified by Euro-Office contributors, see MODIFICATIONS.txt
+-->
+
 <html>
 <head>
     <meta charset="utf-8">
@@ -104,15 +109,25 @@
                 './main/lib/util/utils.js',
                 './main/lib/component/Button.js',
                 './main/lib/component/MenuItem.js',
+                './main/lib/component/TabBar.js',
                 './main/lib/controller/Plugins.js',
+                './main/lib/controller/Desktop.js',
                 './main/lib/util/SmartPicker.js',
                 './Gateway.js',
                 './main/lib/component/CheckBox.js',
                 './main/lib/component/RadioBox.js',
                 './main/lib/component/Switcher.js',
+                './main/lib/component/Layout.js',
+                './main/lib/controller/DesktopSingleWindow.js',
                 '../documenteditor/main/app/controller/ViewTab.js',
                 '../spreadsheeteditor/main/app/controller/Toolbar.js',
-                '../spreadsheeteditor/main/app/controller/DocumentHolderExt.js'
+                '../spreadsheeteditor/main/app/controller/DocumentHolderExt.js',
+                './main/lib/controller/ReviewChanges.js',
+                './main/lib/controller/LayoutManager.js',
+                './HyperlinkWarning.js',
+                '../spreadsheeteditor/main/app/view/FormulaWizard.js',
+                '../pdfeditor/main/app/controller/Main.js',
+                '../documenteditor/embed/js/ApplicationController.js'
             ], runMocha);
         });
     });

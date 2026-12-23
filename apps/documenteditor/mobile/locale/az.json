@@ -181,6 +181,11 @@
       "textRestore": "Bərpa et",
       "textVersion": "Versiya",
       "textVersionHistory": "Versiya tarixçəsi"
+    },
+    "Themes": {
+      "dark": "Tünd",
+      "light": "Açıq",
+      "textTheme": "Mövzu"
     }
   },
   "ContextMenu": {
@@ -370,7 +375,20 @@
     "textType": "Növ",
     "textWe": "We",
     "textWrap": "Keçirin",
-    "textWrappingStyle": "Yerləşdirmə üslubu"
+    "textWrappingStyle": "Yerləşdirmə üslubu",
+    "textBaseline": "Əsas xətt",
+    "textCellOptions": "Xana Seçimləri",
+    "textCellSize": "Sətir və Sütun Ölçüsü",
+    "textChooseAnItem": "Element seçin",
+    "textHorizontalText": "Üfüqi Mətn",
+    "textPlaceholder": "Yertutucu",
+    "textRotateTextDown": "Mətni Aşağı fırladın",
+    "textRotateTextUp": "Mətni Yuxarı fırladın",
+    "textSave": "Yadda saxla",
+    "textTextOrientation": "Mətn İstiqaməti",
+    "textWrapText": "Mətni sətirdən-sətrə keçirin",
+    "txtHeight": "Hündürlük",
+    "txtWidth": "En"
   },
   "Error": {
     "convertationTimeoutText": "Çevrilmə vaxtı maksimumu keçdi.",
@@ -526,7 +544,9 @@
       "X Axis": "X Oxu XAS",
       "Y Axis": "Y Oxu",
       "Your text here": "Mətniniz buradadır",
-      "Zero Divide": "Sıfra Bölünmə"
+      "Zero Divide": "Sıfra Bölünmə",
+      "Green": "Yaşıl",
+      "Office": "Ofis"
     },
     "textAnonymous": "Anonim",
     "textBuyNow": "Veb sayta daxil olun",
@@ -552,7 +572,9 @@
     "warnLicenseLimitedRenewed": "Lisenziya yenilənməlidir. Sənəd redaktə funksiyasına girişiniz məhduddur.<br>Tam giriş əldə etmək üçün inzibatçınızla əlaqə saxlayın",
     "warnNoLicense": "Siz 1% redaktorlarına eyni vaxtda qoşulma limitinə çatdınız. Bu sənəd yalnız baxmaq üçün açılacaq. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
     "warnNoLicenseUsers": "1% redaktor üçün istifadəçi limitinə çatdınız. Şəxsi təkmilləşdirmə şərtləri üçün 1% satış komandası ilə əlaqə saxlayın.",
-    "warnProcessRightsChange": "Bu faylı redaktə etmək icazəniz yoxdur."
+    "warnProcessRightsChange": "Bu faylı redaktə etmək icazəniz yoxdur.",
+    "textCancel": "Ləğv edin",
+    "textSaveAsPdf": "PDF kimi yadda saxlayın"
   },
   "Settings": {
     "advDRMOptions": "Qorunan Fayl",
@@ -662,7 +684,13 @@
     "txtDownloadTxt": "TXT Endir",
     "txtIncorrectPwd": "Parol səhvdir",
     "txtOk": "OK",
-    "txtProtected": "Şifrəni daxil edib faylı açdıqdan sonra cari parol sıfırlanacaq"
+    "txtProtected": "Şifrəni daxil edib faylı açdıqdan sonra cari parol sıfırlanacaq",
+    "textClearAllFields": "Bütün Sahələri Təmizləyin",
+    "textClose": "Bağla",
+    "textDark": "Tünd",
+    "textLight": "Açıq",
+    "textRemoveFromFavorites": "Sevimlilərdən silin",
+    "textTheme": "Mövzu"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Saxlanmamış dəyişiklikləriniz var. Avtomatik saxlanmanı gözləmək üçün \"Bu Səhifədə Qalın\" üzərinə klikləyin. Bütün saxlanmamış dəyişiklikləri ləğv etmək üçün \"Bu səhifədən Çıxın\" hissəsinin üzərinə klikləyin.",
@@ -671,6 +699,11 @@
     "stayButtonText": "Bu səhifədə qalın",
     "textCloseHistory": "Tarixçəni bağlayın",
     "textOk": "OK",
-    "warnEmptyRequiredField": "Tələb olunan bütün sahələri doldurub formanı göndərin."
+    "warnEmptyRequiredField": "Tələb olunan bütün sahələri doldurub formanı göndərin.",
+    "btnSend": "Göndər"
+  },
+  "Draw": {
+    "textColor": "Rəng",
+    "textCustomColor": "Fərdi Rəng"
   }
 }
