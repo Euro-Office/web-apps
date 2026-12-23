@@ -62,7 +62,7 @@
   "Common.Views.About.txtAddress": "adresse: ",
   "Common.Views.About.txtLicensee": "LICENSTAGER",
   "Common.Views.About.txtLicensor": "LICENSGIVER",
-  "Common.Views.About.txtMail": "email: ",
+  "Common.Views.About.txtMail": "e-mail: ",
   "Common.Views.About.txtPoweredBy": "Drevet af",
   "Common.Views.About.txtTel": "tlf.: ",
   "Common.Views.About.txtVersion": "Version ",
@@ -216,7 +216,7 @@
   "VE.Controllers.Main.errorDirectUrl": "Tjek linket til dokumentet.<br>Linket skal være et direkte link til den fil, der skal hentes.",
   "VE.Controllers.Main.errorEditingDownloadas": "Der opstod en fejl under arbejdet med dokumentet.<br>Brug \"Hent som\" til at gemme en sikkerhedskopi af filen på et drev.",
   "VE.Controllers.Main.errorEditingSaveas": "Der opstod en fejl under arbejdet med dokumentet.<br>Brug \"Gem som\" til at gemme en sikkerhedskopi af filen på et drev.",
-  "VE.Controllers.Main.errorEmailClient": "Der blev ikke fundet noget email-program.",
+  "VE.Controllers.Main.errorEmailClient": "Der blev ikke fundet noget e-mailprogram.",
   "VE.Controllers.Main.errorFilePassProtect": "Filen er beskyttet med adgangskode og kan ikke åbnes.",
   "VE.Controllers.Main.errorFileSizeExceed": "Filen er større end den grænse, der er sat for din server.<br>Kontakt din Document Server-administrator for at få flere oplysninger.",
   "VE.Controllers.Main.errorForceSave": "Filen kunne ikke gemmes. Brug \"Hent som\" til at gemme den lokalt, eller prøv igen senere.",
@@ -479,5 +479,6 @@
   "VE.Views.ViewTab.textZoom": "Zoom",
   "VE.Views.ViewTab.tipFitPage": "Tilpas til side",
   "VE.Views.ViewTab.tipFitWidth": "Tilpas til bredde",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Brugerflade-tema"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Brugerflade-tema",
+  "Common.Translation.tipFileLockedBy": "Dokumentet er låst for redigering af %1. Du kan foretage ændringer og gemme det som en lokal kopi senere."
 }

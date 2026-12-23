@@ -839,9 +839,17 @@ define([
                     Common.UI.TooltipManager.closeTip('disconnect');
                     this.getApplication().getController('Statusbar').setStatusCaption(this.textReconnect);
                 } else if ( id == Asc.c_oAscAsyncAction['BackgroundOpen']) {
-                    this.disableEditing(false, 'background-open');
-                    this.getApplication().getController('Statusbar').setStatusCaption('');
-                    this.getApplication().getController('Statusbar').statusbar.hideStatusMessage();
+                    // the read can end before the interface is built: then editing was never disabled for it
+                    this._state.backgroundOpenWaits = false;
+                    if (this._state.backgroundOpenDisabled) {
+                        this._state.backgroundOpenDisabled = false;
+                        this.disableEditing(false, 'background-open');
+                    }
+                    // The read can end while the connection is lost: keep the disconnect caption, shown again above
+                    if (!this.stackLongActions.exist({id: Asc.c_oAscAsyncAction['Disconnect'], type: Asc.c_oAscAsyncActionType.Information})) {
+                        this.getApplication().getController('Statusbar').setStatusCaption('');
+                        this.getApplication().getController('Statusbar').statusbar.hideStatusMessage();
+                    }
                 } else if (id === Asc.c_oAscAsyncAction['RefreshFile'])  {
                     this.disableEditing(false, 'refresh-file');
                     Common.UI.TooltipManager.closeTip('refreshFile');
@@ -944,7 +952,9 @@ define([
                         title    = this.textContinuesOpening;
                         text     = this.textContinuesOpening;
                         Common.UI.Menu.Manager.hideAll();
-                        this.disableEditing(true, 'background-open');
+                        // not before the interface is built (applyBackgroundOpenDisable)
+                        this._state.backgroundOpenWaits = true;
+                        this.applyBackgroundOpenDisable();
 
                         this.getApplication().getController('Statusbar').setStatusCaption(text);
                         this.getApplication().getController('Statusbar').statusbar.updateTabbarBorders();
@@ -1167,6 +1177,7 @@ define([
 
                             Common.NotificationCenter.trigger('document:ready', 'main');
                             me.applyLicense();
+                            me.onInterfaceBuilt('docReady');
                         }
                     }, 50);
                 } else {
@@ -1176,6 +1187,7 @@ define([
                     Common.Utils.injectSvgIcons();
                     Common.NotificationCenter.trigger('document:ready', 'main');
                     me.applyLicense();
+                    me.onInterfaceBuilt('docReady');
                 }
                 // TODO bug 43960
                 if (!me.appOptions.isEditMailMerge && !me.appOptions.isEditDiagram && !me.appOptions.isEditOle) {
@@ -1223,8 +1235,33 @@ define([
             },
 
             onPostLoadComplete: function() {
-                if (this.appOptions.isEdit) {
+                // the user's mode: editing may be disabled for now (background open)
+                if (this.getApplication().getController('LeftMenu').isEditMode(this.appOptions)) {
                     this.setLanguages();
+                }
+                this.onInterfaceBuilt('postLoad');
+            },
+
+            // Parts of the interface read mode.isEdit once while they are built, at document:ready and at script:loaded
+            // (DocumentHolderExt.setEvents, FormulaDialog.setApi, ViewTab.onAppReady...), and disableEditing turns it off
+            // (LeftMenu.SetDisabled). So the background open disables editing only once both are handled: one tick
+            // later, after what their listeners started (promises) has run too.
+            // @param {string} part 'docReady' or 'postLoad'
+            onInterfaceBuilt: function(part) {
+                var me = this;
+                setTimeout(function() {
+                    me._state[part === 'docReady' ? 'docReadyBuilt' : 'postLoadBuilt'] = true;
+                    me.applyBackgroundOpenDisable();
+                }, 0);
+            },
+
+            // Until then sdkjs blocks edits itself: it holds a View restriction from the start of the read.
+            applyBackgroundOpenDisable: function() {
+                var state = this._state;
+                if (state.backgroundOpenWaits && state.docReadyBuilt && state.postLoadBuilt) {
+                    state.backgroundOpenWaits = false;
+                    state.backgroundOpenDisabled = true;
+                    this.disableEditing(true, 'background-open');
                 }
             },
 
