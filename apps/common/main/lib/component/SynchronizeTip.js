@@ -46,6 +46,20 @@ define([
     'use strict';
 
     Common.UI.SynchronizeTip = Common.UI.BaseView.extend(_.extend((function() {
+        // True when the element or one of its ancestors has display:none, i.e. it is
+        // deliberately hidden by CSS and has no layout box for that reason. display is
+        // not inherited, so an element inside a display:none ancestor still reports its
+        // own display; the whole chain must be walked.
+        var _isCssHidden = function($el) {
+            var el = $el[0];
+            while (el && el !== document.body) {
+                if (window.getComputedStyle(el).display === 'none')
+                    return true;
+                el = el.parentElement;
+            }
+            return false;
+        };
+
         return {
             options : {
                 target  : $(document.body),
@@ -158,14 +172,18 @@ define([
                     position = this.position;
 
                 if (!target.is(':visible')) {
-                    if (!repeatOnce) {
+                    // Hidden by an explicit display:none rule (on the element or an
+                    // ancestor): it stays hidden until the DOM changes, so the retry
+                    // cannot help; fall back to the viewport position immediately.
+                    // Transient states (detached node, pending layout) keep the retry.
+                    if (!repeatOnce && !_isCssHidden(target)) {
                         var me = this;
                         setTimeout(function(){ me.applyPlacement(true); }, 100);
                         return;
                     }
-                    // The anchor is hidden (e.g. #toolbar in zen mode): after the retry,
-                    // place relative to the viewport instead of the hidden element's 0,0
-                    // offset, which would clamp the tip to the top-left corner.
+                    // The anchor is hidden: place relative to the viewport instead of
+                    // the hidden element's 0,0 offset, which would clamp the tip to
+                    // the top-left corner.
                     target = $(document.body);
                     position = position || {top: 20};
                 }
