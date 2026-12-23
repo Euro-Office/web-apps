@@ -2222,7 +2222,9 @@ define([], function () {
                 this.currentMenu && this.currentMenu.isVisible()){
                 (this.permissions.isEdit && !this._isDisabled) ? this.fillMenuProps(info, true) : this.fillViewMenuProps(info, true);
             }
-            if (this.dlgFilter && this.dlgFilter.isVisible())
+            // co-editing sends this event too: keep the filter window unless its filter or values changed
+            if (this.dlgFilter && this.dlgFilter.isVisible() &&
+                !(info.asc_getIsCoEditingRefresh() && this.api.asc_isAutoFilterOptionsActual(this.dlgFilter.configTo)))
                 this.dlgFilter.close();
 
             if (this.permissions && this.permissions.isEdit) {
