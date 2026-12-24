@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  DocumentHolder.js
  *
@@ -175,7 +180,10 @@ define([
 
         clearCustomItems: function() {},
 
-        parseIcons: function() {}
+        parseIcons: function() {},
+
+        txtRotateAllRight: 'Rotate all pages right',
+        txtRotateAllLeft: 'Rotate all pages left'
 
     }, PDFE.Views.DocumentHolder || {}));
 });
