@@ -108,12 +108,38 @@ define([
         },
 
         /**
-         * Handler for the Ctrl+Shift+Z / Cmd+Shift+Z shortcut: toggles Zen mode
+         * Handler for the Ctrl+Shift+Z / Cmd+Shift+Z shortcut: toggles Zen mode.
+         * Ignored in two situations (returns true, so keymaster leaves the event
+         * alone and the browser's native handling applies):
+         * - the event comes from a text field outside the editor (search panel,
+         *   chat, comment boxes): Ctrl+Shift+Z is the browser's own redo there;
+         * - a full-view panel is open (File menu, About): entering Zen mode would
+         *   hide the panel and, for the File menu, leave the editor's key events
+         *   disabled (FileMenu.show turns them off), so typing would do nothing.
+         *   Opening a panel from Zen mode already exits Zen mode
+         *   (LeftMenu.showMenu), so only entering needs this guard.
          */
         _onToggleShortcut: function(e) {
             if (e) {
+                var target = e.target;
+                // The editor's own keyboard input (sdkjs textarea#area_id and
+                // plugin frames) must still toggle while typing in the document.
+                var isTextField = /^(INPUT|TEXTAREA)$/.test(target.tagName) || target.isContentEditable;
+                var inEditor = target.id === 'area_id' ||
+                    (target.id && window.g_asc_plugins && window.g_asc_plugins.checkRunnedFrameId(target.id));
+                if (isTextField && !inEditor) {
+                    return true;
+                }
                 e.preventDefault();
                 e.stopPropagation();
+            }
+            // Checked in the DOM, like the Esc handler checks .modals-mask and
+            // .asc-window: the full-view panel classes come from the shared
+            // Viewport.template of every editor, so no controller wiring is
+            // needed and any panel using these classes is covered.
+            if (!this.isZenMode &&
+                $('.toolbar-fullview-panel:visible, .left-menu-full-ct:visible').length) {
+                return true;
             }
             this._onZenModeRequest(!this.isZenMode);
             return false;
