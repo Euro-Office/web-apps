@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  DocumentHolder.js
  *
@@ -178,7 +183,8 @@ define([
         tipNumNumbersPoint: '1. 2. 3.',
         tipNumNumbersParentheses: '1) 2) 3)',
         tipNumRoman: 'I. II. III.',
-        tipNumRomanSmall: 'i. ii. iii.'
+        tipNumRomanSmall: 'i. ii. iii.',
+        textCustomErrorBars: 'Custom...'
 
     }, SSE.Views.DocumentHolder || {}));
 });
