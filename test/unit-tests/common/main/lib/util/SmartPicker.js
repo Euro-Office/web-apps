@@ -181,6 +181,54 @@
             });
         });
 
+        describe('textBeforeTrigger', function () {
+            var askedFor;
+
+            var apiWith = function (sentenceBeforeCaret) {
+                askedFor = null;
+                return {
+                    pluginMethod_GetCurrentSentence: function (part) {
+                        askedFor = part;
+                        return sentenceBeforeCaret;
+                    }
+                };
+            };
+
+            it('answers with what was written in front of the trigger', function () {
+                var api = apiWith('Send the press kit /li');
+                assert.strictEqual(SmartPicker.textBeforeTrigger(api, '/li'), 'Send the press kit ');
+                assert.strictEqual(askedFor, 'beforeCursor');
+            });
+
+            it('answers with nothing on a line that holds the trigger alone', function () {
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith('/li'), '/li'), '');
+            });
+
+            it('answers with nothing when the trigger is not before the caret any more', function () {
+                // The caret was moved, or a co-editor changed the line: what is
+                // there now is not the sentence the trigger was typed after.
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith('Send the press kit'), '/li'), '');
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith(''), '/li'), '');
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith(null), '/li'), '');
+            });
+
+            it('answers with nothing without a trigger', function () {
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith('Send the press kit'), ''), '');
+                assert.strictEqual(SmartPicker.textBeforeTrigger(apiWith('Send the press kit'), null), '');
+            });
+
+            it('answers with nothing where the editor cannot be asked', function () {
+                // pluginMethod_GetCurrentSentence exists in the document editor only.
+                assert.strictEqual(SmartPicker.textBeforeTrigger({}, '/li'), '');
+                assert.strictEqual(SmartPicker.textBeforeTrigger(null, '/li'), '');
+            });
+
+            it('answers with nothing when the probe throws', function () {
+                var api = {pluginMethod_GetCurrentSentence: function () { throw new Error('boom'); }};
+                assert.strictEqual(SmartPicker.textBeforeTrigger(api, '/li'), '');
+            });
+        });
+
         describe('createPending', function () {
 
             it('reports nothing outstanding before a request', function () {
@@ -552,6 +600,57 @@
                         assert.strictEqual(opened, 0);
                         done();
                     });
+                });
+            });
+
+            describe('install', function () {
+                // install() is the wiring between an editor, the host and the
+                // trigger. The host and the trigger are stand-ins here, so
+                // the suite sees what the host is told about a pick.
+                var saved, requests, pick;
+
+                // An editor with "Send the press kit /li" in front of the caret.
+                var controller = {
+                    api: {
+                        pluginMethod_GetCurrentSentence: function () { return 'Send the press kit /li'; }
+                    }
+                };
+
+                beforeEach(function () {
+                    requests = [];
+                    saved = {
+                        gateway: Common.Gateway,
+                        installTrigger: SmartPicker.installTrigger
+                    };
+                    Common.Gateway = {
+                        on: function () {},
+                        requestSmartPicker: function (selectedText, source, providerId, extra) {
+                            requests.push({providerId: providerId, extra: extra});
+                        }
+                    };
+                    SmartPicker.installTrigger = function (options) {
+                        pick = options.onPick;
+                    };
+                });
+
+                afterEach(function () {
+                    Common.Gateway = saved.gateway;
+                    SmartPicker.installTrigger = saved.installTrigger;
+                });
+
+                it('tells the host nothing new for an editor that sets no flag', function () {
+                    SmartPicker.install(controller);
+                    pick('files', '/li');
+                    assert.deepStrictEqual(requests, [{providerId: 'files', extra: {}}]);
+                });
+
+                it('tells the host what the editor can do, and the text before the trigger', function () {
+                    SmartPicker.install(controller, {contextText: true, linkLabel: true});
+                    pick('create-new-deck-card', '/li');
+                    assert.deepStrictEqual(requests, [{
+                        providerId: 'create-new-deck-card',
+                        extra: {linkLabel: true, contextText: 'Send the press kit '}
+                    }]);
                 });
             });
         }
