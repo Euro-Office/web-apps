@@ -403,6 +403,12 @@ define([
                         this.btnNavigation.toggle(true);
                         this.onBtnMenuClick(this.btnNavigation);
                     }
+                } else if (menu == 'thumbnails') {
+                    if ((this.btnThumbnails.isVisible() || this.isButtonInMoreMenu(this.btnThumbnails)) &&
+                        !this.btnThumbnails.isDisabled() && !this.btnThumbnails.pressed) {
+                        this.btnThumbnails.toggle(true);
+                        this.onBtnMenuClick(this.btnThumbnails);
+                    }
                 } else if (menu == 'advancedsearch') {
                     if ((this.btnSearchBar.isVisible() || this.isButtonInMoreMenu(this.btnSearchBar)) &&
                         !this.btnSearchBar.isDisabled() && !this.btnSearchBar.pressed) {
