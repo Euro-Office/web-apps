@@ -62,6 +62,8 @@ define([
             // Escape exits Zen mode; the handler is bound while Zen mode is active
             // so that handlers registered earlier (the editor itself) see the key first
             this._onKeyDown = _.bind(this._onKeyDown, this);
+            this._onKeyDownCapture = _.bind(this._onKeyDownCapture, this);
+            this._slideshowEscs = new WeakSet();
         },
 
         setApi: function(api) {
@@ -109,10 +111,12 @@ define([
 
         /**
          * Handler for the Ctrl+Shift+Z / Cmd+Shift+Z shortcut: toggles Zen mode.
-         * Ignored in two situations (returns true, so keymaster leaves the event
+         * Ignored in several situations (returns true, so keymaster leaves the event
          * alone and the browser's native handling applies):
          * - the event comes from a text field outside the editor (search panel,
          *   chat, comment boxes): Ctrl+Shift+Z is the browser's own redo there;
+         * - a slideshow is running: #pe-preview covers the whole editor, so the
+         *   toggle would only change state behind the overlay;
          * - a full-view panel is open (File menu, About): entering Zen mode would
          *   hide the panel and, for the File menu, leave the editor's key events
          *   disabled (FileMenu.show turns them off), so typing would do nothing.
@@ -126,6 +130,11 @@ define([
          */
         _onToggleShortcut: function(e) {
             if (!this.api) {
+                return true;
+            }
+            // A slideshow is running: checked in the DOM, like the full-view
+            // panel check below, so no controller wiring is needed
+            if (window.PE && $('#pe-preview').is(':visible')) {
                 return true;
             }
             if (e) {
@@ -163,6 +172,7 @@ define([
 
             // Exit on Escape while Zen mode is active
             $(document).on('keydown.zenmode', this._onKeyDown);
+            document.addEventListener('keydown', this._onKeyDownCapture, true);
 
             // Hide the rulers through the api as well: the CSS hiding alone leaves the
             // viewer (sdkjs) positioning the document with the ruler offsets, so the
@@ -246,6 +256,7 @@ define([
 
             // Stop listening for Escape
             $(document).off('keydown.zenmode', this._onKeyDown);
+            document.removeEventListener('keydown', this._onKeyDownCapture, true);
 
             // Hide the Zen mode overlay first
             if (this.overlay) {
@@ -311,6 +322,14 @@ define([
         _onKeyDown: function(e) {
             if (e.keyCode !== Common.UI.Keys.ESC) return;
 
+            // an Esc that started while a slideshow was running belongs to the
+            // show, not to Zen mode; marked in the capture phase (see
+            // _onKeyDownCapture) on the native event — jQuery hands this handler
+            // a wrapper, so check originalEvent. The mark is needed because the
+            // show can end earlier in the same dispatch and hide the overlay
+            // before this handler runs
+            if (this._slideshowEscs.has(e.originalEvent || e)) return;
+
             // a modal window is open: its own Esc handling (closing the dialog) wins
             if (parseInt($('.modals-mask').attr('counter') || '0', 10) > 0) return;
 
@@ -324,6 +343,28 @@ define([
             this.exit();
             e.preventDefault();
             e.stopPropagation();
+        },
+
+        /**
+         * Capture-phase companion to _onKeyDown: marks Esc presses that start
+         * while a slideshow is running. The show listens for keys both on
+         * window (sdkjs wrapKeyboard) and through the editor's own key pipeline
+         * at the target phase (HtmlPage.onKeyDown -> DemonstrationManager), and
+         * the pipeline can end the show before the event bubbles up to
+         * _onKeyDown — by then #pe-preview is already hidden and a visibility
+         * check there would come too late. Marking at capture time, while the
+         * show is guaranteed to still be running, is race-free. preventDefault()
+         * here also keeps the browser's native Esc-exits-fullscreen from firing
+         * on top of the slideshow's own end (the show exits fullscreen itself),
+         * which would otherwise deliver the same key a second time, after the
+         * show has closed.
+         */
+        _onKeyDownCapture: function(e) {
+            if (e.keyCode !== Common.UI.Keys.ESC) return;
+            if (window.PE && $('#pe-preview').is(':visible')) {
+                this._slideshowEscs.add(e);
+                e.preventDefault();
+            }
         }
 
     }, Common.Controllers.ZenMode || {}));
