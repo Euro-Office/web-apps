@@ -22,7 +22,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 500; // Above everything
+  z-index: 500;
   // Hidden until the controller calls show() on the component (inline display),
   // while still letting pointer events reach the document.
   display: none;
@@ -33,6 +33,11 @@
     bottom: 20px;
     right: 20px;
     pointer-events: auto; // Enable interaction with overlay controls
+    // body gets the 'rtl' class in RTL locales
+    .rtl & {
+      right: auto;
+      left: 20px;
+    }
   }
 
   .zen-mode-overlay-content {

@@ -118,8 +118,16 @@ define([
          *   disabled (FileMenu.show turns them off), so typing would do nothing.
          *   Opening a panel from Zen mode already exits Zen mode
          *   (LeftMenu.showMenu), so only entering needs this guard.
+         * - the document is not ready yet: the View tab button is locked with
+         *   Common.enumLock.disableOnStart until then, and setApi() runs in
+         *   onDocumentContentReady (every editor), the same moment
+         *   activateControls() releases that lock — gating on the api keeps the
+         *   shortcut in sync with the button.
          */
         _onToggleShortcut: function(e) {
+            if (!this.api) {
+                return true;
+            }
             if (e) {
                 var target = e.target;
                 // The editor's own keyboard input (sdkjs textarea#area_id and
@@ -187,9 +195,15 @@ define([
             // Show the exit hint unless the user picked "Don't show this message again";
             // same localStorage pattern as the sync tip in Toolbar.js ('de-hide-synch')
             if (this.overlay && this.showExitHint) {
+                // The tip is created directly (not via TooltipManager), so apply the
+                // same RTL placement flip that TooltipManager._showTip does for its tips
+                var hintPlacement = 'top-left'; // above the button, arrow pointing at it
+                if (Common.UI.isRTL()) {
+                    hintPlacement = 'top-right'; // above the button, arrow pointing at it
+                }
                 this._exitHint = new Common.UI.SynchronizeTip({
                     target: $('#zen-mode-exit-btn'),
-                    placement: 'top-left', // above the button, arrow pointing at it
+                    placement: hintPlacement,
                     text: Common.Locale.get('textZenModeExitHint', {name: 'Common.Translation', default: 'Press Esc or click this button to exit Zen Mode.'}),
                     showLink: true, // "Don't show this message again"
                     showButton: false,
