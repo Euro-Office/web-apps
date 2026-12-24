@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ReviewChanges.js
  *
@@ -414,6 +419,17 @@ define([
                                         template: menuTemplate,
                                         description: Common.Utils.String.format(this.txtFinal, !this.appConfig.isEdit && !this.appConfig.isRestrictedEdit ? '' : '(' + this.txtPreview + ')'),
                                         value: 'final'
+                                    },
+                                    {
+                                        // looks like Final, but editing stays on and the changes are kept (needs the sdkjs mode)
+                                        caption: this.txtFinalEditCap,
+                                        checkable: true,
+                                        toggleGroup: 'menuReviewView',
+                                        checked: false,
+                                        template: menuTemplate,
+                                        description: Common.Utils.String.format(this.txtFinalEdit, '(' + this.txtEditing + ')'),
+                                        value: 'finaledit',
+                                        visible: !!(this.appConfig.isEdit && Asc.c_oAscDisplayModeInReview && Asc.c_oAscDisplayModeInReview.FinalEditable !== undefined)
                                     },
                                     {
                                         caption: this.txtOriginalCap,
@@ -981,10 +997,9 @@ define([
 
             turnDisplayMode: function(mode) {
                 if (this.btnReviewView) {
-                    this.btnReviewView.menu.items[0].setChecked(mode=='markup', true);
-                    this.btnReviewView.menu.items[1].setChecked(mode=='simple', true);
-                    this.btnReviewView.menu.items[2].setChecked(mode=='final', true);
-                    this.btnReviewView.menu.items[3].setChecked(mode=='original', true);
+                    this.btnReviewView.menu.items.forEach(function(item) {
+                        item.setChecked(item.value==mode, true);
+                    });
                 }
             },
 
@@ -1028,6 +1043,8 @@ define([
             txtChat: 'Chat',
             txtMarkupCap: 'Markup',
             txtFinalCap: 'Final',
+            txtFinalEditCap: 'Final, editable',
+            txtFinalEdit: 'All changes accepted {0}<br>The changes are kept, only hidden',
             txtOriginalCap: 'Original',
             strFastDesc: 'Real-time co-editing. All changes are saved automatically.',
             strStrictDesc: 'Use the \'Save\' button to sync the changes you and others make.',
