@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 if (Common === undefined)
     var Common = {};
 
@@ -41,6 +46,20 @@ define([
     'use strict';
 
     Common.UI.SynchronizeTip = Common.UI.BaseView.extend(_.extend((function() {
+        // True when the element or one of its ancestors has display:none, i.e. it is
+        // deliberately hidden by CSS and has no layout box for that reason. display is
+        // not inherited, so an element inside a display:none ancestor still reports its
+        // own display; the whole chain must be walked.
+        var _isCssHidden = function($el) {
+            var el = $el[0];
+            while (el && el !== document.body) {
+                if (window.getComputedStyle(el).display === 'none')
+                    return true;
+                el = el.parentElement;
+            }
+            return false;
+        };
+
         return {
             options : {
                 target  : $(document.body),
@@ -149,22 +168,34 @@ define([
             },
 
             applyPlacement: function (repeatOnce) {
-                var target = this.target && this.target.length>0 ? this.target : $(document.body);
+                var target = this.target && this.target.length>0 ? this.target : $(document.body),
+                    position = this.position;
 
-                if (!target.is(':visible') && !repeatOnce) {
-                    var me = this;
-                    setTimeout(function(){ me.applyPlacement(true); }, 100);
-                    return;
+                if (!target.is(':visible')) {
+                    // Hidden by an explicit display:none rule (on the element or an
+                    // ancestor): it stays hidden until the DOM changes, so the retry
+                    // cannot help; fall back to the viewport position immediately.
+                    // Transient states (detached node, pending layout) keep the retry.
+                    if (!repeatOnce && !_isCssHidden(target)) {
+                        var me = this;
+                        setTimeout(function(){ me.applyPlacement(true); }, 100);
+                        return;
+                    }
+                    // The anchor is hidden: place relative to the viewport instead of
+                    // the hidden element's 0,0 offset, which would clamp the tip to
+                    // the top-left corner.
+                    target = $(document.body);
+                    position = position || {top: 20};
                 }
                 var showxy = Common.Utils.getOffset(target),
                     offset = this.offset || {x: 0, y: 0};
-                if (this.placement=='target' && !this.position) {
+                if (this.placement=='target' && !position) {
                     this.cmpEl.css({top : showxy.top + 5  + offset.y + 'px', left: showxy.left + 5  + offset.x + 'px'});
                     return;
                 }
 
-                if (this.position && typeof this.position == 'object') {
-                    var top = this.position.top, left = this.position.left, bottom = this.position.bottom, right = this.position.right;
+                if (position && typeof position == 'object') {
+                    var top = position.top, left = position.left, bottom = position.bottom, right = position.right;
                     if (bottom!==undefined || top!==undefined)
                         left = showxy.left + (target.width() - this.cmpEl.width())/2;
                     else
@@ -260,6 +291,7 @@ define([
             //     next: '' // show next tooltip on close
             //     prev: '' // don't show tooltip if the prev was not shown
             //     automove: false // applyPlacement on window resize
+            //     fallbackToBody: false // false by default, return false when the target is hidden; true to show the tip at the top of the page instead (e.g. #toolbar status messages in zen mode)
             //     maxwidth: 250 // number or string '123px/none/...', 250 by default,
             //     extCls: '' //
             //     noHighlight: false // false by default,
@@ -344,14 +376,15 @@ define([
                 if (props.tip && props.tip.isVisible())
                     return true;
 
-                if (!(targetEl && targetEl.length && targetEl.is(':visible')))
+                var targetVisible = !!(targetEl && targetEl.length && targetEl.is(':visible'));
+                if (!targetVisible && !props.fallbackToBody)
                     return false;
 
                 var placement = props.placement || 'bottom';
                 if (Common.UI.isRTL()) {
                     placement = placement.indexOf('right')>-1 ? placement.replace('right', 'left') : placement.replace('left', 'right');
                 }
-                !props.noHighlight && targetEl.addClass('highlight-tip');
+                !props.noHighlight && targetVisible && targetEl.addClass('highlight-tip');
 
                 if (props.isNewFeature) {
                     props.header = '<span>' + (Common.UI.SynchronizeTip.prototype.textNew || 'New') + '</span>' + props.header;

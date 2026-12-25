@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ScreenReaderFocus.js
  *
@@ -39,13 +44,14 @@
  *
  */
 
-
 if (Common === undefined)
     var Common = {};
 
 if (Common.UI === undefined) {
     Common.UI = {};
 }
+
+define([], function() {
 
 Common.UI.ScreenReaderFocusManager = new(function() {
     var _needShow = false,
@@ -275,12 +281,6 @@ Common.UI.ScreenReaderFocusManager = new(function() {
         var filter = Common.localStorage.getKeysFilter();
         _appPrefix = (filter && filter.length) ? filter.split(',')[0] : '';
 
-        if ( !Common.Utils.ScreeenReaderHelper ) {
-            require(['common/main/lib/util/ScreenReaderHelper'], function () {
-                Common.Utils.ScreeenReaderHelper.setEnabled(true);
-            });
-        }
-
         $('#editor_sdk').on('click', function () {
             _exitFocusMode();
         });
@@ -429,3 +429,5 @@ Common.UI.ScreenReaderFocusManager = new(function() {
         exitFocusMode: _exitFocusMode
     }
 })();
+
+});

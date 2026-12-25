@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  Mixtbar.js
  *
@@ -165,6 +170,9 @@ define([
                     this.processPanelVisible();
                     this.repaintMoreBtns();
                 }, this));
+                // Re-anchor a visible co-editing tip when Zen mode hides or
+                // restores the toolbars (see onZenModeChanged).
+                Common.NotificationCenter.on('zenmode:changed', _.bind(this.onZenModeChanged, this));
             },
 
             afterRender: function() {
@@ -1050,6 +1058,26 @@ define([
                 var styles = Common.UI.isRTL() ? {left: '6px', right: 'auto', top : top, 'max-width': Common.Utils.innerWidth() + 'px'} : {right: right, left: 'auto', top : top, 'max-width': Common.Utils.innerWidth() + 'px'}
                 moreContainer.css(styles);
                 moreContainer.show();
+            },
+
+            /**
+             * Point the co-editing tip at the save button, or at the File tab
+             * when the button is hidden, and show it. Only the editor toolbars
+             * create a co-editing tip; other Mixtbar subclasses never call this.
+             */
+            anchorSynchTip: function () {
+                this.synchTooltip.target = this.btnCollabChanges.$el.is(':visible') ? this.btnCollabChanges.$el : $('[data-layout-name=toolbar-file]', this.$el);
+                this.synchTooltip.show();
+            },
+
+            onZenModeChanged: function () {
+                // Zen mode hides the toolbars via CSS without moving the tip:
+                // re-anchor a visible co-editing tip like the co-authoring
+                // handlers do. Toolbars without a tip (e.g. the Visio viewer)
+                // are not affected.
+                if (this.synchTooltip && this.synchTooltip.isVisible()) {
+                    this.anchorSynchTip();
+                }
             },
 
             hideMoreBtns: function() {
