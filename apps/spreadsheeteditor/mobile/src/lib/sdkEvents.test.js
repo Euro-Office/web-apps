@@ -4,6 +4,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { mock } from 'node:test';
 import { runInAction } from 'mobx';
 import { initThemeColors, initEditorStyles, initFonts, initCellInfo } from './sdkEvents.js';
 import { syncChartStyles } from './chartStyles.js';
@@ -245,6 +246,38 @@ describe('SSE sdkEvents', () => {
             selectCell();
             selectChart(chartTypes.barNormal);
             assert.deepEqual(requested, [chartTypes.barNormal]);
+        });
+
+        it('clears stale previews and waits for invalidation after a preview request fails', () => {
+            selectChart(chartTypes.barNormal);
+            const getPreviews = api.asc_getChartPreviews;
+            api.asc_getChartPreviews = type => {
+                requested.push(type);
+                throw new Error('Preview unavailable');
+            };
+
+            const sendClientLog = mock.fn();
+            const previous = globalThis.AscCommon;
+            globalThis.AscCommon = { sendClientLog };
+            try {
+                assert.doesNotThrow(() => selectChart(chartTypes.pie));
+                selectChart(chartTypes.pie);
+            } finally {
+                if (previous === undefined) delete globalThis.AscCommon;
+                else globalThis.AscCommon = previous;
+            }
+            assert.equal(sendClientLog.mock.callCount(), 1);
+            assert.deepEqual(sendClientLog.mock.calls[0].arguments,
+                ['warn', 'Could not load chart style previews', api]);
+            assert.deepEqual(requested, [chartTypes.barNormal, chartTypes.pie]);
+            assert.equal(props.storeChartSettings.chartStylesType, chartTypes.pie);
+            assert.equal(props.storeChartSettings.chartStyles, null);
+
+            api.asc_getChartPreviews = getPreviews;
+            api.emit('asc_onUpdateChartStyles');
+            selectChart(chartTypes.pie);
+            assert.deepEqual(requested, [chartTypes.barNormal, chartTypes.pie, chartTypes.pie]);
+            assert.deepEqual(props.storeChartSettings.chartStyles, [`previews of ${chartTypes.pie}`]);
         });
 
         it('clears them, without a request, for a combo chart', () => {
