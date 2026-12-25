@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    Window.js
  *
@@ -491,7 +496,10 @@ define([
                     this.setHeight(new_height);
                     resized = true;
                 }
-                if (resized) this.fireEvent('resizing');
+                if (resized) {
+                    this.resizing.wasResized = true;
+                    this.fireEvent('resizing');
+                }
             }
         }
 
@@ -681,6 +689,12 @@ define([
             resizing    : {enabled: false},
 
             initialize : function(options) {
+                // Own drag/resize state per window: the prototype's `dragging`
+                // and `resizing` objects are shared by every window, so a flag
+                // one window sets (e.g. `dragging.wasDragged`, `resizing.wasResized`)
+                // would otherwise be visible to all of them.
+                this.dragging = { enabled: false };
+                this.resizing = { enabled: false };
                 this.initConfig = {};
                 this.binding = {};
 
@@ -802,6 +816,17 @@ define([
             },
 
             show: function(x,y) {
+                // A window that becomes visible starts a fresh placement session:
+                // until the user moves or resizes it themselves, `dragging.wasDragged`
+                // and `resizing.wasResized` stay false, so callers may position it
+                // (follow a chart, re-centre on resize). Showing an already-visible
+                // window must not clear the flags — that would forget the user's
+                // placement mid-session.
+                if (!this.$window || !this.$window.is(':visible')) {
+                    this.dragging.wasDragged = false;
+                    this.resizing.wasResized = false;
+                }
+
                 if (this.initConfig.modal) {
                     var mask = _getMask();
                     if (this.options.animate === false || this.options.animate && this.options.animate.mask === false) { // animate.mask = false -> don't animate mask
