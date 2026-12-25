@@ -1102,6 +1102,7 @@ define([
 
                 if (!me.appOptions.isEditMailMerge && !me.appOptions.isEditDiagram && !me.appOptions.isEditOle && me.appOptions.canBranding) {
                     me.getApplication().getController('LeftMenu').leftMenu.getMenu('about').setLicInfo(me.editorConfig.customization);
+                    SSE.getController('Common.Controllers.ZenMode').setApi(me.api);
                 }
 
                 documentHolderController.setApi(me.api).loadConfig({config:me.editorConfig});
@@ -1116,7 +1117,6 @@ define([
                 this.formulaInput = celleditorController.getView('CellEditor').$el.find('textarea');
 
                 SSE.getController('Common.Controllers.Shortcuts').setApi(me.api);
-                SSE.getController('Common.Controllers.ZenMode').setApi(me.api);
 
                 if (me.appOptions.isEdit) {
                     Common.UI.FeaturesManager.canChange('spellcheck') && spellcheckController.setApi(me.api).setMode(me.appOptions);
