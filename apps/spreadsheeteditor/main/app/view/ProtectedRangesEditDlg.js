@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ProtectedRangesEditDlg.js
  *
@@ -390,7 +395,6 @@ define([], function () {
 
         onUserChanging: function(combo, newValue) {
             clearTimeout(this.timerUserList);
-            if (Common.Utils.isIE && newValue==='' && this._userSearch.str === newValue) return;
             this._userSearch.str = newValue;
             var me = this;
             this.timerUserList = setTimeout(function () {
