@@ -425,7 +425,8 @@
     "txtEditingMode": "Mengatur mode editing...",
     "uploadImageTextText": "Mengunggah gambar...",
     "uploadImageTitleText": "Mengunggah Gambar",
-    "waitText": "Silahkan menunggu"
+    "waitText": "Silahkan menunggu",
+    "textPaste": "Tempel"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Peringatan",
@@ -451,7 +452,8 @@
     "textTabColor": "Warna Tab",
     "textUnhide": "Tidak Disembunyikan",
     "textWarnDeleteSheet": "Lembar mungkin punya data. Lanjutkan operasi?",
-    "textContinue": "Lanjutkan"
+    "textContinue": "Lanjutkan",
+    "warnAddSheetCsv": "Format CSV tidak mendukung penyimpanan file multi-sheet. Hanya sheet yang aktif yang akan disimpan. Untuk mempertahankan semua sheet, simpan file dalam format lain."
   },
   "Toolbar": {
     "btnRestartNow": "Restart sekarang",
@@ -528,7 +530,9 @@
       "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
       "txtSorting": "Sorting",
       "txtSortSelected": "Sortir dipilih",
-      "txtYes": "Ya"
+      "txtYes": "Ya",
+      "textDrawing": "Gambar",
+      "textPictureFromStorage": "Gambar dari Penyimpanan"
     },
     "Edit": {
       "notcriticalErrorTitle": "Peringatan",
@@ -730,7 +734,14 @@
       "textLetterSpacing": "Jarak huruf",
       "textStrikethrough": "Coret",
       "textSubscript": "Subskrip",
-      "textSuperscript": "Superskrip"
+      "textSuperscript": "Superskrip",
+      "textBaseline": "Baseline",
+      "textCapitalization": "Kapitalisasi",
+      "textLtrTextDirection": "Kiri ke kanan",
+      "textPictureFromStorage": "Gambar dari Penyimpanan",
+      "textRtlTextDirection": "Kanan ke kiri",
+      "textSmallCaps": "Small Caps",
+      "textTextDirection": "Arah Teks"
     },
     "Settings": {
       "advCSVOptions": "Pilih Opsi CSV",
@@ -884,7 +895,13 @@
       "txtUk": "Ukraina",
       "txtVi": "Vietnam",
       "txtZh": "China",
-      "warnDownloadAs": "Jika Anda lanjut simpan dengan format ini, semua fitur kecuali teks akan hilang.<br>Apakah Anda ingin melanjutkan?"
+      "warnDownloadAs": "Jika Anda lanjut simpan dengan format ini, semua fitur kecuali teks akan hilang.<br>Apakah Anda ingin melanjutkan?",
+      "textSheetRtl": "Sheet Kanan ke Kiri",
+      "txtSr": "Serbia (Latin)",
+      "txtSrcyrl": "Serbia (Kiril)",
+      "txtZhtw": "Tionghoa (Tradisional)",
+      "warnDownloadCsv": "Format CSV tidak mendukung penyimpanan file multi-sheet dan semua elemen selain teks.<br>Untuk menyimpan hanya sheet yang aktif ke CSV, tekan OK.<br>Untuk menyimpan seluruh spreadsheet beserta semua fitur, klik Batal lalu pilih format lain.",
+      "warnDownloadOds": "Menyimpan file ini dapat mengakibatkan hilangnya sebagian rumus, pemformatan sel, atau objek tersemat karena dukungan format yang terbatas.<br>Yakin ingin melanjutkan?"
     }
   }
 }
