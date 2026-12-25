@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  HeaderFooterDialog.js
  *
@@ -567,6 +572,7 @@ define([], function () { 'use strict';
                 hint        : this.textColor,
                 split       : true,
                 additionalAlign: this.menuAddAlign,
+                paletteCls  : 'no-dark-document-notice',
                 menu        : true
             }));
             this.btnTextColor[0].on('click', _.bind(this.onTextColor, this));
@@ -582,6 +588,7 @@ define([], function () { 'use strict';
                 hint        : this.textColor,
                 split       : true,
                 additionalAlign: this.menuAddAlign,
+                paletteCls  : 'no-dark-document-notice',
                 menu        : true
             }));
             this.btnTextColor[1].on('click', _.bind(this.onTextColor, this));
