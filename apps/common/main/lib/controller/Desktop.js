@@ -518,6 +518,9 @@ define([
                 if (!!header.btnPrint)
                     titlebuttons['print'] = {btn: header.btnPrint};
 
+                if (!!header.btnSavePdf)
+                    titlebuttons['savepdf'] = {btn: header.btnSavePdf};
+
                 if (!!header.btnPrintQuick) {
                     titlebuttons['quickprint'] = {
                         btn: header.btnPrintQuick,

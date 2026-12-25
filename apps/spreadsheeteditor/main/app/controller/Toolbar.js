@@ -102,6 +102,10 @@ define([
                     'save': function (opts) {
                         this.api.asc_Save();
                     },
+                    'save-pdf': function (opts) {
+                        // PDF export of spreadsheets needs page settings first (same path as File > Save as > PDF)
+                        Common.NotificationCenter.trigger('download:settings', this.toolbar, Asc.c_oAscFileType.PDF);
+                    },
                     'undo': this.onUndo,
                     'redo': this.onRedo,
                     'downloadas': function (opts) {
