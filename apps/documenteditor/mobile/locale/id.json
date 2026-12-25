@@ -66,7 +66,8 @@
     "textTableSize": "Ukuran Tabel",
     "textWithBlueLinks": "Dengan Tautan Warna Biru",
     "textWithPageNumbers": "Dengan Nomor Halaman",
-    "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”"
+    "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
+    "textRemovePicture": "Hapus gambar"
   },
   "Common": {
     "Collaboration": {
@@ -419,7 +420,14 @@
     "textCellOptions": "Opsi sel",
     "textCellSize": "Ukuran baris & kolom",
     "txtHeight": "Tinggi",
-    "txtWidth": "Lebar"
+    "txtWidth": "Lebar",
+    "textBaseline": "Baseline",
+    "textCapitalization": "Kapitalisasi",
+    "textLtrTextDirection": "Kiri ke kanan",
+    "textPictureFromStorage": "Gambar dari Penyimpanan",
+    "textRtlTextDirection": "Kanan ke kiri",
+    "textTextDirection": "Arah Teks",
+    "textWrapText": "Bungkus Teks"
   },
   "Error": {
     "convertationTimeoutText": "Waktu konversi habis.",
@@ -816,7 +824,11 @@
     "txtDownloadTxt": "Download TXT",
     "txtIncorrectPwd": "Password salah",
     "txtOk": "OK",
-    "txtProtected": "Jika Anda memasukkan password dan membuka file, password file saat ini akan di reset."
+    "txtProtected": "Jika Anda memasukkan password dan membuka file, password file saat ini akan di reset.",
+    "textDrawing": "Gambar",
+    "textHidePassword": "Sembunyikan kata sandi",
+    "textHyphenation": "Pemenggalan Kata",
+    "textShowPassword": "Tampilkan kata sandi"
   },
   "Toolbar": {
     "btnRestartNow": "Restart sekarang",

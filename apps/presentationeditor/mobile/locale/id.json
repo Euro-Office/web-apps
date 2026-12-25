@@ -333,7 +333,9 @@
       "textSlideNumber": "Nomor Slide",
       "textTable": "Tabel",
       "textTableSize": "Ukuran Tabel",
-      "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”"
+      "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
+      "textDrawing": "Gambar",
+      "textPictureFromStorage": "Gambar dari Penyimpanan"
     },
     "Edit": {
       "notcriticalErrorTitle": "Peringatan",
@@ -471,7 +473,7 @@
       "textSlide": "Slide",
       "textSlideInThisPresentation": "Slide di Presentasi ini",
       "textSlideNumber": "Nomor Slide",
-      "textSmallCaps": "Huruf Ukuran Kecil",
+      "textSmallCaps": "Small Caps",
       "textSmoothly": "Dengan Mulus",
       "textSplit": "Split",
       "textStartOnClick": "Mulai saat klik",
@@ -502,7 +504,13 @@
       "textBackground": "Latar belakang",
       "textCellSize": "Ukuran sel",
       "txtHeight": "Tinggi",
-      "txtWidth": "Lebar"
+      "txtWidth": "Lebar",
+      "textBaseline": "Baseline",
+      "textCapitalization": "Kapitalisasi",
+      "textLtrTextDirection": "Kiri ke kanan",
+      "textPictureFromStorage": "Gambar dari Penyimpanan",
+      "textRtlTextDirection": "Kanan ke kiri",
+      "textTextDirection": "Arah Teks"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",
