@@ -840,7 +840,9 @@ define([
                 var toolbarView = this.getApplication().getController('Toolbar').getView(),
                     forcesave = this.appOptions.forcesave || this.appOptions.canSaveDocumentToBinary,
                     isSyncButton = (toolbarView.btnCollabChanges && toolbarView.btnCollabChanges.rendered) ? toolbarView.btnCollabChanges.cmpEl.hasClass('notify') : false,
-                    isDisabled = !isCanSave && !isSyncButton && !forcesave || this._state.isDisconnected || this._state.fastCoauth && this._state.usersCount>1 && !forcesave || !this.appOptions.isPDFEdit && !this.appOptions.isPDFAnnotate;
+                    isDisabled = !isCanSave && !isSyncButton && !forcesave || this._state.isDisconnected || this._state.fastCoauth && this._state.usersCount>1 && !forcesave ||
+                                 // in Viewing only when there is nothing to save: comments added there must not be lost
+                                 !this.appOptions.isPDFEdit && !this.appOptions.isPDFAnnotate && !isCanSave;
                 toolbarView.btnSave && toolbarView.lockToolbar(Common.enumLock.cantSave, isDisabled && this.appOptions.canSaveToFile || !this.appOptions.showSaveButton, {array: [toolbarView.btnSave]});
             },
 
@@ -1161,6 +1163,12 @@ define([
                         toolbarController.onApiFocusObject([]);
                         me.api.UpdateInterfaceState();
 
+                        // customization.pdfOpenInViewMode: open the PDF for reading (Viewing); Commenting and Editing stay
+                        // one click away in the mode switch in the header
+                        // a mode the user picked while the document was loading wins
+                        if (me.appOptions.pdfOpenInViewMode && me.appOptions.canSwitchMode && me.appOptions.isPDFAnnotate && !me._state.pdfModePicked)
+                            me.onPdfModeApply('view');
+
                         Common.NotificationCenter.trigger('document:ready', 'main');
                         me.applyLicense();
                     }, 500);
@@ -1401,6 +1409,7 @@ define([
                 this.appOptions.canSuggest     = this.appOptions.externalLinks.suggest.visible;
                 this.appOptions.canCopy        = this.permissions.copy !== false;
 
+                this.appOptions.pdfOpenInViewMode = (typeof (this.editorConfig.customization) == 'object') && !!this.editorConfig.customization.pdfOpenInViewMode;
                 this.appOptions.compactHeader = this.appOptions.customization && (typeof (this.appOptions.customization) == 'object') && !!this.appOptions.customization.compactHeader;
                 this.appOptions.twoLevelHeader = this.appOptions.isEdit || this.appOptions.isRestrictedEdit; // when compactHeader=true some buttons move to toolbar
 
@@ -1551,6 +1560,7 @@ define([
             },
 
             onTryPdfModeApply: function(mode, activeTab, callback, pwd) {
+                this._state.pdfModePicked = true;
                 if (mode==='edit' && this.appOptions.canPDFEdit && !this.api.asc_CheckEditPassword(pwd!==undefined ? pwd : null)) {
                     var me = this,
                         newPwd,
@@ -1602,6 +1612,8 @@ define([
                 app.getController('ViewTab').applyEditorMode();
                 app.getController('DocumentHolder').applyEditorMode();
                 app.getController('LeftMenu').leftMenu.getMenu('file').applyMode();
+                // the Save lock depends on the mode
+                this.api && this.appOptions.isEdit && this.disableSaveButton(this.api.asc_isDocumentCanSave());
                 callback && callback.call();
             },
 
