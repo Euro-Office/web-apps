@@ -1,0 +1,22 @@
+{
+  "Common.define.smartArt.textDivergingArrows": "Divergerende piler",
+  "Common.define.smartArt.textDivergingRadial": "Divergerende radial",
+  "Common.define.smartArt.textHexagonRadial": "Radial med sekskanter",
+  "Common.define.smartArt.textHierarchyList": "Hierarkiliste",
+  "Common.define.smartArt.textLinedList": "Liste med linjer",
+  "Common.define.smartArt.textOpposingIdeas": "Motstående ideer",
+  "Common.define.smartArt.textOrganizationChart": "Organisasjonskart",
+  "Common.define.smartArt.textPhasedProcess": "Faseprosess",
+  "Common.define.smartArt.textPictureStrips": "Bildestriper",
+  "Common.define.smartArt.textPieProcess": "Sirkeldiagramprosess",
+  "Common.define.smartArt.textRadialCycle": "Radial syklus",
+  "Common.define.smartArt.textSpiralPicture": "Spiralbilde",
+  "Common.define.smartArt.textUpwardArrow": "Pil oppover",
+  "Common.Views.Chat.textChat": "Chat",
+  "Common.Views.Comments.mniFilterGroups": "Filtrer etter gruppe",
+  "Common.Views.DocumentAccessDialog.textTitle": "Delings-innstillinger",
+  "Common.Views.Header.textCompactView": "Skjul verktøylinje",
+  "Common.Views.Header.textHideStatusBar": "Skjul statuslinje",
+  "Common.Views.RecentFiles.txtOpenRecent": "Åpne nylig brukte",
+  "Common.Views.ReviewChanges.txtChat": "Chat"
+}
