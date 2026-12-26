@@ -160,7 +160,7 @@
     "Edit": {
       "textCancel": "Anuluj",
       "notcriticalErrorTitle": "Ostrzeżenie",
-      "textInvalidName": "Nazwa pliku nie może zawierać żadnego z następujących znaków:",
+      "textInvalidName": "Nazwa pliku nie może zawierać żadnego z następujących znaków: ",
       "textOk": "Ok"
     },
     "Settings": {

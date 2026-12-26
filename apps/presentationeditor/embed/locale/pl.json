@@ -32,7 +32,7 @@
   "PE.ApplicationController.notcriticalErrorTitle": "Ostrzeżenie",
   "PE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku",
   "PE.ApplicationController.scriptLoadError": "Połączenie jest zbyt wolne, niektóre komponenty mogą być niezaładowane. Prosimy odświeżyć stronę.",
-  "PE.ApplicationController.textAnonymous": "Anonimowy użytkownik ",
+  "PE.ApplicationController.textAnonymous": "Anonimowy użytkownik",
   "PE.ApplicationController.textGuest": "Gość",
   "PE.ApplicationController.textLoadingDocument": "Ładowanie prezentacji",
   "PE.ApplicationController.textOf": "z",

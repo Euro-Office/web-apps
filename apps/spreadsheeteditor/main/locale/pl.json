@@ -222,7 +222,7 @@
   "Common.Views.DocumentPropertyDialog.txtPropertyTypeBoolean": "\"Tak\" czy \"Nie\"",
   "Common.Views.EditNameDialog.textLabel": "Etykieta:",
   "Common.Views.EditNameDialog.textLabelError": "Etykieta nie może być pusta.",
-  "Common.Views.Header.labelCoUsersDescr": "Użytkownicy aktualnie edytujący plik:",
+  "Common.Views.Header.labelCoUsersDescr": "Dokument jest obecnie edytowany przez kilku użytkowników:",
   "Common.Views.Header.textAddFavorite": "Dodaj do ulubionych",
   "Common.Views.Header.textAdvSettings": "Zaawansowane ustawienia",
   "Common.Views.Header.textBack": "Otwórz lokalizację pliku",
