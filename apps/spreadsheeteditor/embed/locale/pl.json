@@ -32,7 +32,7 @@
   "SSE.ApplicationController.notcriticalErrorTitle": "Ostrzeżenie",
   "SSE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku",
   "SSE.ApplicationController.scriptLoadError": "Połączenie jest zbyt wolne, niektóre komponenty mogą być niezaładowane. Prosimy odświeżyć stronę.",
-  "SSE.ApplicationController.textAnonymous": "Anonimowy użytkownik ",
+  "SSE.ApplicationController.textAnonymous": "Anonimowy użytkownik",
   "SSE.ApplicationController.textGuest": "Gość",
   "SSE.ApplicationController.textLoadingDocument": "Ładowanie arkusza kalkulacyjnego",
   "SSE.ApplicationController.textOf": "z",

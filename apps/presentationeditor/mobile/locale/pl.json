@@ -394,7 +394,7 @@
       "textImage": "Obraz",
       "textImageURL": "Adres URL obrazu",
       "textInsertImage": "Wstaw obraz",
-      "textInvalidName": "Nazwa pliku nie może zawierać żadnego z następujących znaków:",
+      "textInvalidName": "Nazwa pliku nie może zawierać żadnego z następujących znaków: ",
       "textLastColumn": "Ostatnia kolumna",
       "textLastSlide": "Ostatni slajd",
       "textLayout": "Układ",

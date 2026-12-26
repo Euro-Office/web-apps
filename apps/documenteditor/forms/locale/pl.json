@@ -132,7 +132,7 @@
   "DE.Controllers.ApplicationController.saveErrorTextDesktop": "Nie można zapisać lub utworzyć tego pliku.<br>Możliwe przyczyny to: <br>1. Plik jest tylko do odczytu. <br>2. Plik jest edytowany przez innych użytkowników. <br>3. Dysk jest pełny lub uszkodzony.",
   "DE.Controllers.ApplicationController.savingText": "Przesyłanie",
   "DE.Controllers.ApplicationController.scriptLoadError": "Połączenie jest zbyt wolne, niektóre komponenty mogą być niezaładowane. Proszę odświeżyć stronę.",
-  "DE.Controllers.ApplicationController.textAnonymous": "Anonimowy użytkownik ",
+  "DE.Controllers.ApplicationController.textAnonymous": "Anonimowy użytkownik",
   "DE.Controllers.ApplicationController.textBuyNow": "Odwiedź stronę web",
   "DE.Controllers.ApplicationController.textCloseTip": "Kliknij, aby zamknąć wskazówkę.",
   "DE.Controllers.ApplicationController.textContactUs": "Skontaktuj się z działem sprzedaży",
