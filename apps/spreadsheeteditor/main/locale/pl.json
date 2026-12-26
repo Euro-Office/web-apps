@@ -1797,8 +1797,8 @@
   "SSE.Views.DataTab.capBtnTextRemDuplicates": "Usuń duplikaty",
   "SSE.Views.DataTab.capBtnTextToCol": "Tekst na kolumny",
   "SSE.Views.DataTab.capBtnUngroup": "Rozgrupuj",
-  "SSE.Views.DataTab.capDataFromText": "Otrzymać dane",
-  "SSE.Views.DataTab.mniFromFile": "Z lokalnego TXT/CSV",
+  "SSE.Views.DataTab.capDataFromText": "Pobierz dane",
+  "SSE.Views.DataTab.mniFromFile": "z lokalnego TXT/CSV",
   "SSE.Views.DataTab.mniFromUrl": "Według adresu URL pliku TXT/CSV",
   "SSE.Views.DataTab.textBelow": "Podsumowanie w wierszach pod danymi",
   "SSE.Views.DataTab.textClear": "Wyczyść strukturę",
@@ -4638,7 +4638,7 @@
   "SSE.Views.DataTab.capDataExternalLinks": "Linki zewnętrzne",
   "SSE.Views.DataTab.capGoalSeek": "Szukanie celu",
   "SSE.Views.DataTab.capSolver": "Rozwiązujący",
-  "SSE.Views.DataTab.mniFromXMLFile": "Z lokalnego pliku XML",
+  "SSE.Views.DataTab.mniFromXMLFile": "z lokalnego pliku XML",
   "SSE.Views.DataTab.tipExternalLinks": "Wyświetl inne pliki, z którymi połączony jest ten arkusz kalkulacyjny",
   "SSE.Views.DataTab.tipGoalSeek": "Znajdź odpowiednie dane wejściowe dla żądanej wartości",
   "SSE.Views.DataTab.tipSolver": "Znajdź optymalną wartość komórki docelowej",
@@ -5298,5 +5298,9 @@
   "Common.Views.SmartPickerMenu.txtAnyLink": "Jakikolwiek link",
   "Common.Views.SmartPickerMenu.txtNoResults": "Nie znaleziono sugestii",
   "SSE.Controllers.Toolbar.txtCellNotEmpty": "Ta komórka nie jest pusta. Wstaw link do pustej komórki albo kliknij dwa razy żeby wstawić go tutaj.",
-  "SSE.Controllers.Toolbar.txtFinishEditing": "Zakończ edycję pierwszej komórki, później dodaj link. Żeby wstawić go tam gdzie kursor wpisz \"/\" do komórki."
+  "SSE.Controllers.Toolbar.txtFinishEditing": "Zakończ edycję pierwszej komórki, później dodaj link. Żeby wstawić go tam gdzie kursor wpisz \"/\" do komórki.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Zapisuj plik automatycznie co",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuty",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Zapisuje plik w jego bieżącej lokalizacji – podobnie jak skrót Ctrl+S. Funkcja dotyczy tylko plików pakietu Office (docx, xlsx, pptx) oraz plików PDF; w przypadku nowego pliku konieczne jest jego wcześniejsze jednorazowe zapisanie.",
+  "Common.Translation.tipFileLockedBy": "Dokument jest zablokowany do edycji przez użytkownika %1. Możesz wprowadzić zmiany i zapisać je później jako kopię lokalną."
 }
