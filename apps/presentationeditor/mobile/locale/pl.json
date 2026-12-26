@@ -30,7 +30,7 @@
       "textDone": "Gotowe",
       "textEdit": "Edytuj",
       "textEditUser": "Użytkownicy edytujący plik:",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textReopen": "Otwórz ponownie",
       "textSharingSettings": "Ustawienia udostępniania",
       "textTryUndoRedo": "Funkcje Cofnij/Ponów są wyłączone w trybie szybkiej wspólnej edycji."
@@ -58,7 +58,7 @@
       "textBack": "Wstecz",
       "textCancel": "Anuluj",
       "textCurrent": "Aktualny",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textRestore": "Przywróć",
       "titleWarningRestoreVersion": "Przywrócić tę wersję?",
       "txtErrorLoadHistory": "Ładowanie historii nie powiodło się"
@@ -84,7 +84,7 @@
     "menuDuplicate": "Duplikat",
     "menuEdit": "Edytuj",
     "menuMerge": "Scal",
-    "textOk": "OK"
+    "textOk": "Ok"
   },
   "Controller": {
     "Main": {
@@ -169,7 +169,7 @@
       "textCustomLoader": "Niestety, nie masz uprawnień do zmiany modułu ładującego. W celu otrzymania wyceny prosimy o kontakt z naszym działem sprzedaży.",
       "textHasMacros": "Plik zawiera makra automatyczne.<br>Czy chcesz uruchomić makra?",
       "textNoLicenseTitle": "Osiągnięto limit licencji",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textRemember": "Zapamiętaj mój wybór",
       "tipLicenseExceeded": "Dokument jest otwarty w trybie tylko do odczytu, ponieważ osiągnięto maksymalną liczbę jednoczesnych połączeń dozwoloną przez licencję.<br><br>Spróbuj ponownie później lub skontaktuj się z właścicielem dokumentu, jeśli potrzebujesz uprawnień do edycji.",
       "tipLicenseUsersExceeded": "Dokument jest otwarty w trybie tylko do odczytu, ponieważ osiągnięto maksymalną liczbę użytkowników, którzy mogą edytować dokumenty na podstawie licencji.<br><br>Spróbuj ponownie później lub skontaktuj się z właścicielem dokumentu, jeśli potrzebujesz uprawnień do edycji.",
@@ -330,7 +330,7 @@
       "textLink": "Hiperłącze",
       "textLinkTo": "Łącze do",
       "textLinkType": "Typ łącza",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textOther": "Inny",
       "textPasteImageUrl": "Wklej adres URL obrazu",
       "textPictureFromStorage": "Obraz z magazynu",
@@ -489,7 +489,7 @@
       "textMorphWords": "Słowa",
       "textNone": "Nic",
       "textNoStyles": "Brak stylów dla tego typu wykresu.",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textPictureFromStorage": "Obraz z magazynu",
       "textPt": "pkt",
       "textPush": "Wypychanie",
@@ -571,7 +571,7 @@
       "textLastModifiedBy": "Ostatnia modyfikacja przez",
       "textLoopSlideshow": "Zapętlony pokaz slajdów",
       "textMacrosSettings": "Ustawienia makr",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textPoweredBy": "Obsługiwane przez",
       "textPrint": "Drukuj",
       "textRestartApplication": "Uruchom aplikację ponownie, aby zastosować zmiany",

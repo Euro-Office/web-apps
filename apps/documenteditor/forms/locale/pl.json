@@ -72,7 +72,7 @@
   "Common.Views.ImageFromUrlDialog.txtEmpty": "To pole jest wymagane",
   "Common.Views.ImageFromUrlDialog.txtNotUrl": "To pole powinno być adresem URL w formacie \"http://www.example.com\"",
   "Common.Views.OpenDialog.closeButtonText": "Zamknij plik",
-  "Common.Views.OpenDialog.txtEncoding": "Kodowanie",
+  "Common.Views.OpenDialog.txtEncoding": "Kodowanie ",
   "Common.Views.OpenDialog.txtIncorrectPwd": "Hasło jest nieprawidłowe.",
   "Common.Views.OpenDialog.txtOpenFile": "Wprowadź hasło, aby otworzyć plik",
   "Common.Views.OpenDialog.txtPassword": "Hasło",
