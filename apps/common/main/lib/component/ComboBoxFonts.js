@@ -79,7 +79,7 @@ define([
             // UI languages in another script than Latin see the whole list. The language asked for counts, as a
             // language without a translation, such as Thai, falls back to English.
             requestedLanguage = (/[?&]lang=([^&#]*)/.exec(window.location.search) || [])[1],
-            isLatinUI       = !/^(ar|be|bg|el|fa|he|hi|hy|ja|ka|kk|ko|lo|mk|mn|ru|si|sr-cyrl|ta|th|uk|ur|zh)(-|_|$)/i.test(
+            isLatinUI       = !/^(am|ar|be|bg|bn|el|fa|gu|he|hi|hy|ja|ka|kk|km|kn|ko|lo|mk|ml|mn|mr|my|ne|pa|ps|ru|si|sr-cyrl|ta|te|th|ug|uk|ur|zh)(-|_|$)/i.test(
                                   requestedLanguage ? decodeURIComponent(requestedLanguage) : Common.Locale.getCurrentLanguage()),
             applicationPixelRatio = Common.Utils.applicationPixelRatio();
 
@@ -417,13 +417,15 @@ define([
             refreshList: function() {
                 var $list = this.cmpEl.find('ul.dropdown-menu'),
                     $divider = $list.children('li.divider').first(),
-                    fonts = this.store.filter(function(record) { return record.get('type') !== FONT_TYPE_RECENT; });
+                    fonts = this.store.filter(function(record) { return record.get('type') !== FONT_TYPE_RECENT; }),
+                    current = this.store.findWhere({name: this.getRawValue()});
 
                 this.tiles && this.flushVisibleFontsTiles();
                 this.tiles = [];
                 $divider.nextAll('li').remove();
                 $divider.after(this.getListHtml(_.invoke(fonts, 'toJSON')));
-                this._selectedItem && $list.find('#' + this._selectedItem.get('id')).addClass('selected').find('a').attr('aria-checked', true);
+                // the font in the field, as _selectedItem is not updated when the cursor moves to another font
+                current && $list.find('#' + current.get('id')).addClass('selected').find('a').attr('aria-checked', true);
                 this.scroller && this.scroller.update();
             },
 
@@ -653,9 +655,19 @@ define([
                 }
             },
 
+            // A font that comes in later, e.g. from a co-author, stays listed from now on, also if it is
+            // listed for another reason right now
+            keepFontListed: function(name) {
+                if (!isLatinUI || this._keptFonts && this._keptFonts[name] || !this.store.findWhere({name: name, specialized: true})) return;
+
+                (this._keptFonts = this._keptFonts || {})[name] = true;
+                this.refreshList();
+            },
+
             onApiChangeFontInternal: function(name) {
                 if (this.inFormControl) return;
 
+                this.keepFontListed(name);
                 if (this.getRawValue() !== name) {
                     var record = this.store.findWhere({
                         name: name
@@ -667,11 +679,6 @@ define([
 
                     if (record) {
                         this.setRawValue(record.get(this.displayField));
-                        // a font that comes in later, e.g. from a co-author, stays listed from now on
-                        if (!this.isFontVisible(record.attributes)) {
-                            (this._keptFonts = this._keptFonts || {})[record.get('name')] = true;
-                            this.refreshList();
-                        }
                         var itemNode = $('#' + record.get('id'), $(this.el)),
                             menuNode = $('ul.dropdown-menu', this.cmpEl);
 
@@ -806,7 +813,7 @@ define([
                 var matches = function(font) {
                     return (full) ? (font[me.displayField].toLowerCase() == inputVal) : (font[me.displayField].toLowerCase().indexOf(inputVal) == 0)
                 };
-                // a listed font first, so the completion is one the user can see; a hidden one only by its own name
+                // a listed font first, so the completion is one the user can see; a hidden one only if no listed font matches
                 var font = _.find(this._fontsArray, function(font) { return me.isFontVisible(font) && matches(font); }) ||
                            _.find(this._fontsArray, matches);
 

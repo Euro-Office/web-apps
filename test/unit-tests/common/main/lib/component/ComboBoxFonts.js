@@ -41,6 +41,16 @@ define(function () {
             }).get();
         }
 
+        function marked() {
+            return combo.cmpEl.find('li.selected').map(function () {
+                return combo.store.findWhere({ id: this.id }).get('name');
+            }).get();
+        }
+
+        function toggleAll() {
+            combo.cmpEl.find('.show-all-fonts a').click();
+        }
+
         beforeEach(function () {
             stored = {};
             saved = { localStorage: Common.localStorage, Desktop: Common.Controllers.Desktop, InternalSettings: Common.Utils && Common.Utils.InternalSettings,
@@ -119,12 +129,14 @@ define(function () {
             });
         });
 
-        it('asks the language from the URL, as a language without a translation falls back to English', function (done) {
-            saved.search = location.search;
-            history.replaceState(null, '', '?lang=th-TH');
-            load('en', function () {
-                assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
-                done();
+        ['th-TH', 'bn-BD', 'km', 'my'].forEach(function (language) {
+            it('asks the language from the URL, as one without a translation falls back to English: ' + language, function (done) {
+                saved.search = location.search;
+                history.replaceState(null, '', '?lang=' + language);
+                load('en', function () {
+                    assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
+                    done();
+                });
             });
         });
 
@@ -132,6 +144,7 @@ define(function () {
             load('da', function () {
                 assert.equal(type('Cam'), 'Cambria', 'a listed font, not the hidden math font before it');
                 assert.equal(type('cambria math', true), 'Cambria Math', 'a hidden font by its whole name');
+                assert.equal(type('Loh'), 'Lohit Tamil', 'a hidden font if no listed font matches');
                 done();
             }, undefined, [{ id: 'math', name: 'Cambria Math', imgidx: 3, type: 1, specialized: true }].concat(FONTS)
                 .concat([{ id: 'cambria', name: 'Cambria', imgidx: 4, type: 1, specialized: false }]));
@@ -153,6 +166,41 @@ define(function () {
                 combo.onApiChangeFontInternal('Lohit Tamil');
                 assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
                 assert.equal(combo.getRawValue(), 'Lohit Tamil');
+                done();
+            });
+        });
+
+        it('keeps a hidden font listed if the cursor was in it while all fonts were shown', function (done) {
+            load('da', function () {
+                toggleAll();
+                combo.onApiChangeFontInternal('Lohit Tamil');
+                combo.onApiChangeFontInternal('Ubuntu');
+                toggleAll();
+                assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
+                done();
+            });
+        });
+
+        it('keeps a hidden font listed after it has left the recent fonts', function (done) {
+            load('da', function () {
+                combo.addItemToRecent(combo.store.findWhere({ name: 'Lohit Tamil' }));
+                combo.setRawValue('Lohit Tamil');
+                combo.onApiChangeFontInternal('Lohit Tamil');
+                assert.deepEqual(listed(), ['Lohit Tamil', 'Carlito', 'Lohit Tamil', 'Ubuntu']);
+                combo.store.remove(combo.store.at(0));
+                assert.deepEqual(listed(), ['Carlito', 'Lohit Tamil', 'Ubuntu']);
+                done();
+            });
+        });
+
+        it('"Show all fonts" keeps the mark on the font at the cursor', function (done) {
+            load('da', function () {
+                type('Carlito', true);
+                combo.onApiChangeFontInternal('Ubuntu');
+                toggleAll();
+                assert.deepEqual(marked(), ['Ubuntu'], 'not on the font chosen before');
+                toggleAll();
+                assert.deepEqual(marked(), ['Ubuntu']);
                 done();
             });
         });
