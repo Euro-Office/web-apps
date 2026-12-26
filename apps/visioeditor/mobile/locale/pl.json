@@ -16,7 +16,7 @@
       "textCollaboration": "Współpraca",
       "notcriticalErrorTitle": "Ostrzeżenie",
       "textEditUser": "Użytkownicy edytujący plik:",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textSharingSettings": "Ustawienia udostępniania",
       "textUsers": "Użytkownicy"
     },
@@ -30,7 +30,7 @@
   "ContextMenu": {
     "menuCancel": "Anuluj",
     "txtWarnUrl": "Kliknięcie tego linku może być szkodliwe dla twojego urządzenia i danych.<br>{0}<br>Czy na pewno chcesz kontynuować?",
-    "textOk": "OK"
+    "textOk": "Ok"
   },
   "Controller": {
     "Main": {
@@ -54,7 +54,7 @@
       "textGuest": "Gość",
       "textNo": "Nie",
       "textNoLicenseTitle": "Osiągnięto limit licencji",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textOpenFile": "Wprowadź hasło, aby otworzyć plik",
       "textPaidFeature": "Płatna funkcja",
       "textYes": "Tak",
@@ -161,7 +161,7 @@
       "textCancel": "Anuluj",
       "notcriticalErrorTitle": "Ostrzeżenie",
       "textInvalidName": "Nazwa pliku nie może zawierać żadnego z następujących znaków:",
-      "textOk": "OK"
+      "textOk": "Ok"
     },
     "Settings": {
       "textAbout": "O programie",
@@ -191,7 +191,7 @@
       "textLight": "Jasny",
       "textLoading": "Ładowanie...",
       "textLocation": "Lokalizacja",
-      "textOk": "OK",
+      "textOk": "Ok",
       "textOwner": "Właściciel",
       "textPoweredBy": "Obsługiwane przez",
       "textPrint": "Drukuj",
