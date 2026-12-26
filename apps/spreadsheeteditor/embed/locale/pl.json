@@ -30,7 +30,7 @@
   "SSE.ApplicationController.errorUpdateVersionOnDisconnect": "Połączenie z internetem zostało odzyskane, a wersja pliku uległa zmianie.<br>Zanim będziesz mógł kontynuować pracę, musisz pobrać plik albo skopiować jego zawartość, aby mieć pewność, że nic nie zostało utracone, a następnie odświeżyć stronę.",
   "SSE.ApplicationController.errorUserDrop": "Nie można uzyskać dostępu do tego pliku.",
   "SSE.ApplicationController.notcriticalErrorTitle": "Ostrzeżenie",
-  "SSE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku",
+  "SSE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku.",
   "SSE.ApplicationController.scriptLoadError": "Połączenie jest zbyt wolne, niektóre komponenty mogą być niezaładowane. Prosimy odświeżyć stronę.",
   "SSE.ApplicationController.textAnonymous": "Anonimowy użytkownik",
   "SSE.ApplicationController.textGuest": "Gość",

@@ -151,7 +151,7 @@
       "textOpenFile": "Wprowadź hasło, aby otworzyć plik",
       "textPaidFeature": "Płatna funkcja",
       "textReplaceSkipped": "Dokonano zamiany. Pominięto {0} wystąpień.",
-      "textReplaceSuccess": "Wyszukiwanie zakończone. Zastąpiono {0}",
+      "textReplaceSuccess": "Wyszukiwanie zakończone. Zastąpiono {0} wystąpień",
       "textRequestMacros": "Makro wysyła żądanie do adresu URL. Czy chcesz zezwolić na żądanie do %1?",
       "textYes": "Tak",
       "titleLicenseNotActive": "Licencja jest nieaktywna",

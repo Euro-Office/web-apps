@@ -226,7 +226,7 @@
       "textPaidFeature": "Płatna funkcja",
       "textRemember": "Zapamiętaj mój wybór",
       "textReplaceSkipped": "Dokonano zamiany. Pominięto {0} wystąpień.",
-      "textReplaceSuccess": "Wyszukiwanie zakończone. Zastąpiono {0} wystąpień.",
+      "textReplaceSuccess": "Wyszukiwanie zakończone. Zastąpiono {0} wystąpień",
       "textRequestMacros": "Makro wysyła żądanie do adresu URL. Czy chcesz zezwolić na żądanie do %1?",
       "textUpdate": "Aktualizuj",
       "textWarnUpdateExternalData": "Ten skoroszyt zawiera łącza do co najmniej jednego źródła zewnętrznego, które może być niebezpieczne. Jeśli ufasz linkom, zaktualizuj je, aby uzyskać najnowsze dane.",
