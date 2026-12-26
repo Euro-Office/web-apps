@@ -376,7 +376,8 @@
     "uploadDocSizeMessage": "Przekroczono maksymalny limit rozmiaru dokumentu.",
     "uploadImageExtMessage": "Nieznany format obrazu.",
     "uploadImageFileCountMessage": "Brak przesłanych obrazów.",
-    "uploadImageSizeMessage": "Obraz jest za duży. Maksymalny rozmiar to 25 MB."
+    "uploadImageSizeMessage": "Obraz jest za duży. Maksymalny rozmiar to 25 MB.",
+    "errorPasteSizeLimit": "Ten wklejany tekst jest zbyt duży. Zamiast tego otwórz plik źródłowy lub wklej dane w mniejszych fragmentach."
   },
   "LongActions": {
     "textCancel": "Anuluj",
@@ -421,7 +422,8 @@
     "uploadImageTextText": "Przesyłanie obrazu...",
     "uploadImageTitleText": "Przesyłanie obrazu",
     "waitText": "Proszę, poczekaj...",
-    "textPaste": "Wklej"
+    "textPaste": "Wklej",
+    "confirmLargePaste": "Wklejasz około %1 komórek. Potrwa to co najmniej %2 sekund, a edytor przestanie reagować do czasu zakończenia operacji. Na wolniejszych komputerach może dojść do zerwania połączenia z serwerem. W przypadku tak dużych zbiorów danych lepiej otworzyć bezpośrednio plik źródłowy, zamiast wklejać jego zawartość.<br>Czy mimo to chcesz wykonać wklejanie?"
   },
   "Statusbar": {
     "textCancel": "Anuluj",
