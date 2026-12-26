@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  Font.js
  *
@@ -55,7 +60,8 @@ define([
                 name    : null,
                 cloneid : null,
                 imgidx  : 0,
-                type    : 0
+                type    : 0,
+                specialized: false // for another script than Latin, Greek or Cyrillic, for formulas or for emoji
             }
         }
     });
