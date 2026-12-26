@@ -3083,5 +3083,9 @@
   "PDFE.Views.Toolbar.txtCommentNext": "Następny komentarz",
   "PDFE.Views.Toolbar.txtCommentPrev": "Poprzedni komentarz",
   "Common.Views.MacrosDialog.tipMacrosDelete": "Usuń makra",
-  "PDFE.Views.Toolbar.tipCommentNext": "Do następnego komentarza"
+  "PDFE.Views.Toolbar.tipCommentNext": "Do następnego komentarza",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Zapisuj plik automatycznie co",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuty",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Zapisuje plik w jego bieżącej lokalizacji – podobnie jak skrót Ctrl+S. Funkcja dotyczy tylko plików pakietu Office (docx, xlsx, pptx) oraz plików PDF; w przypadku nowego pliku konieczne jest jego wcześniejsze jednorazowe zapisanie.",
+  "Common.Translation.tipFileLockedBy": "Dokument jest zablokowany do edycji przez użytkownika %1. Możesz wprowadzić zmiany i zapisać je później jako kopię lokalną."
 }

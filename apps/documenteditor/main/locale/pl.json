@@ -4379,5 +4379,9 @@
   "DE.Views.Statusbar.txtSelectionOf": "{0} z {1}",
   "DE.Views.ViewTab.tipPageless": "Wyświetl dokument jako jedną, ciągłą stronę",
   "Common.Utils.AssistantInsert.txtInsertFailed": "Edytor jest zajęty, więc wynik pracy Asystenta nie mógł być wstawiony. Spróbuj wstawić ponownie.",
-  "Common.Views.SmartPickerMenu.txtOpenFailed": "Inteligentny wybieracz nie mógł się otworzyć."
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Inteligentny wybieracz nie mógł się otworzyć.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Zapisuj plik automatycznie co",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuty",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Zapisuje plik w jego bieżącej lokalizacji – podobnie jak skrót Ctrl+S. Funkcja dotyczy tylko plików pakietu Office (docx, xlsx, pptx) oraz plików PDF; w przypadku nowego pliku konieczne jest jego wcześniejsze jednorazowe zapisanie.",
+  "Common.Translation.tipFileLockedBy": "Dokument jest zablokowany do edycji przez użytkownika %1. Możesz wprowadzić zmiany i zapisać je później jako kopię lokalną."
 }

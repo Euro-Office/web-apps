@@ -479,5 +479,6 @@
   "VE.Views.PrintWithPreview.txtPrinter": "Drukarka",
   "VE.Views.PrintWithPreview.txtPrinterNotSelected": "Nie wybrano drukarki",
   "VE.Views.PrintWithPreview.txtPrintersNotFound": "Nie znaleziono drukarek",
-  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "Czekam na drukarki"
+  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "Czekam na drukarki",
+  "Common.Translation.tipFileLockedBy": "Dokument jest zablokowany do edycji przez użytkownika %1. Możesz wprowadzić zmiany i zapisać je później jako kopię lokalną."
 }
