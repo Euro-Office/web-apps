@@ -50,6 +50,7 @@ npm test               # desktop unit tests in headless Chrome
 ## Known traps
 
 - Builds rewrite locale files and `icons.svg` in the source tree. Don't commit that
+- "Editor updated" on every open means the editor and the server have different versions. The browser console shows both
 - Translations come from Weblate. Only change `en.json` in a PR
 - `index.html` is the page for source files, `index.html.deploy` the one for the built editor. Most changes need both
 
