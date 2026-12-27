@@ -1188,6 +1188,7 @@ class MainController extends Component {
 
         if (About.appVersion() !== buildVersion && !About.compareVersions()) {
             this.changeServerVersion = true;
+            window.console.error('Version mismatch: editor ' + About.appVersion() + ', server ' + buildVersion);
             f7.dialog.alert(
                 _t.errorServerVersion,
                 _t.titleServerVersion,

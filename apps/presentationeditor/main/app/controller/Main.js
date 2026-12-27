@@ -2140,6 +2140,7 @@ define([
                 const cropped_version = cur_version.match(/^(\d+.\d+.\d+)/);
                 if (!window.compareVersions && (!cropped_version || cropped_version[1] !== buildVersion)) {
                     this.changeServerVersion = true;
+                    window.console.error('Version mismatch: editor ' + cur_version + ', server ' + buildVersion);
                     Common.UI.warning({
                         title: this.titleServerVersion,
                         msg: this.errorServerVersion,

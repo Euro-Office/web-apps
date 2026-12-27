@@ -816,6 +816,7 @@ define([
 
             if (DocsAPI.DocEditor.version() !== buildVersion && !window.compareVersions) {
                 this.changeServerVersion = true;
+                window.console.error('Version mismatch: editor ' + DocsAPI.DocEditor.version() + ', server ' + buildVersion);
                 Common.UI.warning({
                     title: this.titleServerVersion,
                     msg: this.errorServerVersion,
