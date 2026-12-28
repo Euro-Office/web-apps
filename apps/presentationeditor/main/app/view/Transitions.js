@@ -620,7 +620,7 @@ define([
                         effect === Asc.c_oAscSlideTransitionTypes.Honeycomb;
 
                     this.numDelay.setDisabled(this.chDelay.getValue() !== 'checked');
-                    this.btnParameters.setDisabled(noParameters);
+                    this.btnParameters.setDisabled(noParameters || !selectedElement);
                     this.btnPreview.setDisabled(effect === Asc.c_oAscSlideTransitionTypes.None);
                     this.numDuration.setDisabled(effect === Asc.c_oAscSlideTransitionTypes.None);
                     this.lblDuration.setDisabled(effect === Asc.c_oAscSlideTransitionTypes.None);

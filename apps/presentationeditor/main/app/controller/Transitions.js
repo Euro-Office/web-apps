@@ -182,6 +182,7 @@ define([
         },
 
         onEffectSelect: function (combo, record) {
+            if (!record) return; // Enter in the gallery while nothing is selected
             var type = record.get('value');
             var parameter = this._state.EffectType;
             var prismId = (type === Asc.c_oAscSlideTransitionTypes.Prism) ? record.get('prismId') : undefined;
@@ -276,16 +277,14 @@ define([
         setSettings: function () {
             var me = this.view;
             if (this._state.Effect !== undefined) {
-                var item = me.listEffects.store.findWhere({value: this._state.Effect});
-                if (this._state.Effect === Asc.c_oAscSlideTransitionTypes.Prism || me.isShape(this._state.Effect))
-                    item = me.getEffect(this._state.Effect, this._state.EffectType) || item;
+                var item = me.getEffect(this._state.Effect, this._state.EffectType);
 
-                me.listEffects.menuPicker.selectRecord(item ? item : me.listEffects.menuPicker.items[0]);
-                this.view.btnParameters.setIconCls('toolbar__icon ' + item.get('imageUrl'));
-                this._state.prismId = this._state.Effect === Asc.c_oAscSlideTransitionTypes.Prism ? item.get('prismId') : undefined;
+                me.listEffects.selectRecord(item);
+                this.view.btnParameters.setIconCls('toolbar__icon ' + (item ? item.get('imageUrl') : 'btn-transition-none'));
+                this._state.prismId = item ? item.get('prismId') : undefined;
             }
 
-            if (me.btnParameters.menu.getItemsLength() > 0 && this._state.EffectType !== undefined)
+            if (me.btnParameters.menu.getItemsLength() > 0 && (this._state.EffectType !== undefined || !item))
                     me.setMenuParameters(this._state.Effect, this._state.EffectType, this._state.prismId);
 
             me.numDuration.setValue((this._state.Duration !== null  && this._state.Duration !== undefined) ? this._state.Duration / 1000. : '', true);
