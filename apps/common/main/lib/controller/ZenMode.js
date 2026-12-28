@@ -31,32 +31,23 @@ define([
     'backbone',
     'common/main/lib/util/Shortcuts',
     'common/main/lib/component/ZenModeOverlay',
-    'common/main/lib/component/SynchronizeTip',
     'common/main/lib/util/ScreenReaderHelper'
 ], function (core, $, _, Backbone) {
     'use strict';
 
     Common.Controllers.ZenMode = Backbone.Controller.extend(_.extend({
-        models: [],
-        collections: [],
-        views: [],
-
         initialize: function() {
-            this.isZenMode = false;
-            this.overlay = null;
-            this.api = null;
-            this._rulers = undefined;
+            this._isZenMode = false;
+            this._overlay = undefined;
+            this._api = undefined;
+            this._rulersShownBeforeZenMode = undefined;
             this._hiddenRulersSetting = undefined;
-            this._exitHint = null;
-            // same localStorage pattern as the sync tip in Toolbar.js ('de-hide-synch')
-            this.showExitHint = !Common.localStorage.getBool('zenmode-exit-hint');
 
             // Listen for Zen mode requests
             Common.NotificationCenter.on('zenmode:request', _.bind(this._onZenModeRequest, this));
 
             // Shortcut registration
-            var shortcuts = {};
-            shortcuts[this.getToggleShortcutKeys()] = _.bind(this._onToggleShortcut, this);
+            var shortcuts = { [this._getToggleShortcutKeys()]: _.bind(this._onToggleShortcut, this) };
             Common.util.Shortcuts.delegateShortcuts({shortcuts: shortcuts});
 
             // Escape exits Zen mode; the handler is bound while Zen mode is active
@@ -65,18 +56,18 @@ define([
         },
 
         setApi: function(api) {
-            this.api = api;
+            this._api = api;
         },
 
         // Single source of truth for the Zen mode toggle shortcut: the keymaster
         // binding is derived from it and the ViewTab button hint is rendered from it
-        toggleShortcut: 'Ctrl+Shift+Z',
+        _toggleShortcut: 'Ctrl+Shift+Z',
 
         /**
          * Keymaster key string(s) for the toggle shortcut, e.g. 'command+shift+z,ctrl+shift+z'
          */
-        getToggleShortcutKeys: function() {
-            var keys = this.toggleShortcut.toLowerCase(); // 'ctrl+shift+z'
+        _getToggleShortcutKeys: function() {
+            var keys = this._toggleShortcut.toLowerCase(); // 'ctrl+shift+z'
             return Common.Utils.isMac ? keys.replace('ctrl', 'command') + ',' + keys : keys;
         },
 
@@ -84,15 +75,15 @@ define([
          * Platform-formatted hint suffix for the toggle shortcut, e.g. ' (Ctrl+Shift+Z)' / ' (⌘⇧Z)'
          */
         getToggleShortcutHint: function() {
-            return Common.Utils.String.platformKey(this.toggleShortcut);
+            return Common.Utils.String.platformKey(this._toggleShortcut);
         },
 
         onLaunch: function() {
             // Create the Zen mode overlay
-            this.overlay = new Common.UI.ZenModeOverlay();
-            this.overlay.on('zenmode:exit', _.bind(this._onOverlayExit, this));
-            this.overlay.render();
-            $('body').append(this.overlay.$el);
+            this._overlay = new Common.UI.ZenModeOverlay();
+            this._overlay.on('zenmode:exit', _.bind(this._onOverlayExit, this));
+            this._overlay.render();
+            $('body').append(this._overlay.$el);
         },
 
         /**
@@ -127,12 +118,12 @@ define([
          *   shortcut in sync with the button.
          */
         _onToggleShortcut: function(e) {
-            if (!this.api) {
+            if (!this._api) {
                 return true;
             }
             // A slideshow is running: checked in the DOM, like the full-view
             // panel check below, so no controller wiring is needed
-            if (window.PE && $('#pe-preview').is(':visible')) {
+            if (window.PE && window.PE.getController('DocumentHolder').isPreviewVisible) {
                 return true;
             }
             if (e) {
@@ -152,11 +143,11 @@ define([
             // .asc-window: the full-view panel classes come from the shared
             // Viewport.template of every editor, so no controller wiring is
             // needed and any panel using these classes is covered.
-            if (!this.isZenMode &&
+            if (!this._isZenMode &&
                 $('.toolbar-fullview-panel:visible, .left-menu-full-ct:visible').length) {
                 return true;
             }
-            this._onZenModeRequest(!this.isZenMode);
+            this._onZenModeRequest(!this._isZenMode);
             return false;
         },
 
@@ -164,9 +155,9 @@ define([
          * Enter Zen mode
          */
         enter: function() {
-            if (this.isZenMode) return;
+            if (this._isZenMode) return;
 
-            this.isZenMode = true;
+            this._isZenMode = true;
 
             // Exit on Escape while Zen mode is active
             $(document).on('keydown.zenmode', this._onKeyDown);
@@ -174,9 +165,9 @@ define([
             // Hide the rulers through the api as well: the CSS hiding alone leaves the
             // viewer (sdkjs) positioning the document with the ruler offsets, so the
             // rulers' space is not reclaimed. The user's setting is restored on exit.
-            if (this.api && this.api.asc_GetViewRulers && this.api.asc_SetViewRulers) {
-                this._rulers = this.api.asc_GetViewRulers();
-                this.api.asc_SetViewRulers(false);
+            if (this._api && this._api.asc_GetViewRulers && this._api.asc_SetViewRulers) {
+                this._rulersShownBeforeZenMode = this._api.asc_GetViewRulers();
+                this._api.asc_SetViewRulers(false);
             }
 
             // Keep the positioning flag in sync: while the rulers are hidden, the
@@ -195,39 +186,8 @@ define([
             $('body').addClass('zen-mode');
 
             // Show the Zen mode overlay
-            if (this.overlay) {
-                this.overlay.show();
-            }
-
-            // Show the exit hint unless the user picked "Don't show this message again";
-            // same localStorage pattern as the sync tip in Toolbar.js ('de-hide-synch')
-            if (this.overlay && this.showExitHint) {
-                // The tip is created directly (not via TooltipManager), so apply the
-                // same RTL placement flip that TooltipManager._showTip does for its tips
-                var hintPlacement = 'top-left'; // above the button, arrow pointing at it
-                if (Common.UI.isRTL()) {
-                    hintPlacement = 'top-right'; // above the button, arrow pointing at it
-                }
-                this._exitHint = new Common.UI.SynchronizeTip({
-                    target: $('#zen-mode-exit-btn'),
-                    placement: hintPlacement,
-                    text: Common.Locale.get('textZenModeExitHint', {name: 'Common.Translation', default: 'Press Esc or click this button to exit Zen Mode.'}),
-                    showLink: true, // "Don't show this message again"
-                    showButton: false,
-                    closable: true,
-                    extCls: 'colored',
-                    style: 'min-width:200px;max-width:250px;',
-                    automove: true
-                });
-                this._exitHint.on('dontshowclick', function () {
-                    this.showExitHint = false;
-                    Common.localStorage.setItem('zenmode-exit-hint', 1);
-                    this._exitHint.hide();
-                }, this);
-                this._exitHint.on('closeclick', function () {
-                    this._exitHint.hide();
-                }, this);
-                this._exitHint.show();
+            if (this._overlay) {
+                this._overlay.show();
             }
 
             // Trigger window resize event to ensure all UI components update their layout
@@ -247,31 +207,25 @@ define([
          * Exit Zen mode
          */
         exit: function() {
-            if (!this.isZenMode) return;
+            if (!this._isZenMode) return;
 
-            this.isZenMode = false;
+            this._isZenMode = false;
 
             // Stop listening for Escape
             $(document).off('keydown.zenmode', this._onKeyDown);
 
             // Hide the Zen mode overlay first
-            if (this.overlay) {
-                this.overlay.hide();
-            }
-
-            // Close the exit-hint if it is still visible
-            if (this._exitHint) {
-                this._exitHint.close();
-                this._exitHint = null;
+            if (this._overlay) {
+                this._overlay.hide();
             }
 
             // Remove Zen mode class from body
             $('body').removeClass('zen-mode');
 
             // Restore the ruler state from before Zen mode
-            if (this.api && this.api.asc_SetViewRulers && this._rulers !== undefined) {
-                this.api.asc_SetViewRulers(this._rulers);
-                this._rulers = undefined;
+            if (this._api && this._api.asc_SetViewRulers && this._rulersShownBeforeZenMode !== undefined) {
+                this._api.asc_SetViewRulers(this._rulersShownBeforeZenMode);
+                this._rulersShownBeforeZenMode = undefined;
             }
 
             // Restore the positioning flag saved on enter
