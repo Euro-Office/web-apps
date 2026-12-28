@@ -192,6 +192,19 @@ define([
             });
         });
 
+        it('does not let disabled plugins take an autostart slot', function () {
+            delete controller.mergePlugins;
+            controller.parsePlugins = function () {};
+            controller.serverPlugins = {plugins: [], config: {autostart: ['b', 'c']}};
+            controller.configPlugins = {plugins: [], config: {autostart: ['a'], disable: ['a', 'c']}};
+            controller.mergePlugins();
+            assert.deepEqual(controller.autostart, ['b']);
+
+            controller.configPlugins.config = {autostart: 'a'};
+            controller.mergePlugins();
+            assert.deepEqual(controller.autostart, ['a', 'b', 'c']);
+        });
+
         describe('panel side', function () {
             function show(variation) {
                 var view = {

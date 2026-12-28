@@ -1141,7 +1141,8 @@ define([
                     autostart = autostart.concat(val || []);
                 }
 
-                this.autostart = autostart;
+                const disabled = this.configPlugins.config && this.configPlugins.config.disable;
+                this.autostart = disabled instanceof Array ? autostart.filter(function (guid) { return !disabled.includes(guid); }) : autostart;
                 this.parsePlugins(arr, false);
             }
         },
