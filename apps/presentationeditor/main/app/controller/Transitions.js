@@ -285,7 +285,7 @@ define([
             }
 
             if (me.btnParameters.menu.getItemsLength() > 0 && (this._state.EffectType !== undefined || !item))
-                    me.setMenuParameters(this._state.Effect, this._state.EffectType, this._state.prismId);
+                    me.setMenuParameters(item ? this._state.Effect : undefined, this._state.EffectType, this._state.prismId);
 
             me.numDuration.setValue((this._state.Duration !== null  && this._state.Duration !== undefined) ? this._state.Duration / 1000. : '', true);
             me.numDelay.setValue((this._state.Delay !== null && this._state.Delay !== undefined) ? this._state.Delay / 1000. : '', true);

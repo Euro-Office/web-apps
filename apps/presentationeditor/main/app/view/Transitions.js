@@ -483,6 +483,7 @@ define([
 
             getEffect: function (effect, value) {
                 if (effect === Asc.c_oAscSlideTransitionTypes.Prism) {
+                    if (value === undefined) return undefined; // the selected slides differ, e.g. Cube and Box
                     var prism = this.getPrismId(value);
                     return this.listEffects.store.findWhere({prismId: prism});
                 }
