@@ -3,26 +3,12 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-define([], function () {
+define(['unit-tests/loadEditorModule'], function (loader) {
     describe('SSE.Controllers.Toolbar Insert > Checkbox', function () {
         var controller, calls;
 
-        before(function (done) {
-            // Only the handlers are under test: stub the editor bootstrap the
-            // controller module pulls in.
-            define('sse-toolbar-stub', [], function () {});
-            var stub = {};
-            ['core', 'common/main/lib/component/Window', 'common/main/lib/util/SmartPicker',
-             'common/main/lib/view/SmartPickerMenu', 'common/main/lib/view/SearchBar',
-             'spreadsheeteditor/main/app/view/define', 'spreadsheeteditor/main/app/view/Toolbar',
-             'spreadsheeteditor/main/app/collection/TableTemplates', 'spreadsheeteditor/main/app/controller/PivotTable'
-            ].forEach(function (id) { stub[id] = 'sse-toolbar-stub'; });
-            require.config({map: {'spreadsheeteditor/main/app/controller/Toolbar': stub}});
-
-            window.SSE = window.SSE || {};
-            SSE.Controllers = SSE.Controllers || {};
-            Backbone.Controller = Backbone.Controller || {extend: Backbone.Model.extend};
-            require(['spreadsheeteditor/main/app/controller/Toolbar'], function () { done(); }, done);
+        before(function () {
+            return loader.loadController('SSE', 'Toolbar');
         });
 
         beforeEach(function () {
@@ -48,6 +34,56 @@ define([], function () {
         it('inserts a form control from the "Form control checkbox" menu item', function () {
             controller.onInsertCheckBoxClick({}, {value: 'form'});
             assert.deepEqual(calls, ['asc_addCheckBoxOnSheet']);
+        });
+    });
+
+    describe('SSE.Controllers.Toolbar Shift+F3', function () {
+        var fileMenuVisible, dialogs, shortcuts, savedUtil, savedInject;
+
+        before(function () {
+            savedUtil = Common.util;
+            savedInject = Common.Utils.injectSvgIcons;
+            Common.Utils.injectSvgIcons = function () {};
+            Common.util = {Shortcuts: {delegateShortcuts: function (options) { shortcuts = options.shortcuts; }}};
+            return loader.loadController('SSE', 'Toolbar').then(function (Toolbar) {
+                var nothing = function () {},
+                    controllers = {
+                        LeftMenu: {leftMenu: {menuFile: {isVisible: function () { return fileMenuVisible; }}}},
+                        FormulaDialog: {showDialog: function () { dialogs++; }}
+                    };
+                _.extend(Object.create(Toolbar.prototype), {
+                    editMode: true,
+                    appConfig: {isEditMailMerge: true},
+                    api: {asc_registerCallback: nothing},
+                    toolbar: {createDelayedElements: nothing, btnInsertFormula: {isDisabled: function () { return false; }}},
+                    attachUIEvents: nothing,
+                    onSetupCopyStyleButton: nothing,
+                    getApplication: function () {
+                        return {getController: function (name) { return controllers[name]; }};
+                    }
+                }).createDelayedElements();
+            });
+        });
+
+        after(function () {
+            Common.util = savedUtil;
+            Common.Utils.injectSvgIcons = savedInject;
+        });
+
+        beforeEach(function () {
+            dialogs = 0;
+        });
+
+        it('opens the function dialog', function () {
+            fileMenuVisible = false;
+            assert.isFalse(shortcuts['shift+f3']({}));
+            assert.equal(dialogs, 1);
+        });
+
+        it('does nothing while the file menu is open', function () {
+            fileMenuVisible = true;
+            assert.isFalse(shortcuts['shift+f3']({}));
+            assert.equal(dialogs, 0);
         });
     });
 });

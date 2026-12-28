@@ -30,6 +30,7 @@
         baseUrl: '../../../apps/',
         paths: {
             // Testing libs
+            'unit-tests'        : '../test/unit-tests',
             'common'            : 'common',
             'core'              : 'common/main/lib/core/application',
             'jquery'            : '../vendor/jquery/jquery.min',
@@ -129,7 +130,12 @@
                 './HyperlinkWarning.js',
                 '../spreadsheeteditor/main/app/view/FormulaWizard.js',
                 '../pdfeditor/main/app/controller/Main.js',
-                '../documenteditor/embed/js/ApplicationController.js'
+                '../documenteditor/embed/js/ApplicationController.js',
+                './main/lib/controller/HintManager.js',
+                './main/lib/controller/Comments.js',
+                './main/lib/component/ComboBoxFonts.js',
+                './FileMenuSearch.js',
+                './FontSizeInput.js'
             ].reduce(function (loaded, suite) {
                 return loaded.then(function () {
                     return new Promise(function (resolve, reject) { require([suite], resolve, reject); });
