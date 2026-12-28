@@ -105,7 +105,9 @@
         // array would let requirejs evaluate whichever module lands first, so
         // wait for the setup to finish before the tests are pulled in.
         require(['../test/unit-tests/common'], function () {
-            require([
+            // one after the other: the suites share globals, so their order must not
+            // depend on which file happens to load first
+            [
                 './main/lib/util/utils.js',
                 './main/lib/component/Button.js',
                 './main/lib/component/MenuItem.js',
@@ -128,7 +130,11 @@
                 '../spreadsheeteditor/main/app/view/FormulaWizard.js',
                 '../pdfeditor/main/app/controller/Main.js',
                 '../documenteditor/embed/js/ApplicationController.js'
-            ], runMocha);
+            ].reduce(function (loaded, suite) {
+                return loaded.then(function () {
+                    return new Promise(function (resolve, reject) { require([suite], resolve, reject); });
+                });
+            }, Promise.resolve()).then(runMocha);
         });
     });
 </script>

@@ -47,6 +47,8 @@ define([], function () {
             Common.Controllers.Desktop = saved.desktop;
             Common.Utils = saved.utils;
             $('body').removeClass('desktop-singlewindow');
+            // Other suites load Desktop.js with their own stubs, so they must run it again.
+            require.undef('common/main/lib/controller/Desktop');
         });
 
         it('hides the page title on Windows and Linux, where the window draws the name', function () {
