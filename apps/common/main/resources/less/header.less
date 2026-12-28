@@ -106,6 +106,8 @@
         flex-grow: 1;
         display: flex;
         justify-content: center;
+        // without room, cut the end only, not the start of the file name too
+        justify-content: safe center;
         align-items: center;
         padding: 0px 2px;
         overflow: hidden;
@@ -116,7 +118,8 @@
         white-space: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
-        min-width: 50px;
+        // room for about 20 characters: the tabs scroll and the right-hand buttons shrink first
+        min-width: 140px;
         text-align: center;
         color: @text-toolbar-header-ie;
         color: @text-toolbar-header;
@@ -768,12 +771,6 @@ body.desktop-singlewindow #box-document-title .btn-current-user {
         background-color: var(--eo-accent-strong) !important;
         background-image: linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .12));
     }
-}
-
-// Compact header: the file name keeps room for about 20 characters, the tabs
-// scroll first and the right-hand buttons shrink before it gets cut.
-#rib-doc-name {
-    min-width: 140px;
 }
 
 .eo-cousers-shown .btn-current-user {

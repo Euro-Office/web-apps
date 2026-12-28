@@ -221,7 +221,8 @@ define([
         // With co-editors the users button lists everyone, so the own avatar next to it is hidden
         function showUsersPanel(show) {
             $panelUsers[show ? 'show' : 'hide']();
-            $('body').toggleClass('eo-cousers-shown', !!show);
+            // layout.header.users: false hides the users button, the own avatar stays then
+            $('body').toggleClass('eo-cousers-shown', !!show && Common.UI.LayoutManager.isElementVisible('header-users'));
         }
 
         function onLostEditRights() {
@@ -266,6 +267,7 @@ define([
 
                 if (!(config.customization && config.customization.toolbarHideFileName) && (!config.twoLevelHeader || config.compactHeader)) {
                     var basis = parseFloat($parent.css('padding-left') || 0) + parseFloat($parent.css('padding-right') || 0) + parseInt($labelDocName.css('min-width') || 50); // 2px - box-shadow
+                    basis += $parent.children('.eo-save-status:not(.hidden)').outerWidth(true) || 0;
                     config.isCrypted && (basis += 20);
                     $parent.css('flex-basis', Math.ceil(basis) + 'px');
                     $parent.closest('.extra.right').css('flex-basis', Math.ceil(basis) + $parent.next().outerWidth() + 'px');
@@ -1439,7 +1441,11 @@ define([
                     (me._saveStatus !== 'saving' && me._saveStatus !== 'offline') && settle();
                 });
                 api.asc_registerCallback('asc_onStartAction', function (type, id) {
-                    isSave(id) && me._saveStatus !== 'offline' && me.setSaveStatus('saving');
+                    // a dropped connection that is being retried only shows up as this action
+                    if (id === Asc.c_oAscAsyncAction['Disconnect'])
+                        goOffline();
+                    else
+                        isSave(id) && me._saveStatus !== 'offline' && me.setSaveStatus('saving');
                 });
                 api.asc_registerCallback('asc_onEndAction', function (type, id) {
                     if (isSave(id) && me._saveStatus !== 'offline') {
@@ -1449,7 +1455,6 @@ define([
                         settle();
                 });
                 api.asc_registerCallback('asc_onCoAuthoringDisconnect', goOffline);
-                Common.NotificationCenter.on('api:disconnect', goOffline);
                 return this;
             },
 
@@ -1461,7 +1466,7 @@ define([
 
                 if (!me.$saveStatus || !me.$saveStatus.parent().is($labelDocName.parent())) {
                     me.$saveStatus && me.$saveStatus.remove();
-                    me.$saveStatus = $('<span class="eo-save-status" role="status" aria-live="polite"></span>').insertAfter($labelDocName);
+                    me.$saveStatus = $('<span class="eo-save-status hidden" role="status" aria-live="polite"></span>').insertAfter($labelDocName);
                 }
 
                 var render = function () {
@@ -1477,7 +1482,10 @@ define([
                                 .format(mins < 60 ? -mins : -Math.floor(mins / 60), mins < 60 ? 'minute' : 'hour'));
                         break;
                     }
+                    // unchanged text is not rewritten, so the live region does not repeat it
+                    if (me.$saveStatus.text() === text) return;
                     me.$saveStatus.text(text).toggleClass('hidden', !text);
+                    updateDocNamePosition();
                 };
                 render();
                 (status === 'saved') && (me._saveStatusTimer = setInterval(render, 60000));
