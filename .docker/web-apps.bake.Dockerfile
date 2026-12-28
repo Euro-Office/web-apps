@@ -14,7 +14,7 @@ FROM ubuntu:26.04 AS web-base
     RUN for attempt in 1 2 3 4 5; do \
             apt-get update && \
             apt-get install -y ca-certificates curl gnupg openjdk-21-jdk wget zip brotli bzip2 && \
-            curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+            curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
             apt-get install -y nodejs && \
             npm install -g @yao-pkg/pkg && \
             break; \
