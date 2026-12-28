@@ -551,6 +551,10 @@ define([
                         dataHintDirection: 'top'
                     });
                     this.paragraphControls.push(this.btnChangeCase);
+                    this.shortcutHints.ChangeTextCase = {
+                        btn: this.btnChangeCase,
+                        label: this.tipChangeCase
+                    };
 
                     this.btnAlignLeft = new Common.UI.Button({
                         id: 'id-toolbar-btn-align-left',
@@ -2660,7 +2664,6 @@ define([
                 this.btnFontColor.updateHint(this.tipFontColor);
                 this.btnParagraphColor.updateHint(this.tipPrColor);
                 this.btnBorders.updateHint(this.tipBorders);
-                this.btnChangeCase.updateHint(this.tipChangeCase);
                 this.btnLineSpace.updateHint(this.tipLineSpace);
                 this.btnTextDir.updateHint(this.tipTextDir);
                 this.btnMarkers.updateHint(this.tipMarkers);
