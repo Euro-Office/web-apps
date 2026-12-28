@@ -495,6 +495,12 @@ define([
                     this.selectCandidate(true);
                 }
                 
+                if (!val && !this._selectedItem) {
+                    this.setRawValue(this.lastValue);
+                    this.closeMenu();
+                    return;
+                }
+
                 if (this.lastValue === val && !(extra && extra.reapply)) {
                     if (extra && extra.onkeydown)
                         this.trigger('combo:blur', this, e);
