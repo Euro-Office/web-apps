@@ -808,7 +808,7 @@ define([
                     menu = isInsideMode ? (dockedPosition === Asc.PluginType.PanelRight ? 'right' : 'left') : menu;
                 }
 
-                !menu && (menu = 'left');
+                (!menu || menu === 'right' && !this.canUseRightMenu()) && (menu = 'left');
                 url = ((plugin.get_BaseUrl().length == 0) ? url : plugin.get_BaseUrl()) + url;
                 if (urlAddition)
                     url += urlAddition;
@@ -1251,7 +1251,7 @@ define([
                     help && window.open(help, '_blank');
                 },
                 'docked': function(frameId){
-                    const docked_place = isPanel ? variation.type : !!variation.dockedPlace ? variation.dockedPlace : 'panel';
+                    const docked_place = me.getPanelPlace(variation);
                     me.api.asc_pluginButtonDockChanged(docked_place, variation.guid, frameId, function(){
                         setTimeout(function () {
                             me.customPluginsDlg[frameId].close();
@@ -1322,10 +1322,20 @@ define([
             }
         },
 
+        // DE, PE and SSE render the right menu only for editing, the PDF editor renders it on demand
+        canUseRightMenu: function () {
+            const controller = this.getApplication().getController('RightMenu'),
+                isRendered = !!(controller && controller.rightmenu && controller.rightmenu.btnMoreContainer);
+            return (this.isPDFEditor || isRendered) && Common.UI.LayoutManager.isElementVisible('rightMenu');
+        },
+
+        getPanelPlace: function (variation) {
+            return (variation.dockedPlace || variation.type) === 'panelRight' && this.canUseRightMenu() ? 'panelRight' : 'panel';
+        },
+
         onPluginPanelShow: function (frameId, variation, lang) {
             var guid = variation.guid,
-                menu = (variation.dockedPlace||variation.type) == 'panelRight' ? 'right' : 'left';
-            !menu && (menu = 'left');
+                menu = this.getPanelPlace(variation) === 'panelRight' ? 'right' : 'left';
 
             var description = variation.description;
             if (typeof variation.descriptionLocale == 'object')

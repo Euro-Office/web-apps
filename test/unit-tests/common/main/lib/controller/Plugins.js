@@ -5,6 +5,7 @@
 
 define([
     'common/main/lib/controller/Plugins',
+    'common/main/lib/controller/LayoutManager',
     'common/main/lib/component/Button',
     'common/main/lib/component/Menu'
 ], function () {
@@ -98,7 +99,7 @@ define([
     });
 
     describe('Common.Controllers.Plugins disabled plugins and docking', function () {
-        var controller, fired, savedDesktop, savedLoadConfig, savedPluginType, savedPluginPanel, savedAscApi;
+        var controller, fired, rightMenu, savedPluginDlg, savedIsElementVisible, savedDesktop, savedLoadConfig, savedPluginType, savedPluginPanel, savedAscApi;
 
         beforeEach(function () {
             savedDesktop = Common.Controllers.Desktop;
@@ -106,6 +107,9 @@ define([
             savedPluginType = window.Asc && Asc.PluginType;
             savedPluginPanel = Common.Views.PluginPanel;
             savedAscApi = window.Asc;
+            savedPluginDlg = Common.Views.PluginDlg;
+            savedIsElementVisible = Common.UI.LayoutManager.isElementVisible;
+            rightMenu = {rightmenu: {btnMoreContainer: $('<div></div>')}};
             window.Asc = window.Asc || {};
             Asc.PluginType = {getType: function () { return 0; }, Background: 3, System: 1};
             Common.Controllers.Desktop = {isActive: function () { return false; }, isOffline: function () { return false; }};
@@ -122,7 +126,10 @@ define([
                 mergePlugins: function () {},
                 closeBackPluginsTip: function () {},
                 getApplication: function () {
-                    return {getCollection: function () { return new Backbone.Collection(); }};
+                    return {
+                        getCollection: function () { return new Backbone.Collection(); },
+                        getController: function (name) { return name === 'RightMenu' ? rightMenu : undefined; }
+                    };
                 }
             });
         });
@@ -131,6 +138,8 @@ define([
             Common.Controllers.Desktop = savedDesktop;
             Common.Utils.loadConfig = savedLoadConfig;
             Common.Views.PluginPanel = savedPluginPanel;
+            Common.Views.PluginDlg = savedPluginDlg;
+            Common.UI.LayoutManager.isElementVisible = savedIsElementVisible;
             if (savedPluginType) Asc.PluginType = savedPluginType; else delete Asc.PluginType;
             window.Asc = savedAscApi;
         });
@@ -214,6 +223,79 @@ define([
             it('opens right panels in the right menu in the PDF editor too', function () {
                 controller.isPDFEditor = true;
                 assert.equal(show({type: 'panelRight'}), 'plugins:addtoright');
+            });
+
+            it('opens right panels in the left menu while the right menu is not rendered', function () {
+                rightMenu = {rightmenu: {}};
+                assert.equal(show({type: 'window', dockedPlace: 'panelRight'}), 'plugins:addtoleft');
+                fired = [];
+                assert.equal(show({type: 'panelRight'}), 'plugins:addtoleft');
+            });
+
+            it('opens right panels in the left menu in an editor without right menu', function () {
+                rightMenu = undefined;
+                assert.equal(show({type: 'panelRight'}), 'plugins:addtoleft');
+            });
+
+            it('opens right panels in the left menu when the layout removes the right menu', function () {
+                Common.UI.LayoutManager.isElementVisible = function (name) { return name !== 'rightMenu'; };
+                controller.isPDFEditor = true;
+                assert.equal(show({type: 'panelRight'}), 'plugins:addtoleft');
+            });
+
+            it('renders the PDF right menu on demand', function () {
+                rightMenu = {rightmenu: {}};
+                controller.isPDFEditor = true;
+                assert.equal(show({type: 'panelRight'}), 'plugins:addtoright');
+            });
+
+            it('opens a main right panel plugin on the side that is available', function () {
+                var menus = [];
+                Asc.PluginType.PanelRight = 5;
+                controller.getPluginDockedPosition = function () {};
+                controller.viewPlugins = {openedPluginMode: function () {}};
+                controller.addPluginToSideMenu = function (plugin, variation, name, menu) { menus.push(menu); };
+                var plugin = {
+                    get_Variations: function () {
+                        return [{
+                            get_Visual: function () { return true; }, get_Url: function () { return ''; },
+                            get_Type: function () { return 5; }, get_InsideMode: function () { return true; }
+                        }];
+                    },
+                    get_Name: function () { return ''; }, get_Guid: function () { return 'g'; }, get_BaseUrl: function () { return ''; }
+                };
+                controller.onPluginShow(plugin, 0, 'frame');
+                rightMenu = {rightmenu: {}};
+                controller.onPluginShow(plugin, 0, 'frame');
+                assert.deepEqual(menus, ['right', 'left']);
+            });
+
+            function dock(variation) {
+                var handlers, place;
+                Common.Views.PluginDlg = function () {
+                    return {on: function (map) { handlers = map; }, show: function () {}};
+                };
+                controller.customPluginsDlg = [];
+                controller.api.asc_pluginButtonDockChanged = function (type) { place = type; };
+                controller.onPluginWindowShow('frame', _.extend({guid: 'g'}, variation), 'en');
+                handlers.docked('frame');
+                return place;
+            }
+
+            it('docks a window to the left panel by default', function () {
+                assert.equal(dock({type: 'window'}), 'panel');
+            });
+
+            it('tells the plugin the side its panel opens on', function () {
+                [{type: 'window', dockedPlace: 'panelRight'}, {type: 'window', dockedPlace: 'panel'}, {type: 'panel'}, {type: 'panelRight'},
+                    {type: 'panelRight', dockedPlace: 'panel'}, {type: 'panel', dockedPlace: 'panelRight'}
+                ].forEach(function (variation) {
+                    [{rightmenu: {btnMoreContainer: $('<div></div>')}}, {rightmenu: {}}].forEach(function (menu) {
+                        rightMenu = menu;
+                        fired = [];
+                        assert.equal(dock(variation) === 'panelRight', show(variation) === 'plugins:addtoright', JSON.stringify(variation));
+                    });
+                });
             });
         });
     });
