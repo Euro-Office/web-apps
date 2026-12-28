@@ -1154,6 +1154,7 @@ define([
             return this.collection.findWhere({uid: uid});
         },
         findCommentByGuid: function (guid) {
+            if (!guid) return; // comments from other applications have no guid
             return this.collection.findWhere({guid: guid});
         },
         findPopupComment: function (id) {
@@ -1167,6 +1168,7 @@ define([
             }
         },
         findCommentInGroupByGuid: function (guid) {
+            if (!guid) return;
             for (var name in this.groupCollection) {
                 var store = this.groupCollection[name],
                     model = store.findWhere({guid: guid});
