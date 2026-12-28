@@ -424,7 +424,9 @@ define([
                 } else {
                     this.rightmenu.show();
                     var selectedElements = this.api.getSelectedElements();
-                    if (selectedElements.length > 0)
+                    if (!this.mode.isPDFEdit) // only plugins are available: disable the settings buttons and close their panel
+                        this.onFocusObject([], true);
+                    else if (selectedElements.length > 0)
                         this.onFocusObject(selectedElements, false, !Common.Utils.InternalSettings.get("pdfe-hide-right-settings"));
                     this._lastVisibleSettings = undefined;
                 }
@@ -452,7 +454,12 @@ define([
             this.rightmenu.closePlugin(guid);
             this.rightmenu.onBtnMenuClick();
             Common.NotificationCenter.trigger('layout:changed', 'rightmenu');
-            Common.NotificationCenter.trigger('edit:complete', this.rightmenu)
+            Common.NotificationCenter.trigger('edit:complete', this.rightmenu);
+            !this.mode.isPDFEdit && this.getApplication().getController('Viewport').applyEditorMode();
+        },
+
+        hasPlugins: function () {
+            return this.rightmenu.buttons.some(function (btn) { return btn.options.type === 'plugin'; });
         },
 
         onHidePlugins: function() {

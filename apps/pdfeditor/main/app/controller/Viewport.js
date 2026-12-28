@@ -379,10 +379,11 @@ define([
 
                 this._initEditing = false;
             }
-            if (!this._initEditing && !this._forceShowRightMenu) {
-                const needShow = (this.mode.isPDFEdit || forceShowRightMenu) && !Common.Utils.InternalSettings.get("pdfe-hidden-rightmenu");
-                this.getApplication().getController('RightMenu').onRightMenuHide(undefined, needShow, true);
-                this._forceShowRightMenu = (forceShowRightMenu && needShow);
+            if (!this._initEditing) {
+                const rightMenu = this.getApplication().getController('RightMenu');
+                // the user can bring a hidden menu back only in edit mode, so show it for plugins in the other modes
+                const needShow = this.mode.isPDFEdit ? !Common.Utils.InternalSettings.get("pdfe-hidden-rightmenu") : !!forceShowRightMenu || rightMenu.hasPlugins();
+                rightMenu.onRightMenuHide(undefined, needShow, true);
             }
         },
 
