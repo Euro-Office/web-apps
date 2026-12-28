@@ -1746,8 +1746,9 @@ interface EditorConfigNormal {
 
         /**
          * Defines if the additional action buttons are displayed in the upper part of the editor window header next to the logo (`false`) or in the toolbar (`true`) making the header more compact.
+         * Only `false` turns the compact header off, any other value keeps it.
          *
-         * @default false
+         * @default true
          *
          * @example false
          */

@@ -106,6 +106,8 @@
         flex-grow: 1;
         display: flex;
         justify-content: center;
+        // without room, cut the end only, not the start of the file name too
+        justify-content: safe center;
         align-items: center;
         padding: 0px 2px;
         overflow: hidden;
@@ -116,7 +118,8 @@
         white-space: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
-        min-width: 50px;
+        // room for about 20 characters: the tabs scroll and the right-hand buttons shrink first
+        min-width: 140px;
         text-align: center;
         color: @text-toolbar-header-ie;
         color: @text-toolbar-header;
@@ -698,6 +701,22 @@
     }
 }
 
+.eo-save-status {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-left: var(--eo-space-1);
+    // header text colour, not --eo-text-secondary: classic themes have a coloured header
+    color: @text-toolbar-header;
+    opacity: .7;
+    font-size: var(--eo-font-size-sm);
+    cursor: default;
+
+    .rtl & {
+        margin-left: 0;
+        margin-right: var(--eo-space-1);
+    }
+}
+
 #box-doc-name, #box-document-title {
     .inner-box-icon.crypted {
         width: 20px;
@@ -737,5 +756,36 @@ body.desktop-singlewindow #box-document-title .btn-current-user {
                 color: var(--background-toolbar);
             }
         }
+    }
+}
+
+#slot-btn-start-fill .btn.yellow {
+    color: var(--eo-on-accent-strong);
+    background-color: var(--eo-accent-strong);
+    border-radius: var(--eo-radius-md);
+
+    &:hover:not(.disabled),
+    &.over:not(.disabled),
+    &:active:not(.disabled),
+    &.active:not(.disabled) {
+        background-color: var(--eo-accent-strong) !important;
+        background-image: linear-gradient(rgba(0, 0, 0, .12), rgba(0, 0, 0, .12));
+    }
+}
+
+.eo-cousers-shown .btn-current-user {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+    #slot-btn-edit-mode .caption {
+        display: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    #slot-btn-back,
+    #slot-btn-favorite {
+        display: none;
     }
 }
