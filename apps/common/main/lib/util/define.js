@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 if (Common === undefined) {
     var Common = {};
 }
@@ -684,7 +689,7 @@ define(function(){ 'use strict';
             textSpiralPicture: 'Spiral Picture',
             textCaptionedPictures: 'Captioned Pictures',
             textBendingPictureCaption: 'Bending Picture Caption',
-            textBendingPictureSemiTranparentText: 'Bending Picture Semi-Tranparent Text',
+            textBendingPictureSemiTranparentText: 'Bending Picture Semi-Transparent Text',
             textBendingPictureBlocks: 'Bending Picture Blocks',
             textBendingPictureCaptionList: 'Bending Picture Caption List',
             textTitledPictureBlocks: 'Titled Picture Blocks',
