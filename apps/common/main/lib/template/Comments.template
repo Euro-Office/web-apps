@@ -59,10 +59,10 @@
                         <% if (!scope.viewmode) { %>
                             <div class="btns-reply-ct">
                             <% if (item.get("editable")) { %>
-                                <div class="btn-edit-common img-commonctrl" data-value="<%=item.get("id")%>"></div>
+                                <div class="btn-edit-common img-commonctrl" data-value="<%=item.get("id")%>" aria-label="txtEditTip"></div>
                             <% } %>
                             <% if (item.get("removable")) { %>
-                                <div class="btn-delete img-commonctrl" data-value="<%=item.get("id")%>"></div>
+                                <div class="btn-delete img-commonctrl" data-value="<%=item.get("id")%>" aria-label="txtDeleteTip"></div>
                             <% } %>
                             </div>
                         <%}%>
@@ -94,16 +94,16 @@
             <div class="edit-ct">
                 <% if (!scope.viewmode) { %>
                     <% if (editable) { %>
-                        <div class="btn-edit-common img-commonctrl"></div>
+                        <div class="btn-edit-common img-commonctrl" aria-label="txtEditTip"></div>
                     <% } %>
                     <% if (removable) { %>
-                        <div class="btn-delete img-commonctrl"></div>
+                        <div class="btn-delete img-commonctrl" aria-label="txtDeleteTip"></div>
                     <% } %>
                 <% } %>
                 <% if (editable && !scope.viewmode) { %>
-                    <div class="btn-resolve <% if (resolved) print('img-commonctrl comment-resolved') %>" data-toggle="tooltip"></div>
+                    <div class="btn-resolve <% if (resolved) print('img-commonctrl comment-resolved') %>" data-toggle="tooltip" aria-label="textResolve"></div>
                 <% } else if ((!editable || scope.viewmode) && resolved) { %>
-                    <div class="icon-resolve i-comment-resolved img-commonctrl" data-toggle="tooltip"></div>
+                    <div class="icon-resolve i-comment-resolved img-commonctrl" data-toggle="tooltip" aria-label="textViewResolved"></div>
                 <% } %>
             </div>
         <% } %>

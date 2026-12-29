@@ -32,6 +32,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  *  Comments.js
  *
@@ -529,6 +535,10 @@ define([
                         textReply: me.textReply,
                         textClose: me.textClose,
                         textComment: me.textComment,
+                        textResolve: me.textResolve,
+                        textViewResolved: me.textViewResolved,
+                        txtEditTip: me.txtEditTip,
+                        txtDeleteTip: me.txtDeleteTip,
                         maxCommLength: Asc.c_oAscMaxCellOrCommentLength
                     })),
                     emptyText: me.txtEmpty
@@ -549,11 +559,22 @@ define([
                     });
                     btns = $(view.el).find('.comment-resolved');
                     btns.tooltip({title: me.textOpenAgain, placement: 'cursor'});
+                    btns.attr('aria-label', me.textOpenAgain);
                     btns.each(function(idx, item){
                         arr.push($(item).data('bs.tooltip').tip());
                     });
                     btns = $(view.el).find('.i-comment-resolved');
                     btns.tooltip({title: me.textViewResolved, placement: 'cursor'});
+                    btns.each(function(idx, item){
+                        arr.push($(item).data('bs.tooltip').tip());
+                    });
+                    btns = $(view.el).find('.btn-edit-common');
+                    btns.tooltip({title: me.txtEditTip, placement: 'cursor'});
+                    btns.each(function(idx, item){
+                        arr.push($(item).data('bs.tooltip').tip());
+                    });
+                    btns = $(view.el).find('.btn-delete');
+                    btns.tooltip({title: me.txtDeleteTip, placement: 'cursor'});
                     btns.each(function(idx, item){
                         arr.push($(item).data('bs.tooltip').tip());
                     });
@@ -983,6 +1004,8 @@ define([
         textEdit                : 'Edit',
         textAdd                 : "Add",
         textOpenAgain           : "Open Again",
+        txtEditTip              : 'Edit',
+        txtDeleteTip            : 'Delete',
         textHintAddComment      : 'Add Comment',
         textSort: 'Sort comments',
         textComment             : 'Comment',
