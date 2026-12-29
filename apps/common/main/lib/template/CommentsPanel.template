@@ -9,6 +9,7 @@
         </div>
         <button class="btn add normal dlg-btn primary" data-hint="1" data-hint-direction="bottom" data-hint-offset="big" style="width: auto;min-width: 86px;"><%=textAddComment%></button>
         <button class="btn cancel normal dlg-btn" data-hint="1" data-hint-direction="bottom" data-hint-offset="big" style="width: auto;min-width: 86px;"><%=textCancel%></button>
+        <div class="comments-hint"><%=textCtrlEnterHint%></div>
     </div>
     <div id="comments-header" class="">
         <label role="heading"><%=textComments%></label>

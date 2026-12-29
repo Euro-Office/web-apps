@@ -32,6 +32,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  *  Comments.js
  *
@@ -342,6 +348,7 @@ define([
                     textAddComment: me.textAddComment,
                     textCancel: me.textCancel,
                     textEnterCommentHint: me.textEnterCommentHint,
+                    textCtrlEnterHint: me.textCtrlEnterHint,
                     maxCommLength: Asc.c_oAscMaxCellOrCommentLength,
                     textComments: me.textComments
                 }));
@@ -529,6 +536,7 @@ define([
                         textReply: me.textReply,
                         textClose: me.textClose,
                         textComment: me.textComment,
+                        textCtrlEnterHint: me.textCtrlEnterHint,
                         maxCommLength: Asc.c_oAscMaxCellOrCommentLength
                     })),
                     emptyText: me.txtEmpty
@@ -980,6 +988,7 @@ define([
         textResolve             : 'Resolve',
         textOpen                : 'Open',
         textEnterCommentHint    : 'Enter your comment here',
+        textCtrlEnterHint       : 'Ctrl+Enter to submit',
         textEdit                : 'Edit',
         textAdd                 : "Add",
         textOpenAgain           : "Open Again",
