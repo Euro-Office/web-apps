@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  HintManager.js
  *
@@ -481,7 +486,7 @@ Common.UI.HintManager = new(function() {
     };
 
     var _init = function(api) {
-        if (Common.Utils.isIE || Common.UI.isMac && Common.Utils.isGecko) // turn off hints on IE and FireFox (shortcut F6 selects link in address bar)
+        if (Common.UI.isMac && Common.Utils.isGecko) // turn off hints on FireFox (shortcut F6 selects link in address bar)
             return;
         _api = api;
 
@@ -689,7 +694,7 @@ Common.UI.HintManager = new(function() {
     };
 
     var _clearHints = function (isComplete, leaveLockedKeyEvents) {
-        if (Common.Utils.isIE || Common.UI.isMac && Common.Utils.isGecko)
+        if (Common.UI.isMac && Common.Utils.isGecko)
             return;
         _hintVisible && _hideHints();
         if (_currentHints.length > 0) {

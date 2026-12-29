@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ScreenReaderFocus.js
  *
@@ -266,7 +271,7 @@ Common.UI.ScreenReaderFocusManager = new(function() {
     };
 
     var _init = function(api) {
-        if (Common.Utils.isIE || Common.UI.isMac && Common.Utils.isGecko) // turn off hints on IE and FireFox (shortcut F6 selects link in address bar)
+        if (Common.UI.isMac && Common.Utils.isGecko) // turn off hints on FireFox (shortcut F6 selects link in address bar)
             return;
         _api = api;
         _app = window.DE || window.PE || window.SSE || window.PDFE || window.VE;

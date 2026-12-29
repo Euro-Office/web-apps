@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  * Created on 28/08/2024.
  */
@@ -52,7 +57,7 @@ define([
         var _init = function (customization) {
             _customization = customization;
             _canChangeStyle = Common.UI.FeaturesManager.canChange('tabStyle', true);
-            _canChangeBackground = !Common.Utils.isIE && Common.UI.FeaturesManager.canChange('tabBackground', true);
+            _canChangeBackground = Common.UI.FeaturesManager.canChange('tabBackground', true);
 
             var value = Common.UI.FeaturesManager.getInitValue('tabStyle', true);
             if ( _canChangeStyle && Common.localStorage.itemExists("settings-tab-style")) { // get from local storage

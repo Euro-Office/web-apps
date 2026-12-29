@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  ComboBoxFonts.js
  *
@@ -378,10 +383,7 @@ define([
                     } else { // enter in dropdown list
                         $(e.target).click();
                         if (this.rendered) {
-                            if (Common.Utils.isIE)
-                                this._input.trigger('change', { onkeydown: true });
-                            else
-                                this._input.blur();
+                            this._input.blur();
                         }
                     }
                     return false;

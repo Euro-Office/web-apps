@@ -33,7 +33,10 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-const isIE = /msie|trident/i.test(navigator.userAgent);
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 
 var checkLocalStorage = (function () {
     try {
@@ -65,7 +68,7 @@ if ( window.nativeprocvars && window.nativeprocvars.rtl !== undefined ) {
         else ui_rtl = true;
 }
 
-if ( ui_rtl && !isIE ) {
+if ( ui_rtl ) {
     document.body.setAttribute('dir', 'rtl');
     document.body.classList.add('rtl');
 }
