@@ -925,9 +925,11 @@ define([], function () {
                 showSave: this.mode.showSaveButton && Common.UI.LayoutManager.isElementVisible('header-save'),
                 showPrint: this.mode.canPrint && this.mode.twoLevelHeader,
                 showQuickPrint: this.mode.canQuickPrint && this.mode.twoLevelHeader,
+                showSavePdf: Common.Views.Header.canSavePdfQuick(this.mode, 'pe-'),
                 mode: this.mode,
                 props: {
                     save: Common.localStorage.getBool('pe-quick-access-save', true),
+                    savePdf: Common.localStorage.getBool('pe-quick-access-save-pdf', true),
                     print: Common.localStorage.getBool('pe-quick-access-print', true),
                     quickPrint: Common.localStorage.getBool('pe-quick-access-quick-print', true),
                     undo: Common.localStorage.getBool('pe-quick-access-undo', true),

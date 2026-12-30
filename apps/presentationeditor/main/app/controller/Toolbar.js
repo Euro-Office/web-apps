@@ -175,6 +175,10 @@ define([
                     'save': function (opts) {
                         this.api.asc_Save();
                     },
+                    'save-pdf': function (opts) {
+                        // desktop/offline: opens the native "Save as" dialog with PDF preselected
+                        this.api && this.api.asc_DownloadAs(new Asc.asc_CDownloadOptions(Asc.c_oAscFileType.PDF));
+                    },
                     'undo': this.onUndo,
                     'redo': this.onRedo,
                     'startover': function(opts) {

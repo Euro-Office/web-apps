@@ -32,6 +32,12 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
+
 /**
  *  HintManager.js
  *
@@ -270,6 +276,14 @@ Common.UI.HintManager = new(function() {
         var visibleItems = arr.filter(function (item) {
             return $(item).is(':visible');
         });
+        // Items marked data-hint-order="last" get their letters after all the others,
+        // so adding such an item does not move the letters people already know.
+        var lastItems = visibleItems.filter(function (item) {
+            return $(item).attr('data-hint-order') === 'last';
+        });
+        if (lastItems.length > 0) {
+            visibleItems = _.difference(visibleItems, lastItems).concat(lastItems);
+        }
         var visibleItemsWithTitle = itemsWithTitle.filter(function (item) {
             return $(item).is(':visible');
         });

@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  CustomizeQuickAccessDialog.js
  *
@@ -61,6 +66,7 @@ define([], function () { 'use strict';
                 '<div class="box">',
                     '<label class="padding-medium">' + this.textMsg + '</label>',
                     '<div class="padding-small" id="quick-access-chb-save"></div>',
+                    '<div class="padding-small" id="quick-access-chb-save-pdf" style="display:none;"></div>',
                     '<div class="padding-small" id="quick-access-chb-print"></div>',
                     '<div class="padding-small" id="quick-access-chb-quick-print" style="display:none;"></div>',
                     '<div class="padding-small" id="quick-access-chb-undo"></div>',
@@ -90,6 +96,16 @@ define([], function () { 'use strict';
                     value: this.props.save
                 });
                 this.focusedComponents.push(this.chSave);
+            }
+
+            if (this.options.showSavePdf) {
+                this.chSavePdf = new Common.UI.CheckBox({
+                    el: $('#quick-access-chb-save-pdf'),
+                    labelText: this.textSavePdf,
+                    value: this.props.savePdf
+                });
+                this.focusedComponents.push(this.chSavePdf);
+                this.chSavePdf.show();
             }
 
             if (this.options.showPrint) {
@@ -148,6 +164,7 @@ define([], function () { 'use strict';
             if (event.currentTarget.attributes['result'].value === 'ok') {
                 Common.NotificationCenter.trigger('quickaccess:changed', {
                     save: this.chSave ? this.chSave.getValue() === 'checked' : undefined,
+                    savePdf: this.chSavePdf ? this.chSavePdf.getValue() === 'checked' : undefined,
                     print: this.chPrint ? this.chPrint.getValue() === 'checked' : undefined,
                     quickPrint: this.chQuickPrint ? this.chQuickPrint.getValue() === 'checked' : undefined,
                     undo: this.chUndo.getValue() === 'checked',
@@ -162,6 +179,7 @@ define([], function () { 'use strict';
         textTitle: 'Customize quick access',
         textMsg: 'Check the commands that will be displayed on the Quick Access Toolbar',
         textSave: 'Save',
+        textSavePdf: 'Save as PDF',
         textPrint: 'Print',
         textQuickPrint: 'Quick Print',
         textUndo: 'Undo',
