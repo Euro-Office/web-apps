@@ -7,7 +7,8 @@
 'use strict';
 
 // Gap 1: replaces grunt's copy:indexhtml + replace:indexhtml steps.
-// Copies *.html.deploy → *.html for each editor and substitutes @@SRC_ROOT@@.
+// Copies *.html.deploy → *.html for each editor and substitutes @@SRC_ROOT@@ and
+// the {{TOKEN}} brand values (see theme/README.md).
 // Does NOT clean destination dirs — those dirs contain webpack bundles, locale
 // files, and CSS that other pipeline steps own.
 //
@@ -31,6 +32,9 @@ const SRC_ROOT = REPO_ROOT;
 const APPS_SRC = path.join(REPO_ROOT, 'apps');
 const APPS_OUT = path.join(BUILD_ROOT, 'web-apps', 'apps');
 
+// Relative to apps/<editor>/main/; deploy-theme-images puts the theme's logos there.
+const HEADER_IMG = '../../common/main/resources/img/header';
+
 const DIRS = [
     { editor: 'documenteditor',     subpath: 'main'  },
     { editor: 'spreadsheeteditor',  subpath: 'main'  },
@@ -42,7 +46,11 @@ const DIRS = [
 
 async function main() {
     const { themeVal } = await import('../theme.config.mjs');
-    const APP_TITLE_TEXT = themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Euro Office');
+    const TOKENS = {
+        APP_TITLE_TEXT:   themeVal(process.env.APP_TITLE_TEXT, 'app_title', 'Euro Office'),
+        LOADER_LOGO:      `${HEADER_IMG}/${themeVal(null, 'loader_logo', '') || 'dark-logo_s.svg'}`,
+        LOADER_LOGO_DARK: `${HEADER_IMG}/${themeVal(null, 'loader_logo_dark', '') || 'header-logo_s.svg'}`,
+    };
     let totalCopied = 0;
 
     for (const { editor, subpath } of DIRS) {
@@ -68,7 +76,12 @@ async function main() {
             const content  = fs.readFileSync(path.join(srcDir, filename), 'utf8');
             const replaced = content
                 .replace(/@@SRC_ROOT@@/g, SRC_ROOT)
-                .replace(/\{\{APP_TITLE_TEXT\}\}/g, APP_TITLE_TEXT);
+                .replace(/\{\{([A-Z_]+)\}\}/g, (token, name) => {
+                    if (name in TOKENS) return TOKENS[name];
+                    console.error(`deploy-html: no value for ${token} in ${editor}/${subpath}/${filename}`);
+                    process.exitCode = 1;
+                    return token;
+                });
             const destName = filename.replace('.html.deploy', '.html');
             fs.writeFileSync(path.join(destDir, destName), replaced, 'utf8');
         }
