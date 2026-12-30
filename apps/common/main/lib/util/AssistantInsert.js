@@ -14,9 +14,18 @@ define([], function () { 'use strict';
 
     Common.Utils = Common.Utils || {};
 
-    // sdkjs parks this element on the page for the duration of a PasteHtml and
-    // refuses a second one while it is there (api_plugins.js).
-    var PASTE_GUARD_ID = 'pmpastehtml';
+    // sdkjs parses the HTML of a PasteHtml into this element and refuses a
+    // second one while it is there (apiBase_plugins.js). It lives in a hidden
+    // frame that sdkjs keeps for these pastes; older sdkjs put it on the page.
+    var PASTE_GUARD_ID = 'pmpastehtml',
+        PASTE_FRAME_ID = 'pmpastehtmlframe';
+
+    function pasteRunning() {
+        if (document.getElementById(PASTE_GUARD_ID)) return true;
+        var frame = document.getElementById(PASTE_FRAME_ID),
+            frameDoc = frame && frame.contentWindow && frame.contentWindow.document;
+        return !!(frameDoc && frameDoc.getElementById(PASTE_GUARD_ID));
+    }
 
     // 100 ms x 20 = 2 s. A paste of a few paragraphs is done in a fraction of
     // that; anything still running after it is not about to finish either.
@@ -41,7 +50,7 @@ define([], function () { 'use strict';
                 // PasteHtml is re-entrancy guarded on this element, so a second
                 // insertion while one is still running is dropped. Wait it out
                 // rather than losing the result.
-                if (document.getElementById(PASTE_GUARD_ID)) {
+                if (pasteRunning()) {
                     if (attempt < MAX_ATTEMPTS) {
                         setTimeout(function() {
                             Common.Utils.AssistantInsert.insert(api, result, attempt + 1);
