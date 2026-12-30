@@ -5293,5 +5293,10 @@
   "SSE.Views.WBProtection.txtSheetUnlockTitle": "Déprotéger la feuille de calcul",
   "SSE.Views.WBProtection.txtWBUnlockDescription": "Entrez un mot de passe pour déprotéger le classeur",
   "SSE.Views.WBProtection.txtWBUnlockTitle": "Déprotéger le classeur",
-  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Supprimer une case à cocher"
+  "SSE.Views.DocumentHolder.txtRemoveCheckbox": "Supprimer une case à cocher",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Enregistrer automatiquement le fichier toutes les",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "Minutes",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Sauvegarde le fichier où il est, avec Ctrl+S. Seulement pour les fichiers Office (docx, xlsx, pptx) et PDF; un nouveau fichier doit d'abord être sauvegardé au moins une fois.",
+  "Common.Translation.tipFileLockedBy": "Document est verrouillé pour modification par %1. Vous pouvez le modifier et le sauvegarder en tant que copie locale plus-tard.",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Aucune suggestion trouvée"
 }

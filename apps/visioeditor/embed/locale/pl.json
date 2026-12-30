@@ -8,7 +8,7 @@
   "common.view.modals.txtTitleProtected": "Plik chroniony",
   "common.view.modals.txtWidth": "Szerokość",
   "common.view.SearchBar.textFind": "Szukaj",
-  "VE.ApplicationController.convertationErrorText": "Konwersja nieudana",
+  "VE.ApplicationController.convertationErrorText": "Konwersja nieudana.",
   "VE.ApplicationController.convertationTimeoutText": "Przekroczono limit czasu konwersji.",
   "VE.ApplicationController.criticalErrorTitle": "Błąd",
   "VE.ApplicationController.downloadErrorText": "Pobieranie nieudane.",
@@ -30,7 +30,7 @@
   "VE.ApplicationController.errorUpdateVersionOnDisconnect": "Połączenie z zostało przywrócone, a wersja pliku została zmieniona.<br>Zanim będziesz mógł kontynuować pracę, musisz pobrać plik albo skopiować jego zawartość, aby mieć pewność, że nic nie zostało utracone, a następnie odśwież stronę.",
   "VE.ApplicationController.errorUserDrop": "Nie można uzyskać dostępu do tego pliku.",
   "VE.ApplicationController.notcriticalErrorTitle": "Ostrzeżenie",
-  "VE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku",
+  "VE.ApplicationController.openErrorText": "Wystąpił błąd podczas otwierania pliku.",
   "VE.ApplicationController.scriptLoadError": "Połączenie jest zbyt wolne, niektóre komponenty mogą być niezaładowane. Proszę odświeżyć stronę.",
   "VE.ApplicationController.textAnonymous": "Anonimowy użytkownik",
   "VE.ApplicationController.textGuest": "Gość",
@@ -56,7 +56,7 @@
   "VE.ApplicationController.errorCopyDisabled": "Ze względów bezpieczeństwa zawartość tego dokumentu nie może być kopiowana.",
   "VE.ApplicationController.errorFileNotAssembled": "Ten plik jest otwierany z kopii zapasowej serwera i nie jest zapisywany w pamięci.<br>Użyj opcji „Zapisz jako...”, aby zapisać go na dysku.",
   "VE.ApplicationController.errorForcedViewMode": "Ten plik jest otwarty w trybie przeglądania.<br>Plik jest zablokowany do edycji lub Twoje prawa dostępu nie pozwalają na edycję.",
-  "VE.ApplicationController.txtNo": "NIE",
+  "VE.ApplicationController.txtNo": "Nie",
   "VE.ApplicationController.txtOpenWarning": "Kliknięcie tego linku może być szkodliwe dla Twojego urządzenia i danych. Aby chronić swój komputer, klikaj tylko linki pochodzące z zaufanych źródeł. Ta lokalizacja może być niebezpieczna:<br>%1<br>Czy na pewno chcesz kontynuować?",
   "VE.ApplicationController.txtYes": "Tak"
 }

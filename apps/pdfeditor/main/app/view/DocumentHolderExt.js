@@ -1715,6 +1715,10 @@ define([], function () {
                 value : 'paste'
             });
 
+            me.mnuExtractPages = new Common.UI.MenuItem({
+                caption     : me.txtExtractPages
+            });
+
             var menuPageDelSeparator = new Common.UI.MenuItem({
                 caption     : '--'
             });
@@ -1760,6 +1764,8 @@ define([], function () {
                         me.mnuRotatePageRight.setVisible(value.isPageSelect===true);
                         me.mnuRotatePageLeft.setVisible(value.isPageSelect===true);
                         me.mnuDeletePage.setVisible(value.isPageSelect===true);
+                        // the new file is a download: not for users without permissions.download
+                        me.mnuExtractPages.setVisible(value.isPageSelect===true && !!(me.mode && me.mode.canDownload));
                         me.mnuCopyPage.setVisible(value.isPageSelect===true);
                         me.mnuCutPage.setVisible(value.isPageSelect===true);
                         menuPageNewSeparator.setVisible(value.isPageSelect===true);
@@ -1798,6 +1804,7 @@ define([], function () {
                     me.mnuRotateAllRight,
                     me.mnuRotateAllLeft,
                     menuPageDelSeparator,
+                    me.mnuExtractPages,
                     me.mnuDeletePage
                 ]
             }).on('hide:after', function(menu, e, isFromInputControl) {

@@ -354,7 +354,9 @@
       "textVerticalAxis": "Püstloodis telg",
       "textHorizontalAxis": "Rõhtloodis telg",
       "textSize": "Suurus",
-      "textSheet": "Leht"
+      "textSheet": "Leht",
+      "textHyperlink": "Link",
+      "textLink": "Link"
     },
     "Add": {
       "textChart": "Diagramm",
@@ -381,7 +383,8 @@
       "textScreenTip": "Ekraanivihje",
       "txtNotUrl": "See väli peaks olema võrguaadress, mis näeb välja sarnane, kui: „https://www.toredomeen.com“",
       "sCatDateAndTime": "Kuupäev ja kellaaeg",
-      "textSheet": "Leht"
+      "textSheet": "Leht",
+      "textLink": "Link"
     }
   },
   "Statusbar": {

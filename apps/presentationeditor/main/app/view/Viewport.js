@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    Viewport.js
  *
@@ -137,7 +142,7 @@ define([
                 rely: true,
                 alias: 'right',
                 resize: {
-                    hidden: false,
+                    hidden: true, // only a plugin panel can be resized; shown when one opens
                     autohide: false,
                     min: -600,
                     max: -260

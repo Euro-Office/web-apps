@@ -329,6 +329,7 @@ define([
             } else {
                 target_pane_parent.css("display", "none" );
                 $(this.el).width(SCALE_MIN);
+                this.hideResizer();
                 this.minimizedMode = true;
                 Common.localStorage.setItem("sse-hide-right-settings", 1);
                 Common.Utils.InternalSettings.set("sse-hide-right-settings", true);
@@ -363,6 +364,13 @@ define([
             return (this.minimizedMode || active.length === 0) ? null : active[0].id;
         },
 
+        // A closed panel has nothing to resize: without this the bar next to the
+        // scroll bar opened an empty panel.
+        hideResizer: function() {
+            const viewport = SSE.getController('Viewport') && SSE.getController('Viewport').getView('Viewport');
+            viewport && viewport.hlayout && viewport.hlayout.hideItemResizer('right', true);
+        },
+
         clearSelection: function() {
             var target_pane = $(".right-panel");
             target_pane.find('.content-box > .active').removeClass('active');
@@ -372,6 +380,7 @@ define([
             });
             target_pane.css("display", "none" );
             $(this.el).width(SCALE_MIN);
+            this.hideResizer();
             this.minimizedMode = true;
             Common.NotificationCenter.trigger('layout:changed', 'rightmenu');
         },

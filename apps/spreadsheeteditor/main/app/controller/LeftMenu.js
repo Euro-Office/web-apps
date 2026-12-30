@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 define([
     'core',
     'common/main/lib/util/Shortcuts',
@@ -229,6 +234,16 @@ define([
             this.leftMenu.setDisabledPluginButtons(disable);
         },
 
+        // The user's edit mode. While editing is disabled (disconnect, background open) SetDisabled turns the shared
+        // mode.isEdit off, so what is built once, such as the post-load elements, must ask here instead.
+        // @param {Object} [mode] the caller's mode, used when editing is not disabled
+        isEditMode: function(mode) {
+            if (this.mode && this.leftMenu && this.leftMenu._state.disabled)
+                return !!this.previsEdit;
+            mode = mode || this.mode;
+            return !!(mode && mode.isEdit);
+        },
+
         createDelayedElements: function() {
             /** coauthoring begin **/
             if ( this.mode.canCoAuthoring ) {
@@ -262,7 +277,7 @@ define([
         },
 
         initializeSpellcheck: function () {
-            if (this.mode.isEdit && Common.UI.FeaturesManager.canChange('spellcheck')) {
+            if (this.isEditMode() && Common.UI.FeaturesManager.canChange('spellcheck')) {
                 Common.UI.LayoutManager.isElementVisible('leftMenu-spellcheck') && this.leftMenu.btnSpellcheck.show();
                 this.leftMenu.setOptionsPanel('spellcheck', this.getApplication().getController('Spellcheck').getView('Spellcheck'));
                 this.leftMenu.clearMoreButton();
