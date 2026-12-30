@@ -1609,13 +1609,16 @@ define([], function () {
                 validateOnChange : true,
                 validation       : function () { return true; }
             }).on ('changing', function (input, value) {
-                if (value.length) {
-                    value = value.replace(/([.?*+^$[\]\\(){}|-])/g, "\\$1");
-                    me.filter = new RegExp(value, 'ig');
-                } else {
-                    me.filter = undefined;
+                me.filter = value.length ? new RegExp(SSE.Views.AutoFilterDialog.eoSearchPattern(value), 'i') : undefined;
+                // #99: debounce list rebuilds while the user types.
+                me.clearSearchTimer();
+                me.searchTimer = _.delay(function () { me.searchTimer = undefined; me.setupDataCells(); }, 250);
+            }).on ('keydown:before', function (input, event) {
+                if (event.keyCode == Common.UI.Keys.RETURN) {
+                    // #99: Enter applies the current text without waiting.
+                    me.clearSearchTimer();
+                    me.setupDataCells();
                 }
-                me.setupDataCells();
             });
 
             this.cells = new Common.UI.TreeViewStore();
@@ -2646,6 +2649,14 @@ define([], function () {
                     this.configTo.asc_getFilterObj().asc_setType(Asc.c_oAscAutoFilterTypes.Filters);
                     this.api.asc_applyAutoFilter(this.configTo);
                 }
+            }
+        },
+
+        // #99: pending debounced search of the value list
+        clearSearchTimer: function () {
+            if (this.searchTimer) {
+                clearTimeout(this.searchTimer);
+                this.searchTimer = undefined;
             }
         },
 
