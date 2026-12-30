@@ -3226,15 +3226,6 @@ define([
                 })
             },
 
-            warningDocumentIsLocked: function() {
-                var me = this;
-                var _disable_ui = function (disable) {
-                    me.disableEditing(disable, 'reconnect');
-                };
-
-                Common.Utils.warningDocumentIsLocked({disablefunc: _disable_ui});
-            },
-
             onRunAutostartMacroses: function() {
                 var me = this,
                     enable = !this.editorConfig.customization || (this.editorConfig.customization.macros!==false);

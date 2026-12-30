@@ -429,10 +429,13 @@ define([
                 const api = webapp.getController('Main').api;
                 const locktype = api.asc_getLocalRestrictions ? api.asc_getLocalRestrictions() : Asc.c_oAscLocalRestrictionType.None;
                 const lockowner = api.asc_getLocalRestrictionsOwner ? api.asc_getLocalRestrictionsOwner() : '';
-                if ( Asc.c_oAscLocalRestrictionType.None !== locktype ) {
-                    features.readonly = true;
-
-                    header.setDocumentReadOnly(true);
+                const setReadOnly = function (readonly) {
+                    features.readonly = readonly;
+                    header.setDocumentReadOnly(readonly);
+                    native.execCommand('webapps:features', JSON.stringify(features));
+                };
+                // the user can make changes, but has to save them as another file
+                const editAsCopy = function () {
                     api.asc_setLocalRestrictions(Asc.c_oAscLocalRestrictionType.None);
 
                     (new Common.UI.SynchronizeTip({
@@ -445,15 +448,71 @@ define([
                         this.close();
                     }).show();
 
-                    native.execCommand('webapps:features', JSON.stringify(features));
-
                     api.asc_registerCallback('asc_onDocumentName', function () {
-                        if ( features.readonly ) {
-                            if ( api.asc_getLocalRestrictions() == Asc.c_oAscLocalRestrictionType.None ) {
-                                features.readonly = false;
-                                header.setDocumentReadOnly(false);
-                                native.execCommand('webapps:features', JSON.stringify(features));
+                        if ( features.readonly && api.asc_getLocalRestrictions() == Asc.c_oAscLocalRestrictionType.None )
+                            setReadOnly(false);
+                    });
+                };
+
+                const onUnlockFailed = function () {
+                    const canReload = native.IsLocalFileExist(native.LocalFileGetSourcePath());
+                    const buttons = [{
+                        value: 'view',
+                        caption: Common.Locale.get("warnFileLockedBtnView",{name:"Common.Translation", default: "Open for viewing"})
+                    }];
+                    // Enter presses the first button
+                    canReload && buttons.unshift({
+                        value: 'reload',
+                        caption: Common.Locale.get("warnFileBtnReload",{name:"Common.Translation", default: "Reload"})
+                    });
+                    Common.UI.warning({
+                        msg: canReload ? Common.Locale.get("warnFileUnlockFailed",{name:"Common.Translation", default: "The document couldn't be unlocked. Someone may have opened or changed it in the meantime."}) :
+                                         Common.Locale.get("warnFileUnlockNotFound",{name:"Common.Translation", default: "The document couldn't be unlocked because its file can't be found. It may have been deleted, moved or renamed."}),
+                        maxwidth: 600,
+                        buttons: buttons,
+                        primary: buttons[0].value,
+                        callback: function (btn) {
+                            if ( btn !== 'reload' ) {
+                                editAsCopy();
+                                return;
                             }
+                            // nothing could be typed yet, and the app would drop the page's question silently
+                            window.onbeforeunload = null;
+                            native.LocalFileReload();
+                        }
+                    });
+                };
+
+                if ( Asc.c_oAscLocalRestrictionType.None !== locktype ) {
+                    // set only if nothing but a lock file is in the way
+                    const lockfile = api.asc_getLocalRestrictionsLockFile ? api.asc_getLocalRestrictionsLockFile() : null;
+
+                    setReadOnly(true);
+                    if ( !lockfile ) {
+                        editAsCopy();
+                        return;
+                    }
+
+                    // No editing until the user answers. Set again, because some editors drop it while loading.
+                    api.asc_addRestriction(Asc.c_oAscRestrictionType.View);
+                    Common.Utils.warningDocumentIsLocked({
+                        owner: lockowner,
+                        host: lockfile.host,
+                        date: lockfile.date,
+                        callback: function (unlock) {
+                            if ( !unlock ) {
+                                editAsCopy();
+                                return;
+                            }
+
+                            api.asc_overrideLocalLock(function (isTaken) {
+                                if ( isTaken ) {
+                                    api.asc_setLocalRestrictions(Asc.c_oAscLocalRestrictionType.None);
+                                    setReadOnly(false);
+                                } else {
+                                    onUnlockFailed();
+                                }
+                            });
                         }
                     });
                 }

@@ -1252,36 +1252,38 @@ define([], function () {
         }
     }
 
+    // Asks whether to edit a document although there is a lock on it, which may just be left over.
+    // opts: owner, host, date - who holds it, on which computer and since when, each may be missing
+    //       callback(unlock) - false also if the dialog is closed
     Common.Utils.warningDocumentIsLocked = function (opts) {
-        if (opts.disablefunc)
-            opts.disablefunc(true);
+        var text = function (id, def, value) {
+            // the values come from a lock file anyone may write, and the dialog shows HTML
+            return Common.Locale.get(id, {name: "Common.Translation", default: def})
+                .replace('%1', function () { return Common.Utils.String.htmlEncode(value); });
+        };
 
-        var app = window.DE || window.PE || window.SSE || window.PDFE || window.VE;
+        var msg = opts.owner ? text("warnFileLockedBy", "%1 has locked this document and may still have it open.", opts.owner) :
+                               text("warnFileLockedBySomeone", "Someone has locked this document and may still have it open.");
+        if (opts.host)
+            msg += '<br>' + text("warnFileLockedHost", "Computer: %1", opts.host);
+        if (opts.date)
+            msg += '<br>' + text("warnFileLockedDate", "Locked since: %1", opts.date);
+        msg += '<br><br>' + text("warnFileLockedRisk", "If you unlock it while it is still in use, changes can be lost.");
 
         Common.UI.warning({
-            msg: Common.Locale.get("warnFileLocked", {
-                name: "Common.Translation",
-                default: "You can't edit this file. Document is in use by another application."
-            }),
+            msg: msg,
+            maxwidth: 600,
+            // Enter presses the first button
             buttons: [{
                 value: 'view',
-                caption: Common.Locale.get("warnFileLockedBtnView", {
-                    name: "Common.Translation",
-                    default: "Open for viewing"
-                })
+                caption: text("warnFileLockedBtnView", "Open for viewing")
             }, {
                 value: 'edit',
-                caption: Common.Locale.get("warnFileLockedBtnEdit", {
-                    name: "Common.Translation",
-                    default: "Create a copy"
-                })
+                caption: text("warnFileLockedBtnUnlock", "Unlock and edit")
             }],
             primary: 'view',
             callback: function (btn) {
-                if (btn == 'edit') {
-                    if (opts.disablefunc) opts.disablefunc(false);
-                    app.getController('Main').api.asc_setLocalRestrictions(Asc.c_oAscLocalRestrictionType.None);
-                }
+                opts.callback(btn == 'edit');
             }
         });
     };

@@ -1949,15 +1949,6 @@ define([
                 }
             },
 
-            warningDocumentIsLocked: function() {
-                var me = this;
-                var _disable_ui = function (disable) {
-                    me.disableEditing(disable, 'reconnect');
-                };
-
-                Common.Utils.warningDocumentIsLocked({disablefunc: _disable_ui});
-            },
-
             showRenameUserDialog: function() {
                 if (this._renameDialog) return;
 
