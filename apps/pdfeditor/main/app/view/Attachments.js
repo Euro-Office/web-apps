@@ -22,8 +22,13 @@ define([
                 '<div id="attachments-header">',
                     '<label role="heading"><%= scope.textAttachments %></label>',
                     '<div id="attachments-btn-close" class="float-right margin-left-4"></div>',
-                    '<div id="attachments-btn-save" class="float-right margin-left-4"></div>',
-                    '<div id="attachments-btn-open" class="float-right"></div>',
+                '</div>',
+                '<div id="attachments-buttons">',
+                    '<div id="attachments-btn-open"></div>',
+                    '<div id="attachments-btn-save"></div>',
+                    '<div id="attachments-btn-add"></div>',
+                    '<div id="attachments-btn-description"></div>',
+                    '<div id="attachments-btn-delete"></div>',
                 '</div>',
                 '<div id="attachments-list"></div>',
             '</div>'
@@ -49,6 +54,30 @@ define([
                 disabled: true
             });
 
+            this.btnAdd = new Common.UI.Button({
+                parentEl: $('#attachments-btn-add', this.$el),
+                cls: 'btn-toolbar',
+                iconCls: 'toolbar__icon btn-zoomup',
+                hint: this.textAdd,
+                disabled: true
+            });
+
+            this.btnDescription = new Common.UI.Button({
+                parentEl: $('#attachments-btn-description', this.$el),
+                cls: 'btn-toolbar',
+                iconCls: 'toolbar__icon btn-edit',
+                hint: this.textDescription,
+                disabled: true
+            });
+
+            this.btnDelete = new Common.UI.Button({
+                parentEl: $('#attachments-btn-delete', this.$el),
+                cls: 'btn-toolbar',
+                iconCls: 'toolbar__icon btn-cc-remove',
+                hint: this.textDelete,
+                disabled: true
+            });
+
             this.btnClose = new Common.UI.Button({
                 parentEl: $('#attachments-btn-close', this.$el),
                 cls: 'btn-toolbar',
@@ -62,9 +91,11 @@ define([
                 store: new Common.UI.DataViewStore(),
                 enableKeyEvents: true,
                 keyMoveDirection: 'vertical',
+                emptyText: this.textEmpty,
                 itemTemplate: _.template([
                     '<div id="<%= id %>" class="attachment-item">',
                         '<div class="attachment-name"><%- name %></div>',
+                        '<% if (description) { %><div class="attachment-description"><%- description %></div><% } %>',
                         '<div class="attachment-size"><%- sizeText %></div>',
                     '</div>'
                 ].join(''))
@@ -87,7 +118,11 @@ define([
         textAttachments: 'Attachments',
         textClosePanel: 'Close attachments',
         textOpen: 'Open in a new tab',
-        textSave: 'Save file'
+        textSave: 'Save file',
+        textAdd: 'Add files',
+        textDescription: 'Edit description',
+        textDelete: 'Delete file',
+        textEmpty: 'This document has no attachments.'
 
     }, PDFE.Views.Attachments || {}));
 });

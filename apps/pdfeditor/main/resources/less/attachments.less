@@ -23,9 +23,18 @@
         }
     }
 
+    #attachments-buttons {
+        display: flex;
+        gap: 4px;
+        height: 37px;
+        padding: 6px 12px;
+        border-bottom: @scaled-one-px-value-ie solid @border-toolbar-ie;
+        border-bottom: @scaled-one-px-value solid @border-toolbar;
+    }
+
     #attachments-list {
         position: relative;
-        height: calc(100% - 45px);
+        height: calc(100% - 82px);
         width: 100%;
         overflow: hidden;
 
@@ -50,6 +59,11 @@
 
         .attachment-name {
             overflow-wrap: anywhere;
+        }
+
+        .attachment-description {
+            overflow-wrap: anywhere;
+            font-style: italic;
         }
 
         .attachment-size {

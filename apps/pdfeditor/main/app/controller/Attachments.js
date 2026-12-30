@@ -31,11 +31,15 @@ define([
             this.panelAttachments = this.createView('Attachments');
             this.panelAttachments.on('render:after', _.bind(this.onAfterRender, this));
             this._files = [];
+            // The rights change between viewing and editing
+            Common.NotificationCenter.on('pdf:mode-changed', _.bind(this.updatePanel, this));
         },
 
         setApi: function(api) {
             this.api = api;
             this.api.asc_registerCallback('asc_onAttachmentsUpdate', _.bind(this.onAttachmentsUpdate, this));
+            this.api.asc_registerCallback('asc_onAttachmentOpenError', _.bind(this.showError, this, this.errorOpen));
+            this.api.asc_registerCallback('asc_onAttachmentFileChanged', _.bind(this.onFileChanged, this));
             return this;
         },
 
@@ -50,6 +54,9 @@ define([
             });
             panel.btnOpen.on('click', _.bind(this.onOpen, this));
             panel.btnSave.on('click', _.bind(this.onSave, this));
+            panel.btnAdd.on('click', _.bind(this.onAdd, this));
+            panel.btnDescription.on('click', _.bind(this.onDescription, this));
+            panel.btnDelete.on('click', _.bind(this.onDelete, this));
             panel.listFiles.on('item:select', _.bind(this.updateButtons, this));
             panel.listFiles.on('item:deselect', _.bind(this.updateButtons, this));
             panel.listFiles.on('item:dblclick', _.bind(function(list, item, record) {
@@ -61,29 +68,46 @@ define([
         onAttachmentsUpdate: function(files) {
             // Saving an embedded file is a download
             this._files = this.mode.canDownload ? files : [];
-            // The desktop app has no browser tabs
-            this.panelAttachments.btnOpen.setVisible(!this.mode.isDesktopApp);
+            this._isLoaded = true;
+            this.updatePanel();
+        },
+
+        updatePanel: function() {
+            if (!this._isLoaded) return;
             this.fillList();
 
+            // Without files the panel is there only to add some
             var leftMenu = this.getApplication().getController('LeftMenu').getView('LeftMenu'),
-                hasFiles = this._files.length > 0;
-            if (!hasFiles && leftMenu.btnAttachments.pressed)
+                isVisible = this._files.length > 0 || this.canEdit();
+            if (!isVisible && leftMenu.btnAttachments.pressed)
                 Common.NotificationCenter.trigger('leftmenu:change', 'hide');
-            leftMenu.setAttachmentsVisible(hasFiles);
+            leftMenu.setAttachmentsVisible(isVisible);
+        },
+
+        // The panel is drawn before the controller gets the api and the mode
+        canEdit: function() {
+            return !!(this.api && this.mode && this.mode.isPDFEdit && this.mode.canDownload && this.api.asc_canEditAttachments && this.api.asc_canEditAttachments());
         },
 
         fillList: function() {
             if (!this.panelAttachments.listFiles) return;
 
-            var me = this;
-            this.panelAttachments.listFiles.store.reset(_.map(this._files, function(file) {
+            var me = this,
+                list = this.panelAttachments.listFiles,
+                selected = list.getSelectedRec(),
+                index = selected ? selected.get('index') : undefined;
+            list.store.reset(_.map(this._files, function(file) {
                 return {
                     index: file.index,
                     name: file.name,
+                    description: file.description,
                     isPdf: file.isPdf,
+                    isEditable: file.isEditable,
                     sizeText: me.getSizeText(file.size)
                 };
             }));
+            selected = index !== undefined && list.store.findWhere({index: index});
+            selected && list.selectRecord(selected, true);
             this.updateButtons();
         },
 
@@ -95,31 +119,94 @@ define([
         },
 
         canOpen: function(record) {
-            return !!record && record.get('isPdf') && !this.mode.isDesktopApp;
+            return !!record && record.get('isPdf');
         },
 
         updateButtons: function() {
-            var record = this.panelAttachments.listFiles.getSelectedRec();
-            this.panelAttachments.btnOpen.setDisabled(!this.canOpen(record));
-            this.panelAttachments.btnSave.setDisabled(!record);
+            var panel = this.panelAttachments,
+                record = panel.listFiles.getSelectedRec(),
+                canEdit = this.canEdit(),
+                canChange = canEdit && !!record && record.get('isEditable');
+            panel.btnOpen.setDisabled(!this.canOpen(record));
+            panel.btnSave.setDisabled(!record);
+            _.each([panel.btnAdd, panel.btnDescription, panel.btnDelete], function(button) {
+                button.setVisible(canEdit);
+            });
+            panel.btnAdd.setDisabled(!canEdit);
+            panel.btnDescription.setDisabled(!canChange);
+            panel.btnDelete.setDisabled(!canChange);
         },
 
         onOpen: function() {
             var record = this.panelAttachments.listFiles.getSelectedRec();
-            record && !this.api.asc_openAttachment(record.get('index')) && this.showError();
+            record && !this.api.asc_openAttachment(record.get('index')) && this.showError(this.errorRead);
         },
 
         onSave: function() {
             var record = this.panelAttachments.listFiles.getSelectedRec();
-            record && !this.api.asc_saveAttachment(record.get('index')) && this.showError();
+            record && !this.api.asc_saveAttachment(record.get('index')) && this.showError(this.errorRead);
         },
 
-        showError: function() {
-            Common.UI.warning({msg: this.errorRead});
+        onAdd: function() {
+            var me = this;
+            this.api.asc_addAttachmentsFromFile(function(isAdded, tooLarge) {
+                if (tooLarge)
+                    me.showError(Common.Utils.String.format(me.errorSize, Common.Utils.String.htmlEncode(tooLarge), me.getSizeText(me.api.asc_getAttachmentMaxSize())));
+                else if (!isAdded)
+                    me.showError(me.errorAdd);
+            });
+        },
+
+        onDescription: function() {
+            var me = this,
+                record = this.panelAttachments.listFiles.getSelectedRec();
+            if (!record) return;
+            var index = record.get('index');
+            (new Common.Views.TextInputDialog({
+                title: this.textDescription,
+                label: Common.Utils.String.htmlEncode(record.get('name')),
+                value: record.get('description'),
+                inputConfig: {maxLength: 1000},
+                handler: function(result, value) {
+                    if (result === 'ok' && value !== record.get('description') && !me.api.asc_setAttachmentDescription(index, value))
+                        me.showError(me.errorChange);
+                }
+            })).show();
+        },
+
+        onDelete: function() {
+            var record = this.panelAttachments.listFiles.getSelectedRec();
+            record && !this.api.asc_removeAttachment(record.get('index')) && this.showError(this.errorChange);
+        },
+
+        // An attached PDF was changed and saved in its own tab
+        onFileChanged: function(index, name) {
+            var me = this;
+            Common.UI.warning({
+                title: this.textChangedTitle,
+                msg: Common.Utils.String.format(this.textChanged, Common.Utils.String.htmlEncode(name)),
+                buttons: ['yes', 'no'],
+                primary: 'yes',
+                callback: function(button) {
+                    if (button === 'yes' && !me.api.asc_updateAttachment(index))
+                        me.showError(me.errorChange);
+                }
+            });
+        },
+
+        showError: function(message) {
+            Common.UI.warning({msg: message});
         },
 
         textBytes: 'bytes',
-        errorRead: 'The attached file cannot be read.'
+        textDescription: 'Description',
+        textChangedTitle: 'Attachment changed',
+        textChanged: 'The attachment "{0}" was changed and saved in its own tab. Do you want to put the changed file into this PDF?',
+        errorRead: 'The attached file cannot be read.',
+        errorOpen: 'The attached file cannot be opened.',
+        errorAdd: 'The files cannot be added.',
+        errorChange: 'The attachment cannot be changed.',
+        errorSize: 'The file "{0}" is too large. An attachment can have up to {1}.'
 
     }, PDFE.Controllers.Attachments || {}));
 });
