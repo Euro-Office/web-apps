@@ -1326,7 +1326,12 @@ define([], function () {
             }
 
              var diagramEditor = this.getApplication().getController('Common.Controllers.ExternalDiagramEditor').getView('Common.Views.ExternalDiagramEditor');
-             if (diagramEditor && diagramEditor.isVisible() && me._state.currentChartRect) {
+             // Follow the chart only while the user has not moved the window
+             // themselves: the selection event re-fires when chart data is applied
+             // back from the editor, and re-positioning then would override the
+             // user's placement of the window.
+             if (diagramEditor && diagramEditor.isVisible() && me._state.currentChartRect &&
+                 !diagramEditor.dragging.wasDragged && !diagramEditor.resizing.wasResized) {
                  let x, y;
                  this.checkEditorOffsets();
 
