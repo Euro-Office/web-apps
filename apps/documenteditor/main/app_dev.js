@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  app.js
  *
@@ -133,6 +138,7 @@ require([
             'FormsTab',
             'Navigation',
             'PageThumbnails',
+            'Spellcheck',
             'RightMenu',
             'LeftMenu',
             'Main',
@@ -176,6 +182,7 @@ require([
                 'documenteditor/main/app/controller/FormsTab',
                 'documenteditor/main/app/controller/Navigation',
                 'documenteditor/main/app/controller/PageThumbnails',
+                'documenteditor/main/app/controller/Spellcheck',
                 'documenteditor/main/app/controller/Statusbar',
                 'documenteditor/main/app/controller/RightMenu',
                 'documenteditor/main/app/controller/LeftMenu',
