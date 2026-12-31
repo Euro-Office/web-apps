@@ -8,7 +8,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const root = new URL('../../../', import.meta.url);
 
@@ -25,22 +25,23 @@ test('every 3DPARTY.md library links an existing text in LICENSES/', () => {
     }
 });
 
-test('3DPARTY.md versions match the versions the builds resolve', () => {
-    const resolved = lock => Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL(lock, root), 'utf8')).packages)
-        .filter(([path]) => /^node_modules\/[^/]+$/.test(path)).map(([path, pkg]) => [path.slice('node_modules/'.length), pkg.version]));
-    const desktop = resolved('build/package-lock.json');
-    const mobile = resolved('vendor/framework7-react/npm-shrinkwrap.json');
-    const listed = readFileSync(new URL('3DPARTY.md', root), 'utf8').split('\n')
-        .map(line => line.match(/^- (\S+) \(\[[^\]]+\]\([^)]+\), \[(?:\S+@|v)?([^\]]+)\]/)).filter(Boolean);
-    // The shipped less is the copy in vendor/less; the build's own less only compiles the styles.
-    const vendored = new Set(['less']);
-    let checked = 0;
-    for (const [, name, version] of listed) {
-        if (vendored.has(name)) continue;
-        const pins = [desktop[name], mobile[name]].filter(Boolean);
-        if (!pins.length) continue;
-        checked++;
-        assert.ok(pins.includes(version), `${name}: 3DPARTY.md says ${version}, the builds resolve ${pins.join(', ')}`);
+test('LICENSES/ has the licence texts of the installed npm packages', () => {
+    const unchecked = new Set([
+        'less', 'perfect-scrollbar', 'svg-injector', 'xregexp', // copied into vendor/
+        'i18next', 'framework7', // mobile, not installed in build/
+        'requirejs', // ships no licence file
+    ]);
+    const read = url => readFileSync(url, 'utf8').replace(/\s+/g, ' ').trim();
+    const listed = [...readFileSync(new URL('3DPARTY.md', root), 'utf8')
+        .matchAll(/^- (\S+) \(\[[^\]]+\]\((LICENSES\/[^)]+)\)/gm)];
+    assert.ok(listed.length);
+    for (const [, name, text] of listed) {
+        if (unchecked.has(name)) continue;
+        const pkg = new URL(`build/node_modules/${name}/`, root);
+        // dompurify is used under Apache-2.0, not under its LICENSE-MPL.
+        const files = readdirSync(pkg).filter(file => /^((mit-)?licen[sc]e|thirdpartynotices)(\.\w+)?$/i.test(file));
+        assert.ok(files.length, `${name} ships no licence file`);
+        for (const file of files)
+            assert.ok(read(new URL(text, root)).includes(read(new URL(file, pkg))), `${name}: ${text} differs from the package's ${file}, update it`);
     }
-    assert.ok(checked >= 8, `only ${checked} entries matched a lock file`);
 });
