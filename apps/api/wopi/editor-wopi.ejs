@@ -113,6 +113,7 @@ div {
         var sessionId;
         var fileInfo;
         var insertImageType;
+        var lastUserActivity = Date.now();
 
         var innerAlert = function (message) {
             if (console && console.log)
@@ -153,6 +154,9 @@ div {
             },
             'Host_PostmessageReady': function (data) {
                 innerAlert('Host_PostmessageReady');
+            },
+            'Get_User_State': function (data) {
+                _postMessage('Get_User_State_Resp', getUserState(Date.now(), lastUserActivity));
             }
         };
 
@@ -323,6 +327,10 @@ div {
             window.location.reload();
         };
 
+        var onUserActivity = function () {
+            lastUserActivity = Date.now();
+        };
+
         var getWopiFileUrl = function(fileInfo, userAuth) {
            let url;
            if (fileInfo.FileUrl) {
@@ -462,6 +470,7 @@ div {
 				"events": {
                     "onAppReady": onAppReady,
                     "onDocumentStateChange": fileInfo.EditNotificationPostMessage ? onDocumentStateChange : undefined,
+                    "onUserActivity": onUserActivity,
                     'onRequestEditRights': fileInfo.EditModePostMessage || fileInfo.HostEditUrl ? onRequestEditRights : undefined,
                     'onRequestSaveAs': customizationSaveAs ? onRequestSaveAs : undefined,
                     "onError": onError,
@@ -639,6 +648,17 @@ div {
 			}
 
 			return target;
+		}
+
+		// WOPI Get_User_State reply, matching Collabora's shape. A host polls
+		// this to feed its idle logout; the editor reports onUserActivity at
+		// most every 10 seconds, so Elapsed is accurate to about that.
+		var getUserState = function(now, lastActivity) {
+			var elapsed = Math.max(0, Math.floor((now - lastActivity) / 1000));
+			return {
+				"State": elapsed < 30 ? "active" : "idle",
+				"Elapsed": elapsed
+			};
 		}
 
         if (window.addEventListener) {
