@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    LeftMenu.js
  *
@@ -184,6 +189,7 @@ define([
             if (this.mode.canUseHistory)
                 this.getApplication().getController('Common.Controllers.History').setApi(this.api).setMode(this.mode);
             this.getApplication().getController('PageThumbnails').setApi(this.api).setMode(this.mode);
+            this.getApplication().getController('Attachments').setApi(this.api).setMode(this.mode);
             this.getApplication().getController('Search').setApi(this.api).setMode(this.mode);
             this.leftMenu.setOptionsPanel('advancedsearch', this.getApplication().getController('Search').getView('Common.Views.SearchPanel'));
             return this;
@@ -226,6 +232,8 @@ define([
             } else {
                 this.leftMenu.btnThumbnails.hide();
             }
+
+            this.leftMenu.setOptionsPanel('attachments', this.getApplication().getController('Attachments').getView('Attachments'));
 
             (this.mode.trialMode || this.mode.isBeta) && this.leftMenu.setDeveloperMode(this.mode.trialMode, this.mode.isBeta, this.mode.buildVersion);
             Common.util.Shortcuts.resumeEvents();
@@ -692,6 +700,8 @@ define([
                 this.leftMenu.btnNavigation.setDisabled(disable);
             if (!options || options.thumbnails && options.thumbnails.disable)
                 this.leftMenu.btnThumbnails.setDisabled(disable);
+            if (!options || options.attachments && options.attachments.disable)
+                this.leftMenu.btnAttachments.setDisabled(disable);
 
             this.leftMenu.setDisabledPluginButtons(disable);
         },
@@ -770,6 +780,10 @@ define([
                         this.leftMenu.btnThumbnails.toggle(false);
                         this.leftMenu.panelThumbnails.hide();
                         this.leftMenu.onBtnMenuClick(this.leftMenu.btnThumbnails);
+                    } else if (this.leftMenu.btnAttachments.isActive()) {
+                        this.leftMenu.btnAttachments.toggle(false);
+                        this.leftMenu.panelAttachments.hide();
+                        this.leftMenu.onBtnMenuClick(this.leftMenu.btnAttachments);
                     } else if (this.leftMenu.btnSearchBar.isActive()) {
                         this.leftMenu.btnSearchBar.toggle(false);
                         this.leftMenu.onBtnMenuClick(this.leftMenu.btnSearchBar);

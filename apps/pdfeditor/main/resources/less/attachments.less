@@ -1,0 +1,74 @@
+/*
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ */
+
+#attachments-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    #attachments-header {
+        position: relative;
+        height: 45px;
+        padding: 12px;
+        overflow: hidden;
+        border-bottom: @scaled-one-px-value-ie solid @border-toolbar-ie;
+        border-bottom: @scaled-one-px-value solid @border-toolbar;
+
+        label {
+            .font-size-medium();
+            .font-weight-bold();
+            margin-top: 2px;
+        }
+    }
+
+    #attachments-buttons {
+        display: flex;
+        gap: 4px;
+        height: 37px;
+        padding: 6px 12px;
+        border-bottom: @scaled-one-px-value-ie solid @border-toolbar-ie;
+        border-bottom: @scaled-one-px-value solid @border-toolbar;
+    }
+
+    #attachments-list {
+        position: relative;
+        height: calc(100% - 82px);
+        width: 100%;
+        overflow: hidden;
+
+        .item {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 8px 12px;
+            box-shadow: none;
+            cursor: pointer;
+
+            &:hover {
+                background-color: @highlight-button-hover-ie;
+                background-color: @highlight-button-hover;
+            }
+
+            &.selected {
+                background-color: @highlight-button-pressed-ie;
+                background-color: @highlight-button-pressed;
+            }
+        }
+
+        .attachment-name {
+            overflow-wrap: anywhere;
+        }
+
+        .attachment-description {
+            overflow-wrap: anywhere;
+            font-style: italic;
+        }
+
+        .attachment-size {
+            color: @text-secondary-ie;
+            color: @text-secondary;
+        }
+    }
+}
