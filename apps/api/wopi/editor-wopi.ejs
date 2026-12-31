@@ -388,8 +388,8 @@ div {
 			let customizationSaveAs = (fileInfo.SupportsUpdate || canEdit) && !fileInfo.UserCanNotWriteRelative;
 			let customizationFormSubmit = queryParams.formsubmit === "1";
 			let permissionsEdit = !fileInfo.ReadOnly && (!fileInfo.UserCanOnlyComment && fileInfo.UserCanWrite) && !customizationFormSubmit;
-			const permissionsReview = (fileInfo.UserCanOnlyComment || fileInfo.SupportsReviewing===false) ? false : (fileInfo.UserCanReview===false ? false : fileInfo.UserCanReview);
-			const permissionsComment = permissionsEdit || !!fileInfo.UserCanOnlyComment;
+			const permissionsReview = canReview(fileInfo);
+			const permissionsComment = canComment(permissionsEdit, permissionsReview, fileInfo);
 			let permissionsFillForm = permissionsEdit || customizationFormSubmit;
 			sessionId = userAuth.userSessionId;
 			var config = {
@@ -639,6 +639,17 @@ div {
 			}
 
 			return target;
+		}
+
+		// A reviewer can suggest changes, so the WOPI page must also let the
+		// editor offer comments; otherwise permissions.comment is an explicit
+		// false and the editor loses Add Comment for UserCanReview-only users.
+		var canReview = function(fileInfo) {
+			return (fileInfo.UserCanOnlyComment || fileInfo.SupportsReviewing===false) ? false : (fileInfo.UserCanReview===false ? false : fileInfo.UserCanReview);
+		}
+
+		var canComment = function(permissionsEdit, permissionsReview, fileInfo) {
+			return permissionsEdit || !!permissionsReview || !!fileInfo.UserCanOnlyComment;
 		}
 
         if (window.addEventListener) {
