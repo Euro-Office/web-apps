@@ -1140,6 +1140,20 @@ define([], function () {
                 caption     : me.splitCellsText
             });
 
+            // Split the whole table above the current row, like Word's Layout > Split Table (also Ctrl+Shift+Enter)
+            me.mnuTableSplitTable = new Common.UI.MenuItem({
+                caption     : me.textSplitTable
+            });
+
+            // Put a table that sticks out of the page between the margins, like Word's AutoFit Window
+            me.mnuTableFitMargins = new Common.UI.MenuItem({
+                caption     : me.textFitTableToMargins
+            });
+
+            // the reason for a greyed-out item may be set before the menu is first rendered
+            me.mnuTableSplitTable.on('render:after', _.bind(me.updateDisabledReasonAria, me));
+            me.mnuTableFitMargins.on('render:after', _.bind(me.updateDisabledReasonAria, me));
+
             me.menuTableCellAlign = new Common.UI.MenuItem({
                 caption     : me.AlignText,
                 menu        : new Common.UI.Menu({
@@ -1692,6 +1706,14 @@ define([], function () {
                     if (me.api) {
                         me.mnuTableMerge.setDisabled(disabled || !me.api.CheckBeforeMergeCells());
                         me.mnuTableSplit.setDisabled(disabled || !me.api.CheckBeforeSplitCells());
+                        // When the table is not the reason (e.g. nested), say why the item is greyed out
+                        var canSplitTable = !!(me.api.asc_CanSplitTable && me.api.asc_CanSplitTable()),
+                            canFitTable = !!(me.api.asc_CanFitTableToMargins && me.api.asc_CanFitTableToMargins()),
+                            tableFitted = canFitTable && !!(me.api.asc_IsTableFittedToMargins && me.api.asc_IsTableFittedToMargins());
+                        me.mnuTableSplitTable.setDisabled(disabled || !canSplitTable);
+                        me.mnuTableFitMargins.setDisabled(disabled || !canFitTable || tableFitted);
+                        me.setDisabledReason(me.mnuTableSplitTable, (!disabled && !canSplitTable) ? me.textSplitTableHint : '');
+                        me.setDisabledReason(me.mnuTableFitMargins, disabled ? '' : (!canFitTable ? me.textFitTableHint : (tableFitted ? me.textTableFitsMargins : '')));
                     }
 
                     me.menuTableDistRows.setDisabled(disabled);
@@ -1883,9 +1905,11 @@ define([], function () {
                     { caption: '--' },
                     me.mnuTableMerge,
                     me.mnuTableSplit,
+                    me.mnuTableSplitTable,
                     { caption: '--' },
                     me.menuTableDistRows,
                     me.menuTableDistCols,
+                    me.mnuTableFitMargins,
                     { caption: '--' },
                     me.menuTableCellAlign,
                     me.menuTableDirection,
@@ -2679,6 +2703,31 @@ define([], function () {
             DE.getController('Common.Controllers.Shortcuts').updateShortcutHints(shortcutHints);
             
             this.fireEvent('createdelayedelements', [this, 'edit']);
+        };
+
+        // Why a menu item is greyed out: a tooltip for mouse users, and the same text as the
+        // item's accessible description for screen reader users
+        dh.setDisabledReason = function(item, reason) {
+            reason = reason || '';
+            if ((item.options.hint || '') !== reason)
+                item.updateHint(reason);
+            this.updateDisabledReasonAria(item);
+        };
+
+        dh.updateDisabledReasonAria = function(item) {
+            if (!item.rendered) return;
+
+            var reason = item.options.hint || '',
+                link = item.cmpEl.find('> a'),
+                descId = item.id + '-reason',
+                desc = item.cmpEl.find('> #' + descId);
+            if (!link.length) return;
+
+            if (reason && !desc.length)
+                desc = $('<span id="' + descId + '"></span>').hide().appendTo(item.cmpEl);
+            desc.text(reason);
+            link.attr('aria-disabled', item.isDisabled() ? 'true' : null);
+            link.attr('aria-describedby', reason ? descId : null);
         };
 
         dh.createDelayedElementsViewer = function() {
