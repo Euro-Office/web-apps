@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  Fonts.js
  *
@@ -117,7 +122,8 @@ define([
                     name        : font.asc_getFontName(),
 //                    displayValue: font.asc_getFontName(),
                     imgidx      : font.asc_getFontThumbnail(),
-                    type        : font.asc_getFontType()
+                    type        : font.asc_getFontType(),
+                    specialized : !!font.asc_isSpecialized && font.asc_isSpecialized()
                 });
             });
 

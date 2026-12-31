@@ -563,6 +563,7 @@
   "Common.UI.Calendar.textShortTuesday": "Tu",
   "Common.UI.Calendar.textShortWednesday": "We",
   "Common.UI.Calendar.textYears": "Years",
+  "Common.UI.ComboBoxFonts.txtShowAllFonts": "Show all fonts",
   "Common.UI.ExtendedColorDialog.addButtonText": "Add",
   "Common.UI.ExtendedColorDialog.textCurrent": "Current",
   "Common.UI.ExtendedColorDialog.textHexErr": "The entered value is incorrect.<br>Please enter a value between 000000 and FFFFFF.",
