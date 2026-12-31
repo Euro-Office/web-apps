@@ -8,9 +8,9 @@ Select a theme with the `THEME` environment variable (defaults to `euro-office`)
 
 ## How branding is applied
 
-`build/Gruntfile.js` loads the active theme's `meta/config.json` into `global.themeMeta`
-(`deploy-theme` task) and substitutes `{{TOKEN}}` placeholders found in the source
-templates. Image assets under `<theme>/assets/img/` are copied over the stock images last
+`build/theme.config.mjs` loads the active theme's `meta/config.json`. `build/scripts/deploy-html.js`
+substitutes the `{{TOKEN}}` placeholders in the editor pages and stops the build if one has
+no value. Image assets under `<theme>/assets/img/` are copied over the stock images last
 (`deploy-theme-images`), so any logo referenced by its deployed path automatically shows
 the active theme's brand.
 
