@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  Viewport.js
  *
@@ -353,10 +358,10 @@ define([
             Common.localStorage.getBool("pdfe-hidden-leftmenu", value) && this.getApplication().getController('LeftMenu').getView('LeftMenu').hide();
         },
 
-        applyEditorMode: function() {
+        applyEditorMode: function(forceShowRightMenu) {
             if (!this.viewport) return;
 
-            if (this.mode.isPDFEdit && this._initEditing) {
+            if ((this.mode.isPDFEdit || forceShowRightMenu) && this._initEditing) {
                 var rightmenuController = this.getApplication().getController('RightMenu'),
                     rightMenuView   = rightmenuController.getView('RightMenu');
 
@@ -375,7 +380,10 @@ define([
                 this._initEditing = false;
             }
             if (!this._initEditing) {
-                this.getApplication().getController('RightMenu').onRightMenuHide(undefined, this.mode.isPDFEdit && !Common.Utils.InternalSettings.get("pdfe-hidden-rightmenu"), true);
+                const rightMenu = this.getApplication().getController('RightMenu');
+                // the user can bring a hidden menu back only in edit mode, so show it for plugins in the other modes
+                const needShow = this.mode.isPDFEdit ? !Common.Utils.InternalSettings.get("pdfe-hidden-rightmenu") : !!forceShowRightMenu || rightMenu.hasPlugins();
+                rightMenu.onRightMenuHide(undefined, needShow, true);
             }
         },
 

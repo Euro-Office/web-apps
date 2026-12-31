@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  * Date: 22.02.2022
  */
@@ -83,6 +88,8 @@ define([
                     });
                 if (this.configPlugins.config.options)
                     this.api.setPluginsOptions(this.configPlugins.config.options);
+                const disabled = this.getDisabledPlugins();
+                disabled.length && this.api.setPluginsDisabled && this.api.setPluginsDisabled(disabled);
             } else
                 this.configPlugins.plugins = false;
 
@@ -244,6 +251,11 @@ define([
             this.startOnPostLoad && this.runAutoStartPlugins();
         },
 
+        getDisabledPlugins: function() {
+            const config = this.configPlugins.config;
+            return config && config.disable instanceof Array ? config.disable : [];
+        },
+
         resetPluginsList: function() {
             this.getApplication().getCollection('Common.Collections.Plugins').reset();
         },
@@ -257,7 +269,11 @@ define([
             if ( pluginsdata instanceof Array ) {
                 var arr = [],
                     lang = me.appOptions.lang.split(/[\-_]/)[0];
+                const disabled = me.getDisabledPlugins();
                 pluginsdata.forEach(function(item){
+                    if (disabled.includes(item.guid))
+                        return;
+
                     var updatedItem;
                     if (forceUpdate) {
                         updatedItem = arr.find(function (i){
@@ -444,7 +460,8 @@ define([
                     autostart = autostart.concat(val || []);
                 }
 
-                this.autostart = autostart;
+                const disabled = this.getDisabledPlugins();
+                this.autostart = autostart.filter(function (guid) { return !disabled.includes(guid); });
                 this.parsePlugins(arr);
             }
         }

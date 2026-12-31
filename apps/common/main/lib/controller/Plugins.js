@@ -157,6 +157,12 @@ define([
 
                 if (this.configPlugins.config.options)
                     this.api.setPluginsOptions(this.configPlugins.config.options);
+
+                if (this.api.setPluginsDisabled) {
+                    const exclude_guids = !!this.configPlugins.config && this.configPlugins.config.disable instanceof Array ? this.configPlugins.config.disable : [];
+                    if (exclude_guids.length)
+                        this.api.setPluginsDisabled(exclude_guids);
+                }
             } else
                 this.configPlugins.plugins = false;
 
@@ -802,7 +808,7 @@ define([
                     menu = isInsideMode ? (dockedPosition === Asc.PluginType.PanelRight ? 'right' : 'left') : menu;
                 }
 
-                !menu && (menu = 'left');
+                (!menu || menu === 'right' && !this.canUseRightMenu()) && (menu = 'left');
                 url = ((plugin.get_BaseUrl().length == 0) ? url : plugin.get_BaseUrl()) + url;
                 if (urlAddition)
                     url += urlAddition;
@@ -902,7 +908,11 @@ define([
             if ( pluginsdata instanceof Array ) {
                 var arr = [], arrUI = [],
                     lang = me.appOptions.lang.split(/[\-_]/)[0];
+                const exclude_guids = !!me.configPlugins.config && me.configPlugins.config.disable instanceof Array ? me.configPlugins.config.disable : [];
                 pluginsdata.forEach(function(item){
+                    if ( exclude_guids.length && exclude_guids.includes(item.guid) )
+                        return;
+
                     var updatedItem;
                     if (forceUpdate) {
                         updatedItem = arr.find(function (i){
@@ -1131,7 +1141,8 @@ define([
                     autostart = autostart.concat(val || []);
                 }
 
-                this.autostart = autostart;
+                const disabled = this.configPlugins.config && this.configPlugins.config.disable;
+                this.autostart = disabled instanceof Array ? autostart.filter(function (guid) { return !disabled.includes(guid); }) : autostart;
                 this.parsePlugins(arr, false);
             }
         },
@@ -1241,7 +1252,7 @@ define([
                     help && window.open(help, '_blank');
                 },
                 'docked': function(frameId){
-                    const docked_place = isPanel ? variation.type : !!variation.dockedPlace ? variation.dockedPlace : 'panelRight';
+                    const docked_place = me.getPanelPlace(variation);
                     me.api.asc_pluginButtonDockChanged(docked_place, variation.guid, frameId, function(){
                         setTimeout(function () {
                             me.customPluginsDlg[frameId].close();
@@ -1312,10 +1323,20 @@ define([
             }
         },
 
+        // DE, PE and SSE render the right menu only for editing, the PDF editor renders it on demand
+        canUseRightMenu: function () {
+            const controller = this.getApplication().getController('RightMenu'),
+                isRendered = !!(controller && controller.rightmenu && controller.rightmenu.btnMoreContainer);
+            return (this.isPDFEditor || isRendered) && Common.UI.LayoutManager.isElementVisible('rightMenu');
+        },
+
+        getPanelPlace: function (variation) {
+            return (variation.dockedPlace || variation.type) === 'panelRight' && this.canUseRightMenu() ? 'panelRight' : 'panel';
+        },
+
         onPluginPanelShow: function (frameId, variation, lang) {
             var guid = variation.guid,
-                menu = this.isPDFEditor ? 'left' : (variation.type == 'panelRight' ? 'right' : 'left');
-            !menu && (menu = 'left');
+                menu = this.getPanelPlace(variation) === 'panelRight' ? 'right' : 'left';
 
             var description = variation.description;
             if (typeof variation.descriptionLocale == 'object')

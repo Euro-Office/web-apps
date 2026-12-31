@@ -152,4 +152,27 @@ define([
 //            domPlaceholder.remove();
         });
     });
+
+    describe('Common.UI.ButtonCustom icon', function () {
+        var savedThemes;
+
+        beforeEach(function () {
+            savedThemes = Common.UI.Themes;
+            Common.UI.Themes = {currentThemeId: function () { return 'theme-light'; }, isDarkTheme: function () { return false; }};
+        });
+
+        afterEach(function () {
+            Common.UI.Themes = savedThemes;
+        });
+
+        it('shows icons with brackets and spaces in the address', function () {
+            var custom = new Common.UI.ButtonCustom({
+                iconsSet: [{'100%': {normal: 'icon (1).png'}}], baseUrl: 'http://a.test/my plugin (copy)/'
+            });
+            custom.render($('<div></div>'));
+
+            assert.include(decodeURI(custom.$icon.css('background-image')), 'http://a.test/my plugin (copy)/icon (1).png');
+            custom.remove();
+        });
+    });
 });
