@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  * Date: 11.02.2022
  */
@@ -347,10 +352,15 @@ define([
 
         focus: function(type) {
             var me  = this,
-                el = type === 'replace' ? me.inputReplace.$el : (type === 'range' ? me.inputSelectRange.$el : me.inputText.$el);
+                el = type === 'replace' ? me.inputReplace.$el : (type === 'range' ? me.inputSelectRange.$el : me.inputText.$el),
+                focusInput = function() {
+                    el.find('input').focus();
+                    el.find('input').select();
+                };
+            // Focus at once: keys pressed before the timer fires would go to the document.
+            focusInput();
             setTimeout(function(){
-                el.find('input').focus();
-                el.find('input').select();
+                (document.activeElement !== el.find('input')[0]) && focusInput();
             }, 10);
         },
 

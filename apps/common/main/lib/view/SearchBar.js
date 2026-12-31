@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *    SearchBar.js
  *
@@ -198,10 +203,15 @@ define([
         },
 
         focus: function() {
-            var me  = this;
+            var me  = this,
+                focusInput = function() {
+                    me.inputSearch.focus();
+                    me.inputSearch.select();
+                };
+            // Focus at once: keys pressed before the timer fires would go to the document.
+            focusInput();
             setTimeout(function(){
-                me.inputSearch.focus();
-                me.inputSearch.select();
+                (document.activeElement !== me.inputSearch[0]) && focusInput();
             }, 10);
         },
 
