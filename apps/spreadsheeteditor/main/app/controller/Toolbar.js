@@ -2437,7 +2437,7 @@ define([
                 });
 
                 if (!item) {
-                    value = /^\+?(\d*(\.|,)?\d+)$|^\+?(\d+(\.|,)?\d*)$/.exec(record.value);
+                    value = /^\+?(\d*(\.|,)?\d+)$|^\+?(\d+(\.|,)?\d*)$/.exec(record.value.trim());
 
                     if (!value) {
                         value = this._getApiTextSize();
@@ -2738,7 +2738,7 @@ define([
                         return false;
                     },
                     'shift+f3': function(e) {
-                        if (me.editMode && !me.toolbar.btnInsertFormula.isDisabled()) {
+                        if (me.editMode && !me.toolbar.btnInsertFormula.isDisabled() && !me.getApplication().getController('LeftMenu').leftMenu.menuFile.isVisible()) {
                             var controller = me.getApplication().getController('FormulaDialog');
                             if (controller) {
                                 controller.showDialog();

@@ -30,6 +30,7 @@
         baseUrl: '../../../apps/',
         paths: {
             // Testing libs
+            'unit-tests'        : '../test/unit-tests',
             'common'            : 'common',
             'core'              : 'common/main/lib/core/application',
             'jquery'            : '../vendor/jquery/jquery.min',
@@ -105,7 +106,9 @@
         // array would let requirejs evaluate whichever module lands first, so
         // wait for the setup to finish before the tests are pulled in.
         require(['../test/unit-tests/common'], function () {
-            require([
+            // one after the other: the suites share globals, so their order must not
+            // depend on which file happens to load first
+            [
                 './main/lib/util/utils.js',
                 './main/lib/component/Button.js',
                 './main/lib/component/MenuItem.js',
@@ -128,8 +131,17 @@
                 './HyperlinkWarning.js',
                 '../spreadsheeteditor/main/app/view/FormulaWizard.js',
                 '../pdfeditor/main/app/controller/Main.js',
-                '../documenteditor/embed/js/ApplicationController.js'
-            ], runMocha);
+                '../documenteditor/embed/js/ApplicationController.js',
+                './main/lib/controller/HintManager.js',
+                './main/lib/controller/Comments.js',
+                './main/lib/component/ComboBoxFonts.js',
+                './FileMenuSearch.js',
+                './FontSizeInput.js'
+            ].reduce(function (loaded, suite) {
+                return loaded.then(function () {
+                    return new Promise(function (resolve, reject) { require([suite], resolve, reject); });
+                });
+            }, Promise.resolve()).then(runMocha);
         });
     });
 </script>
