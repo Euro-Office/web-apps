@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  app.js
  *
@@ -132,6 +137,7 @@ require([
             'RightMenu',
             'Navigation',
             'PageThumbnails',
+            'Attachments',
             'LeftMenu',
             'Main',
             'ViewTab',
@@ -170,6 +176,7 @@ require([
                 'pdfeditor/main/app/controller/Toolbar',
                 'pdfeditor/main/app/controller/Navigation',
                 'pdfeditor/main/app/controller/PageThumbnails',
+                'pdfeditor/main/app/controller/Attachments',
                 'pdfeditor/main/app/controller/Statusbar',
                 'pdfeditor/main/app/controller/RightMenu',
                 'pdfeditor/main/app/controller/LeftMenu',

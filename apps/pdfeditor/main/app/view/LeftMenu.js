@@ -182,6 +182,18 @@ define([
             this.btnThumbnails.hide();
             this.btnThumbnails.on('click', this.onBtnMenuClick.bind(this));
 
+            // Shown when the document has embedded files
+            this.btnAttachments = new Common.UI.Button({
+                el: $markup.elementById('#left-btn-attachments'),
+                hint: this.tipAttachments,
+                enableToggle: true,
+                disabled: true,
+                iconCls: 'btn-menu-attachments',
+                toggleGroup: 'leftMenuGroup'
+            });
+            this.btnAttachments.hide();
+            this.btnAttachments.on('click', this.onBtnMenuClick.bind(this));
+
             this.$el.html($markup);
 
             return this;
@@ -253,6 +265,13 @@ define([
                 } else
                     this.panelNavigation['hide']();
             }
+            if (this.panelAttachments) {
+                if (this.btnAttachments.pressed) {
+                    this.panelAttachments.show();
+                } else {
+                    this.panelAttachments.hide();
+                }
+            }
             if (this.panelThumbnails) {
                 if (this.btnThumbnails.pressed) {
                     this.panelThumbnails.show();
@@ -290,6 +309,9 @@ define([
             } else /** coauthoring end **/
             if (name == 'navigation' && !this.panelNavigation) {
                 this.panelNavigation = panel.render('#left-panel-navigation');
+            } else
+            if (name == 'attachments') {
+                this.panelAttachments = panel.render('#left-panel-attachments');
             } else
             if (name == 'thumbnails') {
                 this.panelThumbnails = panel.render('#left-panel-thumbnails');
@@ -344,6 +366,10 @@ define([
                     this.panelSearch['hide']();
                     this.btnSearchBar.toggle(false);
                 }
+                if (this.panelAttachments) {
+                    this.panelAttachments['hide']();
+                    this.btnAttachments.toggle(false, true);
+                }
                 if (this.panelThumbnails) {
                     this.panelThumbnails['hide']();
                     this.btnThumbnails.toggle(false, true);
@@ -370,6 +396,7 @@ define([
             /** coauthoring end **/
             this.btnNavigation.setDisabled(false);
             this.btnThumbnails.setDisabled(false);
+            this.btnAttachments.setDisabled(false);
             this.setDisabledAllMoreMenuItems(false);
         },
 
@@ -517,8 +544,27 @@ define([
             return this.$el && this.$el.is(':visible');
         },
 
+        // The document tells about embedded files after the menu was laid out. setButtons() would drop
+        // the plugin buttons and the buttons in the "more" menu, so only this button is added or removed.
+        setAttachmentsVisible: function (visible) {
+            if (!this.buttons) { // not laid out yet, setButtons() will find it
+                this.btnAttachments.setVisible(visible);
+                return;
+            }
+            if (_.contains(this.buttons, this.btnAttachments) === visible) return;
+
+            this.clearMoreButton();
+            this.btnAttachments.setVisible(visible);
+            if (visible) {
+                var index = Math.max(_.indexOf(this.buttons, this.btnSupport), _.indexOf(this.buttons, this.btnThumbnails) + 1);
+                this.buttons.splice(index, 0, this.btnAttachments);
+            } else
+                this.buttons = _.without(this.buttons, this.btnAttachments);
+            this.setMoreButton();
+        },
+
         setButtons: function () {
-            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnNavigation, this.btnThumbnails, this.btnSupport, this.btnAbout];
+            var allButtons = [this.btnSearchBar, this.btnComments, this.btnChat, this.btnNavigation, this.btnThumbnails, this.btnAttachments, this.btnSupport, this.btnAbout];
             Common.UI.SideMenu.prototype.setButtons.apply(this, [allButtons]);
         },
 
@@ -531,6 +577,7 @@ define([
         tipSearch   : 'Search',
         tipPlugins  : 'Plugins',
         tipPageThumbnails: 'Page Thumbnails',
+        tipAttachments: 'Attachments',
         txtDeveloper: 'DEVELOPER MODE',
         txtTrial: 'TRIAL MODE',
         txtTrialDev: 'Trial Developer Mode',
