@@ -179,6 +179,7 @@ define([
             me.btnDocInfo.menu.on('show:after', _.bind(this.onDocInfoShow, this));
 
             me.onChangeProtectDocument();
+            me.scheduleLiveCount(true);
         }
 
         DE.Views.Statusbar = Backbone.View.extend(_.extend({
@@ -404,7 +405,15 @@ define([
                     this.api.asc_registerCallback('asc_onCurrentPage',  _.bind(_onCurrentPage, this));
                     this.api.asc_registerCallback('asc_onCurrentVisiblePage', _.bind(_onCurrentPage, this));
                     this.api.asc_registerCallback('asc_onGetDocInfoStart', _.bind(this.onGetDocInfoStart, this));
-                    this.api.asc_registerCallback('asc_onGetDocInfoStop', _.bind(this.onGetDocInfoEnd, this));
+                    this.api.asc_registerCallback('asc_onGetDocInfoStop', _.bind(this.onGetDocInfoStop, this));
+                    // the word count on the button follows the changes of the document, like in Word
+                    var scheduleLiveCount = _.bind(function() { this.scheduleLiveCount(false); }, this);
+                    this.api.asc_registerCallback('asc_onCanUndo', scheduleLiveCount);
+                    this.api.asc_registerCallback('asc_onCanRedo', scheduleLiveCount);
+                    this.api.asc_registerCallback('asc_onCollaborativeChanges', _.bind(function() { this.scheduleLiveCount(true); }, this));
+                    // the words of the selection next to the total, as in Word
+                    this.api.asc_registerCallback('asc_onFocusObject', _.bind(this.onSelectionChanged, this));
+                    this.api.asc_registerCallback('asc_onSelectionEnd', _.bind(this.onSelectionChanged, this));
                     this.api.asc_registerCallback('asc_onDocInfo', _.bind(this.onDocInfo, this));
                     this.api.asc_registerCallback('asc_onGetDocInfoEnd', _.bind(this.onGetDocInfoEnd, this));
                     this.api.asc_registerCallback('asc_onCoAuthoringDisconnect',_.bind(this.onApiCoAuthoringDisconnect, this));
@@ -505,14 +514,106 @@ define([
             onDocInfoShow: function() {
                 if (!this.api) return;
                 this._selInfo = this.api.asc_GetSelectionDocInfo ? this.api.asc_GetSelectionDocInfo() : null;
+                this.startCount();
+            },
+
+            // a count still running is stopped first: the engine does not support two counts at a time
+            startCount: function() {
+                if (!this.api) return;
+                clearTimeout(this._liveCountTimer);
+                this._liveCountTimer = undefined;
+                if (this._countRunning)
+                    this.api.stopGetDocInfo();
+                this._countStamp = this.getChangeStamp();
                 this.api.startGetDocInfo();
+            },
+
+            // identifies the state of the document: the current undo point, its position in the history and its size
+            // (typing adds to the last point instead of making a new one)
+            getChangeStamp: function() {
+                var doc = this.api && this.api.WordControl && this.api.WordControl.m_oLogicDocument,
+                    history = doc && doc.History;
+                if (!history || !history.Points) return null;
+                var point = history.Points[history.Index];
+                return {index: history.Index, point: point, items: point && point.Items ? point.Items.length : 0};
+            },
+
+            isSameStamp: function(a, b) {
+                return !!a && !!b && a.index === b.index && a.point === b.point && a.items === b.items;
+            },
+
+            // counts again a moment after a change; force: also when the undo history did not change.
+            // A count already planned is kept (the interface events keep coming while you type)
+            scheduleLiveCount: function(force) {
+                if (!this.api || !this.btnDocInfo) return;
+                if (force) this._liveCountForced = true;
+                if (!this._liveCountForced && this.isSameStamp(this._countStamp, this.getChangeStamp())) return;
+                if (this._liveCountTimer) return;
+                var me = this;
+                this._liveCountTimer = setTimeout(function() {
+                    me._liveCountTimer = undefined;
+                    if (me._countRunning) {
+                        // try again when the running count has finished
+                        me._liveCountPending = true;
+                        return;
+                    }
+                    me._liveCountForced = false;
+                    me.startCount();
+                }, 1500);
+            },
+
+            setWordsCaption: function(words) {
+                if (!this.btnDocInfo || !(words >= 0)) return;
+                // the total of the last finished count, shown again when the selection changes
+                this._totalWords = words;
+                this.updateWordsCaption();
+            },
+
+            // "1,234 words", with text selected "45 of 1,234 words" (as in Word)
+            updateWordsCaption: function() {
+                var words = this._totalWords;
+                if (!this.btnDocInfo || !(words >= 0)) return;
+                var lang = (Common.Locale && Common.Locale.getCurrentLanguage) ? Common.Locale.getCurrentLanguage() : undefined;
+                var num = function(n) {
+                    try { return n.toLocaleString(lang); } catch (e) { return String(n); }
+                };
+                var sel = this._selectionWords;
+                this.btnDocInfo.setCaption(sel >= 0
+                    ? Common.Utils.String.format(this.txtSelWordsCaption, num(sel), num(words))
+                    : Common.Utils.String.format(words === 1 ? this.txtOneWordCaption : this.txtWordsCaption, num(words)));
+            },
+
+            // the selection count follows the selection a moment after it stops changing (a large selection takes time)
+            onSelectionChanged: function() {
+                if (!this.api || !this.api.asc_GetSelectionDocInfo) return;
+                var me = this;
+                clearTimeout(this._selectionTimer);
+                this._selectionTimer = setTimeout(function() {
+                    var info = me.api.asc_GetSelectionDocInfo(),
+                        sel = (info && (info.get_WordsCount() > 0 || info.get_SymbolsWSCount() > 0))
+                            ? Math.max(0, info.get_WordsCount()) : undefined;
+                    if (sel === me._selectionWords) return;
+                    me._selectionWords = sel;
+                    me.updateWordsCaption();
+                }, 300);
             },
 
             onGetDocInfoStart: function() {
                 this.infoObj = {PageCount: 0, WordsCount: 0, ParagraphCount: 0, SymbolsCount: 0, SymbolsWSCount:0};
+                this._countRunning = true;
+                this._countStopped = false;
+                this._countWords = undefined;
+            },
+
+            // a stopped count ends with empty values: they must not reach the button
+            onGetDocInfoStop: function() {
+                this._countStopped = true;
+                this.onGetDocInfoEnd();
             },
 
             onDocInfo: function(obj) {
+                if (obj && obj.get_WordsCount && obj.get_WordsCount()>-1)
+                    this._countWords = obj.get_WordsCount();
                 if (obj && this.btnDocInfo && this.btnDocInfo.menu) {
                     var me = this,
                         items = this.btnDocInfo.menu.items,
@@ -535,7 +636,18 @@ define([
             onGetDocInfoEnd: function() {
                 clearInterval(this.timerDocInfo);
                 this.timerDocInfo = undefined;
-                this.fillDocInfo();
+                if (!this._countRunning) return; // the end of a stopped count: already handled
+                this._countRunning = false;
+                if (this._countStopped) {
+                    this._countStopped = false;
+                } else {
+                    this.fillDocInfo();
+                    this.setWordsCaption(this._countWords);
+                }
+                if (this._liveCountPending) {
+                    this._liveCountPending = false;
+                    this.scheduleLiveCount(true);
+                }
             },
 
             fillDocInfo:  function() {
@@ -565,6 +677,9 @@ define([
             tipSelectTool       : 'Select tool',
             tipHandTool         : 'Hand tool',
             txtWordCount: 'Word count',
+            txtWordsCaption: '{0} words',
+            txtOneWordCaption: '{0} word',
+            txtSelWordsCaption: '{0} of {1} words',
             txtPages: 'Pages',
             txtWords: 'Words',
             txtParagraphs: 'Paragraphs',
