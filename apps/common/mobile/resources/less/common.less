@@ -1183,6 +1183,48 @@ input[type="number"]::-webkit-inner-spin-button {
     background: transparent;
 }
 
+// Fallback rendered by ErrorBoundary when the application tree has failed.
+// It lives outside the Framework7 app root, so it must be self-contained.
+.error-fallback {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 100vh;
+    padding: 24px;
+    background: var(--f7-page-bg-color, #fff);
+    color: var(--f7-text-color, #000);
+    text-align: center;
+
+    &__title {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &__code {
+        max-width: 100%;
+        font-family: monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        color: @text-error;
+        text-align: left;
+        overflow-wrap: break-word;
+        word-break: break-all;
+        white-space: pre-wrap;
+    }
+
+    &__button {
+        padding: 10px 24px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--f7-theme-color, #2563eb);
+        color: #fff;
+        font-size: 16px;
+    }
+}
+
 // Dialog with password
 .dialog {
     &.error-dialog {
