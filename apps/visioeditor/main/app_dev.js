@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  *  app.js
  *
@@ -136,7 +141,8 @@ require([
             // 'Search',
             'Common.Controllers.Chat',
             'Common.Controllers.Plugins',
-            'Common.Controllers.Shortcuts'
+            'Common.Controllers.Shortcuts',
+            'Common.Controllers.ZenMode',
         ]
     });
 
@@ -163,6 +169,7 @@ require([
                 ,'common/main/lib/controller/Chat'
                 ,'common/main/lib/controller/Plugins'
                 ,'common/main/lib/controller/Shortcuts'
+                ,'common/main/lib/controller/ZenMode'
             ], function() {
                 app.postLaunchScripts = [
                     'common/main/lib/controller/ScreenReaderFocus',

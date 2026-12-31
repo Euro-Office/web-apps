@@ -897,7 +897,7 @@ define([
                     Common.NotificationCenter.trigger('api:disconnect');
                 }
 
-                !modal ? Common.UI.TooltipManager.showTip({ step: 'licenseError', text: license, header: title, target: '#toolbar', maxwidth: 430,
+                !modal ? Common.UI.TooltipManager.showTip({ step: 'licenseError', text: license, header: title, target: '#toolbar', fallbackToBody: true, maxwidth: 430,
                         automove: true, noHighlight: true, noArrow: true, textButton: this.textContinue}) :
                 Common.UI.info({
                     maxwidth: 500,
@@ -2364,7 +2364,7 @@ define([
             if (!hasForm)
                 Common.UI.TooltipManager.closeTip('formSigned');
             else
-                Common.UI.TooltipManager.showTip({ step: 'formSigned', text: this.txtSignedForm, target: '#toolbar', showButton: false,
+                Common.UI.TooltipManager.showTip({ step: 'formSigned', text: this.txtSignedForm, target: '#toolbar', fallbackToBody: true, showButton: false,
                                                         maxwidth: 'none', closable: true, automove: true, noHighlight: true, noArrow: true});
 
             this.view.btnClear && this.view.btnClear.setDisabled(this._isDisabled || hasForm);

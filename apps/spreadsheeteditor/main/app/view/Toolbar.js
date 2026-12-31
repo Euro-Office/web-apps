@@ -3619,8 +3619,7 @@ define([
                 if (this.synchTooltip===undefined)
                     this.createSynchTip();
 
-                this.synchTooltip.target = this.btnCollabChanges.$el.is(':visible') ? this.btnCollabChanges.$el : $('[data-layout-name=toolbar-file]', this.$el);
-                this.synchTooltip.show();
+                this.anchorSynchTip();
             } else {
                 this.btnSaveTip = this.tipSynchronize;
                 SSE.getController('Common.Controllers.Shortcuts').updateShortcutHints({
