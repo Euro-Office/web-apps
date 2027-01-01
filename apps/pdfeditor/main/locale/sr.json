@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "Prilagodi Širinu ",
   "PDFE.Views.ViewTab.tipHeadings": "Naslovi",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Tema interfejsa",
-  "PDFE.Views.ViewTab.tipRecognize": "Uredi tekst"
+  "PDFE.Views.ViewTab.tipRecognize": "Uredi tekst",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Automatski sačuvaj fajl svakih",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuta",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Čuva fajl na njegovoj trenutnoj lokaciji, kao sa Ctrl+S. Samo za Office fajlove (docx, xlsx, pptx) i PDF; nov fajl prvo mora jednom da se sačuva.",
+  "Common.Translation.tipFileLockedBy": "Dokument je za uređivanje zaključao korisnik %1. Možete izvršiti izmene i sačuvati ga kao lokalnu kopiju kasnije.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Obriši makroe",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "PDFE.Controllers.Main.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje.",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Lako dodajte linkove ka spoljnom resursu ili stranici u trenutnom fajlu.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Kreiranje i uređivanje linkova",
+  "PDFE.Views.Toolbar.tipCommentNext": "Na sledeći komentar",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Na prethodni komentar",
+  "PDFE.Views.Toolbar.txtCommentNext": "Sledeći komentar",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Prethodni komentar"
 }

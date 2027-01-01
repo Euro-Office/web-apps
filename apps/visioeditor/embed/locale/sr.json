@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Prikaz celog ekrana",
   "VE.ApplicationView.txtPrint": "Štampaj",
   "VE.ApplicationView.txtSearch": "Pronađi",
-  "VE.ApplicationView.txtShare": "Podeli"
+  "VE.ApplicationView.txtShare": "Podeli",
+  "VE.ApplicationController.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "VE.ApplicationController.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
 }
