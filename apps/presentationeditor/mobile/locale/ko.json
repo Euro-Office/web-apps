@@ -242,7 +242,9 @@
     "unknownErrorText": "알 수 없는 오류.",
     "uploadImageExtMessage": "알 수없는 이미지 형식입니다.",
     "uploadImageFileCountMessage": "이미지가 업로드되지 않았습니다.",
-    "uploadImageSizeMessage": "이미지 크기 제한을 초과했습니다."
+    "uploadImageSizeMessage": "이미지 크기 제한을 초과했습니다.",
+    "errorFileNotAssembled": "이 파일은 서버 백업 사본에서 열렸으며 저장소에 저장되지 않았습니다.<br>\"다른 이름으로 저장...\" 옵션을 사용하여 드라이브에 저장하세요.",
+    "errorForcedViewMode": "이 파일은 보기 모드로 열렸습니다.<br>파일이 편집 잠금 상태이거나 접근 권한으로 편집할 수 없습니다."
   },
   "LongActions": {
     "applyChangesTextText": "데이터로드 중 ...",
@@ -332,7 +334,8 @@
       "textSlideNumber": "슬라이드 번호",
       "textTable": "표",
       "textTableSize": "표 크기",
-      "txtNotUrl": "이 필드는 \"http://www.example.com\"형식의 URL이어야합니다."
+      "txtNotUrl": "이 필드는 \"http://www.example.com\"형식의 URL이어야합니다.",
+      "textPictureFromStorage": "스토리지에서 그림"
     },
     "Edit": {
       "notcriticalErrorTitle": "경고",
@@ -507,7 +510,8 @@
       "textZoomOut": "축소",
       "textZoomRotate": "확대 / 축소 및 회전",
       "txtHeight": "높이",
-      "txtWidth": "너비"
+      "txtWidth": "너비",
+      "textPictureFromStorage": "스토리지에서 그림"
     },
     "Settings": {
       "mniSlideStandard": "표준 (4 : 3)",

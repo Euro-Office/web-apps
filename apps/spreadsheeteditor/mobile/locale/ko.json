@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "최대 문서 크기 제한을 초과했습니다.",
     "uploadImageExtMessage": "알수 없는 이미지 형식입니다.",
     "uploadImageFileCountMessage": "이미지가 업로드되지 않았습니다.",
-    "uploadImageSizeMessage": "이미지 크기 제한을 초과했습니다."
+    "uploadImageSizeMessage": "이미지 크기 제한을 초과했습니다.",
+    "errorFileNotAssembled": "이 파일은 서버 백업 사본에서 열렸으며 저장소에 저장되지 않았습니다.<br>\"다른 이름으로 저장...\" 옵션을 사용하여 드라이브에 저장하세요.",
+    "errorForcedViewMode": "이 파일은 보기 모드로 열렸습니다.<br>파일이 편집 잠금 상태이거나 접근 권한으로 편집할 수 없습니다.",
+    "errorPasteSizeLimit": "붙여넣을 데이터가 너무 큽니다. 대신 원본 파일을 직접 열거나 데이터를 작은 단위로 나누어 붙여넣으세요."
   },
   "LongActions": {
     "advDRMPassword": "암호",
@@ -424,7 +427,9 @@
     "txtEditingMode": "편집 모드 설정 ...",
     "uploadImageTextText": "이미지 업로드 중 ...",
     "uploadImageTitleText": "이미지 업로드 중",
-    "waitText": "잠시만 기다려주세요..."
+    "waitText": "잠시만 기다려주세요...",
+    "textPaste": "붙여넣기",
+    "confirmLargePaste": "약 %1개의 셀을 붙여넣으려고 합니다. 최소 %2초가 걸리며, 완료될 때까지 편집기가 응답하지 않습니다. 느린 기기에서는 서버 연결이 끊어질 수 있습니다. 이렇게 큰 데이터는 내용을 붙여넣는 대신 원본 파일을 직접 여세요.<br>그래도 붙여넣으시겠습니까?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "경고",
@@ -529,7 +534,8 @@
       "txtNotUrl": "이 필드는 \"http://www.example.com\"형식의 URL이어야합니다.",
       "txtSorting": "정렬",
       "txtSortSelected": "정렬 선택",
-      "txtYes": "확인"
+      "txtYes": "확인",
+      "textPictureFromStorage": "스토리지에서 그림"
     },
     "Edit": {
       "notcriticalErrorTitle": "경고",
@@ -737,7 +743,8 @@
       "textYen": "엔",
       "txtNotUrl": "이 필드는 \"http://www.example.com\"형식의 URL이어야합니다.",
       "txtSortHigh2Low": "가장 높은 것부터 가장 낮은 것부터 정렬",
-      "txtSortLow2High": "오름차순 정렬"
+      "txtSortLow2High": "오름차순 정렬",
+      "textPictureFromStorage": "스토리지에서 그림"
     },
     "Settings": {
       "advCSVOptions": "CSV 옵션 선택",

@@ -477,5 +477,8 @@
   "VE.Views.ViewTab.textZoom": "확대 / 축소",
   "VE.Views.ViewTab.tipFitPage": "페이지에 맞춤",
   "VE.Views.ViewTab.tipFitWidth": "너비에 맞춤",
-  "VE.Views.ViewTab.tipInterfaceTheme": "인터페이스 테마"
+  "VE.Views.ViewTab.tipInterfaceTheme": "인터페이스 테마",
+  "Common.Translation.tipFileLockedBy": "%1님이 문서를 편집 잠금했습니다. 변경한 후 나중에 로컬 사본으로 저장할 수 있습니다.",
+  "VE.Controllers.Main.errorFileNotAssembled": "이 파일은 서버 백업 사본에서 열렸으며 저장소에 저장되지 않았습니다.<br>\"다른 이름으로 저장...\" 옵션을 사용하여 드라이브에 저장하세요.",
+  "VE.Controllers.Main.errorForcedViewMode": "이 파일은 보기 모드로 열렸습니다.<br>파일이 편집 잠금 상태이거나 접근 권한으로 편집할 수 없습니다."
 }
