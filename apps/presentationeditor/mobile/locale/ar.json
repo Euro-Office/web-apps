@@ -178,7 +178,10 @@
       "warnLicenseLimitedRenewed": "يحتاج الترخيص إلى تجديد. لديك وصول محدود لخاصية تعديل المستند. <br> برجاء التواصل مع مسئولك للحصول على وصول كامل",
       "warnNoLicense": "لقد وصلت إلى الحد الأقصى من الاتصالات المتزامنة لـ%1محررات.هذا المستند سيكون للقراءة فقط. تواصل مع %1 فريق المبيعات لتطوير الشروط الشخصية",
       "warnNoLicenseUsers": "لقد وصلت إلى الحد الأقصى من عدد المستخدمين لـ %1. تواصل مع فريق المبيعات لتطوير الشروط الشخصية",
-      "warnProcessRightsChange": "ليس لديك الإذن بتعديل هذا الملف."
+      "warnProcessRightsChange": "ليس لديك الإذن بتعديل هذا الملف.",
+      "tipLicenseExceeded": "المستند مفتوح في وضع القراءة فقط لأنه تم الوصول إلى الحد الأقصى لعدد الاتصالات المتزامنة المسموح به في الترخيص.<br><br>يرجى المحاولة مرة أخرى لاحقًا أو التواصل مع مالك المستند إذا كنت تحتاج إلى صلاحية التحرير.",
+      "tipLicenseUsersExceeded": "المستند مفتوح في وضع القراءة فقط لأنه تم الوصول إلى الحد الأقصى لعدد المستخدمين المسموح لهم بتحرير المستندات في الترخيص.<br><br>يرجى المحاولة مرة أخرى لاحقًا أو التواصل مع مالك المستند إذا كنت تحتاج إلى صلاحية التحرير.",
+      "titleReadOnly": "وضع القراءة فقط"
     }
   },
   "Draw": {
@@ -237,7 +240,11 @@
     "unknownErrorText": "خطأ غير معروف.",
     "uploadImageExtMessage": "امتداد صورة غير معروف",
     "uploadImageFileCountMessage": "لم يتم رفع أية صور.",
-    "uploadImageSizeMessage": "الصورة كبيرة جدًا. الحد الأقصى للحجم هو 25 ميغابايت."
+    "uploadImageSizeMessage": "الصورة كبيرة جدًا. الحد الأقصى للحجم هو 25 ميغابايت.",
+    "criticalErrorExtTextClose": "اضغط على 'موافق' لإغلاق المحرر.",
+    "errorCopyDisabled": "لأسباب أمنية، لا يمكن نسخ محتويات هذا المستند.",
+    "errorFileNotAssembled": "تم فتح هذا الملف من نسخة احتياطية على الخادم ولم يتم حفظه في وحدة التخزين.<br>استخدم خيار 'حفظ باسم...' لحفظه على محرك أقراص.",
+    "errorForcedViewMode": "تم فتح هذا الملف في وضع العرض.<br>الملف مقفل للتحرير أو أن صلاحيات الوصول لا تسمح بالتحرير."
   },
   "LongActions": {
     "applyChangesTextText": "جار تحميل البيانات...",
@@ -327,7 +334,8 @@
       "textSlideNumber": "رقم الشريحة",
       "textTable": "جدول",
       "textTableSize": "حجم الجدول",
-      "txtNotUrl": "هذا الحقل يجب ان يحتوي علي رابط بنفس تنسيق\"http://www.example.com\"  "
+      "txtNotUrl": "هذا الحقل يجب ان يحتوي علي رابط بنفس تنسيق\"http://www.example.com\"  ",
+      "textPictureFromStorage": "صورة من وحدة التخزين"
     },
     "Edit": {
       "notcriticalErrorTitle": "تحذير",
@@ -499,7 +507,11 @@
       "textLtrTextDirection": "من اليسار إلى اليمين",
       "textRtlTextDirection": "من اليمين إلى اليسار",
       "txtHeight": "ارتفاع",
-      "txtWidth": "العرض"
+      "txtWidth": "العرض",
+      "textCapitalization": "الأحرف الكبيرة",
+      "textPictureFromStorage": "صورة من وحدة التخزين",
+      "textResetBackground": "إعادة تعيين الخلفية",
+      "textTextDirection": "اتجاه النص"
     },
     "Settings": {
       "mniSlideStandard": "القياسي (4:3)",
@@ -567,7 +579,8 @@
       "textUnitOfMeasurement": "وحدة القياس",
       "textUploaded": "تم الرفع",
       "textVersion": "الإصدار",
-      "textVersionHistory": "سجل الإصدارات"
+      "textVersionHistory": "سجل الإصدارات",
+      "textLoopSlideshow": "تكرار عرض الشرائح"
     }
   }
 }

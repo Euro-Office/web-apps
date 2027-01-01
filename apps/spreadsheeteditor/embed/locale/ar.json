@@ -54,5 +54,8 @@
   "SSE.ApplicationController.txtNo": "لا",
   "SSE.ApplicationController.txtOpenWarning": "قد يكون النقر فوق هذا الرابط ضارًا بجهازك وبياناتك. لحماية حاسوبك، انقر فقط على الروابط التشعبية من مصادر موثوقة. قد يكون هذا الموقع غير آمن:<br>%1<br>أمتأكد أنك تريد المتابعة؟",
   "SSE.ApplicationController.txtPressLink": "انقروا على الرابط لفتحه",
-  "SSE.ApplicationController.txtYes": "نعم"
+  "SSE.ApplicationController.txtYes": "نعم",
+  "SSE.ApplicationController.errorCopyDisabled": "لأسباب أمنية، لا يمكن نسخ محتويات هذا المستند.",
+  "SSE.ApplicationController.errorFileNotAssembled": "تم فتح هذا الملف من نسخة احتياطية على الخادم ولم يتم حفظه في وحدة التخزين.<br>استخدم خيار 'حفظ باسم...' لحفظه على محرك أقراص.",
+  "SSE.ApplicationController.errorForcedViewMode": "تم فتح هذا الملف في وضع العرض.<br>الملف مقفل للتحرير أو أن صلاحيات الوصول لا تسمح بالتحرير."
 }
