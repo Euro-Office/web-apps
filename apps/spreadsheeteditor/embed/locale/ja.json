@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtPrint": "印刷する",
   "SSE.ApplicationView.txtSearch": "検索",
   "SSE.ApplicationView.txtShare": "シェア",
-  "SSE.ApplicationController.errorCopyDisabled": "セキュリティ上の理由により、この文書の内容はコピーできません。"
+  "SSE.ApplicationController.errorCopyDisabled": "セキュリティ上の理由により、この文書の内容はコピーできません。",
+  "SSE.ApplicationController.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "SSE.ApplicationController.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
 }

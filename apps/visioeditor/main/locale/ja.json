@@ -472,5 +472,13 @@
   "VE.Views.PrintWithPreview.txtPrintersNotFound": "プリンターが見つかりません",
   "VE.Views.PrintWithPreview.txtPrintPdf": "PDFに印刷",
   "VE.Views.PrintWithPreview.txtPrintUsingSystemDialog": "システムダイアログで印刷する",
-  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "プリンターを待っています"
+  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "プリンターを待っています",
+  "VE.Views.PrintWithPreview.txtCopies": "コピー",
+  "VE.Views.PrintWithPreview.txtOf": "{0}から",
+  "VE.Views.PrintWithPreview.txtPrintRange": "印刷範囲",
+  "VE.Views.PrintWithPreview.txtPrintSides": "両面印刷",
+  "Common.Translation.tipFileLockedBy": "ドキュメントは%1によって編集用にロックされています。後で変更し、ローカルコピーとして保存することができます。",
+  "VE.Controllers.Main.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "VE.Controllers.Main.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。",
+  "VE.Views.PrintWithPreview.txtEmptyTable": "ダイアグラムが空のため、印刷するものがありません"
 }
