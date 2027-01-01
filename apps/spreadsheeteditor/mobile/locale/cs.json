@@ -382,7 +382,8 @@
     "uploadImageFileCountMessage": "Nenahrány žádné obrázky.",
     "uploadImageSizeMessage": "Obrázek je příliš velký. Maximální velikost je 25 MB.",
     "errorFileNotAssembled": "Tento soubor je otevřen ze záložní kopie na serveru a není uložený na úložišti.<br>Použijte volbu „Uložit jako…“ pro uložení na jednotku.",
-    "errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování."
+    "errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování.",
+    "errorPasteSizeLimit": "Vkládaná data jsou příliš velká. Otevřete raději přímo zdrojový soubor, nebo data vložte po menších částech."
   },
   "LongActions": {
     "advDRMPassword": "Heslo",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Nastavit režim úprav…",
     "uploadImageTextText": "Nahrávání obrázku...",
     "uploadImageTitleText": "Nahrávání obrázku",
-    "waitText": "Čekejte prosím..."
+    "waitText": "Čekejte prosím...",
+    "textPaste": "Vložit",
+    "confirmLargePaste": "Vkládáte přibližně %1 buněk. Potrvá to nejméně %2 sekund a editor do dokončení nebude reagovat. Na pomalejších počítačích může dojít ke ztrátě spojení se serverem. U takto velkých dat raději otevřete přímo zdrojový soubor, místo abyste vkládali jeho obsah.<br>Přesto vložit?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Varování",
@@ -531,7 +534,8 @@
       "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
       "txtSorting": "Řazení",
       "txtSortSelected": "Seřadit vybrané",
-      "txtYes": "Ano"
+      "txtYes": "Ano",
+      "textPictureFromStorage": "Obrázek z úložiště"
     },
     "Edit": {
       "notcriticalErrorTitle": "Varování",
@@ -739,7 +743,8 @@
       "textYen": "Jen",
       "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
       "txtSortHigh2Low": "Seřadit od nejvyššího po nejnižší",
-      "txtSortLow2High": "Seřadit od nejnižšího po nejvyšší"
+      "txtSortLow2High": "Seřadit od nejnižšího po nejvyšší",
+      "textPictureFromStorage": "Obrázek z úložiště"
     },
     "Settings": {
       "advCSVOptions": "Vyberte možnosti CSV",

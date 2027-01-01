@@ -6,7 +6,8 @@
     "textEmail": "Email",
     "textPoweredBy": "Poháňaný ",
     "textTel": "Tel",
-    "textVersion": "Verzia"
+    "textVersion": "Verzia",
+    "textEditor": "Editor prezentácií"
   },
   "Common": {
     "Collaboration": {
@@ -57,7 +58,10 @@
       "textOk": "OK",
       "textRestore": "Obnoviť",
       "textVersion": "Verzia",
-      "textVersionHistory": "História verzií"
+      "textVersionHistory": "História verzií",
+      "textWarningRestoreVersion": "Aktuálny súbor sa uloží do histórie verzií.",
+      "titleWarningRestoreVersion": "Obnoviť túto verziu?",
+      "txtErrorLoadHistory": "Načítanie histórie zlyhalo"
     }
   },
   "ContextMenu": {
@@ -79,7 +83,8 @@
     "textRows": "Riadky",
     "menuEditLink": "Upraviť odkaz",
     "txtWarnUrl": "Kliknutie na tento odkaz môže byť škodlivé pre Vaše zariadenie a Vaše dáta. Toto umiestnenie môže byť nebezpečné:<br>{0}<br>Ste si istý, že chcete pokračovať?",
-    "textOk": "OK"
+    "textOk": "OK",
+    "menuDuplicate": "Duplikát"
   },
   "Controller": {
     "Main": {
@@ -117,7 +122,30 @@
         "X Axis": "Os X (XAS)",
         "Y Axis": "Os Y",
         "Your text here": "Tu napíšte svoj text",
-        "Green": "Zelený"
+        "Green": "Zelený",
+        "Office": "Kancelária",
+        "Aspect": "Aspekt",
+        "Blue": "Modrá",
+        "Blue Green": "Modrozelená",
+        "Blue II": "Modrá II",
+        "Blue Warm": "Teplá modrá",
+        "Grayscale": "Odtiene sivej",
+        "Green Yellow": "Zelenožltá",
+        "Marquee": "Marquee",
+        "Median": "Medián",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oranžová",
+        "Orange Red": "Oranžovočervená",
+        "Paper": "Papier",
+        "Red": "Červená",
+        "Red Orange": "Červenooranžová",
+        "Red Violet": "Červenofialová",
+        "Slipstream": "Slipstream",
+        "Violet": "Fialová",
+        "Violet II": "Fialová II",
+        "Yellow": "Žltá",
+        "Yellow Orange": "Žltooranžová"
       },
       "textAnonymous": "Anonymný",
       "textBuyNow": "Navštíviť webovú stránku",
@@ -139,7 +167,7 @@
       "titleUpdateVersion": "Verzia bola zmenená",
       "txtIncorrectPwd": "Heslo je chybné ",
       "txtProtected": "Akonáhle vložíte heslo a otvoríte súbor, terajšie heslo sa zresetuje.",
-      "warnLicenseExp": "Platnosť vašej licencie vypršala. Aktualizujte ho a obnovte stránku.",
+      "warnLicenseExp": "Platnosť Vašej licencie skončila.<br>Obnovte si Vašu licenciu a načítajte stránku znova.",
       "warnLicenseLimitedNoAccess": "Platnosť licencie vypršala. Nemáte prístup k funkciám úpravy dokumentov. Kontaktujte svojho správcu.",
       "warnLicenseLimitedRenewed": "Licenciu je potrebné obnoviť. Máte obmedzený prístup k funkciám úpravy dokumentov.<br>Ak chcete získať úplný prístup, kontaktujte svojho správcu",
       "warnNoLicense": "Dosiahli ste limit pre simultánne pripojenia k %1 editorom. Tento dokument sa otvorí iba na prezeranie. Kontaktujte predajný tím %1 pre osobné podmienky inovácie.",
@@ -151,7 +179,9 @@
       "titleLicenseNotActive": "Licencia nie je aktívna",
       "titleReadOnly": "Iba pre čítanie",
       "warnLicenseAnonymous": "Prístup pre anonymného užívateľa zamietnutý.<br>Tento dokument bude otvorený iba v režime čítania.",
-      "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu."
+      "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu.",
+      "textNoMatches": "Žiadne zhody",
+      "textRequestMacros": "Makro odosiela požiadavku na URL. Chcete povoliť požiadavku na %1?"
     }
   },
   "Error": {
@@ -204,7 +234,11 @@
     "errorInconsistentExtPptx": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá dokumentu prezentácie (napr. pptx), ale súbor má nekorešpondujúcu príponu: %1.",
     "errorInconsistentExtXlsx": "Pri otváraní súboru došlo k chybe.<br>Obsah súboru zodpovedá dokumentu tabuľkového editora (napr. xlsx), ale súbor má nekorešpondujúcu príponu: %1.",
     "errorSetPassword": "Heslo nemohlo byť použité.",
-    "errorEmailClient": "Žiadny e-mailový klient nenájdený"
+    "errorEmailClient": "Žiadny e-mailový klient nenájdený",
+    "errorSaveWatermark": "Tento súbor obsahuje vodoznak nad obrázkom odkazujúcim na inú doménu.<br>Ak chcete, aby bol vodoznak nad obrázkom v PDF viditeľný, aktualizujte odkaz tak, aby odkazoval na rovnakú doménu ako Váš dokument, alebo ho nahrajte zo svojho počítača.",
+    "errorToken": "Rámec platnosti zabezpečenia dokumentu nie je správne vytvorený.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "errorTokenExpire": "Rámec platnosti zabezpečenia dokumentu vypršal.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "textOk": "OK"
   },
   "LongActions": {
     "applyChangesTextText": "Načítavanie dát...",
@@ -237,7 +271,8 @@
     "uploadImageTitleText": "Nahrávanie obrázku",
     "waitText": "Prosím čakajte...",
     "textContinue": "Pokračovať",
-    "textUndo": "Krok späť"
+    "textUndo": "Krok späť",
+    "confirmMaxChangesSize": "Veľkosť akcií prekračuje limit nastavený pre váš server.<br>Stlačením „Späť“ zrušíte poslednú akciu alebo stlačením „Pokračovať“ ponecháte akciu lokálne (aby sa nič nestratilo, musíte si súbor stiahnuť alebo skopírovať jeho obsah)."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "V tomto dokumente máte neuložené zmeny. Kliknite na „Zostať na tejto stránke“ a počkajte na automatické uloženie. Kliknutím na „Opustiť túto stránku“ zahodíte všetky neuložené zmeny.",
@@ -247,7 +282,9 @@
     "btnRestartNow": "Teraz reštartovať",
     "textEnterNewFileName": "Zadajte nové meno súboru",
     "textRenameFile": "Premenovať súbor",
-    "textSwitchToDesktop": "Prepnúť na desktopový režim"
+    "textSwitchToDesktop": "Prepnúť na desktopový režim",
+    "textOk": "OK",
+    "textCloseHistory": "Zavrieť históriu"
   },
   "View": {
     "Add": {
@@ -288,7 +325,11 @@
       "textTableSize": "Veľkosť tabuľky",
       "txtNotUrl": "Toto pole by malo byť vo formáte \"http://www.example.com\"",
       "textDone": "Hotovo",
-      "textRequired": "Nevyhnutné"
+      "textRequired": "Nevyhnutné",
+      "textRecommended": "Odporúčúné",
+      "textDrawing": "Kreslenie",
+      "textPasteImageUrl": "Vložte URL adresu obrázka",
+      "textPictureFromStorage": "Obrázok z úložiska"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozornenie",
@@ -449,7 +490,22 @@
       "textRotateTextUp": "Otočiť text nahor",
       "textTextOrientation": "Orientácia textu",
       "txtHeight": "Výška",
-      "txtWidth": "Šírka"
+      "txtWidth": "Šírka",
+      "textArrange": "Upraviť/usporiadať/zarovnať",
+      "textBaseline": "Základná linka/základný",
+      "textRecommended": "Odporúčúné",
+      "textCapitalization": "Veľké písmená",
+      "textDeleteImage": "Odstrániť obrázok",
+      "textDeleteLink": "Odstrániť odkaz",
+      "textLtrTextDirection": "Zľava doprava",
+      "textMorph": "Morfovanie",
+      "textMorphLetters": "Písmená",
+      "textMorphObjects": "Objekty",
+      "textNoMatches": "Žiadne zhody",
+      "textPictureFromStorage": "Obrázok z úložiska",
+      "textResetBackground": "Obnoviť pozadie",
+      "textRtlTextDirection": "Sprava doľava",
+      "textTextDirection": "Smer textu"
     },
     "Settings": {
       "mniSlideStandard": "Štandard (4:3)",
@@ -516,12 +572,15 @@
       "textRestartApplication": "Pre uloženie zmien reštartujte aplikáciu",
       "textSameAsSystem": "Rovnaké ako systémové",
       "textTheme": "Téma",
-      "textVersionHistory": "História verzií"
+      "textVersionHistory": "História verzií",
+      "textLoopSlideshow": "Prezentácia v slučke",
+      "textNoMatches": "Žiadne zhody"
     }
   },
   "Draw": {
     "textColor": "Farba",
     "textCustomColor": "Vlastná farba",
-    "textOpacity": "Priehľadnosť"
+    "textOpacity": "Priehľadnosť",
+    "textLineSize": "Hrúbka čiary"
   }
 }

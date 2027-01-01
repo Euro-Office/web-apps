@@ -197,5 +197,18 @@
   "DE.Views.ApplicationView.txtPrint": "Штампај",
   "DE.Views.ApplicationView.txtSearch": "Претрага",
   "DE.Views.ApplicationView.txtShare": "Подели",
-  "DE.Views.ApplicationView.txtTheme": "Тема интерфејса"
+  "DE.Views.ApplicationView.txtTheme": "Тема интерфејса",
+  "Common.UI.Themes.txtThemeModernDark": "Савремени тамни",
+  "Common.UI.Themes.txtThemeModernLight": "Савремени светли",
+  "DE.Controllers.ApplicationController.criticalErrorExtTextClose": "Притисните \"OK\" да затворите уређивач.",
+  "DE.Controllers.ApplicationController.errorCopyDisabled": "Због сигурносних разлога, садржај овог документа не може бити копиран.",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Овај фајл је отворен из резервне копије са сервера и није сачуван у складишту.<br>Користите опцију \"Сачувај као...\" да га сачувате на драјв.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Овај фајл је отворен у режиму прегледа.<br>Фајл је закључан за уређивање или ваша права приступа не дозвољавају уређивање.",
+  "DE.Controllers.ApplicationController.helpTextFillStatus": "Овај образац је спреман за попуњавање на основу улоге. Кликните на дугме за статус да бисте проверили фазу попуњавања.",
+  "DE.Controllers.ApplicationController.tipLicenseExceeded": "Документ је отворен у режиму само за читање јер је достигнут максимални број истовремених веза дозвољених лиценцом.<br><br>Молимо покушајте поново касније или контактирајте власника документа ако вам је потребан приступ за уређивање.",
+  "DE.Controllers.ApplicationController.tipLicenseUsersExceeded": "Документ је отворен у режиму само за читање јер је достигнут максимални број корисника којима је лиценца дозволила уређивање докумената.<br><br>Молимо покушајте поново касније или контактирајте власника документа ако вам је потребан приступ за уређивање.",
+  "DE.Controllers.ApplicationController.titleReadOnly": "Режим само за читање",
+  "DE.Controllers.ApplicationController.txtSignedForm": "Овај документ је потписан и не може бити измењен.",
+  "DE.Controllers.ApplicationController.warnStartFilling": "Попуњавање обрасца је у току.<br>Измена фајла тренутно није доступна.",
+  "DE.Views.ApplicationView.tipFillStatus": "Статус попуњавања"
 }

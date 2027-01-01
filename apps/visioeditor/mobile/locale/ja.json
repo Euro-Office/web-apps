@@ -121,7 +121,9 @@
     "unknownErrorText": "不明なエラー",
     "uploadImageExtMessage": "不明な画像形式です。",
     "uploadImageFileCountMessage": "アップロードした画像なし",
-    "uploadImageSizeMessage": "画像サイズの上限を超えました。サイズの上限は25MBです。"
+    "uploadImageSizeMessage": "画像サイズの上限を超えました。サイズの上限は25MBです。",
+    "errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+    "errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
   },
   "LongActions": {
     "applyChangesTextText": "データを読み込んでいます...",

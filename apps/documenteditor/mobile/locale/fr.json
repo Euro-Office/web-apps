@@ -827,7 +827,9 @@
     "txtDownloadTxt": "Télécharger le TXT",
     "txtIncorrectPwd": "Mot de passe incorrect",
     "txtOk": "Ok",
-    "txtProtected": "Une fois le mot de passe saisi et le fichier ouvert, le mot de passe actuel de fichier sera réinitialisé"
+    "txtProtected": "Une fois le mot de passe saisi et le fichier ouvert, le mot de passe actuel de fichier sera réinitialisé",
+    "textHidePassword": "Masquer le mot de passe",
+    "textShowPassword": "Afficher le mot de passe"
   },
   "Toolbar": {
     "btnRestartNow": "Redémarrer maintenant",

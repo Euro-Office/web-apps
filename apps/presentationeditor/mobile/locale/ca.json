@@ -31,7 +31,7 @@
       "textOk": "D'acord",
       "textReopen": "Tornar a obrir",
       "textResolve": "Resoldre",
-      "textSharingSettings": "Configuració de l'ús compartit\n\t",
+      "textSharingSettings": "Configuració de l'ús compartit",
       "textTryUndoRedo": "S'han desactivat les funcions desfer/refer per al mode de coedició ràpida.",
       "textUsers": "Usuaris"
     },
@@ -83,7 +83,7 @@
     "textDoNotShowAgain": "No ho mostris més",
     "textOk": "D'acord",
     "textRows": "Files",
-    "txtWarnUrl": "Fer clic en aquest enllaç pot ser perjudicial per al dispositiu i les dades. <br>Segur que vols continuar?",
+    "txtWarnUrl": "Si fas clic en aquest enllaç, pots perjudicar el dispositiu i les dades. <br>Segur que vols continuar?",
     "menuDuplicate": "Duplica"
   },
   "Controller": {
@@ -129,7 +129,23 @@
         "Orange": "Taronja",
         "Red": "Vermell",
         "Violet": "Violeta",
-        "Yellow": "Groc"
+        "Yellow": "Groc",
+        "Office": "Office",
+        "Blue Green": "Blau verd",
+        "Blue II": "Blau II",
+        "Blue Warm": "Blau càlid",
+        "Green Yellow": "Verd groc",
+        "Marquee": "Marquesina",
+        "Median": "Mitjana",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange Red": "Taronja vermell",
+        "Paper": "Paper",
+        "Red Orange": "Vermell taronja",
+        "Red Violet": "Vermell violeta",
+        "Slipstream": "Slipstream",
+        "Violet II": "Violeta II",
+        "Yellow Orange": "Groc taronja"
       },
       "textAnonymous": "Anònim",
       "textBuyNow": "Visitar el lloc web",
@@ -164,7 +180,8 @@
       "warnProcessRightsChange": "No tens permís per editar el fitxer.",
       "textOk": "D'acord",
       "tipLicenseExceeded": "El document està obert en mode de només lectura, ja que s'ha arribat al nombre màxim de connexions simultànies permeses per la llicència.<br><br>Torneu-ho a provar més tard o contacteu amb el propietari del document si necessiteu accés d'edició.",
-      "titleReadOnly": "Mode Només de Lectura"
+      "titleReadOnly": "Mode Només de Lectura",
+      "tipLicenseUsersExceeded": "El document s'ha obert en mode només de lectura perquè s'ha arribat al nombre màxim d'usuaris que la llicència permet per editar documents.<br><br>Torna-ho a provar més tard o contacta amb el propietari del document si necessites accés d'edició."
     }
   },
   "Error": {
@@ -216,7 +233,12 @@
     "uploadImageExtMessage": "Format d'imatge desconegut.",
     "uploadImageFileCountMessage": "No s'ha carregat cap imatge.",
     "uploadImageSizeMessage": "La imatge és massa gran. La mida màxima és de 25 MB.",
-    "textOk": "D'acord"
+    "textOk": "D'acord",
+    "criticalErrorExtTextClose": "Prem \"D'acord\" per tancar l'editor.",
+    "errorCopyDisabled": "Per motius de seguretat, no es pot copiar el contingut d'aquest document.",
+    "errorFileNotAssembled": "Aquest fitxer s'ha obert des d'una còpia de seguretat del servidor i no s'ha desat a l'emmagatzematge.<br>Utilitza l'opció \"Desa com a...\" per desar-lo en una unitat.",
+    "errorForcedViewMode": "Aquest fitxer s'ha obert en mode de visualització.<br>El fitxer està bloquejat per a l'edició o els teus drets d'accés no permeten editar-lo.",
+    "errorSaveWatermark": "Aquest fitxer conté una imatge de filigrana enllaçada a un altre domini.<br>Per fer-la visible al PDF, actualitza la imatge de filigrana perquè s'enllaci des del mateix domini que el document, o carrega-la des de l'ordinador."
   },
   "LongActions": {
     "applyChangesTextText": "S'estan carregant les dades...",
@@ -260,7 +282,9 @@
     "textCloseHistory": "Tanca l'historial",
     "textEnterNewFileName": "Introduïu un nom de fitxer nou",
     "textRenameFile": "Canvia el nom del fitxer",
-    "textOk": "D'acord"
+    "textOk": "D'acord",
+    "btnRestartNow": "Reinicia ara",
+    "textSwitchToDesktop": "Canvia a la versió d'escriptori"
   },
   "View": {
     "Add": {
@@ -303,7 +327,9 @@
       "textSlideNumber": "Número de diapositiva",
       "textTable": "Taula",
       "textTableSize": "Mida de la taula",
-      "txtNotUrl": "Aquest camp hauria de ser un URL amb el format \"http://www.exemple.com\""
+      "txtNotUrl": "Aquest camp hauria de ser un URL amb el format \"http://www.exemple.com\"",
+      "textDrawing": "Dibuix",
+      "textPictureFromStorage": "Imatge de l'emmagatzematge"
     },
     "Edit": {
       "notcriticalErrorTitle": "Advertiment",
@@ -473,7 +499,13 @@
       "textBaseline": "Línia de base",
       "textCellSize": "Mida de la cel·la",
       "txtHeight": "Alçada",
-      "txtWidth": "Amplada"
+      "txtWidth": "Amplada",
+      "textCapitalization": "Majúscules",
+      "textLtrTextDirection": "D'esquerra a dreta",
+      "textPictureFromStorage": "Imatge de l'emmagatzematge",
+      "textResetBackground": "Restableix el fons",
+      "textRtlTextDirection": "De dreta a esquerra",
+      "textTextDirection": "Direcció del text"
     },
     "Settings": {
       "mniSlideStandard": "Estàndard (4:3)",
@@ -541,11 +573,14 @@
       "textUploaded": "S'ha carregat",
       "textVersion": "Versió",
       "textVersionHistory": "Historial de versions",
-      "textClose": "Tanca"
+      "textClose": "Tanca",
+      "textLoopSlideshow": "Repeteix la presentació en bucle"
     }
   },
   "Draw": {
     "textCustomColor": "Color personalitzat",
-    "textOpacity": "Opacitat"
+    "textOpacity": "Opacitat",
+    "textColor": "Color",
+    "textLineSize": "Mida de la línia"
   }
 }

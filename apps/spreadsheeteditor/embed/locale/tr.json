@@ -52,5 +52,10 @@
   "SSE.ApplicationView.txtSearch": "Bul",
   "SSE.ApplicationView.txtShare": "Paylaş",
   "SSE.ApplicationController.txtNo": "Hayır",
-  "SSE.ApplicationController.txtYes": "Evet"
+  "SSE.ApplicationController.txtYes": "Evet",
+  "SSE.ApplicationController.errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+  "SSE.ApplicationController.errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor.",
+  "SSE.ApplicationController.txtOpenWarning": "Bu bağlantıya tıklamak cihazınıza ve verilerinize zarar verebilir. Bilgisayarınızı korumak için yalnızca güvenilir kaynaklardan gelen bağlantılara tıklayın. Bu konum güvenli olmayabilir:<br>%1<br>Devam etmek istediğinizden emin misiniz?",
+  "SSE.ApplicationController.txtPressLink": "Açmak için bağlantıya tıklayın"
 }

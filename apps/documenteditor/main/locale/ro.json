@@ -4369,5 +4369,20 @@
   "DE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
   "DE.Views.DocumentHolder.txtNcAssistant": "Întreabă Asistentul Nextcloud",
   "DE.Views.Toolbar.capSmartPicker": "Selector inteligent",
-  "DE.Views.Toolbar.tipSmartPicker": "Selector inteligent"
+  "DE.Views.Toolbar.tipSmartPicker": "Selector inteligent",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvare automată a fișierului la fiecare",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minute",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Salvează fișierul în locația sa curentă, ca la Ctrl+S. Doar pentru fișiere Office (docx, xlsx, pptx) și PDF; un fișier nou trebuie mai întâi salvat o dată.",
+  "Common.Translation.tipFileLockedBy": "Documentul este blocat pentru editare de %1. Îl puteți modifica și salva mai târziu ca o copie locală.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Ștergere macrocomenzi",
+  "Common.Views.Protection.txtProtectForm": "Protejare formular",
+  "DE.Controllers.Toolbar.helpHeaderFooterTab": "Accesați toate opțiunile pentru antet și subsol într-un singur loc.",
+  "DE.Controllers.Toolbar.helpHeaderFooterTabHeader": "Filă nouă: Antet și subsol",
+  "DE.Controllers.Toolbar.helpMultipageView": "Lucrați cu mai multe pagini simultan pentru o navigare mai ușoară.",
+  "DE.Controllers.Toolbar.helpMultipageViewHeader": "Vizualizare pe mai multe pagini",
+  "DE.Controllers.Toolbar.helpSignature": "Inserați un câmp de semnătură pentru ca destinatarii să poată semna formularele: cu o imagine, cu un text personalizat sau desenând pe ecran.",
+  "DE.Controllers.Toolbar.helpSignatureHeader": "Mai multe opțiuni de semnătură",
+  "DE.Views.Statusbar.txtSelectionOf": "{0} din {1}",
+  "DE.Views.ViewTab.textPageless": "Fără pagini",
+  "DE.Views.ViewTab.tipPageless": "Afișează documentul ca o singură foaie continuă"
 }

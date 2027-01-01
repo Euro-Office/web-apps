@@ -1,7 +1,7 @@
 {
   "Common.UI.Calendar.textApril": "أبريل",
   "Common.UI.Calendar.textAugust": "أغسطس",
-  "Common.UI.Calendar.textDecember": "ديسيمبر",
+  "Common.UI.Calendar.textDecember": "ديسمبر",
   "Common.UI.Calendar.textFebruary": "فبراير",
   "Common.UI.Calendar.textJanuary": "يناير",
   "Common.UI.Calendar.textJuly": "يوليو",
@@ -14,7 +14,7 @@
   "Common.UI.Calendar.textSeptember": "سبتمبر",
   "Common.UI.Calendar.textShortApril": "أبريل",
   "Common.UI.Calendar.textShortAugust": "أغسطس",
-  "Common.UI.Calendar.textShortDecember": "ديسيمبر",
+  "Common.UI.Calendar.textShortDecember": "ديسمبر",
   "Common.UI.Calendar.textShortFebruary": "فبراير",
   "Common.UI.Calendar.textShortFriday": "جم",
   "Common.UI.Calendar.textShortJanuary": "يناير",
@@ -200,5 +200,15 @@
   "DE.Controllers.ApplicationController.criticalErrorExtText": "اضغط على \"موافق\" للعودة إلى قائمة المستندات.",
   "DE.Controllers.ApplicationController.criticalErrorExtTextClose": "اضغط على \"موافق\" لإغلاق المحرّر.",
   "DE.Controllers.ApplicationController.textContinue": "متابعة",
-  "DE.Views.ApplicationView.textMultiplePages": "صفحات متعددة"
+  "DE.Views.ApplicationView.textMultiplePages": "صفحات متعددة",
+  "Common.UI.Themes.txtThemeModernDark": "داكن حديث",
+  "Common.UI.Themes.txtThemeModernLight": "فاتح حديث",
+  "DE.Controllers.ApplicationController.errorCopyDisabled": "لأسباب أمنية، لا يمكن نسخ محتويات هذا المستند.",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "هذا الملف مفتوح من نسخة احتياطية على الخادم ولم يُحفظ في مساحة التخزين.<br>استخدم خيار 'حفظ باسم...' لحفظه على محرك أقراص.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "هذا الملف مفتوح في وضع العرض.<br>الملف مقفل للتحرير أو أن صلاحيات الوصول لديك لا تسمح بالتحرير.",
+  "DE.Controllers.ApplicationController.tipLicenseExceeded": "المستند مفتوح في وضع القراءة فقط لأنه تم بلوغ الحد الأقصى لعدد الاتصالات المتزامنة المسموح به في الترخيص.<br><br>يرجى المحاولة لاحقًا أو التواصل مع مالك المستند إذا كنت تحتاج إلى صلاحية التحرير.",
+  "DE.Controllers.ApplicationController.tipLicenseUsersExceeded": "المستند مفتوح في وضع القراءة فقط لأنه تم بلوغ الحد الأقصى لعدد المستخدمين المسموح لهم بتحرير المستندات في الترخيص.<br><br>يرجى المحاولة لاحقًا أو التواصل مع مالك المستند إذا كنت تحتاج إلى صلاحية التحرير.",
+  "DE.Controllers.ApplicationController.titleReadOnly": "وضع القراءة فقط",
+  "DE.Controllers.ApplicationController.txtSignedForm": "تم توقيع هذا المستند ولا يمكن تحريره.",
+  "DE.Controllers.ApplicationController.txtWarnUrl": "قد يؤدي النقر على هذا الرابط إلى الإضرار بجهازك وبياناتك. لحماية الكمبيوتر، انقر فقط على الروابط من مصادر موثوقة. قد يكون هذا الموقع غير آمن:<br><br>{0}<br><br>هل أنت متأكد من رغبتك في المتابعة؟"
 }

@@ -67,7 +67,8 @@
     "textTableSize": "Veličina Tabele",
     "textWithBlueLinks": "Sa plavim linkovima",
     "textWithPageNumbers": "Sa brojevima stranica",
-    "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\""
+    "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\"",
+    "textPictureFromStorage": "Slika iz skladišta"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Upakuj tekst",
     "textYourOption": "Tvoja opcija",
     "txtHeight": "Visina",
-    "txtWidth": "Širina "
+    "txtWidth": "Širina ",
+    "textPictureFromStorage": "Slika iz skladišta"
   },
   "Error": {
     "convertationTimeoutText": "Vremensko ograničenje preobraćanja prekoračeno.",
@@ -492,7 +494,9 @@
     "uploadDocSizeMessage": "Maksimum limit veličine dokumenta prekoračen.",
     "uploadImageExtMessage": "Nepoznati format slike.",
     "uploadImageFileCountMessage": "Bez otpremljenih slika.",
-    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB."
+    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB.",
+    "errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+    "errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
   },
   "LongActions": {
     "applyChangesTextText": "Učitavanje podataka...",
@@ -823,7 +827,9 @@
     "txtDownloadTxt": "Preuzmite TXT",
     "txtIncorrectPwd": "Lozinka je netačna",
     "txtOk": "OK",
-    "txtProtected": "Kada ukucate lozinku i otvorite fajl, trenutna lozinka će biti resetovana"
+    "txtProtected": "Kada ukucate lozinku i otvorite fajl, trenutna lozinka će biti resetovana",
+    "textHidePassword": "Sakrij lozinku",
+    "textShowPassword": "Pokaži lozinku"
   },
   "Toolbar": {
     "btnRestartNow": "Ponovo pokreni sada",

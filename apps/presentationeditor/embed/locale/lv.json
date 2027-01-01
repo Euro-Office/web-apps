@@ -49,5 +49,13 @@
   "PE.ApplicationController.errorEditingDownloadas": "Radās kļūda darba laikā ar dokumentu.<br>Izmantojiet opciju Lejupielādēt kā, lai saglabātu faila dublējumkopiju diskā.",
   "PE.ApplicationController.errorToken": "Nav pareizi noformēts dokumenta drošības marķieris.<br>Lūdzu, sazinieties ar savu dokumenta servera administratoru.",
   "PE.ApplicationController.txtNo": "Nē",
-  "PE.ApplicationController.txtYes": "Jā"
+  "PE.ApplicationController.txtYes": "Jā",
+  "PE.ApplicationController.errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+  "PE.ApplicationController.errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+  "PE.ApplicationController.errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+  "PE.ApplicationController.titleLicenseNotActive": "Licence nav aktīva",
+  "PE.ApplicationController.txtOpenWarning": "Noklikšķināšana uz šīs saites var kaitēt jūsu ierīcei un datiem. Lai aizsargātu savu datoru, noklikšķiniet tikai uz saitēm no uzticamiem avotiem. Šī atrašanās vieta var būt nedroša:<br>%1<br>Vai tiešām vēlaties turpināt?",
+  "PE.ApplicationController.txtPressLink": "Noklikšķiniet uz saites, lai to atvērtu",
+  "PE.ApplicationController.warnLicenseBefore": "Licence nav aktīva. Lūdzu, sazinieties ar administratoru.",
+  "PE.ApplicationController.warnLicenseExp": "Jūsu licences derīguma termiņš ir beidzies. Lūdzu, atjauniniet licenci un atsvaidziniet lapu."
 }

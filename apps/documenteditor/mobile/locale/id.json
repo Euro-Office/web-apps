@@ -67,7 +67,8 @@
     "textWithBlueLinks": "Dengan Tautan Warna Biru",
     "textWithPageNumbers": "Dengan Nomor Halaman",
     "txtNotUrl": "Ruas ini harus berupa sebuah URL dalam format “http://www.contoh.com”",
-    "textRemovePicture": "Hapus gambar"
+    "textRemovePicture": "Hapus gambar",
+    "textPictureFromStorage": "Gambar dari Penyimpanan"
   },
   "Common": {
     "Collaboration": {

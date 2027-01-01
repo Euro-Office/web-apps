@@ -827,7 +827,9 @@
     "txtDownloadTxt": "Încărcare TXT",
     "txtIncorrectPwd": "Parolă incorectă",
     "txtOk": "OK",
-    "txtProtected": "Parola curentă la fișierul va fi resetată de îndată ce este introdusă și fișierul este deschis"
+    "txtProtected": "Parola curentă la fișierul va fi resetată de îndată ce este introdusă și fișierul este deschis",
+    "textHidePassword": "Ascunde parola",
+    "textShowPassword": "Afișează parola"
   },
   "Toolbar": {
     "btnRestartNow": "Repornire acum",

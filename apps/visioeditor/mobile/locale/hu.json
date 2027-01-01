@@ -29,7 +29,8 @@
   },
   "ContextMenu": {
     "menuCancel": "Mégse",
-    "textOk": "OK"
+    "textOk": "OK",
+    "txtWarnUrl": "A link megnyitása káros lehet az eszközére és adataira.<br>Biztosan folytatja?"
   },
   "Controller": {
     "Main": {
@@ -69,7 +70,8 @@
       "tipLicenseExceeded": "A dokumentum írásvédett módban van megnyitva, mivel a licenc által megengedett egyidejű kapcsolatok maximális száma elérte a megengedett legnagyobb számot.<br><br>Kérjük, próbálja újra később, vagy vegye fel a kapcsolatot a dokumentum tulajdonosával, ha szerkesztési hozzáférésre van szüksége.",
       "tipLicenseUsersExceeded": "A dokumentum írásvédett módban van megnyitva, mivel elérte a licenc által a dokumentumok szerkesztésére engedélyezett felhasználók maximális számát.<br><br>Kérjük, próbálja meg később, vagy vegye fel a kapcsolatot a dokumentum tulajdonosával, ha szerkesztési hozzáférésre van szüksége.",
       "warnLicenseExp": "Az Ön licence lejárt. Kérjük, frissítse licencét majd frissítse az oldalt.",
-      "warnProcessRightsChange": "Nincs engedélye a fájl szerkesztésére."
+      "warnProcessRightsChange": "Nincs engedélye a fájl szerkesztésére.",
+      "leavePageText": "Nem mentett módosításai vannak ebben a dokumentumban. Kattintson a „Maradj ezen az oldalon” gombra az automatikus mentés megvárásához. Kattintson a \"Hagyja el ezt az oldalt\" gombra az összes nem mentett módosítás elvetéséhez."
     }
   },
   "Error": {
@@ -119,7 +121,9 @@
     "saveErrorText": "Hiba történt a fájl mentése közben",
     "uploadImageExtMessage": "Ismeretlen képformátum.",
     "uploadImageFileCountMessage": "Nincs kép feltöltve.",
-    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB."
+    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB.",
+    "errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+    "errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
   },
   "LongActions": {
     "applyChangesTextText": "Adatok betöltése...",
@@ -159,7 +163,8 @@
     "textEnterNewFileName": "Adjon meg egy új fájlnevet",
     "textRenameFile": "Fájl átnevezése",
     "textSwitchToDesktop": "Váltás asztali módra",
-    "dlgLeaveTitleText": "Elhagyja az alkalmazást"
+    "dlgLeaveTitleText": "Elhagyja az alkalmazást",
+    "dlgLeaveMsgText": "Nem mentett módosításai vannak ebben a dokumentumban. Kattintson a „Maradj ezen az oldalon” gombra az automatikus mentés megvárásához. Kattintson a \"Hagyja el ezt az oldalt\" gombra az összes nem mentett módosítás elvetéséhez."
   },
   "View": {
     "Edit": {

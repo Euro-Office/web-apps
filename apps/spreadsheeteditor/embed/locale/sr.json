@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Prikaz celog ekrana",
   "SSE.ApplicationView.txtPrint": "Štampaj",
   "SSE.ApplicationView.txtSearch": "Pretraga",
-  "SSE.ApplicationView.txtShare": "Podeli"
+  "SSE.ApplicationView.txtShare": "Podeli",
+  "SSE.ApplicationController.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "SSE.ApplicationController.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
 }

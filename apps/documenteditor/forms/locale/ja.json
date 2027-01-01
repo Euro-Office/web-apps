@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "印刷する",
   "DE.Views.ApplicationView.txtSearch": "検索",
   "DE.Views.ApplicationView.txtShare": "シェア",
-  "DE.Views.ApplicationView.txtTheme": "インターフェイスのテーマ"
+  "DE.Views.ApplicationView.txtTheme": "インターフェイスのテーマ",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
 }

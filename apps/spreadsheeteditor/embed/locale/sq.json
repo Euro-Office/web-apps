@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Ekran i plotë",
   "SSE.ApplicationView.txtPrint": "Printo",
   "SSE.ApplicationView.txtSearch": "Gjej",
-  "SSE.ApplicationView.txtShare": "Shpërndaj"
+  "SSE.ApplicationView.txtShare": "Shpërndaj",
+  "SSE.ApplicationController.errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+  "SSE.ApplicationController.errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
 }

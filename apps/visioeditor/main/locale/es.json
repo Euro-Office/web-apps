@@ -479,5 +479,6 @@
   "VE.Views.ViewTab.tipFitWidth": "Ajustar al ancho",
   "VE.Views.ViewTab.tipInterfaceTheme": "Tema de la interfaz",
   "VE.Controllers.Main.errorFileNotAssembled": "Este archivo está abierto desde una copia de respaldo del servidor y no está guardado para almacenaje.<br>Utilice la opción 'Guardar como...' para guardarlo a una unidad.",
-  "VE.Controllers.Main.errorForcedViewMode": "Este archivo está abierto en modo de vista.<br>El archivo está bloqueado para la edición o sus derechos de acceso no conceden editar."
+  "VE.Controllers.Main.errorForcedViewMode": "Este archivo está abierto en modo de vista.<br>El archivo está bloqueado para la edición o sus derechos de acceso no conceden editar.",
+  "Common.Translation.tipFileLockedBy": "El documento está bloqueado para su edición por %1. Puede hacer cambios y guardarlo como copia local más tarde."
 }

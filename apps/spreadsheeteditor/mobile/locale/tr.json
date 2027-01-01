@@ -6,7 +6,8 @@
     "textEmail": "E-posta",
     "textPoweredBy": "Tarafından",
     "textTel": "Telefon",
-    "textVersion": "Sürüm"
+    "textVersion": "Sürüm",
+    "textEditor": "Elektronik Tablo Düzenleyici"
   },
   "Common": {
     "Collaboration": {
@@ -56,7 +57,8 @@
       "textVersion": "Sürüm",
       "textVersionHistory": "Sürüm Geçmişi",
       "textWarningRestoreVersion": "Mevcut dosya sürüm geçmişine kaydedilecektir.",
-      "txtErrorLoadHistory": "Geçmiş yüklemesi başarısız"
+      "txtErrorLoadHistory": "Geçmiş yüklemesi başarısız",
+      "titleWarningRestoreVersion": "Bu versiyonu geriye getirmek istiyor musun?"
     }
   },
   "ContextMenu": {
@@ -85,7 +87,8 @@
     "txtWarnUrl": "Bu bağlantıyı tıklamak cihazınıza ve verilerinize zarar verebilir.<br>Devam etmek istediğinizden emin misiniz?",
     "warnMergeLostData": "Sadece üst sol hücredeki veri birleştirilmiş hücrede kalacaktır. <br>Devam etmek istediğinizden emin misiniz?",
     "menuEditLink": "Bağlantıyı Düzenle",
-    "textOk": "Tamam"
+    "textOk": "Tamam",
+    "menuAutofill": "Otomatik Doldur"
   },
   "Controller": {
     "Main": {
@@ -188,13 +191,61 @@
         "Years": "Yıl",
         "Yellow": "Sarı",
         "Yellow Orange": "Sarı Turuncu",
-        "Your text here": "Metni buraya giriniz"
+        "Your text here": "Metni buraya giriniz",
+        "(blank)": "(boşluk)",
+        "Aspect": "Açı",
+        "Check Cell": "Hücreyi İşaretle",
+        "Marquee": "Marquee",
+        "Normal": "Normal",
+        "Office": "Ofis",
+        "Office 2007 - 2010": "Ofis 2007 - 2010",
+        "Office 2013 - 2022": "Ofis 2013 - 2022",
+        "Prepared by": "Tarafından hazırlandı",
+        "Print_Area": "Alanı yazdır",
+        "Seconds": "saniye",
+        "Slipstream": "Slipstream",
+        "Violet": "menekşe",
+        "Violet II": "menekşe II",
+        "20% - Accent1": "20% - Vurgu1",
+        "20% - Accent2": "20% - Vurgu2",
+        "20% - Accent3": "20% - Vurgu3",
+        "20% - Accent4": "20% - Vurgu4",
+        "20% - Accent5": "20% - Vurgu5",
+        "20% - Accent6": "20% - Vurgu6",
+        "40% - Accent1": "40% - Vurgu1",
+        "40% - Accent2": "40% - Vurgu2",
+        "40% - Accent3": "40% - Vurgu3",
+        "40% - Accent4": "40% - Vurgu4",
+        "40% - Accent5": "40% - Vurgu5",
+        "40% - Accent6": "40% - Vurgu6",
+        "60% - Accent1": "60% - Vurgu1",
+        "60% - Accent2": "60% - Vurgu2",
+        "60% - Accent3": "60% - Vurgu3",
+        "60% - Accent4": "60% - Vurgu4",
+        "60% - Accent5": "60% - Vurgu5",
+        "60% - Accent6": "60% - Vurgu6",
+        "Accent1": "Vurgu1",
+        "Accent2": "Vurgu2",
+        "Accent3": "Vurgu3",
+        "Accent4": "Vurgu4",
+        "Accent5": "Vurgu5",
+        "Accent6": "Vurgu6",
+        "Clear Filter (Alt+C)": "Filtreyi Temizle (Alt+C)",
+        "Column Labels": "Sütun Etiketleri",
+        "Comma [0]": "Virgül [0]",
+        "Currency [0]": "Para Birimi [0]",
+        "Multi-Select (Alt+S)": "Çoklu Seçim (Alt+S)"
       },
       "textNoMatches": "Eşleşme yok",
       "textRequestMacros": "Bir makro, URL'ye istekte bulunur.  %1 isteğine izin vermek istiyor musunuz?",
       "titleLicenseNotActive": "Lisans aktif değil",
       "warnLicenseAnonymous": "Erişim anonim kullanıcılar için engellendi.<br>Bu doküman sadece görüntüleme için açılacaktır.",
-      "warnLicenseBefore": "Lisans aktif değil. <br>Lütfen yöneticinizle görüşün."
+      "warnLicenseBefore": "Lisans aktif değil. <br>Lütfen yöneticinizle görüşün.",
+      "tipLicenseExceeded": "Lisansın izin verdiği en fazla eşzamanlı bağlantı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "tipLicenseUsersExceeded": "Lisansın belge düzenlemeye izin verdiği en fazla kullanıcı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "titleReadOnly": "Salt Okunur Mod",
+      "textDontUpdate": "Güncellemeyin",
+      "textWarnUpdateExternalData": "Bu çalışma kitabı, güvenli olmayabilecek bir veya daha fazla dış kaynağa bağlantılar içeriyor. Bağlantılara güveniyorsanız en son verileri almak için bunları güncelleyin."
     }
   },
   "Error": {
@@ -309,7 +360,24 @@
     "textOk": "Tamam",
     "uploadDocExtMessage": "Bilinmeyen belge biçimi.",
     "uploadDocFileCountMessage": "Yüklenen belge yok.",
-    "uploadDocSizeMessage": "Maksimum belge boyutu sınırı aşıldı."
+    "uploadDocSizeMessage": "Maksimum belge boyutu sınırı aşıldı.",
+    "errorFTChangeTableRangeError": "Seçili hücre aralığı için işlem yapılamıyor.<br>İlk tablo satırı aynı satırda olan bir aralık seçilir<br>ve sonuç tablosu mevcut olanın üstüne biner.",
+    "errorFTRangeIncludedOtherTables": "Seçili hücre aralığı için işlem yapılamıyor.<br>Diğer tabloları içeren bir aralık seçemezsiniz.",
+    "criticalErrorExtTextClose": "Düzenleyiciyi kapatmak için 'Tamam'a basın.",
+    "errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+    "errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+    "errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor.",
+    "errorCircularReference": "Bir formülün doğrudan veya dolaylı olarak kendi hücresine başvurduğu bir veya daha fazla döngüsel başvuru var.<br>Bu başvuruları kaldırmayı veya değiştirmeyi ya da formülleri farklı hücrelere taşımayı deneyin.",
+    "errorDependentsNoFormulas": "Etkilenenleri İzle komutu, etkin hücreye başvuran hiçbir formül bulamadı.",
+    "errorFormulaInPivotFieldName": "Pivot tablo raporunda bir öğe veya alan adı için formül girilemez.",
+    "errorLabledColumnsPivot": "Pivot tablo raporu oluşturmak için, etiketli sütunlara sahip bir liste olarak düzenlenmiş veriler kullanmalısınız.",
+    "errorMacroUnavailableWarning": "%1 makrosu çalıştırılamıyor. Makro bu çalışma kitabında bulunmuyor olabilir veya tüm makrolar devre dışı bırakılmış olabilir.",
+    "errorPasteInPivot": "Bir pivot tabloyu etkileyeceği için bu değişikliği seçili hücrelerde yapamıyoruz.<br>Raporu değiştirmek için alan listesini kullanın.",
+    "errorPasteSizeLimit": "Bu yapıştırma çok büyük. Bunun yerine kaynak dosyanın kendisini açın veya verileri daha küçük parçalar halinde yapıştırın.",
+    "errorPivotFieldNameExists": "Pivot tablo alan adı zaten mevcut.",
+    "errorPrecedentsNoValidRef": "Etkileyenleri İzle komutu, etkin hücrenin geçerli bir başvuru içeren bir formül içermesini gerektirir.",
+    "errorProtectedRange": "Bu aralık düzenlemeye açık değil.",
+    "textFormulaFilledFirstRowsOtherHaveData": "Bellek tasarrufu nedeniyle formül yalnızca veri içeren ilk {0} satırı doldurdu. Bu sayfada veri içeren {1} satır daha var. Bunları el ile doldurabilirsiniz."
   },
   "LongActions": {
     "advDRMPassword": "Şifre",
@@ -353,7 +421,9 @@
     "waitText": "Lütfen bekleyin...",
     "confirmMaxChangesSize": "Eylemlerin boyutu, sunucunuz için belirlenen sınırlamayı aşıyor.<br>Son eyleminizi iptal etmek için \"Geri Al\"a basın veya eylemi yerel olarak tutmak için \"Devam\"a basın (hiçbir şeyin kaybolmadığından emin olmak için dosyayı indirmeniz veya içeriğini kopyalamanız gerekir)  ).",
     "textContinue": "Devam",
-    "textUndo": "Geri Al"
+    "textUndo": "Geri Al",
+    "textPaste": "Yapıştır",
+    "confirmLargePaste": "Yaklaşık %1 hücre yapıştırıyorsunuz. Bu en az %2 saniye sürecek ve işlem bitene kadar düzenleyici yanıt vermeyecek. Daha yavaş makinelerde sunucuyla bağlantı kesilebilir. Bu kadar büyük veriler için içeriği yapıştırmak yerine kaynak dosyanın kendisini açın.<br>Yine de yapıştırılsın mı?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Uyarı",
@@ -379,7 +449,8 @@
     "textTabColor": "Sekme Rengi",
     "textUnhide": "Gizlemeyi kaldır",
     "textWarnDeleteSheet": "Çalışma sayfasında veri olabilir. İşleme devam edilsin mi?",
-    "textContinue": "Devam"
+    "textContinue": "Devam",
+    "warnAddSheetCsv": "CSV biçimi çok sayfalı bir dosyanın kaydedilmesini desteklemez. Yalnızca etkin sayfa kaydedilecek. Tüm sayfaları korumak için lütfen dosyayı farklı bir biçimde kaydedin."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Bu belgede kaydedilmemiş değişiklikleriniz var. Otomatik kaydetmeyi beklemek için 'Bu Sayfada Kal' seçeneğini tıklayın. Kaydedilmemiş tüm değişiklikleri atmak için 'Bu Sayfadan Ayrıl'ı tıklayın.",
@@ -390,7 +461,8 @@
     "textOk": "Tamam",
     "textSwitchToDesktop": "Masaüstüne Geç",
     "textCloseHistory": "Geçmişi kapat",
-    "textEnterNewFileName": "Bir dosya ismi girin"
+    "textEnterNewFileName": "Bir dosya ismi girin",
+    "textRenameFile": "Yeniden Adlandır"
   },
   "View": {
     "Add": {
@@ -451,7 +523,13 @@
       "txtYes": "Evet",
       "textDrawing": "Çizim",
       "sCustom": "Özel",
-      "textDone": "Bitti"
+      "textDone": "Bitti",
+      "textPasteImageUrl": "Bir görsel uzantısı yapıştırın",
+      "textPictureFromStorage": "Depolamadan Resim",
+      "textAllTableHint": "Sütun başlıkları, veriler ve toplam satırları dahil olmak üzere tablonun veya belirtilen tablo sütunlarının tüm içeriğini döndürür",
+      "textDataTableHint": "Tablonun veya belirtilen tablo sütunlarının veri hücrelerini döndürür",
+      "textHeadersTableHint": "Tablonun veya belirtilen tablo sütunlarının sütun başlıklarını döndürür",
+      "textTotalsTableHint": "Tablonun veya belirtilen tablo sütunlarının toplam satırlarını döndürür"
     },
     "Edit": {
       "notcriticalErrorTitle": "Uyarı",
@@ -648,7 +726,19 @@
       "textSave": "Kaydet",
       "textStrikethrough": "Üstü çizili",
       "textSubscript": "Alt Simge",
-      "textSuperscript": "Üst Simge"
+      "textSuperscript": "Üst Simge",
+      "textBaseline": "Kenar çizgisi",
+      "textSmallCaps": "Küçük harfler",
+      "textCapitalization": "Büyük Harf Kullanımı",
+      "textLtrTextDirection": "Soldan sağa",
+      "textPictureFromStorage": "Depolamadan Resim",
+      "textRtlTextDirection": "Sağdan sola",
+      "textTextDirection": "Metin Yönü",
+      "textCreateCustomFormat": "Özel Biçim Oluştur",
+      "textCreateFormat": "Biçim Oluştur",
+      "textCustomFormat": "Özel Biçim",
+      "textCustomFormatWarning": "Lütfen özel sayı biçimini dikkatle girin. Elektronik Tablo Düzenleyici, xlsx dosyasını etkileyebilecek hatalar için özel biçimleri denetlemez.",
+      "textEnterFormat": "Biçim Girin"
     },
     "Settings": {
       "advCSVOptions": "CSV Seçenekleri Belirle",
@@ -802,7 +892,13 @@
       "textSameAsSystem": "Sistemle aynı",
       "textTheme": "Tema",
       "textVersionHistory": "Sürüm Geçmişi",
-      "txtDe": "Deutsch"
+      "txtDe": "Deutsch",
+      "textSheetRtl": "Sağdan sola sayfa",
+      "txtSr": "Sırpça (Latin)",
+      "txtSrcyrl": "Sırpça (Kiril)",
+      "txtZhtw": "Çince (Geleneksel)",
+      "warnDownloadCsv": "CSV biçimi çok sayfalı bir dosyanın ve metin dışındaki tüm öğelerin kaydedilmesini desteklemez.<br>Yalnızca etkin sayfayı CSV olarak kaydetmek için Tamam'a basın.<br>Tüm elektronik tabloyu ve tüm özellikleri kaydetmek için İptal'e tıklayın ve başka bir biçim seçin.",
+      "warnDownloadOds": "Bu dosyayı kaydetmek, sınırlı biçim desteği nedeniyle bazı formüllerin, hücre biçimlendirmelerinin veya gömülü nesnelerin kaybolmasına neden olabilir.<br>Devam etmek istediğinizden emin misiniz?"
     }
   },
   "Draw": {

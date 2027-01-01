@@ -121,7 +121,9 @@
     "uploadImageExtMessage": "פורמט תמונה לא ידוע.",
     "uploadImageFileCountMessage": "לא הועלו תמונות.",
     "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט.",
-    "errorCopyDisabled": "לא ניתן להעתיק את התוכן של המסמך מסיבות אבטחה"
+    "errorCopyDisabled": "לא ניתן להעתיק את התוכן של המסמך מסיבות אבטחה",
+    "errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+    "errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה."
   },
   "LongActions": {
     "applyChangesTextText": "טעינת נתונים...",

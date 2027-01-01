@@ -6,7 +6,8 @@
     "textEmail": "Email",
     "textPoweredBy": "Poháňaný ",
     "textTel": "Tel",
-    "textVersion": "Verzia"
+    "textVersion": "Verzia",
+    "textEditor": "Editor dokumentov"
   },
   "Add": {
     "notcriticalErrorTitle": "Upozornenie",
@@ -60,7 +61,14 @@
     "txtNotUrl": "Toto pole by malo byť vo formáte \"http://www.example.com\"",
     "textDone": "Hotovo",
     "textRequired": "Nevyhnutné",
-    "textTableContents": "Obsah"
+    "textTableContents": "Obsah",
+    "textRecommended": "Odporúčúné",
+    "textDrawing": "Kreslenie",
+    "textPasteImageUrl": "Vložte URL adresu obrázka",
+    "textPictureFromStorage": "Obrázok z úložiska",
+    "textRemovePicture": "Odstrániť obrázok",
+    "textWithBlueLinks": "S modrými odkazmi",
+    "textWithPageNumbers": "S číslami strán"
   },
   "Common": {
     "Collaboration": {
@@ -185,7 +193,10 @@
       "textOk": "OK",
       "textRestore": "Obnoviť",
       "textVersion": "Verzia",
-      "textVersionHistory": "História verzií"
+      "textVersionHistory": "História verzií",
+      "textWarningRestoreVersion": "Aktuálny súbor sa uloží do histórie verzií.",
+      "titleWarningRestoreVersion": "Obnoviť túto verziu?",
+      "txtErrorLoadHistory": "Načítanie histórie zlyhalo"
     }
   },
   "ContextMenu": {
@@ -216,7 +227,9 @@
     "textOk": "OK",
     "textRows": "Riadky",
     "menuEditLink": "Upraviť odkaz",
-    "txtWarnUrl": "Kliknutie na tento odkaz môže byť škodlivé pre Vaše zariadenie a Vaše dáta. Toto umiestnenie môže byť nebezpečné:<br>{0}<br>Ste si istý, že chcete pokračovať?"
+    "txtWarnUrl": "Kliknutie na tento odkaz môže byť škodlivé pre Vaše zariadenie a Vaše dáta. Toto umiestnenie môže byť nebezpečné:<br>{0}<br>Ste si istý, že chcete pokračovať?",
+    "textRefreshEntireTable": "Aktualizovať celú tabuľku",
+    "textRefreshPageNumbersOnly": "Aktualizovať iba čísla strán"
   },
   "Edit": {
     "notcriticalErrorTitle": "Upozornenie",
@@ -379,7 +392,37 @@
     "textWrappingStyle": "Obtekanie textu",
     "textWrapText": "Obtekanie textu",
     "txtHeight": "Výška",
-    "txtWidth": "Šírka"
+    "txtWidth": "Šírka",
+    "textArrange": "Upraviť/usporiadať/zarovnať",
+    "textBaseline": "Základná linka/základný",
+    "textCellSize": "Veľkosť bunky",
+    "textChooseAnItem": "Zvolte položku",
+    "textLeader": "Vodítko",
+    "textLevels": "Stupne",
+    "textOnline": "Online",
+    "textRecommended": "Odporúčúné",
+    "textAmountOfLevels": "Počet úrovní",
+    "textCapitalization": "Veľké písmená",
+    "textChooseAnOption": "Vyberte možnosť",
+    "textCreateTextStyle": "Vytvoriť nový štýl textu",
+    "textCustomStyle": "Vlastný štýl",
+    "textDeleteImage": "Odstrániť obrázok",
+    "textDeleteLink": "Odstrániť odkaz",
+    "textEnterTitleNewStyle": "Zadajte názov nového štýlu",
+    "textEnterYourOption": "Zadajte svoju možnosť",
+    "textLtrTextDirection": "Zľava doprava",
+    "textPageNumbers": "Čísla strán",
+    "textParagraphStyle": "Štýl odseku",
+    "textPictureFromStorage": "Obrázok z úložiska",
+    "textRefreshEntireTable": "Aktualizovať celú tabuľku",
+    "textRefreshPageNumbersOnly": "Aktualizovať iba čísla strán",
+    "textRightAlign": "Zarovnať doprava",
+    "textRtlTextDirection": "Sprava doľava",
+    "textStructure": "Štruktúra",
+    "textTableOfCont": "Obsah",
+    "textTextDirection": "Smer textu",
+    "textTextWrapping": "Obtekanie textu",
+    "textYourOption": "Vaša možnosť"
   },
   "Error": {
     "convertationTimeoutText": "Prekročený čas konverzie.",
@@ -437,7 +480,17 @@
     "errorTextFormWrongFormat": "Zadaná hodnota nezodpovedá formátu poľa.",
     "uploadDocExtMessage": "Neznámy formát dokumentu",
     "uploadDocFileCountMessage": "Neboli nahraté žiadne dokumenty.",
-    "uploadDocSizeMessage": "Prekročený limit maximálnej veľkosti dokumentu."
+    "uploadDocSizeMessage": "Prekročený limit maximálnej veľkosti dokumentu.",
+    "errorSaveWatermark": "Tento súbor obsahuje vodoznak nad obrázkom odkazujúcim na inú doménu.<br>Ak chcete, aby bol vodoznak nad obrázkom v PDF viditeľný, aktualizujte odkaz tak, aby odkazoval na rovnakú doménu ako Váš dokument, alebo ho nahrajte zo svojho počítača.",
+    "errorToken": "Rámec platnosti zabezpečenia dokumentu nie je správne vytvorený.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "errorTokenExpire": "Rámec platnosti zabezpečenia dokumentu vypršal.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "textOk": "OK",
+    "errorCompare": "Funkcia Porovnať dokumenty nie je v režime spoločných úprav k dispozícii.",
+    "errorEditProtectedRange": "Tento výber nemôžete upravovať, pretože je chránený.",
+    "errorEmptyTOC": "Obsah začnete vytvárať použitím štýlu nadpisu z galérie Štýly na vybraný text.",
+    "errorNoTOC": "Neexistuje žiadny obsah na aktualizáciu. Môžete ho vložiť z karty Odkazy.",
+    "errorPasswordIsNotCorrect": "Zadané heslo nie je správne. Skontrolujte, či je vypnutý kláves CAPS LOCK, a dbajte na správne používanie veľkých a malých písmen.",
+    "errorPDFFormsLocked": "Akciu nie je možné vykonať, pretože spôsobuje zmeny v uzamknutých formulároch."
   },
   "LongActions": {
     "applyChangesTextText": "Načítavanie dát...",
@@ -474,7 +527,9 @@
     "uploadImageTitleText": "Nahrávanie obrázku",
     "waitText": "Čakajte, prosím...",
     "textContinue": "Pokračovať",
-    "textUndo": "Krok späť"
+    "textUndo": "Krok späť",
+    "savingText": "Odoslať",
+    "confirmMaxChangesSize": "Veľkosť akcií prekračuje limit nastavený pre váš server.<br>Stlačením „Späť“ zrušíte poslednú akciu alebo stlačením „Pokračovať“ ponecháte akciu lokálne (aby sa nič nestratilo, musíte si súbor stiahnuť alebo skopírovať jeho obsah)."
   },
   "Main": {
     "criticalErrorTitle": "Chyba",
@@ -545,7 +600,41 @@
       "Y Axis": "Os Y",
       "Your text here": "Tu napíšte svoj text",
       "Zero Divide": "Delenie nulou",
-      "Green": "Zelený"
+      "Green": "Zelený",
+      "Office": "Kancelária",
+      "Aspect": "Aspekt",
+      "Blue": "Modrá",
+      "Blue Green": "Modrozelená",
+      "Blue II": "Modrá II",
+      "Blue Warm": "Teplá modrá",
+      "Book Title": "Názov knihy",
+      "Default Paragraph Font": "Predvolené písmo odseku",
+      "Emphasis": "Zvýraznenie",
+      "endnote reference": "Odkaz na vysvetlivku",
+      "footnote reference": "Odkaz na poznámku pod čiarou",
+      "Grayscale": "Odtiene sivej",
+      "Green Yellow": "Zelenožltá",
+      "Intense Emphasis": "Výrazné zvýraznenie",
+      "Intense Reference": "Výrazný odkaz",
+      "Marquee": "Marquee",
+      "Median": "Medián",
+      "No List": "Bez zoznamu",
+      "Office 2007 - 2010": "Office 2007 - 2010",
+      "Office 2013 - 2022": "Office 2013 - 2022",
+      "Orange": "Oranžová",
+      "Orange Red": "Oranžovočervená",
+      "Paper": "Papier",
+      "Red": "Červená",
+      "Red Orange": "Červenooranžová",
+      "Red Violet": "Červenofialová",
+      "Slipstream": "Slipstream",
+      "Strong": "Silné",
+      "Subtle Emphasis": "Jemné zvýraznenie",
+      "Subtle Reference": "Jemný odkaz",
+      "Violet": "Fialová",
+      "Violet II": "Fialová II",
+      "Yellow": "Žltá",
+      "Yellow Orange": "Žltooranžová"
     },
     "textAnonymous": "Anonymný",
     "textBuyNow": "Navštíviť webovú stránku",
@@ -581,7 +670,16 @@
     "txtSignedForm": "Tento dokument bol podpísaný a nie je možné ho upraviť.",
     "warnDownloadAsPdf": "Vaše {0} bude prevedené do editovateľného formátu. Táto operácia môže chvíľu trvať. Výsledný dokument bude optimalizovaný a umožní editáciu textu. Nemusí vyzerať totožne ako pôvodný {0}, zvlášť pokiaľ pôvodný súbor obsahoval veľké množstvo grafiky.",
     "warnLicenseAnonymous": "Prístup pre anonymného užívateľa zamietnutý.<br>Tento dokument bude otvorený iba v režime čítania.",
-    "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu."
+    "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu.",
+    "textConvertForm": "Ak chcete formulár uložiť vo formáte pripravenom na vyplnenie, stiahnite súbor ako PDF.",
+    "textDialogProtectedChangesTracked": "Tento dokument môžete upravovať, ale všetky zmeny budú sledované",
+    "textDialogProtectedEditComments": "Do tohto dokumentu môžete iba vkladať komentáre",
+    "textDialogProtectedFillForms": "V tomto dokumente môžete iba vypĺňať formuláre",
+    "textDialogProtectedOnlyView": "Tento dokument môžete iba zobraziť",
+    "textDocumentProtected": "Dokument je chránený. Nastavenia úprav nie sú k dispozícii",
+    "textNoMatches": "Žiadne zhody",
+    "textRequestMacros": "Makro odosiela požiadavku na URL. Chcete povoliť požiadavku na %1?",
+    "titleDialogProtectedDocument": "Dokument je zamknutý"
   },
   "Settings": {
     "advDRMOptions": "Chránený súbor",
@@ -695,7 +793,37 @@
     "textTheme": "Téma",
     "textUnprotect": "Zrušiť zabezpečenie",
     "textVersionHistory": "História verzií",
-    "textYes": "Áno"
+    "textYes": "Áno",
+    "textEmptyHeading": "Prázdne záhlavie",
+    "textHidePassword": "Skrýt heslo",
+    "textShowPassword": "Zobraziť heslo",
+    "textAddToFavorites": "Pridať k obľúbeným",
+    "textChangePassword": "Zmeniť heslo",
+    "textDialogUnprotect": "Zadajte heslo na zrušenie ochrany dokumentu",
+    "textDrawing": "Kreslenie",
+    "textEmptyScreens": "V dokumente nie sú žiadne nadpisy. Použite na text štýl nadpisu, aby sa zobrazil v obsahu.",
+    "textEncryptFile": "Zašifrovať súbor",
+    "textExport": "Exportovať",
+    "textExportAs": "Exportovať ako",
+    "textFastWV": "Rýchle zobrazenie na webe",
+    "textFillingForms": "Vypĺňanie formulárov",
+    "textHyphenation": "Delenie slov",
+    "textMobileView": "Mobilné zobrazenie",
+    "textNoChanges": "Bez zmien (iba na čítanie)",
+    "textNoMatches": "Žiadne zhody",
+    "textPasswordNotMatched": "Heslá sa nezhodujú",
+    "textPasswordWarning": "Ak heslo zabudnete alebo stratíte, nebude ho možné obnoviť.",
+    "textPdfProducer": "Tvorca PDF",
+    "textPdfTagged": "Označené PDF",
+    "textPdfVer": "Verzia PDF",
+    "textProtectTurnOff": "Ochrana je vypnutá",
+    "textRequirePassword": "Vyžadovať heslo",
+    "textSetPassword": "Nastaviť heslo",
+    "textTrackedChanges": "Sledované zmeny",
+    "textTypeEditing": "Typ úprav",
+    "textTypeEditingWarning": "V dokumente povoliť iba tento typ úprav.",
+    "textVerify": "Overiť",
+    "titleDialogUnprotect": "Odomknúť dokument"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Máte neuložené zmeny. Kliknite na „Zostať na tejto stránke“ a počkajte na automatické uloženie. Kliknutím na „Opustiť túto stránku“ zahodíte všetky neuložené zmeny.",
@@ -707,11 +835,16 @@
     "btnSend": "Poslať",
     "textEnterNewFileName": "Zadajte nové meno súboru",
     "textRenameFile": "Premenovať súbor",
-    "textSwitchToDesktop": "Prepnúť na desktopový režim"
+    "textSwitchToDesktop": "Prepnúť na desktopový režim",
+    "textOk": "OK",
+    "textCloseHistory": "Zavrieť históriu",
+    "textSwitchedMobileView": "Prepnuté na mobilné zobrazenie",
+    "textSwitchedStandardView": "Prepnuté na štandardné zobrazenie"
   },
   "Draw": {
     "textColor": "Farba",
     "textCustomColor": "Vlastná farba",
-    "textOpacity": "Priehľadnosť"
+    "textOpacity": "Priehľadnosť",
+    "textLineSize": "Hrúbka čiary"
   }
 }

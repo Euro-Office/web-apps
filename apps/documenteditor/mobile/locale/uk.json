@@ -6,7 +6,8 @@
     "textEmail": "Ел.пошта",
     "textPoweredBy": "Розроблено",
     "textTel": "Телефон",
-    "textVersion": "Версія"
+    "textVersion": "Версія",
+    "textEditor": "Редактор"
   },
   "Add": {
     "notcriticalErrorTitle": "Увага",
@@ -62,7 +63,12 @@
     "textDone": "Готово",
     "textRecommended": "Рекомендовані",
     "textRequired": "Обов'язково",
-    "textTableContents": "Зміст"
+    "textTableContents": "Зміст",
+    "textDrawing": "Малюнок",
+    "textPasteImageUrl": "Вставте URL-адресу зображення",
+    "textPictureFromStorage": "Зображення зі сховища",
+    "textRemovePicture": "Видалити зображення",
+    "textWithBlueLinks": "Із синіми посиланнями"
   },
   "Common": {
     "Collaboration": {
@@ -188,7 +194,9 @@
       "textAnonymous": "Анонімний користувач",
       "textBack": "Назад",
       "textOk": "Ок",
-      "textRestore": "Відновити"
+      "textRestore": "Відновити",
+      "titleWarningRestoreVersion": "Відновити цю версію?",
+      "txtErrorLoadHistory": "Не вдалося завантажити історію"
     }
   },
   "ContextMenu": {
@@ -218,7 +226,10 @@
     "textNumberingValue": "Початкове значення",
     "textOk": "Ок",
     "textRows": "Рядки",
-    "menuEditLink": "Редагувати посилання"
+    "menuEditLink": "Редагувати посилання",
+    "textRefreshEntireTable": "Оновити всю таблицю",
+    "textRefreshPageNumbersOnly": "Оновити лише номери сторінок",
+    "txtWarnUrl": "Перехід за цим посиланням може заподіяти шкоду вашому пристрою та даним. Це розташування може бути небезпечним:<br>{0}<br>Справді продовжити?"
   },
   "Edit": {
     "notcriticalErrorTitle": "Увага",
@@ -387,7 +398,31 @@
     "textSimple": "Простий",
     "textStandard": "Стандартний",
     "txtHeight": "Висота",
-    "txtWidth": "Ширина"
+    "txtWidth": "Ширина",
+    "textWrappingStyle": "Стиль упаковки",
+    "textAmountOfLevels": "Кількість рівнів",
+    "textCapitalization": "Регістр",
+    "textChooseAnOption": "Виберіть варіант",
+    "textCreateTextStyle": "Створити новий стиль тексту",
+    "textCustomStyle": "Власний стиль",
+    "textDeleteImage": "Вилучити зображення",
+    "textDeleteLink": "Видалити посилання",
+    "textEnterTitleNewStyle": "Введіть назву нового стилю",
+    "textEnterYourOption": "Введіть ваш варіант",
+    "textHorizontalText": "Горизонтальний текст",
+    "textPageNumbers": "Номери сторінок",
+    "textParagraphStyle": "Стиль абзацу",
+    "textPictureFromStorage": "Зображення зі сховища",
+    "textRefreshEntireTable": "Оновити всю таблицю",
+    "textRefreshPageNumbersOnly": "Оновити лише номери сторінок",
+    "textRightAlign": "Вирівняти праворуч",
+    "textStructure": "Структура",
+    "textTableOfCont": "Зміст",
+    "textTextDirection": "Напрям тексту",
+    "textTextOrientation": "Розташування тексту",
+    "textTextWrapping": "Обгортання тексту",
+    "textWrapText": "Перенесення тексту",
+    "textYourOption": "Ваш варіант"
   },
   "Error": {
     "convertationTimeoutText": "Перевищено час очікування конвертування.",
@@ -448,7 +483,14 @@
     "errorTokenExpire": "Термін дії токену безпеки документа закінчився. <br> Будь ласка, зв'яжіться з адміністратором сервера документів.",
     "textOk": "Ок",
     "uploadDocFileCountMessage": "Жодного документу не завантажено.",
-    "uploadDocSizeMessage": "Перевищений максимальний розмір документу"
+    "uploadDocSizeMessage": "Перевищений максимальний розмір документу",
+    "errorForceSave": "Під час збереження файлу сталася помилка.<br>Використовуйте опцію 'Звантажити як...', щоб зберегти файл на жорсткий диск комп'ютера, або спробуйте пізніше.",
+    "criticalErrorExtTextClose": "Натисніть 'OK', щоб закрити редактор.",
+    "errorCompare": "Функція порівняння документів недоступна в режимі спільного редагування.",
+    "errorEditProtectedRange": "Ви не можете редагувати цей фрагмент, оскільки його захищено.",
+    "errorPasswordIsNotCorrect": "Введено неправильний пароль. Переконайтеся, що клавішу CAPS LOCK вимкнено, і використовуйте правильний регістр.",
+    "errorPDFFormsLocked": "Дію неможливо виконати, оскільки вона змінює заблоковані форми.",
+    "errorSaveWatermark": "Цей файл містить зображення підкладки, пов'язане з іншим доменом.<br>Щоб воно було видимим у PDF, оновіть зображення підкладки так, щоб посилання було з того самого домену, що й документ, або передайте його зі свого комп'ютера."
   },
   "LongActions": {
     "applyChangesTextText": "Завантаження даних...",
@@ -564,7 +606,35 @@
       "Orange": "Оранжевий",
       "Red": "Червоний",
       "Violet": "Фіолетовий",
-      "Yellow": "Жовтий"
+      "Yellow": "Жовтий",
+      "Strong": "Грубий",
+      "Aspect": "Аспект",
+      "Blue Green": "Синьо-зелений",
+      "Blue II": "Синій II",
+      "Blue Warm": "Синій теплий",
+      "Book Title": "Назва книги",
+      "Default Paragraph Font": "Шрифт абзацу за замовчуванням",
+      "Emphasis": "Виділення",
+      "endnote reference": "Посилання на кінцеву виноску",
+      "footnote reference": "Посилання на виноску",
+      "Grayscale": "Відтінки сірого",
+      "Green Yellow": "Зелено-жовтий",
+      "Intense Emphasis": "Сильне виділення",
+      "Intense Reference": "Сильне посилання",
+      "Marquee": "Шатро",
+      "Median": "Медіана",
+      "No List": "Без списку",
+      "Office 2007 - 2010": "Office 2007 - 2010",
+      "Office 2013 - 2022": "Office 2013 - 2022",
+      "Orange Red": "Оранжево-червоний",
+      "Paper": "Папір",
+      "Red Orange": "Червоно-оранжевий",
+      "Red Violet": "Червоно-фіолетовий",
+      "Slipstream": "Потік",
+      "Subtle Emphasis": "Слабке виділення",
+      "Subtle Reference": "Слабке посилання",
+      "Violet II": "Фіолетовий II",
+      "Yellow Orange": "Жовто-оранжевий"
     },
     "textAnonymous": "Анонімний користувач",
     "textBuyNow": "Перейти на сайт",
@@ -595,7 +665,21 @@
     "textOk": "Ок",
     "titleLicenseNotActive": "Неактивна ліцензія",
     "warnLicenseAnonymous": "Доступ заборонено для неавторизованих користувачів.<br>Документ буде відкрито тільки для перегляду.",
-    "warnLicenseBefore": "Неактивна ліцензія.<br>Будь ласка, сконтактуйте з адміністратором."
+    "warnLicenseBefore": "Неактивна ліцензія.<br>Будь ласка, сконтактуйте з адміністратором.",
+    "textRequestMacros": "Макрос надіслав запит за зовнішньою адресою. Дозволити здійснити запит до %1?",
+    "textConvertForm": "Звантажте файл у форматі PDF, щоб зберегти форму у вигляді, готовому до заповнення.",
+    "textDialogProtectedChangesTracked": "Ви можете редагувати цей документ, але всі зміни буде відстежено",
+    "textDialogProtectedEditComments": "Ви можете лише додавати коментарі до цього документа",
+    "textDialogProtectedFillForms": "Ви можете лише заповнювати форми в цьому документі",
+    "textDialogProtectedOnlyView": "Ви можете лише переглядати цей документ",
+    "textDocumentProtected": "Документ захищено. Параметри редагування недоступні",
+    "textNoMatches": "Збіги відсутні",
+    "tipLicenseExceeded": "Документ відкрито в режимі лише для читання, оскільки досягнуто максимальної кількості одночасних підключень, дозволеної ліцензією.<br><br>Спробуйте пізніше або зверніться до власника документа, якщо вам потрібен доступ для редагування.",
+    "tipLicenseUsersExceeded": "Документ відкрито в режимі лише для читання, оскільки досягнуто максимальної кількості користувачів, яким ліцензія дозволяє редагувати документи.<br><br>Спробуйте пізніше або зверніться до власника документа, якщо вам потрібен доступ для редагування.",
+    "titleDialogProtectedDocument": "Документ захищено",
+    "titleReadOnly": "Режим лише для читання",
+    "txtSignedForm": "Цей документ підписано, і його не можна редагувати.",
+    "warnDownloadAsPdf": "Ваш {0} буде перетворено в редагований формат. Це може тривати деякий час. Отриманий документ буде оптимізовано для редагування тексту, тому він може виглядати не зовсім так, як вихідний {0}, особливо якщо вихідний файл містив багато графіки."
   },
   "Settings": {
     "advDRMOptions": "Захищений файл",
@@ -717,7 +801,29 @@
     "textRemoveFromFavorites": "Видалити з вибраного",
     "textRequired": "Обов'язково",
     "textSameAsSystem": "Системна",
-    "textTrackedChanges": "Відслідковувати зміни"
+    "textTrackedChanges": "Відслідковувати зміни",
+    "textHidePassword": "Сховати пароль",
+    "textShowPassword": "Показати пароль",
+    "textAddToFavorites": "Додати до вибраного",
+    "textChangePassword": "Змінити пароль",
+    "textDarkTheme": "Темна тема",
+    "textDrawing": "Малюнок",
+    "textEmptyScreens": "У документі немає заголовків. Застосуйте до тексту стиль заголовка, щоб він з'явився у змісті.",
+    "textEncryptFile": "Зашифрувати файл",
+    "textFastWV": "Швидкий вебперегляд",
+    "textLeftToRight": "Зліва направо",
+    "textMobileView": "Мобільний вигляд",
+    "textNoMatches": "Збіги відсутні",
+    "textPasswordNotMatched": "Паролі не збігаються",
+    "textPasswordWarning": "Якщо пароль забуто або втрачено, його неможливо відновити.",
+    "textPdfProducer": "Виробник PDF",
+    "textPdfVer": "Версія PDF",
+    "textProtectTurnOff": "Захист вимкнено",
+    "textRequirePassword": "Вимагати пароль",
+    "textRestartApplication": "Перезапустіть застосунок, щоб зміни набули чинності",
+    "textRightToLeft": "Справа наліво",
+    "textTypeEditing": "Тип редагування",
+    "textTypeEditingWarning": "Дозволити лише цей тип редагування в документі."
   },
   "Toolbar": {
     "btnSend": "Надіслати",
@@ -726,10 +832,19 @@
     "leaveButtonText": "Залишити цю сторінку",
     "stayButtonText": "Залишитися на сторінці",
     "warnEmptyRequiredField": "Заповніть всі обов'язкові поля для відправлення форми.",
-    "textOk": "Ок"
+    "textOk": "Ок",
+    "btnRestartNow": "Перезапустити зараз",
+    "textCloseHistory": "Закрити історію",
+    "textEnterNewFileName": "Введіть нову назву файлу",
+    "textRenameFile": "Перейменувати файл",
+    "textSwitchedMobileView": "Увімкнено мобільний вигляд",
+    "textSwitchedStandardView": "Увімкнено стандартний вигляд",
+    "textSwitchToDesktop": "Перейти до версії для комп'ютера"
   },
   "Draw": {
     "textColor": "Колір",
-    "textOpacity": "Непрозорість"
+    "textOpacity": "Непрозорість",
+    "textCustomColor": "Власний колір",
+    "textLineSize": "Розмір лінії"
   }
 }

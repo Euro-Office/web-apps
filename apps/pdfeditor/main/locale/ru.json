@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "По ширине",
   "PDFE.Views.ViewTab.tipHeadings": "Заголовки",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Тема интерфейса",
-  "PDFE.Views.ViewTab.tipRecognize": "Редактировать текст"
+  "PDFE.Views.ViewTab.tipRecognize": "Редактировать текст",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Автоматически сохранять файл каждые",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "мин.",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Сохраняет файл на прежнем месте, как при нажатии Ctrl+S. Только для файлов Office (docx, xlsx, pptx) и PDF; новый файл сначала нужно сохранить вручную.",
+  "Common.Translation.tipFileLockedBy": "Документ заблокирован на редактирование пользователем %1. Вы можете внести изменения и сохранить его как локальную копию позже.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Удалить макросы",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+  "PDFE.Controllers.Main.errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать.",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Легко добавляйте ссылки на внешний ресурс или на страницу в текущем файле.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Создание и редактирование ссылок",
+  "PDFE.Views.Toolbar.tipCommentNext": "К следующему комментарию",
+  "PDFE.Views.Toolbar.tipCommentPrev": "К предыдущему комментарию",
+  "PDFE.Views.Toolbar.txtCommentNext": "Следующий комментарий",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Предыдущий комментарий"
 }

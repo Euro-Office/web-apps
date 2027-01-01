@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "Imprimir",
   "DE.Views.ApplicationView.txtSearch": "Pesquisar",
   "DE.Views.ApplicationView.txtShare": "Partilhar",
-  "DE.Views.ApplicationView.txtTheme": "Tema da interface"
+  "DE.Views.ApplicationView.txtTheme": "Tema da interface",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Este ficheiro foi aberto a partir de uma cópia de segurança do servidor e não está guardado no armazenamento.<br>Utilize a opção 'Guardar como...' para o guardar numa unidade.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Este ficheiro está aberto no modo de visualização.<br>O ficheiro está bloqueado para edição ou os seus direitos de acesso não permitem a edição."
 }

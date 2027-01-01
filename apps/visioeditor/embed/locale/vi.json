@@ -55,5 +55,8 @@
   "VE.ApplicationView.txtFullScreen": "Toàn màn hình",
   "VE.ApplicationView.txtPrint": "In",
   "VE.ApplicationView.txtSearch": "Tìm kiếm",
-  "VE.ApplicationView.txtShare": "Chia sẻ"
+  "VE.ApplicationView.txtShare": "Chia sẻ",
+  "VE.ApplicationController.errorCopyDisabled": "Ví lý do bảo mật, nội dung trong tài liệu này không thể được sao chép.",
+  "VE.ApplicationController.errorFileNotAssembled": "Tệp này được mở từ bản sao lưu trên máy chủ và chưa được lưu vào bộ lưu trữ.<br>Hãy dùng tùy chọn 'Lưu dưới dạng...' để lưu tệp vào ổ đĩa.",
+  "VE.ApplicationController.errorForcedViewMode": "Tệp này được mở ở chế độ xem.<br>Tệp bị khóa để chỉnh sửa hoặc quyền truy cập của bạn không cho phép chỉnh sửa."
 }

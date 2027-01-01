@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "Tamanho máximo do documento excedido.",
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Sem imagens carregadas.",
-    "uploadImageSizeMessage": "Tamanho limite máximo da imagem excedido. O tamanho máximo é de 25 MB."
+    "uploadImageSizeMessage": "Tamanho limite máximo da imagem excedido. O tamanho máximo é de 25 MB.",
+    "errorFileNotAssembled": "Este arquivo foi aberto a partir de uma cópia de backup do servidor e não está salvo no armazenamento.<br>Use a opção 'Salvar como...' para salvá-lo em uma unidade.",
+    "errorForcedViewMode": "Este arquivo está aberto no modo de visualização.<br>O arquivo está bloqueado para edição ou seus direitos de acesso não permitem a edição.",
+    "errorPasteSizeLimit": "O conteúdo colado é muito grande. Em vez disso, abra o próprio arquivo de origem ou cole os dados em partes menores."
   },
   "LongActions": {
     "advDRMPassword": "Senha",
@@ -424,7 +427,9 @@
     "txtEditingMode": "Definir modo de edição...",
     "uploadImageTextText": "Carregando imagem...",
     "uploadImageTitleText": "Carregando imagem",
-    "waitText": "Por favor, aguarde..."
+    "waitText": "Por favor, aguarde...",
+    "confirmLargePaste": "Você está colando cerca de %1 células. Isso levará pelo menos %2 segundos, e o editor não responderá até a conclusão. Em computadores mais lentos, a conexão com o servidor pode ser perdida. Para um volume de dados tão grande, abra o próprio arquivo de origem em vez de colar o conteúdo dele.<br>Colar mesmo assim?",
+    "textPaste": "Colar"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Aviso",
@@ -529,7 +534,8 @@
       "txtNotUrl": "Este campo deve ser uma URL no formato \"http://www.example.com\"",
       "txtSorting": "Classificação",
       "txtSortSelected": "Classificar selecionado",
-      "txtYes": "Sim"
+      "txtYes": "Sim",
+      "textPictureFromStorage": "Imagem do armazenamento"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -737,7 +743,8 @@
       "textYen": "Iene",
       "txtNotUrl": "Este campo deve ser uma URL no formato \"http://www.example.com\"",
       "txtSortHigh2Low": "Classificar do maior para o menor",
-      "txtSortLow2High": "Classificar do menor para o maior"
+      "txtSortLow2High": "Classificar do menor para o maior",
+      "textPictureFromStorage": "Imagem do armazenamento"
     },
     "Settings": {
       "advCSVOptions": "Escolher opções CSV",

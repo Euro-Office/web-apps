@@ -71,5 +71,9 @@
   "DE.ApplicationView.txtFullScreen": "ملء الشاشة",
   "DE.ApplicationView.txtPrint": "طباعة",
   "DE.ApplicationView.txtSearch": "إيجاد",
-  "DE.ApplicationView.txtShare": "مشاركة"
+  "DE.ApplicationView.txtShare": "مشاركة",
+  "DE.ApplicationController.errorCopyDisabled": "لأسباب أمنية، لا يمكن نسخ محتويات هذا المستند.",
+  "DE.ApplicationController.errorFileNotAssembled": "هذا الملف مفتوح من نسخة احتياطية على الخادم ولم يُحفظ في مساحة التخزين.<br>استخدم خيار 'حفظ باسم...' لحفظه على محرك أقراص.",
+  "DE.ApplicationController.errorForcedViewMode": "هذا الملف مفتوح في وضع العرض.<br>الملف مقفل للتحرير أو أن صلاحيات الوصول لديك لا تسمح بالتحرير.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "يحاول هذا المستند الاتصال بـ %1.<br>إذا كنت تثق في هذا الموقع، فاضغط على \"موافق\"."
 }

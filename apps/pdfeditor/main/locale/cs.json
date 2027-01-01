@@ -3076,5 +3076,16 @@
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Vzhled uživatelského rozhraní",
   "PDFE.Views.ViewTab.tipRecognize": "Upravit text",
   "PDFE.Controllers.Main.errorFileNotAssembled": "Tento soubor je otevřen ze záložní kopie na serveru a není uložený na úložišti.<br>Použijte volbu „Uložit jako…“ pro uložení na jednotku.",
-  "PDFE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování."
+  "PDFE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Automaticky ukládat soubor každých",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minut",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Uloží soubor na jeho aktuální místo, stejně jako Ctrl+S. Pouze pro soubory Office (docx, xlsx, pptx) a PDF; nový soubor je nutné nejprve jednou uložit.",
+  "Common.Translation.tipFileLockedBy": "Dokument je uzamčen pro úpravy uživatelem %1. Můžete provádět změny a později jej uložit jako místní kopii.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Smazat makra",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Snadno přidávejte odkazy na externí zdroj nebo na stránku v aktuálním souboru.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Vytváření a úprava odkazů",
+  "PDFE.Views.Toolbar.tipCommentNext": "K dalšímu komentáři",
+  "PDFE.Views.Toolbar.tipCommentPrev": "K předchozímu komentáři",
+  "PDFE.Views.Toolbar.txtCommentNext": "Další komentář",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Předchozí komentář"
 }

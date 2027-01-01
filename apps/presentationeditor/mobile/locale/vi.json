@@ -167,7 +167,7 @@
       "txtIncorrectPwd": "Mật khẩu không đúng",
       "txtProtected": "Once you enter the password and open the file, the current password to the file will be reset",
       "warnLicenseExceeded": "You've reached the limit for simultaneous connections to %1 editors. This document will be opened for viewing only. Contact your administrator to learn more.",
-      "warnLicenseExp": "Your license has expired. Please, update it and refresh the page.",
+      "warnLicenseExp": "Your license has expired. Please, update your license and refresh the page.",
       "warnLicenseLimitedNoAccess": "License expired. You have no access to document editing functionality. Please, contact your administrator.",
       "warnLicenseLimitedRenewed": "The license needs to be renewed. You have limited access to document editing functionality.<br>Please contact your administrator to get full access",
       "warnLicenseUsersExceeded": "You've reached the user limit for %1 editors. Contact your administrator to learn more.",
@@ -241,7 +241,9 @@
     "textOk": "OK",
     "errorSaveWatermark": "This file contains a watermark image linked to another domain.<br>To make it visible in PDF, update the watermark image so it links from the same domain as your document, or upload it from your computer.",
     "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
-    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied."
+    "errorCopyDisabled": "Ví lý do bảo mật, nội dung trong tài liệu này không thể được sao chép.",
+    "errorFileNotAssembled": "Tệp này được mở từ bản sao lưu trên máy chủ và chưa được lưu vào bộ lưu trữ.<br>Hãy dùng tùy chọn 'Lưu dưới dạng...' để lưu tệp vào ổ đĩa.",
+    "errorForcedViewMode": "Tệp này được mở ở chế độ xem.<br>Tệp bị khóa để chỉnh sửa hoặc quyền truy cập của bạn không cho phép chỉnh sửa."
   },
   "LongActions": {
     "applyChangesTextText": "Đang tải dữ liệu...",
@@ -333,14 +335,15 @@
       "textRecommended": "Recommended",
       "textRequired": "Required",
       "textPasteImageUrl": "Paste an image URL",
-      "textDrawing": "Drawing"
+      "textDrawing": "Drawing",
+      "textPictureFromStorage": "Hình ảnh từ bộ nhớ"
     },
     "Edit": {
       "notcriticalErrorTitle": "Cảnh báo",
       "textActualSize": "Actual Size",
       "textAddCustomColor": "Add Custom Color",
       "textAdditional": "Bổ sung",
-      "textAdditionalFormatting": "Additional Formatting",
+      "textAdditionalFormatting": "Additional formatting",
       "textAddress": "Địa chỉ",
       "textAfter": "After",
       "textAlign": "Căn chỉnh",
@@ -514,7 +517,8 @@
       "textLtrTextDirection": "Left-to-right",
       "textResetBackground": "Reset background",
       "textRtlTextDirection": "Right-to-left",
-      "textTextDirection": "Text Direction"
+      "textTextDirection": "Text Direction",
+      "textPictureFromStorage": "Hình ảnh từ bộ nhớ"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",

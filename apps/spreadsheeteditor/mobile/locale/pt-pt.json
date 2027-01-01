@@ -87,7 +87,8 @@
     "textDoNotShowAgain": "Não mostrar novamente",
     "textOk": "OK",
     "txtWarnUrl": "Clicar nesta ligação pode ser prejudicial ao seu dispositivo e dados.<br>Deseja continuar?",
-    "warnMergeLostData": "Apenas os dados da célula superior esquerda permanecerão na célula unida.<br>Tem a certeza de que deseja continuar? "
+    "warnMergeLostData": "Apenas os dados da célula superior esquerda permanecerão na célula unida.<br>Tem a certeza de que deseja continuar? ",
+    "menuAutofill": "Preenchimento automático"
   },
   "Controller": {
     "Main": {
@@ -179,7 +180,35 @@
         "Yellow": "Amarelo",
         "Yellow Orange": "Amarelo alaranjado",
         "Your text here": "O seu texto aqui",
-        "Aspect": "Aspeto"
+        "Aspect": "Aspeto",
+        "Marquee": "Marquee",
+        "Slipstream": "Slipstream",
+        "20% - Accent1": "20% - Destaque1",
+        "20% - Accent2": "20% - Destaque2",
+        "20% - Accent3": "20% - Destaque3",
+        "20% - Accent4": "20% - Destaque4",
+        "20% - Accent5": "20% - Destaque5",
+        "20% - Accent6": "20% - Destaque6",
+        "40% - Accent1": "40% - Destaque1",
+        "40% - Accent2": "40% - Destaque2",
+        "40% - Accent3": "40% - Destaque3",
+        "40% - Accent4": "40% - Destaque4",
+        "40% - Accent5": "40% - Destaque5",
+        "40% - Accent6": "40% - Destaque6",
+        "60% - Accent1": "60% - Destaque1",
+        "60% - Accent2": "60% - Destaque2",
+        "60% - Accent3": "60% - Destaque3",
+        "60% - Accent4": "60% - Destaque4",
+        "60% - Accent5": "60% - Destaque5",
+        "60% - Accent6": "60% - Destaque6",
+        "Accent1": "Destaque1",
+        "Accent2": "Destaque2",
+        "Accent3": "Destaque3",
+        "Accent4": "Destaque4",
+        "Accent5": "Destaque5",
+        "Accent6": "Destaque6",
+        "Comma [0]": "Vírgula [0]",
+        "Currency [0]": "Moeda [0]"
       },
       "textAnonymous": "Anónimo",
       "textBuyNow": "Visitar site",
@@ -214,7 +243,9 @@
       "warnNoLicense": "Atingiu o limite de ligações simultâneas a %1 editores. Este documento será aberto apenas para visualização. Contacte a %1 equipa de vendas para consultar os termos de atualização para si.",
       "warnNoLicenseUsers": "Atingiu o limite de utilizadores para os editores %1. Contacte a equipa comercial %1 para obter mais informações.",
       "warnProcessRightsChange": "Não tem permissões para editar este ficheiro.",
-      "titleReadOnly": "Modo de Leitura"
+      "titleReadOnly": "Modo de Leitura",
+      "tipLicenseExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de ligações simultâneas permitido pela licença.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+      "tipLicenseUsersExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de utilizadores permitido pela licença para editar documentos.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição."
     }
   },
   "Error": {
@@ -334,7 +365,19 @@
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
     "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB.",
-    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados."
+    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados.",
+    "criticalErrorExtTextClose": "Prima 'OK' para fechar o editor.",
+    "errorFileNotAssembled": "Este ficheiro foi aberto a partir de uma cópia de segurança do servidor e não está guardado no armazenamento.<br>Utilize a opção 'Guardar como...' para o guardar numa unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto no modo de visualização.<br>O ficheiro está bloqueado para edição ou os seus direitos de acesso não permitem a edição.",
+    "errorSaveWatermark": "Este ficheiro contém uma imagem de marca d'água ligada a outro domínio.<br>Para a tornar visível no PDF, atualize a imagem da marca d'água para que seja ligada a partir do mesmo domínio que o documento, ou carregue-a a partir do seu computador.",
+    "errorCircularReference": "Existem uma ou mais referências circulares em que uma fórmula se refere à sua própria célula, direta ou indiretamente.<br>Experimente remover ou alterar estas referências, ou mover as fórmulas para outras células.",
+    "errorFormulaInPivotFieldName": "Não é possível introduzir uma fórmula para um nome de item ou de campo num relatório de tabela dinâmica.",
+    "errorLabledColumnsPivot": "Para criar um relatório de tabela dinâmica, tem de utilizar dados organizados como uma lista com colunas identificadas.",
+    "errorMacroUnavailableWarning": "Não é possível executar a macro %1. A macro pode não estar disponível neste livro ou todas as macros podem estar desativadas.",
+    "errorPasteInPivot": "Não é possível fazer esta alteração nas células selecionadas porque afetará uma tabela dinâmica.<br>Utilize a lista de campos para alterar o relatório.",
+    "errorPasteSizeLimit": "O conteúdo a colar é demasiado grande. Em alternativa, abra o próprio ficheiro de origem ou cole os dados em partes mais pequenas.",
+    "errorPivotFieldNameExists": "O nome do campo da tabela dinâmica já existe.",
+    "errorPrecedentsNoValidRef": "O comando Rastrear Precedentes requer que a célula ativa contenha uma fórmula com referências válidas."
   },
   "LongActions": {
     "advDRMPassword": "Palavra-passe",
@@ -378,7 +421,9 @@
     "txtEditingMode": "Definir modo de edição...",
     "uploadImageTextText": "A carregar imagem...",
     "uploadImageTitleText": "A carregar imagem",
-    "waitText": "Aguarde..."
+    "waitText": "Aguarde...",
+    "textPaste": "Colar",
+    "confirmLargePaste": "Está a colar cerca de %1 células. Isto vai demorar pelo menos %2 segundos e o editor não responderá até terminar. Em computadores mais lentos, a ligação ao servidor pode perder-se. Para dados desta dimensão, abra o próprio ficheiro de origem em vez de colar o seu conteúdo.<br>Colar mesmo assim?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Aviso",
@@ -404,7 +449,8 @@
     "textTabColor": "Cor do separador",
     "textUnhide": "Mostrar",
     "textWarnDeleteSheet": "É possível que o livro escolhido tenha dados. Continuar?",
-    "textContinue": "Continuar"
+    "textContinue": "Continuar",
+    "warnAddSheetCsv": "O formato CSV não suporta guardar um ficheiro com várias folhas. Apenas a folha ativa será guardada. Para manter todas as folhas, guarde o ficheiro noutro formato."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Este documento tem alterações não guardadas. Clique 'Ficar na página' para que o documento seja guardado automaticamente. Clique 'Sair da página' para rejeitar todas as alterações.",
@@ -414,7 +460,9 @@
     "textCloseHistory": "Fechar histórico",
     "textEnterNewFileName": "Introduza o nome para o ficheiro",
     "textRenameFile": "Mudar nome do ficheiro",
-    "textOk": "Ok"
+    "textOk": "Ok",
+    "btnRestartNow": "Reiniciar agora",
+    "textSwitchToDesktop": "Mudar para computador"
   },
   "View": {
     "Add": {
@@ -479,7 +527,9 @@
       "txtNotUrl": "Este campo deve ser um URL no formato \"http://www.exemplo.com\"",
       "txtSorting": "Ordenação",
       "txtSortSelected": "Ordenar seleção",
-      "txtYes": "Sim"
+      "txtYes": "Sim",
+      "textDrawing": "Desenho",
+      "textPictureFromStorage": "Imagem do armazenamento"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -683,7 +733,12 @@
       "textSmallCaps": "Versaletes",
       "textStrikethrough": "Rasurado",
       "textSubscript": "Subscrito",
-      "textSuperscript": "Sobrescrito"
+      "textSuperscript": "Sobrescrito",
+      "textCapitalization": "Maiúsculas/minúsculas",
+      "textLtrTextDirection": "Da esquerda para a direita",
+      "textPictureFromStorage": "Imagem do armazenamento",
+      "textRtlTextDirection": "Da direita para a esquerda",
+      "textTextDirection": "Direção do texto"
     },
     "Settings": {
       "advCSVOptions": "Escolher opções CSV",
@@ -837,12 +892,19 @@
       "txtUk": "Ucraniano",
       "txtVi": "Vietnamita",
       "txtZh": "Chinês",
-      "warnDownloadAs": "Se guardar o documento neste formato, perderá todos os atributos com exceção do texto.<br>Tem a certeza de que deseja continuar?"
+      "warnDownloadAs": "Se guardar o documento neste formato, perderá todos os atributos com exceção do texto.<br>Tem a certeza de que deseja continuar?",
+      "textSheetRtl": "Folha da direita para a esquerda",
+      "txtSr": "Sérvio (latino)",
+      "txtSrcyrl": "Sérvio (cirílico)",
+      "txtZhtw": "Chinês (tradicional)",
+      "warnDownloadCsv": "O formato CSV não suporta guardar um ficheiro com várias folhas nem todos os elementos, exceto texto.<br>Para guardar apenas a folha ativa em CSV, prima OK.<br>Para guardar toda a folha de cálculo e todas as funcionalidades, clique em Cancelar e selecione outro formato.",
+      "warnDownloadOds": "Guardar este ficheiro pode resultar na perda de algumas fórmulas, formatação de células ou objetos incorporados devido ao suporte limitado do formato.<br>Tem a certeza de que pretende continuar?"
     }
   },
   "Draw": {
     "textOpacity": "Opacidade",
     "textColor": "Cor",
-    "textCustomColor": "Cor personalizada"
+    "textCustomColor": "Cor personalizada",
+    "textLineSize": "Tamanho da linha"
   }
 }

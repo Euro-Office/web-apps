@@ -3576,5 +3576,12 @@
   "PE.Controllers.Toolbar.helpGifPlaybackHeader": "Redarea GIF-urilor în modul prezentare",
   "PE.Views.DocumentHolder.txtNcAssistant": "Întreabă Asistentul Nextcloud",
   "PE.Views.Toolbar.capSmartPicker": "Selector inteligent",
-  "PE.Views.Toolbar.tipSmartPicker": "Selector inteligent"
+  "PE.Views.Toolbar.tipSmartPicker": "Selector inteligent",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvare automată a fișierului la fiecare",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minute",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Salvează fișierul în locația sa curentă, ca la Ctrl+S. Doar pentru fișiere Office (docx, xlsx, pptx) și PDF; un fișier nou trebuie mai întâi salvat o dată.",
+  "Common.Translation.tipFileLockedBy": "Documentul este blocat pentru editare de %1. Îl puteți modifica și salva mai târziu ca o copie locală.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Ștergere macrocomenzi",
+  "PE.Views.Animation.textAsOneObject": "Ca un singur obiect",
+  "PE.Views.Animation.textByParagraph": "După paragraf"
 }

@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Prikaz celog ekrana",
   "PE.ApplicationView.txtPrint": "Štampaj",
   "PE.ApplicationView.txtSearch": "Pretraži",
-  "PE.ApplicationView.txtShare": "Podeli"
+  "PE.ApplicationView.txtShare": "Podeli",
+  "PE.ApplicationController.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "PE.ApplicationController.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
 }

@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "文書の最大サイズ制限を超えています。",
     "uploadImageExtMessage": "不明なイメージ形式",
     "uploadImageFileCountMessage": "アップロードしたイメージがない",
-    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。"
+    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。",
+    "errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+    "errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。",
+    "errorPasteSizeLimit": "貼り付けるデータが大きすぎます。代わりに元のファイル自体を開くか、データを小さく分けて貼り付けてください。"
   },
   "LongActions": {
     "advDRMPassword": "パスワード",
@@ -424,7 +427,9 @@
     "txtEditingMode": "編集モードを設定する",
     "uploadImageTextText": "イメージのアップロード中...",
     "uploadImageTitleText": "イメージのアップロード中",
-    "waitText": "少々お待ちください..."
+    "waitText": "少々お待ちください...",
+    "textPaste": "貼り付け",
+    "confirmLargePaste": "約%1個のセルを貼り付けようとしています。少なくとも%2秒かかり、完了するまでエディターは応答しません。低速なマシンではサーバーとの接続が切断される可能性があります。このように大きなデータの場合は、内容を貼り付けずに元のファイル自体を開いてください。<br>それでも貼り付けますか？"
   },
   "Statusbar": {
     "notcriticalErrorTitle": " 警告",
@@ -529,7 +534,8 @@
       "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要があります。",
       "txtSorting": "並べ替え中",
       "txtSortSelected": "選択したを並べ替える",
-      "txtYes": "はい"
+      "txtYes": "はい",
+      "textPictureFromStorage": "ストレージから画像"
     },
     "Edit": {
       "notcriticalErrorTitle": " 警告",
@@ -737,7 +743,8 @@
       "textYen": "円",
       "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要があります。",
       "txtSortHigh2Low": " 大きい順に並べ替えます",
-      "txtSortLow2High": "小さい順に並べ替えます。"
+      "txtSortLow2High": "小さい順に並べ替えます。",
+      "textPictureFromStorage": "ストレージから画像"
     },
     "Settings": {
       "advCSVOptions": "CSVオプションを選択する",

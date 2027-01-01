@@ -53,5 +53,9 @@
   "PE.ApplicationController.errorToken": "El testimoni de seguretat del document no s'ha format correctament. <br>Posa't en contacte amb l'administrador del servidor de documents.",
   "PE.ApplicationController.txtOpenWarning": "Fer clic en aquest enllaç pot ser perjudicial per al vostre dispositiu i les vostres dades. Per protegir l'ordinador, feu clic només a aquests enllaços de fonts de confiança. Aquesta ubicació pot ser insegura:<br>%1<br>Esteu segur que voleu continuar?",
   "PE.ApplicationController.txtPressLink": "Feu clic a l'enllaç per obrir-lo",
-  "PE.ApplicationController.txtYes": "Sí"
+  "PE.ApplicationController.txtYes": "Sí",
+  "PE.ApplicationController.txtNo": "No",
+  "PE.ApplicationController.errorCopyDisabled": "Per motius de seguretat, no es pot copiar el contingut d'aquest document.",
+  "PE.ApplicationController.errorFileNotAssembled": "Aquest fitxer s'ha obert des d'una còpia de seguretat del servidor i no s'ha desat a l'emmagatzematge.<br>Utilitza l'opció \"Desa com a...\" per desar-lo en una unitat.",
+  "PE.ApplicationController.errorForcedViewMode": "Aquest fitxer s'ha obert en mode de visualització.<br>El fitxer està bloquejat per a l'edició o els teus drets d'accés no permeten editar-lo."
 }

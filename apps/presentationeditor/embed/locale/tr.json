@@ -52,5 +52,10 @@
   "PE.ApplicationView.txtSearch": "Bul",
   "PE.ApplicationView.txtShare": "Paylaş",
   "PE.ApplicationController.txtNo": "Hayır",
-  "PE.ApplicationController.txtYes": "Evet"
+  "PE.ApplicationController.txtYes": "Evet",
+  "PE.ApplicationController.errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+  "PE.ApplicationController.errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+  "PE.ApplicationController.errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor.",
+  "PE.ApplicationController.txtOpenWarning": "Bu bağlantıya tıklamak cihazınıza ve verilerinize zarar verebilir. Bilgisayarınızı korumak için yalnızca güvenilir kaynaklardan gelen bağlantılara tıklayın. Bu konum güvenli olmayabilir:<br>%1<br>Devam etmek istediğinizden emin misiniz?",
+  "PE.ApplicationController.txtPressLink": "Açmak için bağlantıya tıklayın"
 }

@@ -380,7 +380,10 @@
     "uploadImageExtMessage": "Formato d'immagine sconosciuto.",
     "uploadImageFileCountMessage": "Nessuna immagine caricata.",
     "uploadImageSizeMessage": "L'immagine è troppo grande. La dimensione massima è 25 MB.",
-    "errorCopyDisabled": "Per ragioni di sicurezza il contenuto di questo documento non può essere copiato."
+    "errorCopyDisabled": "Per ragioni di sicurezza il contenuto di questo documento non può essere copiato.",
+    "errorFileNotAssembled": "Questo file è aperto da una copia di backup del server e non è salvato nell'archivio.<br>Usa l'opzione 'Salva come...' per salvarlo su un'unità.",
+    "errorForcedViewMode": "Questo file è aperto in modalità di visualizzazione.<br>Il file è bloccato per la modifica oppure i tuoi diritti di accesso non consentono la modifica.",
+    "errorPasteSizeLimit": "I dati da incollare sono troppi. Apri direttamente il file di origine oppure incolla i dati in parti più piccole."
   },
   "LongActions": {
     "advDRMPassword": "Password",
@@ -424,7 +427,9 @@
     "txtEditingMode": "Imposta modalità di modifica...",
     "uploadImageTextText": "Caricamento dell'immagine in corso...",
     "uploadImageTitleText": "Caricamento immagine",
-    "waitText": "Si prega di attendere"
+    "waitText": "Si prega di attendere",
+    "textPaste": "Incolla",
+    "confirmLargePaste": "Stai incollando circa %1 celle. Ci vorranno almeno %2 secondi e l'editor non risponderà fino al termine. Sui computer più lenti la connessione al server potrebbe interrompersi. Per una quantità di dati così grande, apri direttamente il file di origine invece di incollarne il contenuto.<br>Incollare comunque?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Avvertimento",
@@ -529,7 +534,8 @@
       "txtNotUrl": "Questo campo dev'essere un URL nel formato \"http://www.example.com\"",
       "txtSorting": "Ordinamento",
       "txtSortSelected": "Ordina selezionato",
-      "txtYes": "Sì"
+      "txtYes": "Sì",
+      "textPictureFromStorage": "Immagine dall'archivio"
     },
     "Edit": {
       "notcriticalErrorTitle": "Avvertimento",
@@ -736,7 +742,9 @@
       "txtSortLow2High": "Ordina dal più basso al più alto",
       "textLtrTextDirection": "Da sinistra a destra",
       "textRtlTextDirection": "Da destra a sinistra",
-      "textContextTextDirection": "Contesto"
+      "textContextTextDirection": "Contesto",
+      "textPictureFromStorage": "Immagine dall'archivio",
+      "textTextDirection": "Direzione del testo"
     },
     "Settings": {
       "advCSVOptions": "Scegli le opzioni CSV",
@@ -895,7 +903,8 @@
       "txtZhtw": "Cinese (tradizionale)",
       "warnDownloadAs": "Se continui a salvare in questo formato, tutte le funzioni tranne il testo saranno perse.<br>Sei sicuro di voler continuare?",
       "warnDownloadCsv": "Il formato CSV non supporta il salvataggio di file con più fogli e di tutti gli elementi, ad eccezione del testo.<br>Per salvare solo il foglio attivo in CSV, premi OK.<br>Per salvare l'intero foglio di calcolo e tutte le funzionalità, fai clicca su Annulla e seleziona un altro formato.",
-      "warnDownloadOds": "Il salvataggio di questo file potrebbe causare la perdita di alcune formule, formattazioni delle celle o oggetti incorporati a causa del supporto limitato del formato.<br>Sei sicuro di voler continuare?"
+      "warnDownloadOds": "Il salvataggio di questo file potrebbe causare la perdita di alcune formule, formattazioni delle celle o oggetti incorporati a causa del supporto limitato del formato.<br>Sei sicuro di voler continuare?",
+      "textSheetRtl": "Foglio da destra a sinistra"
     }
   }
 }

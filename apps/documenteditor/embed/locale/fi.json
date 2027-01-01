@@ -70,5 +70,10 @@
   "DE.ApplicationView.txtFullScreen": "Koko näyttö",
   "DE.ApplicationView.txtPrint": "Tulosta",
   "DE.ApplicationView.txtSearch": "Hae",
-  "DE.ApplicationView.txtShare": "Jaa"
+  "DE.ApplicationView.txtShare": "Jaa",
+  "DE.ApplicationController.errorCopyDisabled": "Tämän asiakirjan sisältöä ei voi kopioida tietoturvasyistä.",
+  "DE.ApplicationController.errorFileNotAssembled": "Tämä tiedosto on avattu palvelimen varmuuskopiosta, eikä sitä ole tallennettu tallennustilaan.<br>Käytä 'Tallenna nimellä...'-toimintoa tallentaaksesi sen asemalle.",
+  "DE.ApplicationController.errorForcedViewMode": "Tämä tiedosto on avattu katselutilassa.<br>Tiedosto on lukittu muokkaukselta tai käyttöoikeutesi eivät salli muokkausta.",
+  "DE.ApplicationController.textOf": "/",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Tämä asiakirja yrittää muodostaa yhteyden kohteeseen %1.<br>Jos luotat tähän sivustoon, paina \"OK\"."
 }

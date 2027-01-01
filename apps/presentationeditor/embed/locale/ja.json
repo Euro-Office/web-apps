@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "全画面表示",
   "PE.ApplicationView.txtPrint": "印刷する",
   "PE.ApplicationView.txtSearch": "検索",
-  "PE.ApplicationView.txtShare": "シェア"
+  "PE.ApplicationView.txtShare": "シェア",
+  "PE.ApplicationController.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "PE.ApplicationController.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
 }

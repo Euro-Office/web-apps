@@ -73,5 +73,7 @@
   "DE.ApplicationView.txtFullScreen": "Во весь экран",
   "DE.ApplicationView.txtPrint": "Печать",
   "DE.ApplicationView.txtSearch": "Поиск",
-  "DE.ApplicationView.txtShare": "Поделиться"
+  "DE.ApplicationView.txtShare": "Поделиться",
+  "DE.ApplicationController.errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+  "DE.ApplicationController.errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
 }

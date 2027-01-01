@@ -477,5 +477,8 @@
   "VE.Views.ViewTab.textZoom": "Zumiranje",
   "VE.Views.ViewTab.tipFitPage": "Prilagodi stranici",
   "VE.Views.ViewTab.tipFitWidth": "Prilagodi širini",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Tema interfejsa"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Tema interfejsa",
+  "Common.Translation.tipFileLockedBy": "Dokument je za uređivanje zaključao korisnik %1. Možete izvršiti izmene i sačuvati ga kao lokalnu kopiju kasnije.",
+  "VE.Controllers.Main.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "VE.Controllers.Main.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
 }

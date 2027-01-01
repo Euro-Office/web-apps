@@ -61,7 +61,14 @@
     "textTableSize": "Saiz Jadual",
     "txtNotUrl": "Medan ini perlu sebagai URL dalam \"http://www.example.com\" formatnya",
     "textDone": "Siap",
-    "textRecommended": "Disyorkan"
+    "textRecommended": "Disyorkan",
+    "textRequired": "Memerlukan",
+    "textDrawing": "Lukisan",
+    "textPasteImageUrl": "Tampal URL imej",
+    "textPictureFromStorage": "Gambar daripada Storan",
+    "textRemovePicture": "Alih keluar gambar",
+    "textWithBlueLinks": "Dengan Pautan Biru",
+    "textWithPageNumbers": "Dengan Nombor Halaman"
   },
   "Common": {
     "Collaboration": {
@@ -160,7 +167,8 @@
       "textTryUndoRedo": "Fungsi Buat asal/Buat semula dinyahdayakan bagi mod pengeditan Bersama Pantas.",
       "textUnderline": "Garis bawah",
       "textUsers": "Pengguna",
-      "textWidow": "Kawalan Balu"
+      "textWidow": "Kawalan Balu",
+      "textSharingSettings": "Seting Perkongsian"
     },
     "HighlightColorPalette": {
       "textNoFill": "Tiada Isian"
@@ -173,7 +181,8 @@
     "Themes": {
       "dark": "Gelap",
       "system": "Sama seperti Sistem",
-      "textTheme": "Tema"
+      "textTheme": "Tema",
+      "light": "Ringan"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Amaran",
@@ -183,7 +192,11 @@
       "textCurrent": "Semasa",
       "textOk": "Okey",
       "textVersion": "Versi",
-      "textVersionHistory": "Sejarah Versi"
+      "textVersionHistory": "Sejarah Versi",
+      "textRestore": "Simpan Semula",
+      "textWarningRestoreVersion": "Fail semasa akan disimpan dalam sejarah versi.",
+      "titleWarningRestoreVersion": "Pulihkan versi ini?",
+      "txtErrorLoadHistory": "Gagal memuatkan sejarah"
     }
   },
   "ContextMenu": {
@@ -394,7 +407,22 @@
     "textWrappingStyle": "Gaya Pembalutan",
     "textWrapText": "Balut Teks",
     "txtHeight": "Ketinggian",
-    "txtWidth": "Lebar"
+    "txtWidth": "Lebar",
+    "textCellOptions": "Sel Pilihan",
+    "textRequired": "Memerlukan",
+    "textCapitalization": "Huruf Besar",
+    "textChooseAnOption": "Pilih satu pilihan",
+    "textCustomStyle": "Gaya Tersuai",
+    "textDeleteImage": "Padam Imej",
+    "textDeleteLink": "Padam Pautan",
+    "textEnterYourOption": "Masukkan pilihan anda",
+    "textLtrTextDirection": "Kiri-ke-kanan",
+    "textPictureFromStorage": "Gambar daripada Storan",
+    "textRtlTextDirection": "Kanan-ke-kiri",
+    "textTableOfCont": "Senarai Kandungan",
+    "textTextDirection": "Arah Teks",
+    "textTextWrapping": "Pembalutan Teks",
+    "textYourOption": "Pilihan anda"
   },
   "Error": {
     "convertationTimeoutText": "Melebihi masa tamat penukaran.",
@@ -443,7 +471,26 @@
     "errorSubmit": "Serahan telah gagal.",
     "textOk": "Okey",
     "uploadDocExtMessage": "Format dokumen tidak diketahui.",
-    "uploadDocFileCountMessage": "Tiada dokumen dimuat naik."
+    "uploadDocFileCountMessage": "Tiada dokumen dimuat naik.",
+    "errorForceSave": "Terdapat ralat yang berlaku semasa menyimpan fail. Sila gunakan pilihan 'Download as' untuk menyimpan salinan fail sandaran ke pemacu keras komputer anda dan cuba semula nanti.",
+    "errorToken": "Dokumen token keselamatan kini tidak dibentuk.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "errorTokenExpire": "Dokumen token keselamatan telah tamat tempoh.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "uploadDocSizeMessage": "Saiz Dokumen maksimum adalah terhad.",
+    "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
+    "errorCompare": "Ciri Banding dokumen tidak tersedia dalam mod pengeditan bersama.",
+    "errorCopyDisabled": "Atas sebab keselamatan, kandungan dokumen ini tidak boleh disalin.",
+    "errorFileNotAssembled": "Fail ini dibuka daripada salinan sandaran pelayan dan tidak disimpan ke storan.<br>Gunakan pilihan 'Save as...' untuk menyimpannya ke pemacu.",
+    "errorForcedViewMode": "Fail ini dibuka dalam mod paparan.<br>Fail dikunci untuk pengeditan atau hak akses anda tidak membenarkan pengeditan.",
+    "errorEditProtectedRange": "Anda tidak dibenarkan mengedit pilihan ini kerana ia dilindungi.",
+    "errorInconsistentExt": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail tidak sepadan dengan sambungan fail.",
+    "errorInconsistentExtDocx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan dokumen teks (cth. docx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPdf": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan salah satu format berikut: pdf/djvu/xps/oxps, tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPptx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan persembahan (cth. pptx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtXlsx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan hamparan (cth. xlsx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorPasswordIsNotCorrect": "Kata laluan yang anda berikan tidak betul. Pastikan kekunci CAPS LOCK dimatikan dan pastikan anda menggunakan huruf besar yang betul.",
+    "errorPDFFormsLocked": "Tindakan tidak dapat dilakukan kerana ia menyebabkan perubahan dalam borang yang dikunci.",
+    "errorSaveWatermark": "Fail ini mengandungi imej tera air yang dipautkan ke domain lain.<br>Untuk menjadikannya kelihatan dalam PDF, kemas kini imej tera air supaya ia dipautkan dari domain yang sama dengan dokumen anda, atau muat naiknya dari komputer anda.",
+    "errorTextFormWrongFormat": "Nilai yang dimasukkan tidak sepadan dengan format medan."
   },
   "LongActions": {
     "applyChangesTextText": "Data dimuatkan…",
@@ -478,7 +525,11 @@
     "txtEditingMode": "Tetapkan mod pengeditan…",
     "uploadImageTextText": "Imej dimuat naik…",
     "uploadImageTitleText": "Imej dimuat naik",
-    "waitText": "Sila, tunggu…"
+    "waitText": "Sila, tunggu…",
+    "textUndo": "Buat semula",
+    "confirmMaxChangesSize": "Saiz tindakan melebihi had yang ditetapkan untuk pelayan anda.<br>Tekan \"Buat semula\" untuk membatalkan tindakan terakhir anda atau tekan \"Teruskan\" untuk menyimpan tindakan secara setempat (anda perlu memuat turun fail atau menyalin kandungannya untuk memastikan tiada apa-apa yang hilang).",
+    "savingText": "Menghantar",
+    "textContinue": "Teruskan"
   },
   "Main": {
     "criticalErrorTitle": "Ralat",
@@ -549,7 +600,41 @@
       "Y Axis": "Paksi X",
       "Your text here": "Teks anda di sini",
       "Zero Divide": "Bahagi Sifar",
-      "Green": "Hijau"
+      "Green": "Hijau",
+      "Office": "Office",
+      "Aspect": "Aspek",
+      "Blue": "Biru",
+      "Blue Green": "Biru Hijau",
+      "Blue II": "Biru II",
+      "Blue Warm": "Biru Hangat",
+      "Book Title": "Tajuk buku",
+      "Default Paragraph Font": "Fon perenggan lalai",
+      "Emphasis": "Penegasan",
+      "endnote reference": "Rujukan nota hujung",
+      "footnote reference": "Rujukan nota kaki",
+      "Grayscale": "Skala Kelabu",
+      "Green Yellow": "Hijau Kuning",
+      "Intense Emphasis": "Penegasan hebat",
+      "Intense Reference": "Rujukan hebat",
+      "Marquee": "Marquee",
+      "Median": "Median",
+      "No List": "Tiada senarai",
+      "Office 2007 - 2010": "Office 2007 - 2010",
+      "Office 2013 - 2022": "Office 2013 - 2022",
+      "Orange": "Oren",
+      "Orange Red": "Oren Merah",
+      "Paper": "Kertas",
+      "Red": "Merah",
+      "Red Orange": "Merah Oren",
+      "Red Violet": "Merah Ungu",
+      "Slipstream": "Slipstream",
+      "Strong": "Kuat",
+      "Subtle Emphasis": "Penegasan halus",
+      "Subtle Reference": "Rujukan halus",
+      "Violet": "Ungu",
+      "Violet II": "Ungu II",
+      "Yellow": "Kuning",
+      "Yellow Orange": "Kuning Oren"
     },
     "textAnonymous": "Tanpa Nama",
     "textBuyNow": "Lihat laman web",
@@ -578,7 +663,23 @@
     "textCancel": "Batalkan",
     "textOk": "Okey",
     "textSaveAsPdf": "Simpan sebagai PDF",
-    "warnDownloadAsPdf": "{0} anda akan ditukar kepada format boleh diedit. Ini mungkin mengambil sedikit masa. Dokumen yang terhasil akan dioptimumkan untuk membolehkan anda mengedit teks, jadi ia mungkin tidak kelihatan sama seperti {0} asal, terutamanya jika fail asal mengandungi banyak grafik."
+    "warnDownloadAsPdf": "{0} anda akan ditukar kepada format boleh diedit. Ini mungkin mengambil sedikit masa. Dokumen yang terhasil akan dioptimumkan untuk membolehkan anda mengedit teks, jadi ia mungkin tidak kelihatan sama seperti {0} asal, terutamanya jika fail asal mengandungi banyak grafik.",
+    "textConvertForm": "Muat turun fail sebagai PDF untuk menyimpan borang dalam format yang sedia untuk diisi.",
+    "textDialogProtectedChangesTracked": "Anda boleh mengedit dokumen ini, tetapi semua perubahan akan dijejak",
+    "textDialogProtectedEditComments": "Anda hanya boleh menyisipkan komen ke dokumen ini",
+    "textDialogProtectedFillForms": "Anda hanya boleh mengisi borang dalam dokumen ini",
+    "textDialogProtectedOnlyView": "Anda hanya boleh melihat dokumen ini",
+    "textDocumentProtected": "Dokumen dilindungi. Seting edit tidak tersedia",
+    "textDownloadPdf": "Muat Turun PDF",
+    "textNoMatches": "Tiada Padanan",
+    "tipLicenseExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum sambungan serentak yang dibenarkan oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+    "tipLicenseUsersExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum pengguna yang dibenarkan mengedit dokumen oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+    "titleDialogProtectedDocument": "Dokumen dilindungi",
+    "titleLicenseNotActive": "Lesen tidak aktif",
+    "titleReadOnly": "Mod Baca Sahaja",
+    "txtSignedForm": "Dokumen ini telah ditandatangani dan tidak boleh diedit.",
+    "warnLicenseAnonymous": "Akses ditolak untuk pengguna tanpa nama.<br>Dokumen ini akan dibuka untuk dilihat sahaja.",
+    "warnLicenseBefore": "Lesen tidak aktif.<br>Sila hubungi pentadbir anda."
   },
   "Settings": {
     "advDRMOptions": "Fail Dilindungi",
@@ -696,7 +797,33 @@
     "textSave": "Simpan",
     "textTheme": "Tema",
     "textUnprotect": "Nyahlindung",
-    "textVersionHistory": "Sejarah Versi"
+    "textVersionHistory": "Sejarah Versi",
+    "textHidePassword": "Sembunyikan kata laluan",
+    "textLight": "Ringan",
+    "textRequired": "Memerlukan",
+    "textShowPassword": "Tunjuk kata laluan",
+    "textAddToFavorites": "Tambah ke Kegemaran",
+    "textChangePassword": "Tukar Kata Laluan",
+    "textDialogUnprotect": "Masukkan kata laluan untuk nyahlindung dokumen",
+    "textDrawing": "Lukisan",
+    "textEncryptFile": "Sulitkan Fail",
+    "textExport": "Eksport",
+    "textExportAs": "Eksport Sebagai",
+    "textFillingForms": "Mengisi borang",
+    "textHyphenation": "Penyempangan",
+    "textMobileView": "Paparan Mudah Alih",
+    "textNoChanges": "Tiada perubahan (Baca sahaja)",
+    "textNoMatches": "Tiada Padanan",
+    "textPasswordNotMatched": "Kata Laluan Tidak Sepadan",
+    "textPasswordWarning": "Jika kata laluan terlupa atau hilang, ia tidak dapat dipulihkan.",
+    "textProtectTurnOff": "Perlindungan dimatikan",
+    "textRequirePassword": "Perlukan Kata Laluan",
+    "textSetPassword": "Tetapkan Kata Laluan",
+    "textTrackedChanges": "Perubahan dijejak",
+    "textTypeEditing": "Jenis Pengeditan",
+    "textTypeEditingWarning": "Benarkan hanya jenis pengeditan ini dalam dokumen.",
+    "textVerify": "Sahkan",
+    "titleDialogUnprotect": "Nyahlindung Dokumen"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Anda mempunyai perubahan yang tidak disimpan. Klik 'Stay on this Page' untuk menunggu autosimpan. Klik 'Leave this Page' untuk membuang semua perubahan yang tidak disimpan.",
@@ -705,11 +832,19 @@
     "stayButtonText": "Kekal pada Halaman ini",
     "textOk": "Okey",
     "warnEmptyRequiredField": "Isi semua medan diperlukan untuk menyerahkan borang.",
-    "btnSend": "Hantar"
+    "btnSend": "Hantar",
+    "btnRestartNow": "Mula semula sekarang",
+    "textCloseHistory": "Tutup Sejarah",
+    "textEnterNewFileName": "Masukkan nama fail baharu",
+    "textRenameFile": "Namakan Semula Fail",
+    "textSwitchedMobileView": "Ditukar ke paparan Mudah Alih",
+    "textSwitchedStandardView": "Ditukar ke paparan Standard",
+    "textSwitchToDesktop": "Tukar ke Desktop"
   },
   "Draw": {
     "textColor": "Warna",
     "textCustomColor": "Warna Tersuai",
-    "textOpacity": "Kelegapan"
+    "textOpacity": "Kelegapan",
+    "textLineSize": "Saiz garis"
   }
 }

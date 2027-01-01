@@ -242,7 +242,9 @@
     "unknownErrorText": "不明なエラー",
     "uploadImageExtMessage": "不明なイメージの形式",
     "uploadImageFileCountMessage": "アップロードしたイメージがない",
-    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。"
+    "uploadImageSizeMessage": "イメージのサイズの上限が超えさせました。サイズの上限が２５MB。",
+    "errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+    "errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
   },
   "LongActions": {
     "applyChangesTextText": "データの読み込み中...",
@@ -332,7 +334,8 @@
       "textSlideNumber": "スライド番号",
       "textTable": "表",
       "textTableSize": "表のサイズ",
-      "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要がある"
+      "txtNotUrl": "このフィールドは、「http://www.example.com」の形式のURLである必要がある",
+      "textPictureFromStorage": "ストレージから画像"
     },
     "Edit": {
       "notcriticalErrorTitle": " 警告",
@@ -507,7 +510,8 @@
       "textZoomOut": "縮小",
       "textZoomRotate": "ズームと回転",
       "txtHeight": "高さ",
-      "txtWidth": "幅"
+      "txtWidth": "幅",
+      "textPictureFromStorage": "ストレージから画像"
     },
     "Settings": {
       "mniSlideStandard": "標準(4:3)",

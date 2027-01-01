@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Во весь экран",
   "VE.ApplicationView.txtPrint": "Печать",
   "VE.ApplicationView.txtSearch": "Поиск",
-  "VE.ApplicationView.txtShare": "Поделиться"
+  "VE.ApplicationView.txtShare": "Поделиться",
+  "VE.ApplicationController.errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+  "VE.ApplicationController.errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
 }

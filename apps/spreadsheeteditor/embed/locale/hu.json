@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Teljes képernyő",
   "SSE.ApplicationView.txtPrint": "Nyomtat",
   "SSE.ApplicationView.txtSearch": "Keresés",
-  "SSE.ApplicationView.txtShare": "Megosztás"
+  "SSE.ApplicationView.txtShare": "Megosztás",
+  "SSE.ApplicationController.errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+  "SSE.ApplicationController.errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
 }

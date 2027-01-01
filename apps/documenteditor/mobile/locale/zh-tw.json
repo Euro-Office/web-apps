@@ -67,7 +67,8 @@
     "textTableSize": "表格大小",
     "textWithBlueLinks": "含有藍色連結",
     "textWithPageNumbers": "含有頁碼",
-    "txtNotUrl": "此字段應為格式為“ http://www.example.com”的URL。"
+    "txtNotUrl": "此字段應為格式為“ http://www.example.com”的URL。",
+    "textPictureFromStorage": "來自儲存空間的圖片"
   },
   "Common": {
     "Collaboration": {
@@ -425,7 +426,9 @@
     "txtHeight": "\n高度",
     "txtWidth": "寬度",
     "textLtrTextDirection": "由左至右",
-    "textRtlTextDirection": "由右至左"
+    "textRtlTextDirection": "由右至左",
+    "textPictureFromStorage": "來自儲存空間的圖片",
+    "textTextDirection": "文字方向"
   },
   "Error": {
     "convertationTimeoutText": "轉換逾時。",
@@ -491,7 +494,9 @@
     "uploadImageExtMessage": "圖片格式未知。",
     "uploadImageFileCountMessage": "無上傳圖片。",
     "uploadImageSizeMessage": "圖像超出最大大小限制。最大為25MB。",
-    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
+    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。",
+    "errorFileNotAssembled": "此檔案是從伺服器備份副本開啟，尚未儲存至儲存空間。<br>請使用「另存新檔...」選項將其儲存至磁碟。",
+    "errorForcedViewMode": "此檔案以檢視模式開啟。<br>檔案已被鎖定而無法編輯，或您的存取權限不允許編輯。"
   },
   "LongActions": {
     "applyChangesTextText": "載入資料中...",
@@ -822,7 +827,9 @@
     "txtIncorrectPwd": "密碼錯誤",
     "txtOk": "確定",
     "txtProtected": "在您輸入密碼並且開啟文件後，目前使用的密碼會被重設。",
-    "textHyphenation": "斷字"
+    "textHyphenation": "斷字",
+    "textHidePassword": "隱藏密碼",
+    "textShowPassword": "顯示密碼"
   },
   "Toolbar": {
     "btnRestartNow": "立即重啟",

@@ -69,5 +69,11 @@
   "DE.ApplicationController.txtNo": "Nej",
   "DE.ApplicationController.txtYes": "Ja",
   "DE.ApplicationController.errorCopyDisabled": "För säkerhetsskäl kan inte innehållet i det här dokumentet kopieras.",
-  "DE.ApplicationController.textCancel": "Avbryt"
+  "DE.ApplicationController.textCancel": "Avbryt",
+  "DE.ApplicationController.errorFileNotAssembled": "Den här filen har öppnats från en säkerhetskopia på servern och har inte sparats i lagringen.<br>Använd alternativet 'Spara som...' för att spara den på en enhet.",
+  "DE.ApplicationController.errorForcedViewMode": "Den här filen är öppnad i visningsläge.<br>Filen är låst för redigering eller så tillåter inte dina behörigheter redigering.",
+  "DE.ApplicationController.txtOpenWarning": "Att klicka på den här länken kan skada din enhet och dina data. Klicka bara på länkar från betrodda källor för att skydda din dator. Den här platsen kan vara osäker:<br>%1<br>Är du säker på att du vill fortsätta?",
+  "DE.ApplicationController.txtSecurityWarningLink": "Det här dokumentet försöker ansluta till %1.<br>Om du litar på den här webbplatsen trycker du på \"OK\" medan du håller ned Ctrl-tangenten.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Det här dokumentet försöker ansluta till %1.<br>Om du litar på den här webbplatsen trycker du på \"OK\".",
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Det här dokumentet försöker öppna en fildialogruta. Tryck på \"OK\" för att öppna."
 }

@@ -475,5 +475,10 @@
   "VE.Views.PrintWithPreview.txtPrintPdf": "列印為 PDF",
   "VE.Views.PrintWithPreview.txtPrintRange": "列印範圍",
   "VE.Views.PrintWithPreview.txtPrintSides": "列印面",
-  "VE.Views.PrintWithPreview.txtPrintUsingSystemDialog": "使用系統對話方塊列印"
+  "VE.Views.PrintWithPreview.txtPrintUsingSystemDialog": "使用系統對話方塊列印",
+  "Common.Translation.tipFileLockedBy": "文件已被 %1 鎖定編輯。您可以進行變更，稍後再另存為本機複本。",
+  "VE.Controllers.Main.errorFileNotAssembled": "此檔案是從伺服器備份副本開啟，尚未儲存至儲存空間。<br>請使用「另存新檔...」選項將其儲存至磁碟。",
+  "VE.Controllers.Main.errorForcedViewMode": "此檔案以檢視模式開啟。<br>檔案已被鎖定而無法編輯，或您的存取權限不允許編輯。",
+  "VE.Views.PrintWithPreview.txtEmptyTable": "圖表為空，因此沒有可列印的內容",
+  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "正在等候印表機"
 }

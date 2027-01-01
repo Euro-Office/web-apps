@@ -67,7 +67,8 @@
     "textTableSize": "Madhësia e tabelës",
     "textWithBlueLinks": "Me lidhje të blujta",
     "textWithPageNumbers": "Me numra faqesh",
-    "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\""
+    "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
+    "textPictureFromStorage": "Pikturë nga ruajtja"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Mbështillni tekstin",
     "textYourOption": "Opsioni juaj",
     "txtHeight": "Lartësi",
-    "txtWidth": "Gjerësia"
+    "txtWidth": "Gjerësia",
+    "textPictureFromStorage": "Pikturë nga ruajtja"
   },
   "Error": {
     "convertationTimeoutText": "Koha e konvertimit u tejkalua.",
@@ -492,7 +494,9 @@
     "uploadDocSizeMessage": "Kufiri maksimal i madhësisë së dokumentit është tejkaluar.",
     "uploadImageExtMessage": "Format i panjohur i fotos.",
     "uploadImageFileCountMessage": "Fotot nuk janë ngarkuar.",
-    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB."
+    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB.",
+    "errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+    "errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
   },
   "LongActions": {
     "applyChangesTextText": "Ngarkimi i të dhënave...",
@@ -823,7 +827,9 @@
     "txtDownloadTxt": "Shkarko TXT",
     "txtIncorrectPwd": "Fjalëkalimi është i gabuar",
     "txtOk": "OK",
-    "txtProtected": "Sapo të futni fjalëkalimin dhe të hapni skedarin, fjalëkalimi aktual do të rivendoset"
+    "txtProtected": "Sapo të futni fjalëkalimin dhe të hapni skedarin, fjalëkalimi aktual do të rivendoset",
+    "textHidePassword": "Fshih fjalëkalimin",
+    "textShowPassword": "Tregoni fjalëkalimin"
   },
   "Toolbar": {
     "btnRestartNow": "Rinisni tani",

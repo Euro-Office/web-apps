@@ -73,5 +73,7 @@
   "DE.ApplicationView.txtFullScreen": "מסך מלא",
   "DE.ApplicationView.txtPrint": "הדפס",
   "DE.ApplicationView.txtSearch": "מצא",
-  "DE.ApplicationView.txtShare": "שיתוף"
+  "DE.ApplicationView.txtShare": "שיתוף",
+  "DE.ApplicationController.errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+  "DE.ApplicationController.errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה."
 }

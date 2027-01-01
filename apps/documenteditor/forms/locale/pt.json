@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtSearch": "Pesquisar",
   "DE.Views.ApplicationView.txtShare": "Compartilhar",
   "DE.Views.ApplicationView.txtTheme": "Tema de interface",
-  "DE.Views.ApplicationView.textMultiplePages": "Múltiplas páginas"
+  "DE.Views.ApplicationView.textMultiplePages": "Múltiplas páginas",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Este arquivo foi aberto a partir de uma cópia de backup do servidor e não está salvo no armazenamento.<br>Use a opção 'Salvar como...' para salvá-lo em uma unidade.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Este arquivo está aberto no modo de visualização.<br>O arquivo está bloqueado para edição ou seus direitos de acesso não permitem a edição."
 }

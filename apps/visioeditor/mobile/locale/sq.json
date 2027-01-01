@@ -121,7 +121,9 @@
     "unknownErrorText": "Gabim i panjohur",
     "uploadImageExtMessage": "Format i panjohur i fotos.",
     "uploadImageFileCountMessage": "Fotot nuk janë ngarkuar.",
-    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB."
+    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB.",
+    "errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+    "errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
   },
   "LongActions": {
     "applyChangesTextText": "Ngarkimi i të dhënave...",

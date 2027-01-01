@@ -3070,5 +3070,22 @@
   "PDFE.Views.FileMenu.btnHistoryCaption": "版本历史",
   "PDFE.Views.PrintWithPreview.txtContent": "内容",
   "PDFE.Views.Toolbar.capBtnAddComment": "添加批注",
-  "PDFE.Views.Toolbar.textTabCollaboration": "协作"
+  "PDFE.Views.Toolbar.textTabCollaboration": "协作",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "自动保存文件，间隔",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "分钟",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "将文件保存在原位置，与 Ctrl+S 相同。仅适用于 Office 文件（docx、xlsx、pptx）和 PDF；新文件须先保存一次。",
+  "Common.Translation.tipFileLockedBy": "文档已被 %1 锁定编辑。您可以进行更改，稍后将其另存为本地副本。",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "删除宏",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "此文件是从服务器备份副本打开的，尚未保存到存储中。<br>请使用“另存为...”选项将其保存到驱动器。",
+  "PDFE.Controllers.Main.errorForcedViewMode": "此文件已在查看模式下打开。<br>该文件已被锁定编辑，或您的访问权限不允许编辑。",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "轻松添加指向外部资源或当前文件中某个页面的链接。",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "创建和编辑链接",
+  "PDFE.Views.PrintWithPreview.txtDocument": "文档",
+  "PDFE.Views.PrintWithPreview.txtDocumentAndMarkups": "文档和标记",
+  "PDFE.Views.PrintWithPreview.txtDocumentAndStamps": "文档和图章",
+  "PDFE.Views.PrintWithPreview.txtFormFieldsOnly": "仅表单字段",
+  "PDFE.Views.Toolbar.tipCommentNext": "转到下一条批注",
+  "PDFE.Views.Toolbar.tipCommentPrev": "转到上一条批注",
+  "PDFE.Views.Toolbar.txtCommentNext": "下一条批注",
+  "PDFE.Views.Toolbar.txtCommentPrev": "上一条批注"
 }

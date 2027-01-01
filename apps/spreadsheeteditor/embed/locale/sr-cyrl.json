@@ -53,5 +53,9 @@
   "SSE.ApplicationView.txtShare": "Подели",
   "SSE.ApplicationController.txtNo": "Не",
   "SSE.ApplicationController.txtPressLink": "Кликните на линк да га отворите",
-  "SSE.ApplicationController.txtYes": "Да"
+  "SSE.ApplicationController.txtYes": "Да",
+  "SSE.ApplicationController.errorCopyDisabled": "Због сигурносних разлога, садржај овог документа не може бити копиран.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Овај фајл је отворен из резервне копије са сервера и није сачуван у складишту.<br>Користите опцију \"Сачувај као...\" да га сачувате на драјв.",
+  "SSE.ApplicationController.errorForcedViewMode": "Овај фајл је отворен у режиму прегледа.<br>Фајл је закључан за уређивање или ваша права приступа не дозвољавају уређивање.",
+  "SSE.ApplicationController.txtOpenWarning": "Клик на овај линк може бити штетан за ваш уређај и податке. Да бисте заштитили свој рачунар, кликћите само на хипервезе које долазе из поузданих извора. Ова локација може бити несигурна:<br>%1<br>Да ли сте сигурни да желите да наставите?"
 }

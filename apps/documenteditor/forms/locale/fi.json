@@ -21,7 +21,7 @@
   "Common.UI.Calendar.textShortJuly": "Hei",
   "Common.UI.Calendar.textShortJune": "Kes",
   "Common.UI.Calendar.textShortMarch": "Maa",
-  "Common.UI.Calendar.textShortMay": "Toukokuu",
+  "Common.UI.Calendar.textShortMay": "Tou",
   "Common.UI.Calendar.textShortMonday": "Ma",
   "Common.UI.Calendar.textShortNovember": "Mar",
   "Common.UI.Calendar.textShortOctober": "Lok",
@@ -206,5 +206,9 @@
   "DE.Views.ApplicationView.txtSearch": "Hae",
   "DE.Views.ApplicationView.txtShare": "Jaa",
   "DE.Views.ApplicationView.txtTheme": "Käyttöliittymän teema",
-  "DE.Views.ApplicationView.textMultiplePages": "Useita sivuja"
+  "DE.Views.ApplicationView.textMultiplePages": "Useita sivuja",
+  "DE.Controllers.ApplicationController.errorCopyDisabled": "Tämän asiakirjan sisältöä ei voi kopioida tietoturvasyistä.",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Tämä tiedosto on avattu palvelimen varmuuskopiosta, eikä sitä ole tallennettu tallennustilaan.<br>Käytä 'Tallenna nimellä...'-toimintoa tallentaaksesi sen asemalle.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Tämä tiedosto on avattu katselutilassa.<br>Tiedosto on lukittu muokkaukselta tai käyttöoikeutesi eivät salli muokkausta.",
+  "DE.Controllers.ApplicationController.textOf": "/"
 }

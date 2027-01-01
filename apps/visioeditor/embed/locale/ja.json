@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtPrint": "印刷",
   "VE.ApplicationView.txtSearch": "検索",
   "VE.ApplicationView.txtShare": "共有",
-  "VE.ApplicationController.errorCopyDisabled": "セキュリティ上の理由により、この文書の内容はコピーできません。"
+  "VE.ApplicationController.errorCopyDisabled": "セキュリティ上の理由により、この文書の内容はコピーできません。",
+  "VE.ApplicationController.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "VE.ApplicationController.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。"
 }

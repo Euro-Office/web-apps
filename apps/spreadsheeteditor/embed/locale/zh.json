@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "全屏",
   "SSE.ApplicationView.txtPrint": "打印",
   "SSE.ApplicationView.txtSearch": "搜索",
-  "SSE.ApplicationView.txtShare": "分享"
+  "SSE.ApplicationView.txtShare": "分享",
+  "SSE.ApplicationController.errorFileNotAssembled": "此文件是从服务器备份副本打开的，尚未保存到存储中。<br>请使用“另存为...”选项将其保存到驱动器。",
+  "SSE.ApplicationController.errorForcedViewMode": "此文件已在查看模式下打开。<br>该文件已被锁定编辑，或您的访问权限不允许编辑。"
 }

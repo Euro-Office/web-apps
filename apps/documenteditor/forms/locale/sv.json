@@ -203,5 +203,12 @@
   "DE.Controllers.ApplicationController.textContinue": "Fortsätt",
   "DE.Controllers.ApplicationController.errorCopyDisabled": "För säkerhetsskäl kan inte innehållet i det här dokumentet kopieras.",
   "DE.Controllers.ApplicationController.txtSignedForm": "Detta dokument har signerats och kan inte redigeras.",
-  "DE.Views.ApplicationView.textMultiplePages": "Flera sidor"
+  "DE.Views.ApplicationView.textMultiplePages": "Flera sidor",
+  "DE.Controllers.ApplicationController.txtWarnUrl": "Att klicka på denna länk kan skada din utrustning och dess innehåll.<br>Är du säker på att du vill fortsätta?",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Den här filen har öppnats från en säkerhetskopia på servern och har inte sparats i lagringen.<br>Använd alternativet 'Spara som...' för att spara den på en enhet.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Den här filen är öppnad i visningsläge.<br>Filen är låst för redigering eller så tillåter inte dina behörigheter redigering.",
+  "DE.Controllers.ApplicationController.tipLicenseExceeded": "Dokumentet är öppnat i skrivskyddat läge eftersom det högsta antalet samtidiga anslutningar som licensen tillåter har uppnåtts.<br><br>Försök igen senare eller kontakta dokumentets ägare om du behöver redigeringsåtkomst.",
+  "DE.Controllers.ApplicationController.tipLicenseUsersExceeded": "Dokumentet är öppnat i skrivskyddat läge eftersom det högsta antalet användare som licensen tillåter att redigera dokument har uppnåtts.<br><br>Försök igen senare eller kontakta dokumentets ägare om du behöver redigeringsåtkomst.",
+  "DE.Controllers.ApplicationController.titleReadOnly": "Skrivskyddat läge",
+  "DE.Controllers.ApplicationController.warnStartFilling": "Formulärifyllning pågår.<br>Filredigering är inte tillgänglig för närvarande."
 }

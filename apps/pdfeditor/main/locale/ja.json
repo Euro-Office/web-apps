@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "幅に合わせる",
   "PDFE.Views.ViewTab.tipHeadings": "見出し",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "インターフェイスのテーマ",
-  "PDFE.Views.ViewTab.tipRecognize": "テキストの編集"
+  "PDFE.Views.ViewTab.tipRecognize": "テキストの編集",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "ファイルを自動保存する間隔：",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "分",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Ctrl+Sと同様に、ファイルを現在の場所に保存します。Officeファイル（docx、xlsx、pptx）とPDFのみが対象です。新しいファイルは最初に一度保存する必要があります。",
+  "Common.Translation.tipFileLockedBy": "ドキュメントは%1によって編集用にロックされています。後で変更し、ローカルコピーとして保存することができます。",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "マクロを削除",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "このファイルはサーバーのバックアップコピーから開かれており、ストレージには保存されていません。<br>「名前を付けて保存」オプションを使用してドライブに保存してください。",
+  "PDFE.Controllers.Main.errorForcedViewMode": "このファイルは表示モードで開かれています。<br>ファイルが編集用にロックされているか、アクセス権限で編集が許可されていません。",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "外部リソースや現在のファイル内のページへのリンクを簡単に追加できます。",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "リンクの作成と編集",
+  "PDFE.Views.Toolbar.tipCommentNext": "次のコメントへ",
+  "PDFE.Views.Toolbar.tipCommentPrev": "前のコメントへ",
+  "PDFE.Views.Toolbar.txtCommentNext": "次のコメント",
+  "PDFE.Views.Toolbar.txtCommentPrev": "前のコメント"
 }

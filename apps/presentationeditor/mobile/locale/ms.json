@@ -32,7 +32,8 @@
       "textReopen": "Membuka semula",
       "textResolve": "Selesaikan",
       "textTryUndoRedo": "Fungsi Buat asal/Buat semula dinyahdayakan bagi mod pengeditan Bersama Pantas.",
-      "textUsers": "Pengguna"
+      "textUsers": "Pengguna",
+      "textSharingSettings": "Seting Perkongsian"
     },
     "HighlightColorPalette": {
       "textNoFill": "Tiada Isian"
@@ -45,7 +46,8 @@
     "Themes": {
       "dark": "Gelap",
       "system": "Sama seperti Sistem",
-      "textTheme": "Tema"
+      "textTheme": "Tema",
+      "light": "Ringan"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Amaran",
@@ -55,7 +57,11 @@
       "textCurrent": "Semasa",
       "textOk": "Okey",
       "textVersion": "Versi",
-      "textVersionHistory": "Sejarah Versi"
+      "textVersionHistory": "Sejarah Versi",
+      "textRestore": "Simpan Semula",
+      "textWarningRestoreVersion": "Fail semasa akan disimpan dalam sejarah versi.",
+      "titleWarningRestoreVersion": "Pulihkan versi ini?",
+      "txtErrorLoadHistory": "Gagal memuatkan sejarah"
     }
   },
   "ContextMenu": {
@@ -116,7 +122,30 @@
         "X Axis": "XAS Paksi X",
         "Y Axis": "Paksi Y",
         "Your text here": "Teks anda di sini",
-        "Green": "Hijau"
+        "Green": "Hijau",
+        "Office": "Office",
+        "Aspect": "Aspek",
+        "Blue": "Biru",
+        "Blue Green": "Biru Hijau",
+        "Blue II": "Biru II",
+        "Blue Warm": "Biru Hangat",
+        "Grayscale": "Skala Kelabu",
+        "Green Yellow": "Hijau Kuning",
+        "Marquee": "Marquee",
+        "Median": "Median",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oren",
+        "Orange Red": "Oren Merah",
+        "Paper": "Kertas",
+        "Red": "Merah",
+        "Red Orange": "Merah Oren",
+        "Red Violet": "Merah Ungu",
+        "Slipstream": "Slipstream",
+        "Violet": "Ungu",
+        "Violet II": "Ungu II",
+        "Yellow": "Kuning",
+        "Yellow Orange": "Kuning Oren"
       },
       "textAnonymous": "Tanpa Nama",
       "textBuyNow": "Lihat laman web",
@@ -145,7 +174,14 @@
       "warnNoLicense": "Anda telah mencapai had pengguna untuk sambungan serentak kepada editor %1. Dokumen ini akan dibuka untuk dilihat sahaja. Hubungi pasukan jualan %1 untuk naik taraf terma peribadi.",
       "warnNoLicenseUsers": "Anda telah mencapai had pengguna untuk editor %1. Hubungi pasukan jualan %1 untuk naik taraf terma peribadi.",
       "warnProcessRightsChange": "Anda tidak mempunyai keizinan untuk edit fail ini.",
-      "textOk": "Okey"
+      "textOk": "Okey",
+      "textNoMatches": "Tiada Padanan",
+      "tipLicenseExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum sambungan serentak yang dibenarkan oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+      "tipLicenseUsersExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum pengguna yang dibenarkan mengedit dokumen oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+      "titleLicenseNotActive": "Lesen tidak aktif",
+      "titleReadOnly": "Mod Baca Sahaja",
+      "warnLicenseAnonymous": "Akses ditolak untuk pengguna tanpa nama.<br>Dokumen ini akan dibuka untuk dilihat sahaja.",
+      "warnLicenseBefore": "Lesen tidak aktif.<br>Sila hubungi pentadbir anda."
     }
   },
   "Error": {
@@ -188,7 +224,21 @@
     "errorComboSeries": "Untuk mencipta kombinasi carta, pilih sekurang-kurangnya dua siri data.",
     "errorDirectUrl": "Sila sahkan pautan kepada dokumen.<br>Pautan ini mestilah pautan langsung kepada fail untuk dimuat turun.",
     "errorSetPassword": "Kata laluan tidak dapat ditetapkan.",
-    "textOk": "Okey"
+    "textOk": "Okey",
+    "errorForceSave": "Terdapat ralat yang berlaku semasa menyimpan fail. Sila gunakan pilihan 'Download as' untuk menyimpan salinan fail sandaran ke pemacu keras komputer anda dan cuba semula nanti.",
+    "errorToken": "Dokumen token keselamatan kini tidak dibentuk.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "errorTokenExpire": "Dokumen token keselamatan telah tamat tempoh.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
+    "errorCopyDisabled": "Atas sebab keselamatan, kandungan dokumen ini tidak boleh disalin.",
+    "errorFileNotAssembled": "Fail ini dibuka daripada salinan sandaran pelayan dan tidak disimpan ke storan.<br>Gunakan pilihan 'Save as...' untuk menyimpannya ke pemacu.",
+    "errorForcedViewMode": "Fail ini dibuka dalam mod paparan.<br>Fail dikunci untuk pengeditan atau hak akses anda tidak membenarkan pengeditan.",
+    "errorInconsistentExt": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail tidak sepadan dengan sambungan fail.",
+    "errorInconsistentExtDocx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan dokumen teks (cth. docx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPdf": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan salah satu format berikut: pdf/djvu/xps/oxps, tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPptx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan persembahan (cth. pptx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtXlsx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan hamparan (cth. xlsx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorSaveWatermark": "Fail ini mengandungi imej tera air yang dipautkan ke domain lain.<br>Untuk menjadikannya kelihatan dalam PDF, kemas kini imej tera air supaya ia dipautkan dari domain yang sama dengan dokumen anda, atau muat naiknya dari komputer anda.",
+    "errorEmailClient": "Tiada klien e-mel ditemui"
   },
   "LongActions": {
     "applyChangesTextText": "Data dimuatkan…",
@@ -219,14 +269,22 @@
     "txtEditingMode": "Tetapkan mod pengeditan…",
     "uploadImageTextText": "Imej dimuat naik…",
     "uploadImageTitleText": "Imej dimuat naik",
-    "waitText": "Sila, tunggu…"
+    "waitText": "Sila, tunggu…",
+    "textUndo": "Buat semula",
+    "confirmMaxChangesSize": "Saiz tindakan melebihi had yang ditetapkan untuk pelayan anda.<br>Tekan \"Buat semula\" untuk membatalkan tindakan terakhir anda atau tekan \"Teruskan\" untuk menyimpan tindakan secara setempat (anda perlu memuat turun fail atau menyalin kandungannya untuk memastikan tiada apa-apa yang hilang).",
+    "textContinue": "Teruskan"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Anda mempunyai perubahan yang tidak disimpan dalam dokumen ini. Klik 'Stay on this Page’ untuk menunggu autosimpan. Klik 'Leave this Page' untuk membuang semua perubahan yang tidak disimpan.",
     "dlgLeaveTitleText": "Anda meninggalkan aplikasi",
     "leaveButtonText": "Tinggalkan halaman ini",
     "stayButtonText": "Kekal pada Halaman ini",
-    "textOk": "Okey"
+    "textOk": "Okey",
+    "btnRestartNow": "Mula semula sekarang",
+    "textCloseHistory": "Tutup Sejarah",
+    "textEnterNewFileName": "Masukkan nama fail baharu",
+    "textRenameFile": "Namakan Semula Fail",
+    "textSwitchToDesktop": "Tukar ke Desktop"
   },
   "View": {
     "Add": {
@@ -267,7 +325,11 @@
       "textTableSize": "Saiz Jadual",
       "txtNotUrl": "Medan ini perlu sebagai URL dalam “http://www.example.com” formatnya",
       "textDone": "Siap",
-      "textRecommended": "Disyorkan"
+      "textRecommended": "Disyorkan",
+      "textRequired": "Memerlukan",
+      "textDrawing": "Lukisan",
+      "textPasteImageUrl": "Tampal URL imej",
+      "textPictureFromStorage": "Gambar daripada Storan"
     },
     "Edit": {
       "notcriticalErrorTitle": "Amaran",
@@ -430,7 +492,20 @@
       "textRotateTextUp": "Putar Teks Ke Atas",
       "textTextOrientation": "Orientasi Teks",
       "txtHeight": "Ketinggian",
-      "txtWidth": "Lebar"
+      "txtWidth": "Lebar",
+      "textMorphLetters": "Surat",
+      "textRequired": "Memerlukan",
+      "textCapitalization": "Huruf Besar",
+      "textDeleteImage": "Padam Imej",
+      "textDeleteLink": "Padam Pautan",
+      "textLtrTextDirection": "Kiri-ke-kanan",
+      "textMorph": "Morf",
+      "textMorphObjects": "Objek",
+      "textNoMatches": "Tiada Padanan",
+      "textPictureFromStorage": "Gambar daripada Storan",
+      "textResetBackground": "Tetap semula latar belakang",
+      "textRtlTextDirection": "Kanan-ke-kiri",
+      "textTextDirection": "Arah Teks"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",
@@ -495,12 +570,17 @@
       "textClose": "Tutup",
       "textDark": "Gelap",
       "textTheme": "Tema",
-      "textVersionHistory": "Sejarah Versi"
+      "textVersionHistory": "Sejarah Versi",
+      "textLight": "Ringan",
+      "textLoopSlideshow": "Ulang gelung tayangan slaid",
+      "textNoMatches": "Tiada Padanan",
+      "textSameAsSystem": "Sama Seperti Sistem"
     }
   },
   "Draw": {
     "textColor": "Warna",
     "textCustomColor": "Warna Tersuai",
-    "textOpacity": "Kelegapan"
+    "textOpacity": "Kelegapan",
+    "textLineSize": "Saiz garis"
   }
 }

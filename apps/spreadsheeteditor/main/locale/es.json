@@ -4813,7 +4813,7 @@
   "SSE.Views.Toolbar.mniImageFromStorage": "Imagen desde almacenamiento",
   "SSE.Views.Toolbar.mniImageFromUrl": "Imagen desde url",
   "SSE.Views.Toolbar.mniLowerCase": "minúsculas",
-  "SSE.Views.Toolbar.mniSentenceCase": "Tipo oración.",
+  "SSE.Views.Toolbar.mniSentenceCase": "Tipo oración",
   "SSE.Views.Toolbar.mniToggleCase": "tIPO iNVERSO",
   "SSE.Views.Toolbar.mniUpperCase": "MAYÚSCULAS",
   "SSE.Views.Toolbar.textAddPrintArea": "Añadir al área de impresión",
@@ -5304,5 +5304,9 @@
   "SSE.Views.Toolbar.tipInsertCheckBox": "Insertar casilla de verificación",
   "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros",
   "SSE.Controllers.Main.confirmLargePaste": "Estás pegando aproximadamente %1 celdas. Esto llevará al menos %2 segundos, y el editor no responderá hasta que termine. En equipos más lentos, es posible que se pierda la conexión con el servidor. Para un volumen de datos tan grande, abre el archivo de origen en lugar de pegar su contenido.<br>¿Deseas pegar de todos modos?",
-  "SSE.Controllers.Main.errorPasteSizeLimit": "Este contenido es demasiado grande para pegarlo. Abre el archivo de origen o pega los datos en partes más pequeñas."
+  "SSE.Controllers.Main.errorPasteSizeLimit": "Este contenido es demasiado grande para pegarlo. Abre el archivo de origen o pega los datos en partes más pequeñas.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Guardar el archivo automáticamente cada",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutos",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Guarda el archivo en su ubicación actual, como con Ctrl+S. Solo para archivos de Office (docx, xlsx, pptx) y PDF; un archivo nuevo debe guardarse una vez primero.",
+  "Common.Translation.tipFileLockedBy": "El documento está bloqueado para su edición por %1. Puede hacer cambios y guardarlo como copia local más tarde."
 }

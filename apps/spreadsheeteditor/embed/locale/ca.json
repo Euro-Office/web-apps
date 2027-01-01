@@ -54,5 +54,8 @@
   "SSE.ApplicationView.txtFullScreen": "Pantalla completa",
   "SSE.ApplicationView.txtPrint": "Imprimir",
   "SSE.ApplicationView.txtSearch": "Cercar",
-  "SSE.ApplicationView.txtShare": "Compartir"
+  "SSE.ApplicationView.txtShare": "Compartir",
+  "SSE.ApplicationController.errorCopyDisabled": "Per motius de seguretat, no es pot copiar el contingut d'aquest document.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Aquest fitxer s'ha obert des d'una còpia de seguretat del servidor i no s'ha desat a l'emmagatzematge.<br>Utilitza l'opció \"Desa com a...\" per desar-lo en una unitat.",
+  "SSE.ApplicationController.errorForcedViewMode": "Aquest fitxer s'ha obert en mode de visualització.<br>El fitxer està bloquejat per a l'edició o els teus drets d'accés no permeten editar-lo."
 }

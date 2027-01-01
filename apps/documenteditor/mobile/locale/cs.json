@@ -67,7 +67,8 @@
     "textTableSize": "Velikost tabulky",
     "textWithBlueLinks": "s modrými odkazy",
     "textWithPageNumbers": "s číslováním stránek",
-    "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\""
+    "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
+    "textPictureFromStorage": "Obrázek z úložiště"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Zalomit text",
     "textYourOption": "Váš výběr",
     "txtHeight": "Výška",
-    "txtWidth": "Šířka"
+    "txtWidth": "Šířka",
+    "textPictureFromStorage": "Obrázek z úložiště"
   },
   "Error": {
     "convertationTimeoutText": "Překročen časový limit pro provedení převodu.",
@@ -825,7 +827,9 @@
     "txtDownloadTxt": "Stáhnout TXT",
     "txtIncorrectPwd": "Heslo je chybné",
     "txtOk": "OK",
-    "txtProtected": "Jakmile zadáte heslo a otevřete soubor, aktuální heslo bude obnoveno"
+    "txtProtected": "Jakmile zadáte heslo a otevřete soubor, aktuální heslo bude obnoveno",
+    "textHidePassword": "Skrýt heslo",
+    "textShowPassword": "Zobrazit heslo"
   },
   "Toolbar": {
     "btnRestartNow": "Restartovat nyní",

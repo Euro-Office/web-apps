@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "Προσαρμογή στο πλάτος",
   "PDFE.Views.ViewTab.tipHeadings": "Κεφαλίδες",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Θέμα διεπαφής",
-  "PDFE.Views.ViewTab.tipRecognize": "Επεξεργασία κειμένου"
+  "PDFE.Views.ViewTab.tipRecognize": "Επεξεργασία κειμένου",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Αυτόματη αποθήκευση του αρχείου κάθε",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "λεπτά",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Αποθηκεύει το αρχείο στη θέση του, όπως με Ctrl+S. Μόνο για αρχεία Office (docx, xlsx, pptx) και PDF· ένα νέο αρχείο πρέπει πρώτα να αποθηκευτεί μία φορά.",
+  "Common.Translation.tipFileLockedBy": "Το έγγραφο είναι κλειδωμένο για επεξεργασία από τον χρήστη %1. Μπορείτε να κάνετε αλλαγές και να τις αποθηκεύσετε αργότερα ως τοπικό αντίγραφο.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Διαγραφή μακροεντολών",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "Αυτό το αρχείο άνοιξε από αντίγραφο ασφαλείας του διακομιστή και δεν έχει αποθηκευτεί στον αποθηκευτικό χώρο.<br>Χρησιμοποιήστε την επιλογή «Αποθήκευση ως...» για να το αποθηκεύσετε σε έναν δίσκο.",
+  "PDFE.Controllers.Main.errorForcedViewMode": "Αυτό το αρχείο άνοιξε σε λειτουργία προβολής.<br>Το αρχείο είναι κλειδωμένο για επεξεργασία ή τα δικαιώματα πρόσβασής σας δεν επιτρέπουν την επεξεργασία.",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Προσθέστε εύκολα συνδέσμους προς εξωτερικό πόρο ή προς σελίδα του τρέχοντος αρχείου.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Δημιουργία & επεξεργασία συνδέσμων",
+  "PDFE.Views.Toolbar.tipCommentNext": "Στο επόμενο σχόλιο",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Στο προηγούμενο σχόλιο",
+  "PDFE.Views.Toolbar.txtCommentNext": "Επόμενο σχόλιο",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Προηγούμενο σχόλιο"
 }

@@ -73,5 +73,7 @@
   "DE.ApplicationView.txtFullScreen": "Prikaz celog ekrana",
   "DE.ApplicationView.txtPrint": "Štampaj",
   "DE.ApplicationView.txtSearch": "Pretraga",
-  "DE.ApplicationView.txtShare": "Podeli"
+  "DE.ApplicationView.txtShare": "Podeli",
+  "DE.ApplicationController.errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+  "DE.ApplicationController.errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
 }

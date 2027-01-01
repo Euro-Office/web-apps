@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "Maksimum limit veličine dokumenta prekoračen.",
     "uploadImageExtMessage": "Nepoznati format slike.",
     "uploadImageFileCountMessage": "Nema otpremljenih slika.",
-    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB."
+    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB.",
+    "errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+    "errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje.",
+    "errorPasteSizeLimit": "Sadržaj za lepljenje je prevelik. Umesto toga otvorite sam izvorni fajl ili nalepite podatke u manjim delovima."
   },
   "LongActions": {
     "advDRMPassword": "Lozinka",
@@ -424,7 +427,9 @@
     "txtEditingMode": "Podesi režim uređivanja...",
     "uploadImageTextText": "Otpremanje slike...",
     "uploadImageTitleText": "Otpremanje Slike",
-    "waitText": "Molim, sačekajte..."
+    "waitText": "Molim, sačekajte...",
+    "confirmLargePaste": "Nalepljujete oko %1 ćelija. To će trajati najmanje %2 sekundi i uređivač neće reagovati dok se ne završi. Na sporijim računarima veza sa serverom može biti prekinuta. Za ovoliko podataka otvorite sam izvorni fajl umesto da nalepite njegov sadržaj.<br>Ipak nalepiti?",
+    "textPaste": "Nalepi"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Upozorenje ",
@@ -529,7 +534,8 @@
       "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\"",
       "txtSorting": "Sortiranje",
       "txtSortSelected": "Sortiraj odabrano",
-      "txtYes": "Da"
+      "txtYes": "Da",
+      "textPictureFromStorage": "Slika iz skladišta"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozorenje ",
@@ -737,7 +743,8 @@
       "textYen": "Jen",
       "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\"",
       "txtSortHigh2Low": "Sortiraj najviše ka najnižem ",
-      "txtSortLow2High": "Sortiraj najniže ka najvišem"
+      "txtSortLow2High": "Sortiraj najniže ka najvišem",
+      "textPictureFromStorage": "Slika iz skladišta"
     },
     "Settings": {
       "advCSVOptions": "Odaberi CSV opcije",

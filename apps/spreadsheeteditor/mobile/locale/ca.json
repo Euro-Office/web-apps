@@ -31,7 +31,7 @@
       "textOk": "D'acord",
       "textReopen": "Tornar a obrir",
       "textResolve": "Resoldre",
-      "textSharingSettings": "Configuració de l'ús compartit\n\t",
+      "textSharingSettings": "Configuració de l'ús compartit",
       "textTryUndoRedo": "S'han desactivat les funcions desfer/refer per al mode de coedició ràpida.",
       "textUsers": "Usuaris"
     },
@@ -157,7 +157,58 @@
         "X Axis": "Eix X",
         "Y Axis": "Eix Y",
         "Years": "Anys",
-        "Your text here": "El teu text aquí"
+        "Your text here": "El teu text aquí",
+        "Office": "Office",
+        "Accent": "Accent",
+        "Group": "Agrupa",
+        "Neutral": "Neutral",
+        "Normal": "Normal",
+        "Tab": "Pestanya",
+        "Total": "Total",
+        "Blue Green": "Blau verd",
+        "Blue II": "Blau II",
+        "Blue Warm": "Blau càlid",
+        "Green Yellow": "Verd groc",
+        "Marquee": "Marquesina",
+        "Median": "Mitjana",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange Red": "Taronja vermell",
+        "Paper": "Paper",
+        "Red Orange": "Vermell taronja",
+        "Red Violet": "Vermell violeta",
+        "Slipstream": "Slipstream",
+        "Violet II": "Violeta II",
+        "Yellow Orange": "Groc taronja",
+        "20% - Accent1": "20% - Èmfasi1",
+        "20% - Accent2": "20% - Èmfasi2",
+        "20% - Accent3": "20% - Èmfasi3",
+        "20% - Accent4": "20% - Èmfasi4",
+        "20% - Accent5": "20% - Èmfasi5",
+        "20% - Accent6": "20% - Èmfasi6",
+        "40% - Accent1": "40% - Èmfasi1",
+        "40% - Accent2": "40% - Èmfasi2",
+        "40% - Accent3": "40% - Èmfasi3",
+        "40% - Accent4": "40% - Èmfasi4",
+        "40% - Accent5": "40% - Èmfasi5",
+        "40% - Accent6": "40% - Èmfasi6",
+        "60% - Accent1": "60% - Èmfasi1",
+        "60% - Accent2": "60% - Èmfasi2",
+        "60% - Accent3": "60% - Èmfasi3",
+        "60% - Accent4": "60% - Èmfasi4",
+        "60% - Accent5": "60% - Èmfasi5",
+        "60% - Accent6": "60% - Èmfasi6",
+        "Accent1": "Èmfasi1",
+        "Accent2": "Èmfasi2",
+        "Accent3": "Èmfasi3",
+        "Accent4": "Èmfasi4",
+        "Accent5": "Èmfasi5",
+        "Accent6": "Èmfasi6",
+        "Clear Filter (Alt+C)": "Suprimeix el filtre (Alt+C)",
+        "Column Labels": "Etiquetes de columna",
+        "Comma [0]": "Coma [0]",
+        "Currency [0]": "Moneda [0]",
+        "Multi-Select (Alt+S)": "Selecció múltiple (Alt+S)"
       },
       "textAnonymous": "Anònim",
       "textBuyNow": "Visitar el lloc web",
@@ -193,7 +244,8 @@
       "warnNoLicenseUsers": "Has arribat al límit d'usuaris per a %1 editors. Contacta amb l'equip de vendes de %1 per obtenir les condicions de millora personals dels teus serveis.",
       "warnProcessRightsChange": "No tens permís per editar el fitxer.",
       "tipLicenseExceeded": "El document està obert en mode de només lectura, ja que s'ha arribat al nombre màxim de connexions simultànies permeses per la llicència.<br><br>Torneu-ho a provar més tard o contacteu amb el propietari del document si necessiteu accés d'edició.",
-      "titleReadOnly": "Mode Només de Lectura"
+      "titleReadOnly": "Mode Només de Lectura",
+      "tipLicenseUsersExceeded": "El document s'ha obert en mode només de lectura perquè s'ha arribat al nombre màxim d'usuaris que la llicència permet per editar documents.<br><br>Torna-ho a provar més tard o contacta amb el propietari del document si necessites accés d'edició."
     }
   },
   "Error": {
@@ -314,7 +366,18 @@
     "uploadDocSizeMessage": "S'ha superat el límit màxim de mida del document.",
     "uploadImageExtMessage": "Format d'imatge desconegut.",
     "uploadImageFileCountMessage": "No s'ha carregat cap imatge.",
-    "uploadImageSizeMessage": "La imatge és massa gran. La mida màxima és de 25 MB."
+    "uploadImageSizeMessage": "La imatge és massa gran. La mida màxima és de 25 MB.",
+    "criticalErrorExtTextClose": "Prem \"D'acord\" per tancar l'editor.",
+    "errorCopyDisabled": "Per motius de seguretat, no es pot copiar el contingut d'aquest document.",
+    "errorFileNotAssembled": "Aquest fitxer s'ha obert des d'una còpia de seguretat del servidor i no s'ha desat a l'emmagatzematge.<br>Utilitza l'opció \"Desa com a...\" per desar-lo en una unitat.",
+    "errorForcedViewMode": "Aquest fitxer s'ha obert en mode de visualització.<br>El fitxer està bloquejat per a l'edició o els teus drets d'accés no permeten editar-lo.",
+    "errorSaveWatermark": "Aquest fitxer conté una imatge de filigrana enllaçada a un altre domini.<br>Per fer-la visible al PDF, actualitza la imatge de filigrana perquè s'enllaci des del mateix domini que el document, o carrega-la des de l'ordinador.",
+    "errorCircularReference": "Hi ha una o més referències circulars en què una fórmula fa referència a la seva pròpia cel·la, directament o indirectament.<br>Prova de suprimir o canviar aquestes referències, o de moure les fórmules a cel·les diferents.",
+    "errorFormulaInPivotFieldName": "No es pot introduir una fórmula per a un nom d'element o de camp en un informe de taula dinàmica.",
+    "errorMacroUnavailableWarning": "No es pot executar la macro %1. És possible que la macro no estigui disponible en aquest llibre de treball o que totes les macros estiguin inhabilitades.",
+    "errorPasteInPivot": "No es pot fer aquest canvi a les cel·les seleccionades perquè afectaria una taula dinàmica.<br>Utilitza la llista de camps per canviar l'informe.",
+    "errorPasteSizeLimit": "Aquest contingut és massa gran per enganxar-lo. Obre directament el fitxer d'origen o enganxa les dades en parts més petites.",
+    "errorPivotFieldNameExists": "El nom del camp de la taula dinàmica ja existeix."
   },
   "LongActions": {
     "advDRMPassword": "Contrasenya",
@@ -358,7 +421,9 @@
     "txtEditingMode": "Establir el mode d'edició ...",
     "uploadImageTextText": "S'està carregant la imatge...",
     "uploadImageTitleText": "S'està carregant la imatge",
-    "waitText": "Espera..."
+    "waitText": "Espera...",
+    "textPaste": "Enganxar",
+    "confirmLargePaste": "Estàs enganxant unes %1 cel·les. Això trigarà com a mínim %2 segons i l'editor no respondrà fins que acabi. En equips més lents es pot perdre la connexió amb el servidor. Per a dades tan grans, obre directament el fitxer d'origen en lloc d'enganxar-ne el contingut.<br>Vols enganxar igualment?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Advertiment",
@@ -384,7 +449,8 @@
     "textTabColor": "Color de la pestanya",
     "textUnhide": "Mostrar",
     "textWarnDeleteSheet": "El full de càlcul pot tenir dades. Vols continuar amb l'operació?",
-    "textContinue": "Continua"
+    "textContinue": "Continua",
+    "warnAddSheetCsv": "El format CSV no admet desar un fitxer amb diversos fulls. Només es desarà el full actiu. Per conservar tots els fulls, desa el fitxer en un altre format."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Tens canvis no desats en aquest document. Fes clic a \"Queda't en aquesta pàgina\" per esperar al desament automàtic. Fes clic a \"Sortir d'aquesta pàgina\" per descartar tots els canvis no desats.",
@@ -394,7 +460,9 @@
     "textCloseHistory": "Tanca l'historial",
     "textEnterNewFileName": "Introduïu un nom de fitxer nou",
     "textRenameFile": "Canvia el nom del fitxer",
-    "textOk": "D'acord"
+    "textOk": "D'acord",
+    "btnRestartNow": "Reinicia ara",
+    "textSwitchToDesktop": "Canvia a la versió d'escriptori"
   },
   "View": {
     "Add": {
@@ -459,7 +527,9 @@
       "txtSorting": "Ordenació",
       "txtSortSelected": "Ordenar els objectes seleccionats",
       "txtYes": "Sí",
-      "sCustom": "Personalitzat"
+      "sCustom": "Personalitzat",
+      "textDrawing": "Dibuix",
+      "textPictureFromStorage": "Imatge de l'emmagatzematge"
     },
     "Edit": {
       "notcriticalErrorTitle": "Advertiment",
@@ -662,7 +732,13 @@
       "textSmallCaps": "Versaletes",
       "textStrikethrough": "Ratllat",
       "textSubscript": "Subíndex",
-      "textSuperscript": "Superíndex"
+      "textSuperscript": "Superíndex",
+      "textContextTextDirection": "Context",
+      "textCapitalization": "Majúscules",
+      "textLtrTextDirection": "D'esquerra a dreta",
+      "textPictureFromStorage": "Imatge de l'emmagatzematge",
+      "textRtlTextDirection": "De dreta a esquerra",
+      "textTextDirection": "Direcció del text"
     },
     "Settings": {
       "advCSVOptions": "Triar les opcions CSV",
@@ -816,11 +892,19 @@
       "txtVi": "Vietnamita",
       "txtZh": "Xinès",
       "warnDownloadAs": "Si continues i deses en aquest format, es perdran totes les característiques, excepte el text. <br>Vols continuar?",
-      "textClose": "Tanca"
+      "textClose": "Tanca",
+      "textSheetRtl": "Full de dreta a esquerra",
+      "txtSr": "Serbi (llatí)",
+      "txtSrcyrl": "Serbi (ciríl·lic)",
+      "txtZhtw": "Xinès (tradicional)",
+      "warnDownloadCsv": "El format CSV no admet desar un fitxer amb diversos fulls ni cap element excepte el text.<br>Per desar només el full actiu en CSV, prem D'acord.<br>Per desar tot el full de càlcul i totes les funcions, fes clic a Cancel·la i selecciona un altre format.",
+      "warnDownloadOds": "Desar aquest fitxer pot provocar la pèrdua d'algunes fórmules, formats de cel·la o objectes incrustats perquè el format té una compatibilitat limitada.<br>Segur que vols continuar?"
     }
   },
   "Draw": {
     "textCustomColor": "Color personalitzat",
-    "textOpacity": "Opacitat"
+    "textOpacity": "Opacitat",
+    "textColor": "Color",
+    "textLineSize": "Mida de la línia"
   }
 }

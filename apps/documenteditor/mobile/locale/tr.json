@@ -66,7 +66,9 @@
     "textTableSize": "Tablo Boyutu",
     "textWithBlueLinks": "Mavi Bağlantılar Yardımıyla ",
     "textWithPageNumbers": "Sayfa Numaralarıyla",
-    "txtNotUrl": "Bu alan \"http://www.example.com\" formatında bir URL olmak zorundadır"
+    "txtNotUrl": "Bu alan \"http://www.example.com\" formatında bir URL olmak zorundadır",
+    "textPictureFromStorage": "Depolamadan Resim",
+    "textRemovePicture": "Resmi kaldır"
   },
   "Common": {
     "Collaboration": {
@@ -420,7 +422,13 @@
     "textCellSize": "Satır ve Sütun Boyutu",
     "textWrapText": "Metni Kaydır",
     "txtHeight": "Yükseklik",
-    "txtWidth": "Genişlik"
+    "txtWidth": "Genişlik",
+    "textBaseline": "Kenar çizgisi",
+    "textCapitalization": "Büyük Harf Kullanımı",
+    "textLtrTextDirection": "Soldan sağa",
+    "textPictureFromStorage": "Depolamadan Resim",
+    "textRtlTextDirection": "Sağdan sola",
+    "textTextDirection": "Metin Yönü"
   },
   "Error": {
     "convertationTimeoutText": "Değişim süresi aşıldı.",
@@ -484,7 +492,11 @@
     "uploadDocSizeMessage": "Maksimum belge boyutu sınırı aşıldı.",
     "uploadImageExtMessage": "Bilinmeyen resim formatı.",
     "uploadImageFileCountMessage": "Resim yüklenmedi.",
-    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir."
+    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir.",
+    "criticalErrorExtTextClose": "Düzenleyiciyi kapatmak için 'Tamam'a basın.",
+    "errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+    "errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+    "errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor."
   },
   "LongActions": {
     "applyChangesTextText": "Veri yükleniyor...",
@@ -669,7 +681,11 @@
     "warnLicenseLimitedRenewed": "Lisansın yenilenmesi gerekiyor. Belge düzenleme işlevine sınırlı erişiminiz var.<br>Tam erişim için lütfen yöneticinizle iletişime geçin.",
     "warnNoLicense": "%1 düzenleyiciye eşzamanlı bağlantı sınırına ulaştınız. Bu belge yalnızca görüntüleme için açılacaktır. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
     "warnNoLicenseUsers": "%1 düzenleyici için kullanıcı sınırına ulaştınız. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
-    "warnProcessRightsChange": "Bu dosyayı düzenleme izniniz yok."
+    "warnProcessRightsChange": "Bu dosyayı düzenleme izniniz yok.",
+    "tipLicenseExceeded": "Lisansın izin verdiği en fazla eşzamanlı bağlantı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+    "tipLicenseUsersExceeded": "Lisansın belge düzenlemeye izin verdiği en fazla kullanıcı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+    "titleReadOnly": "Salt Okunur Mod",
+    "txtSignedForm": "Bu belge imzalanmıştır ve düzenlenemez."
   },
   "Settings": {
     "advDRMOptions": "Korumalı dosya",
@@ -811,7 +827,9 @@
     "txtOk": "Tamam",
     "txtProtected": "Şifreyi girip dosyayı açtığınızda, mevcut şifre sıfırlanacaktır.",
     "textDrawing": "Çizim",
-    "textHyphenation": "Tireleme"
+    "textHyphenation": "Tireleme",
+    "textHidePassword": "Parolayı gizle",
+    "textShowPassword": "Parolayı göster"
   },
   "Toolbar": {
     "btnRestartNow": "Şimdi Yeniden Başlat",
@@ -823,7 +841,7 @@
     "textCloseHistory": "Geçmişi kapat",
     "textEnterNewFileName": "Bir dosya ismi girin",
     "textOk": "Tamam",
-    "textRenameFile": "Dosyayı yeniden adlandır.",
+    "textRenameFile": "Yeniden Adlandır",
     "textSwitchedMobileView": "Mobil görünüme geçildi",
     "textSwitchedStandardView": "Standart görünüme geçildi",
     "textSwitchToDesktop": "Masaüstüne Geç",

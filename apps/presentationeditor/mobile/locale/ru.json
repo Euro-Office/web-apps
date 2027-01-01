@@ -242,7 +242,9 @@
     "unknownErrorText": "Неизвестная ошибка.",
     "uploadImageExtMessage": "Неизвестный формат рисунка.",
     "uploadImageFileCountMessage": "Ни одного рисунка не загружено.",
-    "uploadImageSizeMessage": "Слишком большой рисунок. Максимальный размер - 25 MB."
+    "uploadImageSizeMessage": "Слишком большой рисунок. Максимальный размер - 25 MB.",
+    "errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+    "errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
   },
   "LongActions": {
     "applyChangesTextText": "Загрузка данных...",
@@ -332,7 +334,8 @@
       "textSlideNumber": "Номер слайда",
       "textTable": "Таблица",
       "textTableSize": "Размер таблицы",
-      "txtNotUrl": "Это поле должно быть URL-адресом в формате \"http://www.example.com\""
+      "txtNotUrl": "Это поле должно быть URL-адресом в формате \"http://www.example.com\"",
+      "textPictureFromStorage": "Изображение из хранилища"
     },
     "Edit": {
       "notcriticalErrorTitle": "Внимание",
@@ -507,7 +510,8 @@
       "textZoomOut": "Уменьшение",
       "textZoomRotate": "Увеличение с поворотом",
       "txtHeight": "Высота",
-      "txtWidth": "Ширина"
+      "txtWidth": "Ширина",
+      "textPictureFromStorage": "Изображение из хранилища"
     },
     "Settings": {
       "mniSlideStandard": "Стандартный (4:3)",

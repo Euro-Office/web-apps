@@ -3567,5 +3567,21 @@
   "PE.Views.ViewTab.tipSlideMaster": "Předloha snímků",
   "PE.Views.ViewTab.tipStopMacro": "Zastavit záznam",
   "PE.Controllers.Main.errorFileNotAssembled": "Tento soubor je otevřen ze záložní kopie na serveru a není uložený na úložišti.<br>Použijte volbu „Uložit jako…“ pro uložení na jednotku.",
-  "PE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování."
+  "PE.Controllers.Main.errorForcedViewMode": "Tento soubor je otevřený v režimu zobrazení.<br>Soubor je uzamčený pro úpravy nebo vaše přístupová oprávnění neumožňují upravování.",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Automaticky ukládat soubor každých",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minut",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Uloží soubor na jeho aktuální místo, stejně jako Ctrl+S. Pouze pro soubory Office (docx, xlsx, pptx) a PDF; nový soubor je nutné nejprve jednou uložit.",
+  "Common.Translation.tipFileLockedBy": "Dokument je uzamčen pro úpravy uživatelem %1. Můžete provádět změny a později jej uložit jako místní kopii.",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "Editor je zaneprázdněn, proto výsledek asistenta nebylo možné vložit. Zkuste jej vložit znovu.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Smazat makra",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Libovolný odkaz",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Nenalezen žádný návrh",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Smart Picker se nepodařilo otevřít.",
+  "PE.Controllers.Toolbar.helpGifPlayback": "Oživte své snímky přehráváním GIF animací v režimu prezentace.",
+  "PE.Controllers.Toolbar.helpGifPlaybackHeader": "Přehrávání GIF v režimu prezentace",
+  "PE.Views.Animation.textAsOneObject": "Jako jeden objekt",
+  "PE.Views.Animation.textByParagraph": "Po odstavcích",
+  "PE.Views.DocumentHolder.txtNcAssistant": "Zeptat se asistenta Nextcloud",
+  "PE.Views.Toolbar.capSmartPicker": "Smart Picker",
+  "PE.Views.Toolbar.tipSmartPicker": "Smart Picker"
 }

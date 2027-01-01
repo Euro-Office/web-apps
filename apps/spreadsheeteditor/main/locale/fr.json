@@ -5298,5 +5298,15 @@
   "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "Minutes",
   "Common.Controllers.Desktop.tipAutoSaveFile": "Sauvegarde le fichier où il est, avec Ctrl+S. Seulement pour les fichiers Office (docx, xlsx, pptx) et PDF; un nouveau fichier doit d'abord être sauvegardé au moins une fois.",
   "Common.Translation.tipFileLockedBy": "Document est verrouillé pour modification par %1. Vous pouvez le modifier et le sauvegarder en tant que copie locale plus-tard.",
-  "Common.Views.SmartPickerMenu.txtNoResults": "Aucune suggestion trouvée"
+  "Common.Views.SmartPickerMenu.txtNoResults": "Aucune suggestion trouvée",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "L'éditeur est occupé, le résultat de l'Assistant n'a donc pas pu être inséré. Réessayez de l'insérer.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Supprimer les macros",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "N'importe quel lien",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Le Sélecteur intelligent n'a pas pu s'ouvrir.",
+  "SSE.Controllers.Main.confirmLargePaste": "Vous collez environ %1 cellules. Cela prendra au moins %2 secondes, et l'éditeur ne répondra pas avant la fin. Sur les ordinateurs plus lents, la connexion au serveur peut être perdue. Pour des données aussi volumineuses, ouvrez plutôt le fichier source lui-même au lieu de coller son contenu.<br>Coller quand même ?",
+  "SSE.Controllers.Main.errorPasteSizeLimit": "Ce collage est trop volumineux. Ouvrez plutôt le fichier source lui-même, ou collez les données en plusieurs parties.",
+  "SSE.Controllers.Toolbar.txtCellNotEmpty": "Cette cellule n'est pas vide. Insérez le lien dans une cellule vide, ou double-cliquez sur la cellule pour le placer à l'intérieur.",
+  "SSE.Controllers.Toolbar.txtFinishEditing": "Terminez d'abord la modification de cette cellule, puis ajoutez le lien. Pour en insérer un à l'emplacement du curseur, tapez « / » dans la cellule.",
+  "SSE.Views.Toolbar.textCellCheckbox": "Case à cocher de cellule",
+  "SSE.Views.Toolbar.textFormControlCheckbox": "Case à cocher (contrôle de formulaire)"
 }

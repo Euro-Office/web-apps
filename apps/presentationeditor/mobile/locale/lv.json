@@ -53,7 +53,9 @@
       "textRestore": "Atjaunot",
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
-      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi",
+      "textWarningRestoreVersion": "Pašreizējais fails tiks saglabāts versiju vēsturē.",
+      "titleWarningRestoreVersion": "Vai atjaunot šo versiju?"
     },
     "Themes": {
       "dark": "Tumšs",
@@ -81,7 +83,8 @@
     "textDoNotShowAgain": "Nerādīt vēlreiz",
     "textOk": "OK",
     "textRows": "Rindas",
-    "txtWarnUrl": "Noklikšķinot uz šīs saites var kaitēt jūsu ierīcei un datiem.<br>Vai tiešām vēlaties turpināt?"
+    "txtWarnUrl": "Noklikšķinot uz šīs saites var kaitēt jūsu ierīcei un datiem.<br>Vai tiešām vēlaties turpināt?",
+    "menuDuplicate": "Dublikāts"
   },
   "Controller": {
     "Main": {
@@ -121,7 +124,28 @@
         "Your text here": "Ievadiet savu tekstu",
         "Blue": "Zils",
         "Green": "Zaļš",
-        "Red": "Sarkans"
+        "Red": "Sarkans",
+        "Office": "Birojs",
+        "Aspect": "Aspekts",
+        "Blue Green": "Zilganzaļš",
+        "Blue II": "Zils II",
+        "Blue Warm": "Silti zils",
+        "Grayscale": "Pelēktoņu",
+        "Green Yellow": "Zaļgandzeltens",
+        "Marquee": "Marķīze",
+        "Median": "Mediāna",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oranžs",
+        "Orange Red": "Oranžsarkans",
+        "Paper": "Papīrs",
+        "Red Orange": "Sarkanoranžs",
+        "Red Violet": "Sarkanvioletais",
+        "Slipstream": "Slīdstraume",
+        "Violet": "Violets",
+        "Violet II": "Violets II",
+        "Yellow": "Dzeltens",
+        "Yellow Orange": "Dzeltenoranžs"
       },
       "textAnonymous": "Anonīms",
       "textBuyNow": "Apmeklēt vietni",
@@ -150,7 +174,14 @@
       "warnNoLicense": "Jūs sasniedzāt vienlaicīgu savienojumu ierobežojumu ar %1 redaktoriem. Šis dokuments tiks atvērts tikai skatīšanai. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
       "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
       "warnProcessRightsChange": "Jums nav atļaujas rediģēt failu.",
-      "textOk": "OK"
+      "textOk": "OK",
+      "textNoLicenseTitle": "ONLYOFFICE pieslēguma ierobežojums",
+      "tipLicenseExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais vienlaicīgo savienojumu skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+      "tipLicenseUsersExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais dokumentu rediģētāju skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+      "titleLicenseNotActive": "Licence nav aktīva",
+      "titleReadOnly": "Tikai lasīšanas režīms",
+      "warnLicenseAnonymous": "Anonīmiem lietotājiem piekļuve liegta.<br>Šis dokuments tiks atvērts tikai skatīšanai.",
+      "warnLicenseBefore": "Licence nav aktīva.<br>Lūdzu, sazinieties ar administratoru."
     }
   },
   "Error": {
@@ -201,7 +232,13 @@
     "errorComboSeries": "Lai izveidotu kombinēto diagrammu, atlasiet vismaz divas datu sērijas.",
     "errorForceSave": "Saglabājot failu, radās kļūda. Izmantojiet opciju 'Lejupielādēt kā', lai saglabātu failu datora cietajā diskā, vai vēlāk mēģiniet vēlreiz.",
     "errorSetPassword": "Nevarēja iestatīt paroli.",
-    "textOk": "Labi"
+    "textOk": "Labi",
+    "criticalErrorExtTextClose": "Nospiediet 'OK', lai aizvērtu redaktoru.",
+    "errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+    "errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+    "errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+    "errorSaveWatermark": "Šajā failā ir ūdenszīmes attēls, kas saistīts ar citu domēnu.<br>Lai tas būtu redzams PDF failā, atjauniniet ūdenszīmes attēlu tā, lai tas būtu saistīts no tā paša domēna, kurā ir jūsu dokuments, vai augšupielādējiet to no sava datora.",
+    "errorEmailClient": "Nevarēja atrast e-pasta klientu"
   },
   "LongActions": {
     "applyChangesTextText": "Ielādē datus...",
@@ -243,7 +280,11 @@
     "leaveButtonText": "Pamest lapu",
     "stayButtonText": "Palikt šajā lapā",
     "textCloseHistory": "Aizvērt vēsturi",
-    "textOk": "Labi"
+    "textOk": "Labi",
+    "btnRestartNow": "Restartēt tagad",
+    "textEnterNewFileName": "Ievadiet jaunu faila nosaukumu",
+    "textRenameFile": "Pārdēvēt failu",
+    "textSwitchToDesktop": "Pārslēgt uz darbvirsmas versiju"
   },
   "View": {
     "Add": {
@@ -286,7 +327,9 @@
       "textSlideNumber": "Slaida numurs",
       "textTable": "Tabula",
       "textTableSize": "Tabulas izmērs",
-      "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\""
+      "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\"",
+      "textDrawing": "Zīmējums",
+      "textPictureFromStorage": "Attēls no glabātuves"
     },
     "Edit": {
       "notcriticalErrorTitle": "Brīdinājums",
@@ -455,7 +498,14 @@
       "textRotateTextUp": "Rotēt tekstu augšup",
       "textTextOrientation": "Teksta orientācija",
       "txtHeight": "Augstums",
-      "txtWidth": "Platums"
+      "txtWidth": "Platums",
+      "textCapitalization": "Lielie burti",
+      "textLtrTextDirection": "No kreisās uz labo",
+      "textMorph": "Pārveidošana",
+      "textPictureFromStorage": "Attēls no glabātuves",
+      "textResetBackground": "Atiestatīt fonu",
+      "textRtlTextDirection": "No labās uz kreiso",
+      "textTextDirection": "Teksta virziens"
     },
     "Settings": {
       "mniSlideStandard": "Standarta (4:3)",
@@ -522,12 +572,15 @@
       "textClose": "Aizvērt",
       "textDark": "Tumšs",
       "textLight": "Gaišs",
-      "textTheme": "Tēma"
+      "textTheme": "Tēma",
+      "textLoopSlideshow": "Atkārtot slaidrādi",
+      "textSameAsSystem": "Tāpat kā sistēmā"
     }
   },
   "Draw": {
     "textColor": "Krāsa",
     "textCustomColor": "Pielāgota krāsa",
-    "textOpacity": "Necaurredzamība"
+    "textOpacity": "Necaurredzamība",
+    "textLineSize": "Līnijas izmērs"
   }
 }

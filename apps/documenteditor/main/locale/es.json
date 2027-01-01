@@ -3683,7 +3683,7 @@
   "DE.Views.ShapeSettings.textAdvanced": "Mostrar ajustes avanzados",
   "DE.Views.ShapeSettings.textAngle": "Ángulo",
   "DE.Views.ShapeSettings.textBorderSizeErr": "El valor numérico es incorrecto.<br>Por favor, introduzca un valor de 0 a 1584 puntos.",
-  "DE.Views.ShapeSettings.textColor": "Relleno de color",
+  "DE.Views.ShapeSettings.textColor": "Color de relleno",
   "DE.Views.ShapeSettings.textDirection": "Dirección",
   "DE.Views.ShapeSettings.textEditPoints": "Modificar puntos",
   "DE.Views.ShapeSettings.textEditShape": "Editar forma",
@@ -4059,7 +4059,7 @@
   "DE.Views.Toolbar.mniLowerCase": "minúsculas",
   "DE.Views.Toolbar.mniRemoveFooter": "Quitar pie de página",
   "DE.Views.Toolbar.mniRemoveHeader": "Quitar encabezado",
-  "DE.Views.Toolbar.mniSentenceCase": "Tipo oración.",
+  "DE.Views.Toolbar.mniSentenceCase": "Tipo de oración",
   "DE.Views.Toolbar.mniTextFromLocalFile": "Texto del archivo local",
   "DE.Views.Toolbar.mniTextFromStorage": "Texto del archivo de almacenamiento",
   "DE.Views.Toolbar.mniTextFromURL": "Texto del archivo de URL",
@@ -4380,5 +4380,9 @@
   "DE.Views.Toolbar.tipSmartPicker": "Recogedor Inteligente",
   "DE.Views.ViewTab.textPageless": "Página ausente",
   "DE.Views.ViewTab.tipPageless": "Muestra el documento como una hoja continua",
-  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros"
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Guardar el archivo automáticamente cada",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutos",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Guarda el archivo en su ubicación actual, como con Ctrl+S. Solo para archivos de Office (docx, xlsx, pptx) y PDF; un archivo nuevo debe guardarse una vez primero.",
+  "Common.Translation.tipFileLockedBy": "El documento está bloqueado para su edición por %1. Puede hacer cambios y guardarlo como copia local más tarde."
 }

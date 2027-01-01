@@ -68,5 +68,12 @@
   "DE.ApplicationController.textCancel": "İptal",
   "DE.ApplicationController.textOk": "Tamam",
   "DE.ApplicationController.txtNo": "Hayır",
-  "DE.ApplicationController.txtYes": "Evet"
+  "DE.ApplicationController.txtYes": "Evet",
+  "DE.ApplicationController.errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+  "DE.ApplicationController.errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+  "DE.ApplicationController.errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor.",
+  "DE.ApplicationController.txtOpenWarning": "Bu bağlantıya tıklamak cihazınıza ve verilerinize zarar verebilir. Bilgisayarınızı korumak için yalnızca güvenilir kaynaklardan gelen bağlantılara tıklayın. Bu konum güvenli olmayabilir:<br>%1<br>Devam etmek istediğinizden emin misiniz?",
+  "DE.ApplicationController.txtSecurityWarningLink": "Bu belge %1 adresine bağlanmaya çalışıyor.<br>Bu siteye güveniyorsanız Ctrl tuşunu basılı tutarak \"Tamam\" düğmesine basın.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Bu belge %1 adresine bağlanmaya çalışıyor.<br>Bu siteye güveniyorsanız \"Tamam\" düğmesine basın.",
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Bu belge dosya iletişim kutusunu açmaya çalışıyor, açmak için \"Tamam\" düğmesine basın."
 }

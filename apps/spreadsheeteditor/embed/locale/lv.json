@@ -49,5 +49,13 @@
   "SSE.ApplicationController.errorEditingDownloadas": "Radās kļūda darba laikā ar dokumentu.<br>Izmantojiet opciju Lejupielādēt kā, lai saglabātu faila dublējumkopiju diskā.",
   "SSE.ApplicationController.errorToken": "Nav pareizi noformēts dokumenta drošības marķieris.<br>Lūdzu, sazinieties ar savu dokumenta servera administratoru.",
   "SSE.ApplicationController.txtNo": "Nē",
-  "SSE.ApplicationController.txtYes": "Jā"
+  "SSE.ApplicationController.txtYes": "Jā",
+  "SSE.ApplicationController.errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+  "SSE.ApplicationController.errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+  "SSE.ApplicationController.titleLicenseNotActive": "Licence nav aktīva",
+  "SSE.ApplicationController.txtOpenWarning": "Noklikšķināšana uz šīs saites var kaitēt jūsu ierīcei un datiem. Lai aizsargātu savu datoru, noklikšķiniet tikai uz saitēm no uzticamiem avotiem. Šī atrašanās vieta var būt nedroša:<br>%1<br>Vai tiešām vēlaties turpināt?",
+  "SSE.ApplicationController.txtPressLink": "Noklikšķiniet uz saites, lai to atvērtu",
+  "SSE.ApplicationController.warnLicenseBefore": "Licence nav aktīva. Lūdzu, sazinieties ar administratoru.",
+  "SSE.ApplicationController.warnLicenseExp": "Jūsu licences derīguma termiņš ir beidzies. Lūdzu, atjauniniet licenci un atsvaidziniet lapu."
 }

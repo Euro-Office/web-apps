@@ -74,6 +74,6 @@
   "DE.ApplicationView.txtPrint": "Drucken",
   "DE.ApplicationView.txtSearch": "Suche",
   "DE.ApplicationView.txtShare": "Freigeben",
-  "DE.ApplicationController.errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Verwenden Sie die Option \"Speichern als...\", um sie auf einem Laufwerk zu speichern.",
-  "DE.ApplicationController.errorForcedViewMode": "Diese Datei ist im Ansichtsmodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder Ihre Zugriffsrechte erlauben keine Bearbeitung."
+  "DE.ApplicationController.errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Zum Speichern auf einem Laufwerk die Option \"Speichern als …\" verwenden.",
+  "DE.ApplicationController.errorForcedViewMode": "Diese Datei ist im Anzeigemodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder die Zugriffsrechte erlauben keine Bearbeitung."
 }

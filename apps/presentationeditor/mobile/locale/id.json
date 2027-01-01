@@ -510,7 +510,8 @@
       "textLtrTextDirection": "Kiri ke kanan",
       "textPictureFromStorage": "Gambar dari Penyimpanan",
       "textRtlTextDirection": "Kanan ke kiri",
-      "textTextDirection": "Arah Teks"
+      "textTextDirection": "Arah Teks",
+      "textResetBackground": "Atur ulang latar belakang"
     },
     "Settings": {
       "mniSlideStandard": "Standard (4:3)",
@@ -578,7 +579,8 @@
       "textUnitOfMeasurement": "Satuan Ukuran",
       "textUploaded": "Diunggah",
       "textVersion": "Versi",
-      "textVersionHistory": "Riwayat Versi"
+      "textVersionHistory": "Riwayat Versi",
+      "textLoopSlideshow": "Ulangi slideshow"
     }
   }
 }

@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtPrint": "인쇄",
   "VE.ApplicationView.txtSearch": "찾기",
   "VE.ApplicationView.txtShare": "공유",
-  "VE.ApplicationController.errorCopyDisabled": "보안상의 이유로 이 문서의 내용은 복사할 수 없습니다."
+  "VE.ApplicationController.errorCopyDisabled": "보안상의 이유로 이 문서의 내용은 복사할 수 없습니다.",
+  "VE.ApplicationController.errorFileNotAssembled": "이 파일은 서버 백업 사본에서 열렸으며 저장소에 저장되지 않았습니다.<br>\"다른 이름으로 저장...\" 옵션을 사용하여 드라이브에 저장하세요.",
+  "VE.ApplicationController.errorForcedViewMode": "이 파일은 보기 모드로 열렸습니다.<br>파일이 편집 잠금 상태이거나 접근 권한으로 편집할 수 없습니다."
 }

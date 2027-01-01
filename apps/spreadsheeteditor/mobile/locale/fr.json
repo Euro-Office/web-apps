@@ -382,7 +382,8 @@
     "uploadImageFileCountMessage": "Aucune image chargée.",
     "uploadImageSizeMessage": "L'image est trop grande. La taille limite est de 25 Mo.",
     "errorFileNotAssembled": "Ce fichier est ouvert depuis une copie de sauvegarde du serveur et n'est pas enregistré dans le stockage.<br>Utilisez l'option « Enregistrer sous... » pour l'enregistrer sur un lecteur.",
-    "errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification."
+    "errorForcedViewMode": "Ce fichier est ouvert en mode lecture seule.<br>Le fichier est verrouillé pour modification ou vos droits d'accès ne permettent pas la modification.",
+    "errorPasteSizeLimit": "Ce collage est trop volumineux. Ouvrez plutôt le fichier source lui-même, ou collez les données en plusieurs parties."
   },
   "LongActions": {
     "advDRMPassword": "Mot de passe",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Réglage mode d'édition...",
     "uploadImageTextText": "Chargement d'une image en cours...",
     "uploadImageTitleText": "Chargement d'une image",
-    "waitText": "Veuillez patienter..."
+    "waitText": "Veuillez patienter...",
+    "textPaste": "Coller",
+    "confirmLargePaste": "Vous collez environ %1 cellules. Cela prendra au moins %2 secondes, et l'éditeur ne répondra pas avant la fin. Sur les ordinateurs plus lents, la connexion au serveur peut être perdue. Pour des données aussi volumineuses, ouvrez plutôt le fichier source lui-même au lieu de coller son contenu.<br>Coller quand même ?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Avertissement",

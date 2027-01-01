@@ -2,7 +2,12 @@
   "About": {
     "textAbout": "Giới thiệu",
     "textAddress": "Địa chỉ",
-    "textBack": "Quay lại"
+    "textBack": "Quay lại",
+    "textEmail": "Email",
+    "textPoweredBy": "Powered By",
+    "textTel": "Tel",
+    "textVersion": "Version",
+    "textEditor": "Trình xem sơ đồ"
   },
   "Controller": {
     "Main": {
@@ -24,7 +29,26 @@
       "titleUpdateVersion": "Đã thay đổi phiên bản",
       "advDRMPassword": "Mật khẩu",
       "textOpenFile": "Nhập mật khẩu để mở tệp",
-      "txtIncorrectPwd": "Mật khẩu không đúng"
+      "txtIncorrectPwd": "Mật khẩu không đúng",
+      "errorAccessDeny": "You are trying to perform an action you do not have rights for.<br>Please, contact your admin.",
+      "errorOpensource": "Using the free Community version, you can open documents for viewing only. To access mobile web editors, a commercial license is required.",
+      "leavePageText": "You have unsaved changes in this document. Click 'Stay on this Page' to wait for autosave. Click 'Leave this Page' to discard all the unsaved changes.",
+      "textCustomLoader": "Sorry, you are not entitled to change the loader. Please, contact our sales department to get a quote.",
+      "textNoLicenseTitle": "License limit reached",
+      "textOk": "Ok",
+      "textPaidFeature": "Paid feature",
+      "tipLicenseExceeded": "The document is open in read-only mode as the maximum number of simultaneous connections allowed by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "tipLicenseUsersExceeded": "The document is open in read-only mode as the maximum number of users allowed to edit documents by license has been reached.<br><br>Please try again later or contact the document owner if you need editing access.",
+      "titleReadOnly": "Read-Only Mode",
+      "warnLicenseBefore": "License not active.<br>Please contact your administrator.",
+      "warnLicenseExp": "Your license has expired. Please, update your license and refresh the page.",
+      "warnLicenseLimitedRenewed": "The license needs to be renewed. You have limited access to document editing functionality.<br>Please contact your administrator to get full access",
+      "warnNoLicense": "You've reached the limit for simultaneous connections to %1 editors. This document will be opened for viewing only. Contact %1 sales team for personal upgrade terms.",
+      "warnNoLicenseUsers": "You've reached the user limit for %1 editors. Contact %1 sales team for personal upgrade terms.",
+      "warnProcessRightsChange": "You don't have permission to edit the file.",
+      "advDRMOptions": "Protected File",
+      "closeButtonText": "Close File",
+      "warnLicenseLimitedNoAccess": "License expired. You have no access to document editing functionality. Please, contact your administrator."
     }
   },
   "Error": {
@@ -51,7 +75,32 @@
     "unknownErrorText": "Lỗi không xác định.",
     "uploadImageExtMessage": "Định dạng hình ảnh không xác định.",
     "uploadImageFileCountMessage": "Không có hình ảnh được tải lên.",
-    "uploadImageSizeMessage": "Đã vượt quá giới hạn kích thước tối đa của hình ảnh."
+    "uploadImageSizeMessage": "Đã vượt quá giới hạn kích thước tối đa của hình ảnh.",
+    "criticalErrorExtText": "Press 'OK' to go back to the document list.",
+    "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
+    "errorConnectToServer": "Can't save this doc. Check your connection settings or contact your admin.<br>When you click the 'OK' button, you will be prompted to download the document.",
+    "errorCopyDisabled": "Ví lý do bảo mật, nội dung trong tài liệu này không thể được sao chép.",
+    "errorDatabaseConnection": "External error.<br>Database connection error. Please, contact support.",
+    "errorDirectUrl": "Please verify the link to the document.<br>This link must be a direct link to the file for downloading.",
+    "errorEditingDownloadas": "An error occurred during the work with the document.<br>Use the 'Download' option to save the file backup copy locally.",
+    "errorEmailClient": "No email client could be found",
+    "errorFilePassProtect": "The file is password protected and could not be opened.",
+    "errorKeyEncrypt": "Unknown key descriptor",
+    "errorKeyExpire": "Key descriptor expired",
+    "errorSaveWatermark": "This file contains a watermark image linked to another domain.<br>To make it visible in PDF, update the watermark image so it links from the same domain as your document, or upload it from your computer.",
+    "errorSessionAbsolute": "The document editing session has expired. Please, reload the page.",
+    "errorSessionIdle": "The document has not been edited for quite a long time. Please, reload the page.",
+    "errorSessionToken": "The connection to the server has been interrupted. Please, reload the page.",
+    "errorSetPassword": "Password could not be set.",
+    "errorViewerDisconnect": "Connection is lost. You can still view the document,<br>but you won't be able to download it until the connection is restored and the page is reloaded.",
+    "saveErrorText": "An error has occurred while saving the file",
+    "scriptLoadError": "The connection is too slow, some of the components could not be loaded. Please, reload the page.",
+    "errorAccessDeny": "You are trying to perform an action you do not have rights for.<br>Please contact your admin.",
+    "errorFileSizeExceed": "The file size exceeds your server limitation.<br>Please, contact your admin.",
+    "errorUpdateVersionOnDisconnect": "Internet connection has been restored, and the file version has been changed.<br>Before you can continue working, download the file or copy its content to make sure nothing is lost, and then reload this page.",
+    "textOk": "OK",
+    "errorFileNotAssembled": "Tệp này được mở từ bản sao lưu trên máy chủ và chưa được lưu vào bộ lưu trữ.<br>Hãy dùng tùy chọn 'Lưu dưới dạng...' để lưu tệp vào ổ đĩa.",
+    "errorForcedViewMode": "Tệp này được mở ở chế độ xem.<br>Tệp bị khóa để chỉnh sửa hoặc quyền truy cập của bạn không cho phép chỉnh sửa."
   },
   "View": {
     "Settings": {
@@ -72,12 +121,36 @@
       "textSearch": "Tìm kiếm",
       "textTitle": "Tiêu đề",
       "textUploaded": "Đã tải lên",
-      "textLoading": "Đang tải..."
+      "textLoading": "Đang tải...",
+      "textApplication": "Application",
+      "textApplicationSettings": "Application Settings",
+      "textCreated": "Created",
+      "textDarkTheme": "Dark Theme",
+      "textDone": "Done",
+      "textLastModified": "Last Modified",
+      "textLastModifiedBy": "Last Modified By",
+      "textLight": "Light",
+      "textOk": "Ok",
+      "textOwner": "Owner",
+      "textPoweredBy": "Powered By",
+      "textRestartApplication": "Please restart the application for the changes to take effect",
+      "textSameAsSystem": "Same As System",
+      "textSettings": "Settings",
+      "textSubject": "Subject",
+      "textTheme": "Theme",
+      "textVersion": "Version",
+      "textDownloadAs": "Download As...",
+      "textEmail": "email:",
+      "textTel": "tel:",
+      "textVisioInfo": "Thông tin trình xem sơ đồ",
+      "textVisioSettings": "Cài đặt trình xem sơ đồ",
+      "textVisioTitle": "Tiêu đề trình xem sơ đồ"
     },
     "Edit": {
       "notcriticalErrorTitle": "Cảnh báo",
       "textCancel": "Hủy",
-      "textInvalidName": "Tên file không được chứa bất kỳ ký tự nào sau đây: "
+      "textInvalidName": "Tên file không được chứa bất kỳ ký tự nào sau đây: ",
+      "textOk": "Ok"
     }
   },
   "Common": {
@@ -85,14 +158,23 @@
       "notcriticalErrorTitle": "Cảnh báo",
       "textBack": "Quay lại",
       "textCancel": "Hủy",
-      "textCollaboration": "Cộng tác"
+      "textCollaboration": "Cộng tác",
+      "textEditUser": "Users who are editing the file:",
+      "textOk": "Ok",
+      "textSharingSettings": "Sharing Settings",
+      "textUsers": "Users"
     },
     "Themes": {
-      "dark": "Tối"
+      "dark": "Tối",
+      "light": "Light",
+      "system": "Same as system",
+      "textTheme": "Theme"
     }
   },
   "ContextMenu": {
-    "menuCancel": "Hủy"
+    "menuCancel": "Hủy",
+    "textOk": "Ok",
+    "txtWarnUrl": "Clicking this link can be harmful to your device and data.<br>Are you sure you want to continue?"
   },
   "LongActions": {
     "applyChangesTextText": "Đang tải dữ liệu...",
@@ -118,6 +200,21 @@
     "uploadImageTitleText": "Đang tải lên hình ảnh",
     "waitText": "Vui lòng chờ...",
     "loadThemeTextText": "Đang tải theme...",
-    "loadThemeTitleText": "Đang tải Theme"
+    "loadThemeTitleText": "Đang tải Theme",
+    "downloadTitleText": "Downloading Document",
+    "openTitleText": "Opening Document",
+    "savePreparingText": "Preparing to save",
+    "savePreparingTitle": "Preparing to save. Please wait...",
+    "saveTitleText": "Saving Document"
+  },
+  "Toolbar": {
+    "btnRestartNow": "Restart now",
+    "dlgLeaveMsgText": "You have unsaved changes in this document. Click 'Stay on this Page' to wait for autosave. Click 'Leave this Page' to discard all the unsaved changes.",
+    "dlgLeaveTitleText": "You leave the application",
+    "stayButtonText": "Stay on this Page",
+    "textEnterNewFileName": "Enter a new file name",
+    "textRenameFile": "Rename File",
+    "textSwitchToDesktop": "Switch to Desktop",
+    "leaveButtonText": "Leave this page"
   }
 }

@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Teljes képernyő",
   "PE.ApplicationView.txtPrint": "Nyomtat",
   "PE.ApplicationView.txtSearch": "Keresés",
-  "PE.ApplicationView.txtShare": "Megosztás"
+  "PE.ApplicationView.txtShare": "Megosztás",
+  "PE.ApplicationController.errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+  "PE.ApplicationController.errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
 }

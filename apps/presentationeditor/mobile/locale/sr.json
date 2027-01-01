@@ -242,7 +242,9 @@
     "unknownErrorText": "Nepoznata greška.",
     "uploadImageExtMessage": "Nepoznati format slike.",
     "uploadImageFileCountMessage": "Nema otpremljenih slika.",
-    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB."
+    "uploadImageSizeMessage": "Slika je prevelika. Maksimum veličina je 25 MB.",
+    "errorFileNotAssembled": "Ovaj fajl je otvoren iz rezervne kopije sa servera i nije sačuvan u skladištu.<br>Koristite opciju \"Sačuvaj kao...\" da ga sačuvate na drajv.",
+    "errorForcedViewMode": "Ovaj fajl je otvoren u režimu pregleda.<br>Fajl je zaključan za uređivanje ili vaša prava pristupa ne dozvoljavaju uređivanje."
   },
   "LongActions": {
     "applyChangesTextText": "Učitavanje podataka...",
@@ -332,7 +334,8 @@
       "textSlideNumber": "Broj slajda",
       "textTable": "Tabela",
       "textTableSize": "Tabela veličina",
-      "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\""
+      "txtNotUrl": "Ovo polje treba da bude URL u formatu: \"http://www.example.com\"",
+      "textPictureFromStorage": "Slika iz skladišta"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozorenje ",
@@ -507,7 +510,8 @@
       "textZoomOut": "Zumiraj Spolja",
       "textZoomRotate": "Zumiraj i rotiraj",
       "txtHeight": "Visina",
-      "txtWidth": "Širina "
+      "txtWidth": "Širina ",
+      "textPictureFromStorage": "Slika iz skladišta"
     },
     "Settings": {
       "mniSlideStandard": "Standardno (4:3)",

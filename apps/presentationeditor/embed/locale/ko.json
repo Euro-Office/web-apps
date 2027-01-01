@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "전체 화면",
   "PE.ApplicationView.txtPrint": "인쇄",
   "PE.ApplicationView.txtSearch": "찾기",
-  "PE.ApplicationView.txtShare": "공유"
+  "PE.ApplicationView.txtShare": "공유",
+  "PE.ApplicationController.errorFileNotAssembled": "이 파일은 서버 백업 사본에서 열렸으며 저장소에 저장되지 않았습니다.<br>\"다른 이름으로 저장...\" 옵션을 사용하여 드라이브에 저장하세요.",
+  "PE.ApplicationController.errorForcedViewMode": "이 파일은 보기 모드로 열렸습니다.<br>파일이 편집 잠금 상태이거나 접근 권한으로 편집할 수 없습니다."
 }

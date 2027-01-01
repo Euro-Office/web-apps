@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "מסך מלא",
   "PE.ApplicationView.txtPrint": "הדפס",
   "PE.ApplicationView.txtSearch": "מצא",
-  "PE.ApplicationView.txtShare": "שיתוף"
+  "PE.ApplicationView.txtShare": "שיתוף",
+  "PE.ApplicationController.errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+  "PE.ApplicationController.errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה."
 }
