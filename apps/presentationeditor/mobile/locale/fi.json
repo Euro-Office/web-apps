@@ -4,7 +4,10 @@
     "textAddress": "Osoite",
     "textVersion": "Versio",
     "textEmail": "Sähköposti",
-    "textBack": "Takaisin"
+    "textBack": "Takaisin",
+    "textPoweredBy": "Powered by",
+    "textTel": "Puh.",
+    "textEditor": "Esitysten editori"
   },
   "Common": {
     "Collaboration": {
@@ -23,11 +26,19 @@
       "textBack": "Takaisin",
       "textAddComment": "Lisää kommentti",
       "textEdit": "Muokkaa",
-      "textTryUndoRedo": "Kumoa/Tee uudelleen -toiminnot eivät ole käytössä nopeassa yhteismuokkaustilassa."
+      "textTryUndoRedo": "Kumoa/Tee uudelleen -toiminnot eivät ole käytössä nopeassa yhteismuokkaustilassa.",
+      "textDeleteComment": "Poista kommentti",
+      "textDeleteReply": "Poista vastaus",
+      "textEditReply": "Muokkaa vastausta",
+      "textMessageDeleteComment": "Haluatko varmasti poistaa tämän kommentin?",
+      "textMessageDeleteReply": "Haluatko varmasti poistaa tämän vastauksen?",
+      "textOk": "OK",
+      "textReopen": "Avaa uudelleen"
     },
     "ThemeColorPalette": {
       "textStandartColors": "Vakiovärit",
-      "textThemeColors": "Teeman värit"
+      "textThemeColors": "Teeman värit",
+      "textCustomColors": "Mukautetut värit"
     },
     "Themes": {
       "dark": "Tumma",
@@ -43,7 +54,11 @@
       "textVersion": "Versio",
       "textVersionHistory": "Versiohistoria",
       "textAnonymous": "Anonyymi",
-      "textBack": "Takaisin"
+      "textBack": "Takaisin",
+      "textOk": "OK",
+      "textWarningRestoreVersion": "Nykyinen tiedosto tallennetaan versiohistoriaan.",
+      "titleWarningRestoreVersion": "Palautetaanko tämä versio?",
+      "txtErrorLoadHistory": "Historian lataaminen epäonnistui"
     },
     "HighlightColorPalette": {
       "textNoFill": "Ei täyttöä"
@@ -63,7 +78,13 @@
     "menuAddComment": "Lisää kommentti",
     "menuDelete": "Poista",
     "menuDuplicate": "Monista",
-    "menuEdit": "Muokkaa"
+    "menuEdit": "Muokkaa",
+    "textColumns": "Sarakkeet",
+    "errorCopyCutPaste": "Kopiointi, leikkaus ja liittäminen pikavalikon kautta tehdään vain nykyisen tiedoston sisällä.",
+    "menuViewComment": "Näytä kommentti",
+    "textCopyCutPasteActions": "Kopioi, leikkaa ja liitä -toiminnot",
+    "textDoNotShowAgain": "Älä näytä uudelleen",
+    "textOk": "OK"
   },
   "Controller": {
     "Main": {
@@ -110,7 +131,17 @@
         "Grayscale": "Harmaasävyinen",
         "Header": "Ylätunniste",
         "None": "Ei mitään",
-        "Series": "Sarja"
+        "Series": "Sarja",
+        "Office": "Toimisto",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Slipstream": "Slipstream",
+        "Click to add first slide": "Lisää ensimmäinen dia napsauttamalla",
+        "Click to add notes": "Lisää muistiinpanot napsauttamalla",
+        "ClipArt": "ClipArt",
+        "Media": "Media",
+        "Slide subtitle": "Dian alaotsikko",
+        "X Axis": "X-akseli XAS"
       },
       "textClose": "Sulje",
       "textGuest": "Vierailija",
@@ -137,13 +168,27 @@
       "titleLicenseNotActive": "Lisenssi ei ole aktiivinen",
       "titleReadOnly": "Kirjoitussuojattu tila",
       "titleUpdateVersion": "Versio muuttunut",
-      "warnLicenseBefore": "Lisenssi ei ole aktiivinen.<br>Ota yhteyttä ylläpitäjään."
+      "warnLicenseBefore": "Lisenssi ei ole aktiivinen.<br>Ota yhteyttä ylläpitäjään.",
+      "errorAccessDeny": "Yrität suorittaa toimintoa, johon sinulla ei ole oikeuksia.<br>Ota yhteyttä ylläpitäjään.",
+      "errorOpensource": "Ilmaisella Community-versiolla voit avata asiakirjoja vain katseltavaksi. Mobiiliverkkoeditorien käyttö edellyttää kaupallista lisenssiä.",
+      "leavePageText": "Tässä asiakirjassa on tallentamattomia muutoksia. Napsauta 'Pysy tällä sivulla' odottaaksesi automaattista tallennusta. Napsauta 'Poistu tältä sivulta' hylätäksesi kaikki tallentamattomat muutokset.",
+      "textCustomLoader": "Valitettavasti sinulla ei ole oikeutta vaihtaa latausnäkymää. Pyydä tarjous myyntiosastoltamme.",
+      "textNoMatches": "Ei vastaavuuksia",
+      "textOk": "OK",
+      "textRemember": "Muista valintani",
+      "txtProtected": "Kun annat salasanan ja avaat tiedoston, tiedoston nykyinen salasana nollataan",
+      "warnLicenseExp": "Lisenssi on erääntynyt. Uudista lisenssi ja päivitä sitten tämä sivu.",
+      "warnLicenseLimitedNoAccess": "Lisenssi on erääntynyt. Sinulla ei ole pääsyä asiakirjojen muokkaustoimintoihin. Ota yhteyttä ylläpitäjään.",
+      "warnLicenseLimitedRenewed": "Lisenssi on uusittava. Sinulla on rajoitettu pääsy asiakirjojen muokkaustoimintoihin.<br>Ota yhteyttä ylläpitäjään saadaksesi täyden pääsyn",
+      "warnNoLicense": "Olet saavuttanut %1-editorien samanaikaisten yhteyksien rajan. Tämä asiakirja avataan vain katselua varten. Ota yhteyttä %1-myyntitiimiin henkilökohtaisista päivitysehdoista.",
+      "warnProcessRightsChange": "Sinulla ei ole oikeutta muokata tiedostoa."
     }
   },
   "Draw": {
     "textColor": "Väri",
     "textCustomColor": "Mukautettu väri",
-    "textOpacity": "Läpikuultamattomuus"
+    "textOpacity": "Läpikuultamattomuus",
+    "textLineSize": "Viivan koko"
   },
   "Error": {
     "criticalErrorTitle": "Virhe",
@@ -179,7 +224,27 @@
     "errorTokenExpire": "Asiakirjan turvatunnus on erääntynyt.<br>Ole hyvä ja ota yhteyttä asiakirjan palvelimen pääkäyttäjään.",
     "uploadImageExtMessage": "Tuntematon kuvan formaatti.",
     "errorDirectUrl": "Ole hyvä ja tarkasta asiakirjan linkki.<br>Sen tulee olla suora linkki ladattavaan asiakirjaan.",
-    "errorUserDrop": "Tiedostoon ei tällä hetkellä pääse."
+    "errorUserDrop": "Tiedostoon ei tällä hetkellä pääse.",
+    "textOk": "OK",
+    "criticalErrorExtText": "Paina 'OK' palataksesi asiakirjaluetteloon.",
+    "criticalErrorExtTextClose": "Paina 'OK' sulkeaksesi editorin.",
+    "errorCopyDisabled": "Tämän asiakirjan sisältöä ei voi kopioida tietoturvasyistä.",
+    "errorFileNotAssembled": "Tämä tiedosto on avattu palvelimen varmuuskopiosta, eikä sitä ole tallennettu tallennustilaan.<br>Käytä 'Tallenna nimellä...'-toimintoa tallentaaksesi sen asemalle.",
+    "errorForcedViewMode": "Tämä tiedosto on avattu katselutilassa.<br>Tiedosto on lukittu muokkaukselta tai käyttöoikeutesi eivät salli muokkausta.",
+    "errorFilePassProtect": "Tiedosto on suojattu salasanalla, eikä sitä voitu avata.",
+    "errorSaveWatermark": "Tämä tiedosto sisältää vesileimakuvan, joka on linkitetty toiseen toimialueeseen.<br>Jotta se näkyisi PDF-tiedostossa, päivitä vesileimakuva niin, että se linkitetään samasta toimialueesta kuin asiakirjasi, tai lataa se tietokoneeltasi.",
+    "errorSessionAbsolute": "Asiakirjan muokkausistunto on vanhentunut. Lataa sivu uudelleen.",
+    "errorSessionIdle": "Asiakirjaa ei ole muokattu pitkään aikaan. Lataa sivu uudelleen.",
+    "errorSessionToken": "Yhteys palvelimeen on katkennut. Lataa sivu uudelleen.",
+    "errorStockChart": "Virheellinen rivijärjestys. Jos haluat luoda pörssikaavion, sijoita tiedot taulukkoon seuraavassa järjestyksessä:<br> avaushinta, korkein hinta, alin hinta, päätöshinta.",
+    "errorViewerDisconnect": "Yhteys on katkennut. Voit edelleen katsella asiakirjaa,<br>mutta et voi ladata tai tulostaa sitä ennen kuin yhteys on palautettu ja sivu ladattu uudelleen.",
+    "scriptLoadError": "Yhteys on liian hidas, eikä joitakin osia voitu ladata. Lataa sivu uudelleen.",
+    "errorAccessDeny": "Yrität suorittaa toimintoa, johon sinulla ei ole oikeuksia.<br>Ota yhteyttä ylläpitäjään.",
+    "errorConnectToServer": "Asiakirjaa ei voi tallentaa. Tarkista yhteysasetukset tai ota yhteyttä ylläpitäjään.<br>Kun napsautat 'OK'-painiketta, sinua pyydetään lataamaan asiakirja.",
+    "errorEditingDownloadas": "Asiakirjaa käsiteltäessä tapahtui virhe.<br>Käytä 'Lataa'-toimintoa tallentaaksesi varmuuskopion tiedostosta paikallisesti.",
+    "errorEmailClient": "Sähköpostiohjelmaa ei löytynyt",
+    "errorFileSizeExceed": "Tiedoston koko ylittää palvelimesi rajoituksen.<br>Ota yhteyttä ylläpitäjään.",
+    "errorUpdateVersionOnDisconnect": "Yhteys on palautettu, ja tiedoston versio on muuttunut.<br>Ennen kuin voit jatkaa työskentelyä, lataa tiedosto tai kopioi sen sisältö varmistaaksesi, ettei mitään menetetä, ja lataa sitten tämä sivu uudelleen."
   },
   "LongActions": {
     "applyChangesTextText": "Ladataan tietoa...",
@@ -218,7 +283,14 @@
   "Toolbar": {
     "leaveButtonText": "Jätä tämä sivu",
     "stayButtonText": "Jää tälle sivulle",
-    "textCloseHistory": "Sulje historia"
+    "textCloseHistory": "Sulje historia",
+    "textOk": "OK",
+    "btnRestartNow": "Käynnistä uudelleen nyt",
+    "dlgLeaveTitleText": "Olet poistumassa sovelluksesta",
+    "textEnterNewFileName": "Anna uusi tiedostonimi",
+    "textRenameFile": "Nimeä tiedosto uudelleen",
+    "textSwitchToDesktop": "Vaihda työpöytäversioon",
+    "dlgLeaveMsgText": "Tässä asiakirjassa on tallentamattomia muutoksia. Napsauta 'Pysy tällä sivulla' odottaaksesi automaattista tallennusta. Napsauta 'Poistu tältä sivulta' hylätäksesi kaikki tallentamattomat muutokset."
   },
   "View": {
     "Add": {
@@ -254,7 +326,16 @@
       "textBack": "Takaisin",
       "textLink": "Linkki",
       "textOther": "Muu",
-      "textRequired": "Vaaditaan"
+      "textRequired": "Vaaditaan",
+      "textColumns": "Sarakkeet",
+      "textDefault": "Valittu teksti",
+      "textDrawing": "Piirros",
+      "textEmptyImgUrl": "Sinun on määritettävä kuvan URL-osoite.",
+      "textOk": "OK",
+      "textPasteImageUrl": "Liitä kuvan URL-osoite",
+      "textPictureFromStorage": "Kuva tallennustilasta",
+      "textRecommended": "Suositeltu",
+      "txtNotUrl": "Tämän kentän on oltava URL-osoite muodossa \"http://www.example.com\""
     },
     "Edit": {
       "notcriticalErrorTitle": "Varoitus",
@@ -395,7 +476,42 @@
       "textStrikethrough": "Yliviivaus",
       "textZoom": "Suurennos",
       "txtHeight": "Korkeus",
-      "txtWidth": "Leveys"
+      "txtWidth": "Leveys",
+      "textDoubleStrikethrough": "Kaksois yliviivaus",
+      "textPt": "pt",
+      "textBandedColumn": "Sarakkeiden vuorottelu",
+      "textBandedRow": "Rivien vuorottelu",
+      "textBottomLeft": "Alavasen",
+      "textBottomRight": "Alaoikea",
+      "textBulletsAndNumbers": "Luettelomerkit ja numerointi",
+      "textCapitalization": "Kirjainkoko",
+      "textCaseSensitive": "Kirjainkoko merkitsevä",
+      "textDefault": "Valittu teksti",
+      "textDeleteImage": "Poista kuva",
+      "textDeleteLink": "Poista linkki",
+      "textDesign": "Rakenne",
+      "textDistributeHorizontally": "Jaa vaakatasossa",
+      "textDistributeVertically": "Jaa pystysuunnassa",
+      "textEmptyImgUrl": "Sinun on määritettävä kuvan URL-osoite.",
+      "textLineSpacing": "Riviväli",
+      "textLtrTextDirection": "Vasemmalta oikealle",
+      "textMorph": "Morfi",
+      "textMorphObjects": "Objektit",
+      "textNoMatches": "Ei vastaavuuksia",
+      "textNoStyles": "Tämän tyyppiselle kaaviolle ei ole tyylejä.",
+      "textNotUrl": "Tämän kentän on oltava URL-osoite muodossa \"http://www.example.com\"",
+      "textOk": "OK",
+      "textPictureFromStorage": "Kuva tallennustilasta",
+      "textRecommended": "Suositeltu",
+      "textResetBackground": "Palauta tausta",
+      "textRtlTextDirection": "Oikealta vasemmalle",
+      "textSec": "s",
+      "textSelectObjectToEdit": "Valitse muokattava objekti",
+      "textTextDirection": "Tekstin suunta",
+      "textTextOrientation": "Tekstin suunta",
+      "textTopLeft": "Ylävasen",
+      "textTopRight": "Yläoikea",
+      "textTransitions": "Siirtymät"
     },
     "Settings": {
       "mniSlideStandard": "Vakio (4:3)",
@@ -448,7 +564,23 @@
       "textEnableAll": "Ota käyttöön kaikki",
       "textHelp": "Tuki",
       "textTitle": "Otsikko",
-      "textUploaded": "Ladattu"
+      "textUploaded": "Ladattu",
+      "textCaseSensitive": "Kirjainkoko merkitsevä",
+      "textDarkTheme": "Tumma teema",
+      "textDisableAllMacrosWithNotification": "Poista käytöstä kaikki makrot ja näytä ilmoitus",
+      "textDisableAllMacrosWithoutNotification": "Poista käytöstä kaikki makrot ilman ilmoitusta",
+      "textEmail": "sähköposti:",
+      "textEnableAllMacrosWithoutNotification": "Ota käyttöön kaikki makrot ilman ilmoitusta",
+      "textFindAndReplaceAll": "Etsi ja korvaa kaikki",
+      "textLoopSlideshow": "Toista diaesitystä jatkuvasti",
+      "textNoMatches": "Ei vastaavuuksia",
+      "textOk": "OK",
+      "textPoweredBy": "Powered by",
+      "textPresentationInfo": "Esityksen tiedot",
+      "textPresentationSettings": "Esityksen asetukset",
+      "textPresentationTitle": "Esityksen otsikko",
+      "textRestartApplication": "Käynnistä sovellus uudelleen, jotta muutokset tulevat voimaan",
+      "textTel": "tel:"
     }
   }
 }
