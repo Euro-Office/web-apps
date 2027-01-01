@@ -334,7 +334,8 @@
       "textSlideNumber": "Číslo snímku",
       "textTable": "Tabulka",
       "textTableSize": "Velikost tabulky",
-      "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\""
+      "txtNotUrl": "Toto pole by mělo obsahovat adresu URL ve formátu \"http://www.example.com\"",
+      "textPictureFromStorage": "Obrázek z úložiště"
     },
     "Edit": {
       "notcriticalErrorTitle": "Varování",
@@ -509,7 +510,8 @@
       "textZoomOut": "Oddálit",
       "textZoomRotate": "Přiblížit a otočit",
       "txtHeight": "Výška",
-      "txtWidth": "Šířka"
+      "txtWidth": "Šířka",
+      "textPictureFromStorage": "Obrázek z úložiště"
     },
     "Settings": {
       "mniSlideStandard": "Standardní (4:3)",
