@@ -4561,5 +4561,20 @@
   "Common.Controllers.Plugins.textPluginsSuccessfullyInstalled": "Pluginak behar bezala instalatu dira. Atzeko planoko plugin guztiak ikus ditzakezu hemen.",
   "Common.Controllers.Plugins.textPluginSuccessfullyInstalled": "<b>{0}</b> behar bezala instalatu da. Atzeko planoko plugin guztiak ikus ditzakezu hemen.",
   "Common.Controllers.Plugins.textRunInstalledPlugins": "Exekutatu instalatutako pluginak",
-  "Common.Controllers.Plugins.textRunPlugin": "Exekutatu plugina"
+  "Common.Controllers.Plugins.textRunPlugin": "Exekutatu plugina",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Gorde fitxategia automatikoki",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutuero",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Fitxategia dagoen lekuan gordetzen du, Ctrl+S bezala. Office fitxategietarako (docx, xlsx, pptx) eta PDFetarako soilik; fitxategi berri bat behin gorde behar da lehenik.",
+  "Common.Controllers.Shortcuts.txtDescriptionEditRedo": "Errepikatu desegin den azken ekintza.",
+  "Common.Controllers.Shortcuts.txtDescriptionEditShape": "Forma hautatzen denean, edukirik ez badu, sortu edukia eta eraman kurtsorea lerroaren hasierara. Edukia hutsik badago, eraman kurtsorea bertara, bestela hautatu eduki osoa.",
+  "Common.Controllers.Shortcuts.txtDescriptionEditUndo": "Desegin egindako azken ekintza.",
+  "Common.Controllers.Shortcuts.txtDescriptionEquationAddPlaceholder": "Gehitu leku-marka berri bat ekuazioaren argumentuari.",
+  "Common.Controllers.Shortcuts.txtDescriptionInsertHyperlink": "Sartu web helbide batera joateko erabil daitekeen esteka.",
+  "Common.Controllers.Shortcuts.txtDescriptionNextFileTab": "Aldatu hurrengo fitxategira mahaigaineko editoreetan edo nabigatzailearen fitxara lineako editoreetan.",
+  "Common.Translation.tipFileLockedBy": "Dokumentua %1ek editatzeko blokeatuta du. Geroago aldaketak egin eta tokiko kopia gisa gorde ditzakezu.",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "Editorea lanpetuta dago, beraz, Laguntzailearen emaitza ezin izan da txertatu. Saiatu berriro txertatzen.",
+  "Common.Utils.String.textComma": ",",
+  "Common.Views.Chat.textEnterMessage": "Sartu zure mezua hemen",
+  "Common.Views.Comments.mniFilterComments": "Erakutsi iruzkinak",
+  "Common.Views.CustomizeQuickAccessDialog.textQuickPrint": "Inprimatze azkarra"
 }
