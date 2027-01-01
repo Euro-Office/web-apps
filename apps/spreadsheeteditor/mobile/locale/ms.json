@@ -32,7 +32,8 @@
       "textReopen": "Membuka semula",
       "textResolve": "Selesaikan",
       "textTryUndoRedo": "Fungsi Buat asal/Buat semula dinyahdayakan bagi mod pengeditan Bersama Pantas.",
-      "textUsers": "Pengguna"
+      "textUsers": "Pengguna",
+      "textSharingSettings": "Seting Perkongsian"
     },
     "ThemeColorPalette": {
       "textCustomColors": "Warna Tersuai",
@@ -42,7 +43,8 @@
     "Themes": {
       "dark": "Gelap",
       "system": "Sama seperti Sistem",
-      "textTheme": "Tema"
+      "textTheme": "Tema",
+      "light": "Ringan"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Amaran",
@@ -52,7 +54,11 @@
       "textCurrent": "Semasa",
       "textOk": "Okey",
       "textVersion": "Versi",
-      "textVersionHistory": "Sejarah Versi"
+      "textVersionHistory": "Sejarah Versi",
+      "textRestore": "Simpan Semula",
+      "textWarningRestoreVersion": "Fail semasa akan disimpan dalam sejarah versi.",
+      "titleWarningRestoreVersion": "Pulihkan versi ini?",
+      "txtErrorLoadHistory": "Gagal memuatkan sejarah"
     }
   },
   "ContextMenu": {
@@ -81,7 +87,8 @@
     "textOk": "Okey",
     "txtWarnUrl": "Mengklik pautan ini boleh membahayakan peranti dan data anda.<br>Adakah anda mahu meneruskan?",
     "warnMergeLostData": "Hanya data dari sel kiri-atas akan kekal dalam sel dicantum. <br>Adakah anda pasti mahu meneruskan?",
-    "menuEditLink": "Edit Pautan"
+    "menuEditLink": "Edit Pautan",
+    "menuAutofill": "AutoIsi"
   },
   "Controller": {
     "Main": {
@@ -160,10 +167,85 @@
         "X Axis": "Paksi X",
         "Y Axis": "Paksi Y",
         "Years": "Tahun",
-        "Your text here": "Teks anda di sini"
+        "Your text here": "Teks anda di sini",
+        "Office": "Office",
+        "Bad": "Rosak",
+        "Explanatory Text": "Teks Yang Boleh Dijelaskan",
+        "Heading 1": "Pengepala 1",
+        "Heading 2": "Pengepala 2",
+        "Heading 3": "Pengepala 3",
+        "Heading 4": "Pengepala 4",
+        "Input": "Input",
+        "Neutral": "Neutral",
+        "Normal": "Normal",
+        "Output": "Output",
+        "Page %1 of %2": "Halaman %1 of %2",
+        "Print_Area": "Kawasan Cetakan",
+        "Tab": "Tab",
+        "Aspect": "Aspek",
+        "Blue": "Biru",
+        "Blue Green": "Biru Hijau",
+        "Blue II": "Biru II",
+        "Blue Warm": "Biru Hangat",
+        "Grayscale": "Skala Kelabu",
+        "Green Yellow": "Hijau Kuning",
+        "Marquee": "Marquee",
+        "Median": "Median",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oren",
+        "Orange Red": "Oren Merah",
+        "Paper": "Kertas",
+        "Red": "Merah",
+        "Red Orange": "Merah Oren",
+        "Red Violet": "Merah Ungu",
+        "Slipstream": "Slipstream",
+        "Violet": "Ungu",
+        "Violet II": "Ungu II",
+        "Yellow": "Kuning",
+        "Yellow Orange": "Kuning Oren",
+        "20% - Accent1": "20% - Aksen1",
+        "20% - Accent2": "20% - Aksen2",
+        "20% - Accent3": "20% - Aksen3",
+        "20% - Accent4": "20% - Aksen4",
+        "20% - Accent5": "20% - Aksen5",
+        "20% - Accent6": "20% - Aksen6",
+        "40% - Accent1": "40% - Aksen1",
+        "40% - Accent2": "40% - Aksen2",
+        "40% - Accent3": "40% - Aksen3",
+        "40% - Accent4": "40% - Aksen4",
+        "40% - Accent5": "40% - Aksen5",
+        "40% - Accent6": "40% - Aksen6",
+        "60% - Accent1": "60% - Aksen1",
+        "60% - Accent2": "60% - Aksen2",
+        "60% - Accent3": "60% - Aksen3",
+        "60% - Accent4": "60% - Aksen4",
+        "60% - Accent5": "60% - Aksen5",
+        "60% - Accent6": "60% - Aksen6",
+        "Accent1": "Aksen1",
+        "Accent2": "Aksen2",
+        "Accent3": "Aksen3",
+        "Accent4": "Aksen4",
+        "Accent5": "Aksen5",
+        "Accent6": "Aksen6",
+        "Clear Filter (Alt+C)": "Kosongkan Penapis (Alt+C)",
+        "Column Labels": "Label Lajur",
+        "Comma [0]": "Koma [0]",
+        "Currency [0]": "Mata Wang [0]",
+        "Multi-Select (Alt+S)": "Berbilang-Pilih (Alt+S)"
       },
       "titleLicenseExp": "Lesen tamat tempoh",
-      "warnLicenseExp": "Lesen anda telah tamat tempoh. Sila kemas kini lesen anda dan segarkan halaman."
+      "warnLicenseExp": "Lesen anda telah tamat tempoh. Sila kemas kini lesen anda dan segarkan halaman.",
+      "textNoMatches": "Tiada Padanan",
+      "tipLicenseExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum sambungan serentak yang dibenarkan oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+      "tipLicenseUsersExceeded": "Dokumen dibuka dalam mod baca sahaja kerana bilangan maksimum pengguna yang dibenarkan mengedit dokumen oleh lesen telah dicapai.<br><br>Sila cuba lagi kemudian atau hubungi pemilik dokumen jika anda memerlukan akses pengeditan.",
+      "titleLicenseNotActive": "Lesen tidak aktif",
+      "titleReadOnly": "Mod Baca Sahaja",
+      "warnLicenseAnonymous": "Akses ditolak untuk pengguna tanpa nama.<br>Dokumen ini akan dibuka untuk dilihat sahaja.",
+      "warnLicenseBefore": "Lesen tidak aktif.<br>Sila hubungi pentadbir anda.",
+      "textDontUpdate": "Jangan Kemas Kini",
+      "textUpdate": "Kemas kini",
+      "textWarnUpdateExternalData": "Buku kerja ini mengandungi pautan ke satu atau lebih sumber luaran yang mungkin tidak selamat. Jika anda mempercayai pautan tersebut, kemas kininya untuk mendapatkan data terkini."
     }
   },
   "Error": {
@@ -261,7 +343,41 @@
     "textCancel": "Batalkan",
     "textClose": "Tutup",
     "textFillOtherRows": "Isi baris lain",
-    "textOk": "Okey"
+    "textOk": "Okey",
+    "errorForceSave": "Terdapat ralat yang berlaku semasa menyimpan fail. Sila gunakan pilihan 'Download as' untuk menyimpan salinan fail sandaran ke pemacu keras komputer anda dan cuba semula nanti.",
+    "errorToken": "Dokumen token keselamatan kini tidak dibentuk.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "errorTokenExpire": "Dokumen token keselamatan telah tamat tempoh.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+    "uploadDocSizeMessage": "Saiz Dokumen maksimum adalah terhad.",
+    "errorChangeFilteredRange": "Ini akan mengubah julat tapisan pada lembaran kerja anda.<br>Untuk melengkapkan tugas ini, sila alih keluar AutoPengisian.",
+    "errorDeleteRowContainsLockedCell": "Anda sedang cuba untuk memadam lajur yang mengandungi sel terkunci. Sel terkunci tidak dapat dipadam semasa lembaran kerja terlindung.<br>Untuk memadam sel terkunci, nyahlindung helaian. Anda mungkin diminta untuk memasukkan kata laluan.",
+    "errorPasteMultiSelect": "Tindakan ini tidak dapat dilakukan pada pelbagai julat pilihan .<br>",
+    "errorPivotWithoutUnderlying": "Laporan Jadual Pivot telah disimpan tanpa data dasar.<br>Guna butang 'Refresh' untuk kemas kini laporan.",
+    "textFormulaFilledAllRows": "Baris {0} diisi formula mempunyai data. Mengisi baris kosong lain mungkin mengambil sedikit masa.",
+    "textFormulaFilledAllRowsWithEmpty": "Baris {0} pertama diisi formula. Mengisi baris kosong lain mungkin mengambil sedikit masa.",
+    "textFormulaFilledFirstRowsOtherHaveData": "Hanya baris {0} pertama diisi formula mempunyai data dengan sebab simpan memori. Terdapat {1} baris kosong lain mempunyai data dalam helaian ini. Anda boleh mengisinya secara manual.",
+    "textFormulaFilledFirstRowsOtherIsEmpty": "Baris {0} pertama diisi formula dengan sebab simpan memori. Baris kosong lain dalam helaian ini tidak mempunyai data.",
+    "textInformation": "Informasi",
+    "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
+    "errorCopyDisabled": "Atas sebab keselamatan, kandungan dokumen ini tidak boleh disalin.",
+    "errorFileNotAssembled": "Fail ini dibuka daripada salinan sandaran pelayan dan tidak disimpan ke storan.<br>Gunakan pilihan 'Save as...' untuk menyimpannya ke pemacu.",
+    "errorForcedViewMode": "Fail ini dibuka dalam mod paparan.<br>Fail dikunci untuk pengeditan atau hak akses anda tidak membenarkan pengeditan.",
+    "errorInconsistentExt": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail tidak sepadan dengan sambungan fail.",
+    "errorInconsistentExtDocx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan dokumen teks (cth. docx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPdf": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan salah satu format berikut: pdf/djvu/xps/oxps, tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtPptx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan persembahan (cth. pptx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorInconsistentExtXlsx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan hamparan (cth. xlsx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+    "errorSaveWatermark": "Fail ini mengandungi imej tera air yang dipautkan ke domain lain.<br>Untuk menjadikannya kelihatan dalam PDF, kemas kini imej tera air supaya ia dipautkan dari domain yang sama dengan dokumen anda, atau muat naiknya dari komputer anda.",
+    "errorEmailClient": "Tiada klien e-mel ditemui",
+    "errorCircularReference": "Terdapat satu atau lebih rujukan bulat di mana formula merujuk kepada selnya sendiri sama ada secara langsung atau tidak langsung.<br>Cuba alih keluar atau ubah rujukan ini, atau alihkan formula ke sel lain.",
+    "errorDependentsNoFormulas": "Perintah Surih Tanggungan tidak menemui formula yang merujuk kepada sel aktif.",
+    "errorFormulaInPivotFieldName": "Tidak boleh memasukkan formula untuk nama item atau medan dalam laporan jadual pivot.",
+    "errorLabledColumnsPivot": "Untuk mencipta laporan jadual pivot, anda mesti menggunakan data yang diaturkan sebagai senarai dengan lajur berlabel.",
+    "errorMacroUnavailableWarning": "Tidak dapat menjalankan makro %1. Makro mungkin tidak tersedia dalam buku kerja ini atau semua makro mungkin dinyahdayakan.",
+    "errorPasteInPivot": "Kami tidak dapat membuat perubahan ini untuk sel yang dipilih kerana ia akan menjejaskan jadual pivot.<br>Gunakan senarai medan untuk mengubah laporan.",
+    "errorPasteSizeLimit": "Tampalan ini terlalu besar. Buka fail sumber itu sendiri, atau tampal data dalam bahagian yang lebih kecil.",
+    "errorPivotFieldNameExists": "Nama medan jadual pivot sudah wujud.",
+    "errorPrecedentsNoValidRef": "Perintah Surih Duluan memerlukan sel aktif mengandungi formula yang merangkumi rujukan yang sah.",
+    "errorProtectedRange": "Julat ini tidak dibenarkan untuk pengeditan."
   },
   "LongActions": {
     "advDRMPassword": "Kata laluan",
@@ -302,7 +418,12 @@
     "txtEditingMode": "Tetapkan mod pengeditan…",
     "uploadImageTextText": "Imej dimuat naik…",
     "uploadImageTitleText": "Imej dimuat naik",
-    "waitText": "Sila, tunggu…"
+    "waitText": "Sila, tunggu…",
+    "textUndo": "Buat semula",
+    "textPaste": "Tampal",
+    "confirmMaxChangesSize": "Saiz tindakan melebihi had yang ditetapkan untuk pelayan anda.<br>Tekan \"Buat semula\" untuk membatalkan tindakan terakhir anda atau tekan \"Teruskan\" untuk menyimpan tindakan secara setempat (anda perlu memuat turun fail atau menyalin kandungannya untuk memastikan tiada apa-apa yang hilang).",
+    "textContinue": "Teruskan",
+    "confirmLargePaste": "Anda sedang menampal kira-kira %1 sel. Ini akan mengambil masa sekurang-kurangnya %2 saat, dan editor tidak akan bertindak balas sehingga ia selesai. Pada mesin yang lebih perlahan, sambungan ke pelayan mungkin terputus. Untuk data sebesar ini, buka fail sumber itu sendiri dan bukannya menampal kandungannya.<br>Tampal juga?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Amaran",
@@ -327,14 +448,21 @@
     "textSheetName": "Nama Helaian",
     "textTabColor": "Warna Tab",
     "textUnhide": "Nyahsembunyi",
-    "textWarnDeleteSheet": "Lembaran kerja mungkin mempunyai data. Teruskan operasi?"
+    "textWarnDeleteSheet": "Lembaran kerja mungkin mempunyai data. Teruskan operasi?",
+    "textContinue": "Teruskan",
+    "warnAddSheetCsv": "Format CSV tidak menyokong penyimpanan fail berbilang helaian. Hanya helaian aktif akan disimpan. Untuk mengekalkan semua helaian, sila simpan fail dalam format lain."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Anda mempunyai perubahan yang tidak disimpan dalam dokumen ini. Klik 'Stay on this Page’ untuk menunggu autosimpan. Klik 'Leave this Page' untuk membuang semua perubahan yang tidak disimpan.",
     "dlgLeaveTitleText": "Anda meninggalkan aplikasi",
     "leaveButtonText": "Tinggalkan Halaman ini",
     "stayButtonText": "Kekal pada Halaman ini",
-    "textOk": "Okey"
+    "textOk": "Okey",
+    "btnRestartNow": "Mula semula sekarang",
+    "textCloseHistory": "Tutup Sejarah",
+    "textEnterNewFileName": "Masukkan nama fail baharu",
+    "textRenameFile": "Namakan Semula Fail",
+    "textSwitchToDesktop": "Tukar ke Desktop"
   },
   "View": {
     "Add": {
@@ -397,7 +525,11 @@
       "txtYes": "Ya",
       "textDone": "Siap",
       "textRecommended": "Disyorkan",
-      "sCustom": "Tersuai"
+      "sCustom": "Tersuai",
+      "sCatDatabase": "Data Asas",
+      "textDrawing": "Lukisan",
+      "textPasteImageUrl": "Tampal URL imej",
+      "textPictureFromStorage": "Gambar daripada Storan"
     },
     "Edit": {
       "notcriticalErrorTitle": "Amaran",
@@ -592,7 +724,21 @@
       "textSmallCaps": "Huruf Besar Kecil",
       "textStrikethrough": "Garis Lorek",
       "textSubscript": "Subskrip",
-      "textSuperscript": "Superskrip"
+      "textSuperscript": "Superskrip",
+      "textContextTextDirection": "Kandungan",
+      "textLetterSpacing": "Jarak Perkataan",
+      "textCapitalization": "Huruf Besar",
+      "textDeleteImage": "Padam Imej",
+      "textDeleteLink": "Padam Pautan",
+      "textLtrTextDirection": "Kiri-ke-kanan",
+      "textPictureFromStorage": "Gambar daripada Storan",
+      "textRtlTextDirection": "Kanan-ke-kiri",
+      "textTextDirection": "Arah Teks",
+      "textCreateCustomFormat": "Cipta Format Tersuai",
+      "textCreateFormat": "Cipta Format",
+      "textCustomFormat": "Format Tersuai",
+      "textCustomFormatWarning": "Sila masukkan format nombor tersuai dengan berhati-hati. Editor Hamparan tidak menyemak format tersuai untuk ralat yang mungkin menjejaskan fail xlsx.",
+      "textEnterFormat": "Masukkan Format"
     },
     "Settings": {
       "advCSVOptions": "Pilih pilihan CSV",
@@ -733,12 +879,32 @@
       "txtSv": "Sweden",
       "txtTr": "Turki",
       "txtUk": "Ukraine",
-      "txtVi": "Vietnam"
+      "txtVi": "Vietnam",
+      "textLight": "Ringan",
+      "txtBg": "Bulgarian",
+      "txtCa": "Catalonia",
+      "txtCs": "Czech",
+      "txtDa": "Danish",
+      "txtEl": "Greek",
+      "txtKo": "Korean",
+      "txtNb": "Norwegian",
+      "txtPl": "Kilat",
+      "txtRo": "Roman",
+      "txtZh": "Cina",
+      "textNoMatches": "Tiada Padanan",
+      "textSameAsSystem": "Sama Seperti Sistem",
+      "textSheetRtl": "Helaian Kanan ke kiri",
+      "txtSr": "Serbia (Latin)",
+      "txtSrcyrl": "Serbia (Cyril)",
+      "txtZhtw": "Cina (Tradisional)",
+      "warnDownloadCsv": "Format CSV tidak menyokong penyimpanan fail berbilang helaian dan semua elemen kecuali teks.<br>Untuk menyimpan helaian aktif sahaja ke CSV, tekan OK.<br>Untuk menyimpan keseluruhan hamparan dan semua ciri, klik Batalkan dan pilih format lain.",
+      "warnDownloadOds": "Menyimpan fail ini boleh menyebabkan kehilangan sesetengah formula, pemformatan sel atau objek terbenam kerana sokongan format yang terhad.<br>Adakah anda pasti mahu meneruskan?"
     }
   },
   "Draw": {
     "textColor": "Warna",
     "textCustomColor": "Warna Tersuai",
-    "textOpacity": "Kelegapan"
+    "textOpacity": "Kelegapan",
+    "textLineSize": "Saiz garis"
   }
 }

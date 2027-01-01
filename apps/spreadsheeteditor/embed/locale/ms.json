@@ -42,5 +42,20 @@
   "common.view.modals.txtTitleProtected": "Fail Dilindungi",
   "SSE.ApplicationController.titleLicenseExp": "Lesen tamat tempoh",
   "SSE.ApplicationController.txtNo": "Tidak",
-  "SSE.ApplicationController.txtYes": "Ya"
+  "SSE.ApplicationController.txtYes": "Ya",
+  "SSE.ApplicationController.errorEditingDownloadas": "Terdapat ralat yang berlaku semasa bekerja dengan dokumen.<br>Gunakan pilihan 'Download as' untuk menyimpan salinan fail sandaran ke pemacu keras komputer anda.",
+  "SSE.ApplicationController.errorToken": "Dokumen token keselamatan kini tidak dibentuk.<br>Sila hubungi pentadbir Pelayan Dokumen.",
+  "SSE.ApplicationController.errorCopyDisabled": "Atas sebab keselamatan, kandungan dokumen ini tidak boleh disalin.",
+  "SSE.ApplicationController.errorFileNotAssembled": "Fail ini dibuka daripada salinan sandaran pelayan dan tidak disimpan ke storan.<br>Gunakan pilihan 'Save as...' untuk menyimpannya ke pemacu.",
+  "SSE.ApplicationController.errorForcedViewMode": "Fail ini dibuka dalam mod paparan.<br>Fail dikunci untuk pengeditan atau hak akses anda tidak membenarkan pengeditan.",
+  "SSE.ApplicationController.errorInconsistentExt": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail tidak sepadan dengan sambungan fail.",
+  "SSE.ApplicationController.errorInconsistentExtDocx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan dokumen teks (cth. docx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+  "SSE.ApplicationController.errorInconsistentExtPdf": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan salah satu format berikut: pdf/djvu/xps/oxps, tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+  "SSE.ApplicationController.errorInconsistentExtPptx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan persembahan (cth. pptx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+  "SSE.ApplicationController.errorInconsistentExtXlsx": "Ralat telah berlaku semasa membuka fail.<br>Kandungan fail sepadan dengan hamparan (cth. xlsx), tetapi fail mempunyai sambungan yang tidak konsisten: %1.",
+  "SSE.ApplicationController.titleLicenseNotActive": "Lesen tidak aktif",
+  "SSE.ApplicationController.txtOpenWarning": "Mengklik pautan ini boleh membahayakan peranti dan data anda. Untuk melindungi komputer anda, klik hanya pautan daripada sumber yang dipercayai. Lokasi ini mungkin tidak selamat:<br>%1<br>Adakah anda pasti mahu meneruskan?",
+  "SSE.ApplicationController.txtPressLink": "Klik pautan untuk membukanya",
+  "SSE.ApplicationController.warnLicenseBefore": "Lesen tidak aktif. Sila hubungi pentadbir anda.",
+  "SSE.ApplicationController.warnLicenseExp": "Lesen anda telah tamat tempoh. Sila kemas kini lesen anda dan segar semula halaman."
 }
