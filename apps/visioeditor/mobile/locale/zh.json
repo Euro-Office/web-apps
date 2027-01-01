@@ -121,7 +121,9 @@
     "unknownErrorText": "未知错误。",
     "uploadImageExtMessage": "未知图像格式",
     "uploadImageFileCountMessage": "没有上传图片",
-    "uploadImageSizeMessage": "图像太大。最大为25MB。"
+    "uploadImageSizeMessage": "图像太大。最大为25MB。",
+    "errorFileNotAssembled": "此文件是从服务器备份副本打开的，尚未保存到存储中。<br>请使用“另存为...”选项将其保存到驱动器。",
+    "errorForcedViewMode": "此文件已在查看模式下打开。<br>该文件已被锁定编辑，或您的访问权限不允许编辑。"
   },
   "LongActions": {
     "applyChangesTextText": "数据加载中…",
