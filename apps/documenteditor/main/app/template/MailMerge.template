@@ -39,38 +39,38 @@
             <div id="mmerge-button-last"></div>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td class="padding-small">
             <div class="separator horizontal"></div>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td>
             <label class="header"><%= scope.textMergeTo %></label>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td class="">
             <div id="mmerge-combo-merge-to" style="width: 100%;padding-bottom: 2px;"></div>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td class="padding-medium">
             <label style=""><%= scope.textMaxRecepients %></label>
             <label class="link-solid canfocused" id="mmerge-readmore-link" data-hint="1" data-hint-direction="bottom" data-hint-offset="small"><%= scope.textReadMore %></label>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td role="radiogroup" aria-owns="mmerge-radio-current mmerge-radio-from-to">
             <div id="mmerge-radio-all"></div>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td>
             <div id="mmerge-radio-current"></div>
         </td>
     </tr>
-    <tr>
+    <tr class="mmerge-output">
         <td class="padding-large" style="display: flex;align-items: center;">
             <div id="mmerge-radio-from-to"></div>
             <div id="mmerge-field-from"></div>
@@ -79,7 +79,7 @@
         </td>
     </tr>
 </table>
-<table cols="2" role="presentation">
+<table class="mmerge-output" cols="2" role="presentation">
     <tr>
         <td width="50%">
             <button type="button" class="btn btn-text-default" id="mmerge-button-download" style="width:90px;" data-hint="1" data-hint-direction="bottom" data-hint-offset="big"><%= scope.textDownload %></button>

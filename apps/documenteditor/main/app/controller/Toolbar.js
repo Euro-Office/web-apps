@@ -3859,7 +3859,10 @@ define([
             if (this._mailMergeDlg) return;
 
             var me = this;
-            if (type === 'file') {
+            if (type === 'file' && this.toolbar.mode.isOffline) {
+                // No server to convert the file: read a CSV/TXT file locally
+                this.api && this.api.asc_StartMailMergeFromTextFile(_.bind(this.onMailMergeTextFile, this));
+            } else if (type === 'file') {
                 this.api && this.api.asc_StartMailMerge();
             } else if (type === 'url') {
                 (new Common.Views.ImageFromUrlDialog({
@@ -3884,6 +3887,25 @@ define([
             } else if (type === 'storage') {
                 Common.NotificationCenter.trigger('storage:spreadsheet-load', 'mailmerge');
             }
+        },
+
+        onMailMergeTextFile: function(advOptions) {
+            var me = this;
+            (new Common.Views.OpenDialog({
+                title: Common.Views.OpenDialog.prototype.txtTitle.replace('%1', 'CSV'),
+                closable: true,
+                type: Common.Utils.importTextType.CSV,
+                preview: advOptions.asc_getData(),
+                settings: advOptions.asc_getRecommendedSettings(),
+                codepages: advOptions.asc_getCodePages(),
+                api: me.api,
+                handler: function (result, settings) {
+                    if (result == 'ok' && me.api) {
+                        me.api.asc_StartMailMergeFromText(advOptions.asc_getData(), settings.textOptions);
+                    }
+                    Common.NotificationCenter.trigger('edit:complete', me.toolbar);
+                }
+            })).show();
         },
 
         setMailMergeRecipients: function(recepients) {

@@ -32,6 +32,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+/*
+ * SPDX-FileCopyrightText: Euro-Office contributors
+ * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ */
 /**
  * Date: 20.02.15
  */
@@ -403,6 +408,8 @@ define([
             this.$el.on('click', '#mmerge-readmore-link', _.bind(this.openHelp, this));
 
             if (this.mode) {
+                // Saving the merged document needs a server, which the desktop app doesn't have yet
+                this.mode.isOffline && this.$el.find('.mmerge-output').addClass('hidden');
                 if (!this.mode.canRequestSaveAs && !this.mode.mergeFolderUrl)
                     this.btnPortal.setVisible(false);
                 if (!this.mode.canSendEmailAddresses) {
