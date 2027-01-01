@@ -3316,7 +3316,7 @@
   "PE.Views.Toolbar.mniImageFromUrl": "Imagen desde URL",
   "PE.Views.Toolbar.mniInsertSSE": "Insertar hoja de cálculo",
   "PE.Views.Toolbar.mniLowerCase": "minúsculas",
-  "PE.Views.Toolbar.mniSentenceCase": "Tipo oración.",
+  "PE.Views.Toolbar.mniSentenceCase": "Tipo de oración",
   "PE.Views.Toolbar.mniSlideAdvanced": "Ajustes avanzados",
   "PE.Views.Toolbar.mniSlideStandard": "Estándar (4:3)",
   "PE.Views.Toolbar.mniSlideWide": "Panorámico (16:9)",
@@ -3579,5 +3579,9 @@
   "PE.Views.Toolbar.tipSmartPicker": "Recogedor Inteligente",
   "Common.Views.MacrosDialog.tipMacrosDelete": "Eliminar macros",
   "PE.Views.Animation.textAsOneObject": "Como un objeto",
-  "PE.Views.Animation.textByParagraph": "Por párrafo"
+  "PE.Views.Animation.textByParagraph": "Por párrafo",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Guardar el archivo automáticamente cada",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutos",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Guarda el archivo en su ubicación actual, como con Ctrl+S. Solo para archivos de Office (docx, xlsx, pptx) y PDF; un archivo nuevo debe guardarse una vez primero.",
+  "Common.Translation.tipFileLockedBy": "El documento está bloqueado para su edición por %1. Puede hacer cambios y guardarlo como copia local más tarde."
 }
