@@ -70,7 +70,8 @@
       "warnLicenseExp": "Sinu litsents on aegunud. Palun uuenda oma litsentsi ja laadi leht uuesti.",
       "warnLicenseLimitedNoAccess": "Litsents on aegunud. Dokumentide muutmise võimalus hetkel ei toimi. Palun võta ühendust oma süsteemihaldajaga või peakasutajaga.",
       "warnLicenseLimitedRenewed": "Litsents vajab uuendamist. Sa saad dokumenti muuta piiratult.<br>Täismahus kasutuse taastamiseks palun võta ühendust oma peakasutajaga",
-      "warnNoLicenseUsers": "Käes on kasutajate arvu piirang %1 muutja kontekstis. Isiklike teenusepaketi uuendustingimuste osas võta ühendust meie müügimeeskonnaga (%1 )."
+      "warnNoLicenseUsers": "Käes on kasutajate arvu piirang %1 muutja kontekstis. Isiklike teenusepaketi uuendustingimuste osas võta ühendust meie müügimeeskonnaga (%1 ).",
+      "warnNoLicense": "Oled jõudnud %1 redaktorite samaaegsete ühenduste piirini. See dokument avatakse ainult vaatamiseks. Isiklike uuendustingimuste saamiseks võta ühendust %1 müügimeeskonnaga."
     }
   },
   "Error": {
@@ -109,7 +110,20 @@
     "errorTokenExpire": "Selle dokumendi turvalisuse tunnusluba on aegunud.<br>Palun võta ühendust oma Dokumendiserveri haldajaga.",
     "errorLoadingFont": "Kirjatüübid pole laaditud.<br>Palun võta ühendust oma Dokumendiserveri haldajaga.",
     "errorSessionToken": "Ühendus serveriga on katkenud. Palun laadi leht uuesti.",
-    "errorSessionIdle": "Seda dokumenti pole pikka aega muudetud. Palun laadi leht uuesti."
+    "errorSessionIdle": "Seda dokumenti pole pikka aega muudetud. Palun laadi leht uuesti.",
+    "errorDatabaseConnection": "Väline viga.<br>Andmebaasi ühenduse viga. Palun võta ühendust toega.",
+    "errorDataRange": "Vale andmevahemik.",
+    "errorDirectUrl": "Palun kontrolli dokumendi linki.<br>See link peab olema otselink allalaaditavale failile.",
+    "errorFilePassProtect": "Fail on salasõnaga kaitstud ja seda ei saanud avada.",
+    "errorKeyEncrypt": "Tundmatu võtmekirjeldaja",
+    "errorKeyExpire": "Võtmekirjeldaja on aegunud",
+    "errorSaveWatermark": "See fail sisaldab vesimärgi pilti, mis on lingitud teisele domeenile.<br>Selle nähtavaks tegemiseks PDF-is uuenda vesimärgi pilti nii, et see oleks lingitud dokumendiga samalt domeenilt, või laadi see üles oma arvutist.",
+    "errorSessionAbsolute": "Dokumendi redigeerimisseanss on aegunud. Palun laadi leht uuesti.",
+    "errorViewerDisconnect": "Ühendus on katkenud. Saad dokumenti endiselt vaadata,<br>kuid sa ei saa seda alla laadida ega printida enne, kui ühendus taastatakse ja leht uuesti laaditakse.",
+    "errorConnectToServer": "Seda dokumenti ei saa salvestada. Kontrolli ühenduse seadistusi või võta ühendust oma administraatoriga.<br>Kui klõpsad nupul „OK“, palutakse sul dokument alla laadida.",
+    "errorEditingDownloadas": "Dokumendiga töötamisel ilmnes viga.<br>Kasuta suvandit „Laadi alla“, et salvestada faili varukoopia kohalikult.",
+    "errorEmailClient": "E-posti klienti ei leitud",
+    "errorFileSizeExceed": "Faili suurus ületab serveri piirangu.<br>Palun võta ühendust oma administraatoriga."
   },
   "View": {
     "Edit": {
