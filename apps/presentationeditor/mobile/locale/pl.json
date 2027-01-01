@@ -47,7 +47,7 @@
       "dark": "Ciemny",
       "light": "Jasny",
       "textTheme": "Motyw",
-      "system": "Tak jak w systemie"
+      "system": "Systemowy"
     },
     "VersionHistory": {
       "notcriticalErrorTitle": "Ostrzeżenie",
@@ -83,7 +83,7 @@
     "menuDelete": "Usuń",
     "menuDuplicate": "Duplikat",
     "menuEdit": "Edytuj",
-    "menuMerge": "Scal",
+    "menuMerge": "Scal wszystkie",
     "textOk": "Ok"
   },
   "Controller": {
@@ -139,7 +139,7 @@
         "Office 2013 - 2022": "Office 2013–2022",
         "Orange Red": "Pomarańczowo-czerwony",
         "Paper": "Papier",
-        "Series": "Szereg",
+        "Series": "Seria",
         "Slipstream": "Strumień",
         "X Axis": "Oś X",
         "Y Axis": "Oś Y"
@@ -186,7 +186,7 @@
   },
   "Draw": {
     "textColor": "Kolor",
-    "textOpacity": "Nieprzezroczystość",
+    "textOpacity": "Przezroczystość",
     "textCustomColor": "Kolor niestandardowy",
     "textLineSize": "Rozmiar linii"
   },
@@ -407,7 +407,7 @@
       "textNoMatches": "Brak dopasowań",
       "textNotUrl": "To pole powinno być w formacie adresu URL np.: \"http://www.example.com\"",
       "textNumbers": "Liczby",
-      "textOpacity": "Nieprzezroczystość",
+      "textOpacity": "Przezroczystość",
       "textOptions": "Opcje",
       "textPictureFromLibrary": "Obraz z biblioteki",
       "textPictureFromURL": "Obraz z URL",
@@ -422,12 +422,12 @@
       "textRotateTextDown": "Obróć tekst w dół",
       "textRotateTextUp": "Obróć tekst w górę",
       "textScreenTip": "Wskazówka",
-      "textSendToBackground": "Wyślij do tła",
+      "textSendToBackground": "Przenieś do tła",
       "textShape": "Kształt",
       "textSlide": "Slajd",
       "textSlideInThisPresentation": "Slajd w tej prezentacji",
       "textSlideNumber": "Numer slajdu",
-      "textSmallCaps": "Małe litery",
+      "textSmallCaps": "Kapitaliki",
       "textSmoothly": "Płynnie",
       "textSplit": "Podziel",
       "textStyle": "Styl",
@@ -446,11 +446,11 @@
       "textWedge": "Zaklinuj",
       "textWipe": "Wytrzyj",
       "textZoomIn": "Powiększ",
-      "textZoomRotate": "Powiększenie i obrót",
+      "textZoomRotate": "Powiększenie i obracanie",
       "textActualSize": "Rzeczywisty rozmiar",
       "textAdditional": "Dodatkowy",
       "textAfter": "Po",
-      "textAllCaps": "Wielkie litery",
+      "textAllCaps": "Duże litery",
       "textAuto": "Automatyczny",
       "textAutomatic": "Automatyczny",
       "textBack": "Wstecz",
