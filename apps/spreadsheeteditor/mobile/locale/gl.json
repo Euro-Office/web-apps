@@ -55,7 +55,10 @@
       "textOk": "Aceptar",
       "textRestore": "Restaurar",
       "textVersion": "Versión",
-      "textVersionHistory": "Historial de versións"
+      "textVersionHistory": "Historial de versións",
+      "textWarningRestoreVersion": "O ficheiro actual gardarase no historial de versións.",
+      "titleWarningRestoreVersion": "Restaurar esta versión?",
+      "txtErrorLoadHistory": "Produciuse un erro ao cargar o historial"
     }
   },
   "ContextMenu": {
@@ -84,7 +87,8 @@
     "textDoNotShowAgain": "Non amosar de novo",
     "textOk": "Aceptar",
     "txtWarnUrl": "Prema nesta ligazón pode ser prexudicial para o seu dispositivo e os seus datos.<br> Ten a certeza de que quere continuar?",
-    "warnMergeLostData": "Na celda unida permanecerán só os datos da celda da esquina superior esquerda.<br>Ten a certeza de que quere continuar?"
+    "warnMergeLostData": "Na celda unida permanecerán só os datos da celda da esquina superior esquerda.<br>Ten a certeza de que quere continuar?",
+    "menuAutofill": "Autoencher"
   },
   "Controller": {
     "Main": {
@@ -175,8 +179,73 @@
         "X Axis": "Eixo X",
         "Y Axis": "Eixo Y",
         "Years": "Anos",
-        "Your text here": "O teu texto aquí"
-      }
+        "Your text here": "O teu texto aquí",
+        "Office": "Oficina",
+        "Good": "Ben",
+        "Neutral": "Neutral",
+        "Normal": "Normal",
+        "Total": "Total",
+        "Aspect": "Aspecto",
+        "Blue": "Azul",
+        "Blue Green": "Azul verde",
+        "Blue II": "Azul II",
+        "Blue Warm": "Azul cálido",
+        "Grayscale": "Escala de grises",
+        "Green Yellow": "Verde amarelo",
+        "Marquee": "Marquesiña",
+        "Median": "Mediana",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Laranxa",
+        "Orange Red": "Laranxa vermello",
+        "Paper": "Papel",
+        "Red": "Vermello",
+        "Red Orange": "Vermello laranxa",
+        "Red Violet": "Vermello violeta",
+        "Slipstream": "Estela",
+        "Violet": "Violeta",
+        "Violet II": "Violeta II",
+        "Yellow": "Amarelo",
+        "Yellow Orange": "Amarelo laranxa",
+        "20% - Accent1": "20% - Énfase1",
+        "20% - Accent2": "20% - Énfase2",
+        "20% - Accent3": "20% - Énfase3",
+        "20% - Accent4": "20% - Énfase4",
+        "20% - Accent5": "20% - Énfase5",
+        "20% - Accent6": "20% - Énfase6",
+        "40% - Accent1": "40% - Énfase1",
+        "40% - Accent2": "40% - Énfase2",
+        "40% - Accent3": "40% - Énfase3",
+        "40% - Accent4": "40% - Énfase4",
+        "40% - Accent5": "40% - Énfase5",
+        "40% - Accent6": "40% - Énfase6",
+        "60% - Accent1": "60% - Énfase1",
+        "60% - Accent2": "60% - Énfase2",
+        "60% - Accent3": "60% - Énfase3",
+        "60% - Accent4": "60% - Énfase4",
+        "60% - Accent5": "60% - Énfase5",
+        "60% - Accent6": "60% - Énfase6",
+        "Accent1": "Énfase1",
+        "Accent2": "Énfase2",
+        "Accent3": "Énfase3",
+        "Accent4": "Énfase4",
+        "Accent5": "Énfase5",
+        "Accent6": "Énfase6",
+        "Clear Filter (Alt+C)": "Borrar filtro (Alt+C)",
+        "Column Labels": "Etiquetas de columna",
+        "Comma [0]": "Millares [0]",
+        "Currency [0]": "Moeda [0]",
+        "Multi-Select (Alt+S)": "Selección múltiple (Alt+S)"
+      },
+      "tipLicenseExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de conexións simultáneas permitidas pola licenza.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+      "tipLicenseUsersExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de usuarios que a licenza permite para editar documentos.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+      "titleLicenseNotActive": "A licenza non está activa",
+      "titleReadOnly": "Modo de só lectura",
+      "warnLicenseAnonymous": "Acceso denegado para usuarios anónimos.<br>Este documento abrirase só para visualización.",
+      "warnLicenseBefore": "A licenza non está activa.<br>Póñase en contacto co seu administrador.",
+      "textDontUpdate": "Non actualizar",
+      "textUpdate": "Actualizar",
+      "textWarnUpdateExternalData": "Este libro contén ligazóns a unha ou máis orixes externas que poderían non ser seguras. Se confía nas ligazóns, actualíceas para obter os datos máis recentes."
     }
   },
   "Error": {
@@ -287,7 +356,28 @@
     "uploadImageExtMessage": "Formato de imaxe descoñecido.",
     "uploadImageFileCountMessage": "Non hai imaxes subidas.",
     "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
-    "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde."
+    "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde.",
+    "criticalErrorExtTextClose": "Prema 'Aceptar' para pechar o editor.",
+    "errorCopyDisabled": "Por motivos de seguridade, o contido deste documento non se pode copiar.",
+    "errorFileNotAssembled": "Este ficheiro ábrese desde unha copia de seguranza do servidor e non está gardado no almacenamento.<br>Use a opción 'Gardar como...' para gardalo nunha unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto en modo de visualización.<br>O ficheiro está bloqueado para a edición ou os seus dereitos de acceso non permiten editalo.",
+    "errorInconsistentExt": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro non coincide coa extensión do ficheiro.",
+    "errorInconsistentExtDocx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a documentos de texto (p. ex. docx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPdf": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a un dos seguintes formatos: pdf/djvu/xps/oxps, pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPptx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a presentacións (p. ex. pptx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtXlsx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a follas de cálculo (p. ex. xlsx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorSaveWatermark": "Este ficheiro contén unha imaxe de marca de auga ligada a outro dominio.<br>Para que sexa visible no PDF, actualice a imaxe da marca de auga para que se ligue desde o mesmo dominio que o seu documento ou cárguea desde o seu computador.",
+    "errorEmailClient": "Non se atopou ningún cliente de correo electrónico",
+    "errorCircularReference": "Hai unha ou máis referencias circulares nas que unha fórmula fai referencia á súa propia celda de forma directa ou indirecta.<br>Probe a eliminar ou cambiar estas referencias, ou a mover as fórmulas a outras celdas.",
+    "errorDependentsNoFormulas": "A orde Rastrexar dependentes non atopou ningunha fórmula que faga referencia á celda activa.",
+    "errorFormulaInPivotFieldName": "Non se pode introducir unha fórmula para un nome de elemento ou de campo nun informe de táboa dinámica.",
+    "errorLabledColumnsPivot": "Para crear un informe de táboa dinámica, debe usar datos organizados como unha lista con columnas etiquetadas.",
+    "errorMacroUnavailableWarning": "Non se pode executar a macro %1. É posible que a macro non estea dispoñible neste libro ou que todas as macros estean desactivadas.",
+    "errorPasteInPivot": "Non podemos facer este cambio nas celdas seleccionadas porque afectará a unha táboa dinámica.<br>Use a lista de campos para cambiar o informe.",
+    "errorPasteSizeLimit": "Este pegado é demasiado grande. Abra directamente o ficheiro de orixe ou pegue os datos en partes máis pequenas.",
+    "errorPivotFieldNameExists": "Xa existe o nome do campo da táboa dinámica.",
+    "errorPrecedentsNoValidRef": "A orde Rastrexar precedentes require que a celda activa conteña unha fórmula que inclúa referencias válidas.",
+    "errorProtectedRange": "Este rango non está permitido para a edición."
   },
   "LongActions": {
     "advDRMPassword": "Contrasinal",
@@ -329,7 +419,11 @@
     "txtEditingMode": "Establecer o modo de edición...",
     "uploadImageTextText": "Cargando imaxe...",
     "uploadImageTitleText": "Cargando imaxe",
-    "waitText": "Agarde..."
+    "waitText": "Agarde...",
+    "textPaste": "Pegar",
+    "confirmMaxChangesSize": "O tamaño das accións excede o límite establecido para o seu servidor.<br>Prema \"Desfacer\" para cancelar a súa última acción ou prema \"Continuar\" para manter a acción localmente (debe descargar o ficheiro ou copiar o seu contido para asegurarse de que non se perde nada).",
+    "textContinue": "Continuar",
+    "confirmLargePaste": "Está a pegar arredor de %1 celdas. Isto levará polo menos %2 segundos e o editor non responderá ata que remate. En equipos máis lentos pódese perder a conexión co servidor. Para datos tan grandes, abra directamente o ficheiro de orixe en lugar de pegar o seu contido.<br>Pegar de todos os xeitos?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Aviso",
@@ -354,7 +448,9 @@
     "textSheetName": "Nome da folla",
     "textTabColor": "Cor da lapela",
     "textUnhide": "Volver a amosar",
-    "textWarnDeleteSheet": "A folla de traballo pode que conteña datos. Queres continuar a operación?"
+    "textWarnDeleteSheet": "A folla de traballo pode que conteña datos. Queres continuar a operación?",
+    "textContinue": "Continuar",
+    "warnAddSheetCsv": "O formato CSV non admite gardar un ficheiro con varias follas. Só se gardará a folla activa. Para conservar todas as follas, garde o ficheiro noutro formato."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Ten cambios non gardados neste documento. Prema en \"Quedarse nesta páxina\" para esperar ata que se garden automaticamente. Prema en \"Saír desta páxina\" para descartar todos os cambios non gardados.",
@@ -362,7 +458,11 @@
     "leaveButtonText": "Saír desta página",
     "stayButtonText": "Quedarse nesta páxina",
     "textCloseHistory": "Pechar historial",
-    "textOk": "Aceptar"
+    "textOk": "Aceptar",
+    "btnRestartNow": "Reiniciar agora",
+    "textEnterNewFileName": "Introduza un novo nome de ficheiro",
+    "textRenameFile": "Renomear ficheiro",
+    "textSwitchToDesktop": "Cambiar á versión de escritorio"
   },
   "View": {
     "Add": {
@@ -426,7 +526,10 @@
       "txtSorting": "Ordenación",
       "txtSortSelected": "Ordenar os obxectos seleccionados",
       "txtYes": "Si",
-      "sCustom": "Personalizado"
+      "sCustom": "Personalizado",
+      "textDrawing": "Debuxo",
+      "textPasteImageUrl": "Pegar a URL dunha imaxe",
+      "textPictureFromStorage": "Imaxe do almacenamento"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -625,7 +728,17 @@
       "textSmallCaps": "Versaletes",
       "textStrikethrough": "Riscado",
       "textSubscript": "Subscrito",
-      "textSuperscript": "Sobrescrito"
+      "textSuperscript": "Sobrescrito",
+      "textCapitalization": "Maiúsculas",
+      "textDeleteImage": "Eliminar imaxe",
+      "textDeleteLink": "Eliminar ligazón",
+      "textLtrTextDirection": "De esquerda a dereita",
+      "textPictureFromStorage": "Imaxe do almacenamento",
+      "textRtlTextDirection": "Da dereita á esquerda",
+      "textTextDirection": "Dirección do texto",
+      "textCreateCustomFormat": "Crear formato personalizado",
+      "textCreateFormat": "Crear formato",
+      "textEnterFormat": "Introducir formato"
     },
     "Settings": {
       "advCSVOptions": "Elexir os parámetros de CSV",
@@ -760,7 +873,7 @@
       "txtNl": "Holandés",
       "txtOk": "Aceptar",
       "txtPl": "Polaco",
-      "txtProtected": "Ao abrir o ficheiro co seu contrasinal, o contrasinal actual será restablecido.",
+      "txtProtected": "Ao abrir o ficheiro co seu contrasinal, o contrasinal actual será restablecido",
       "txtPtbr": "Portugués (Brasil)",
       "txtPtlang": "Portugués (Portugal)",
       "txtRo": "Romano",
@@ -779,12 +892,19 @@
       "textClose": "Pechar",
       "textDark": "Escuro",
       "textLight": "Claro",
-      "textTheme": "Tema"
+      "textTheme": "Tema",
+      "textSheetRtl": "Folla da dereita á esquerda",
+      "txtSr": "Serbio (latino)",
+      "txtSrcyrl": "Serbio (cirílico)",
+      "txtZhtw": "Chinés (tradicional)",
+      "warnDownloadCsv": "O formato CSV non admite gardar un ficheiro con varias follas nin ningún elemento agás o texto.<br>Para gardar só a folla activa en CSV, prema Aceptar.<br>Para gardar toda a folla de cálculo e todas as funcionalidades, prema Cancelar e seleccione outro formato.",
+      "warnDownloadOds": "Gardar este ficheiro pode provocar a perda dalgunhas fórmulas, formatos de celda ou obxectos incorporados debido á compatibilidade limitada do formato.<br>Ten a certeza de que quere continuar?"
     }
   },
   "Draw": {
     "textColor": "Cor",
     "textCustomColor": "Personalizar cor",
-    "textOpacity": "Opacidade"
+    "textOpacity": "Opacidade",
+    "textLineSize": "Tamaño da liña"
   }
 }

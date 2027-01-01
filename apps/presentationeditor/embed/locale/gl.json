@@ -44,5 +44,18 @@
   "PE.ApplicationController.errorEditingDownloadas": "Ocorreu un erro ao traballar no documento.<br>Utilice a opción 'Descargar como' para gardar unha copia do ficheiro no seu computador.",
   "PE.ApplicationController.errorToken": "O token de seguridade do documento non está formado correctamente. <br> Póñase en contacto co administrador do servidor de documentos.",
   "PE.ApplicationController.txtNo": "Non",
-  "PE.ApplicationController.txtYes": "Si"
+  "PE.ApplicationController.txtYes": "Si",
+  "PE.ApplicationController.errorCopyDisabled": "Por motivos de seguridade, o contido deste documento non se pode copiar.",
+  "PE.ApplicationController.errorFileNotAssembled": "Este ficheiro ábrese desde unha copia de seguranza do servidor e non está gardado no almacenamento.<br>Use a opción 'Gardar como...' para gardalo nunha unidade.",
+  "PE.ApplicationController.errorForcedViewMode": "Este ficheiro está aberto en modo de visualización.<br>O ficheiro está bloqueado para a edición ou os seus dereitos de acceso non permiten editalo.",
+  "PE.ApplicationController.errorInconsistentExt": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro non coincide coa extensión do ficheiro.",
+  "PE.ApplicationController.errorInconsistentExtDocx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a documentos de texto (p. ex. docx), pero o ficheiro ten unha extensión incoherente: %1.",
+  "PE.ApplicationController.errorInconsistentExtPdf": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a un dos seguintes formatos: pdf/djvu/xps/oxps, pero o ficheiro ten unha extensión incoherente: %1.",
+  "PE.ApplicationController.errorInconsistentExtPptx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a presentacións (p. ex. pptx), pero o ficheiro ten unha extensión incoherente: %1.",
+  "PE.ApplicationController.errorInconsistentExtXlsx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a follas de cálculo (p. ex. xlsx), pero o ficheiro ten unha extensión incoherente: %1.",
+  "PE.ApplicationController.titleLicenseNotActive": "A licenza non está activa",
+  "PE.ApplicationController.txtOpenWarning": "Premer nesta ligazón pode ser prexudicial para o seu dispositivo e os seus datos. Para protexer o seu computador, prema só nas ligazóns de fontes de confianza. Esta localización pode non ser segura:<br>%1<br>Ten a certeza de que quere continuar?",
+  "PE.ApplicationController.txtPressLink": "Prema na ligazón para abrila",
+  "PE.ApplicationController.warnLicenseBefore": "A licenza non está activa. Póñase en contacto co seu administrador.",
+  "PE.ApplicationController.warnLicenseExp": "A súa licenza caducou. Actualice a licenza e recargue a páxina."
 }

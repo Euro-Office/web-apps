@@ -64,7 +64,11 @@
     "textTableSize": "Tamaño da táboa",
     "textWithBlueLinks": "Con ligazóns azuis",
     "textWithPageNumbers": "Con números de páxina",
-    "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\""
+    "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\"",
+    "textDrawing": "Debuxo",
+    "textPasteImageUrl": "Pegar a URL dunha imaxe",
+    "textPictureFromStorage": "Imaxe do almacenamento",
+    "textRemovePicture": "Eliminar imaxe"
   },
   "Common": {
     "Collaboration": {
@@ -189,7 +193,10 @@
       "textOk": "Aceptar",
       "textRestore": "Restaurar",
       "textVersion": "Versión",
-      "textVersionHistory": "Historial de versións"
+      "textVersionHistory": "Historial de versións",
+      "textWarningRestoreVersion": "O ficheiro actual gardarase no historial de versións.",
+      "titleWarningRestoreVersion": "Restaurar esta versión?",
+      "txtErrorLoadHistory": "Produciuse un erro ao cargar o historial"
     }
   },
   "ContextMenu": {
@@ -404,7 +411,18 @@
     "textTextOrientation": "Orientación do texto",
     "textWrapText": "Axustar texto",
     "txtHeight": "Altura",
-    "txtWidth": "Largura"
+    "txtWidth": "Largura",
+    "textCapitalization": "Maiúsculas",
+    "textChooseAnOption": "Escolla unha opción",
+    "textCustomStyle": "Estilo personalizado",
+    "textDeleteImage": "Eliminar imaxe",
+    "textDeleteLink": "Eliminar ligazón",
+    "textEnterYourOption": "Introduza a súa opción",
+    "textLtrTextDirection": "De esquerda a dereita",
+    "textPictureFromStorage": "Imaxe do almacenamento",
+    "textRtlTextDirection": "Da dereita á esquerda",
+    "textTextDirection": "Dirección do texto",
+    "textYourOption": "A súa opción"
   },
   "Error": {
     "convertationTimeoutText": "Excedeu o tempo límite de conversión.",
@@ -457,7 +475,22 @@
     "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
     "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde.",
     "textOk": "Aceptar",
-    "uploadDocSizeMessage": "Límite de tamaño máximo do documento excedido."
+    "uploadDocSizeMessage": "Límite de tamaño máximo do documento excedido.",
+    "criticalErrorExtTextClose": "Prema 'Aceptar' para pechar o editor.",
+    "errorCompare": "A función Comparar documentos non está dispoñible no modo de coedición.",
+    "errorCopyDisabled": "Por motivos de seguridade, o contido deste documento non se pode copiar.",
+    "errorFileNotAssembled": "Este ficheiro ábrese desde unha copia de seguranza do servidor e non está gardado no almacenamento.<br>Use a opción 'Gardar como...' para gardalo nunha unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto en modo de visualización.<br>O ficheiro está bloqueado para a edición ou os seus dereitos de acceso non permiten editalo.",
+    "errorEditProtectedRange": "Non ten permiso para editar esta selección porque está protexida.",
+    "errorInconsistentExt": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro non coincide coa extensión do ficheiro.",
+    "errorInconsistentExtDocx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a documentos de texto (p. ex. docx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPdf": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a un dos seguintes formatos: pdf/djvu/xps/oxps, pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPptx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a presentacións (p. ex. pptx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtXlsx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a follas de cálculo (p. ex. xlsx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorPasswordIsNotCorrect": "O contrasinal que proporcionou non é correcto. Comprobe que a tecla BLOQ MAIÚS está desactivada e asegúrese de usar as maiúsculas correctas.",
+    "errorPDFFormsLocked": "Non se pode realizar a acción porque provoca cambios en formularios bloqueados.",
+    "errorSaveWatermark": "Este ficheiro contén unha imaxe de marca de auga ligada a outro dominio.<br>Para que sexa visible no PDF, actualice a imaxe da marca de auga para que se ligue desde o mesmo dominio que o seu documento ou cárguea desde o seu computador.",
+    "errorTextFormWrongFormat": "O valor introducido non coincide co formato do campo."
   },
   "LongActions": {
     "applyChangesTextText": "Cargando datos...",
@@ -493,7 +526,10 @@
     "txtEditingMode": "Establecer o modo de edición...",
     "uploadImageTextText": "Cargando imaxe...",
     "uploadImageTitleText": "Cargando imaxe",
-    "waitText": "Agarde..."
+    "waitText": "Agarde...",
+    "confirmMaxChangesSize": "O tamaño das accións excede o límite establecido para o seu servidor.<br>Prema \"Desfacer\" para cancelar a súa última acción ou prema \"Continuar\" para manter a acción localmente (debe descargar o ficheiro ou copiar o seu contido para asegurarse de que non se perde nada).",
+    "savingText": "Enviando",
+    "textContinue": "Continuar"
   },
   "Main": {
     "criticalErrorTitle": "Erro",
@@ -504,7 +540,7 @@
     "leavePageText": "Ten cambios sen gardar. Prema en \"Permanecer nesta páxina\" para esperar a que se garde automaticamente. Prema en \"Saír desta páxina\" para descartar todos os cambios non gardados.",
     "notcriticalErrorTitle": "Aviso",
     "SDK": {
-      " -Section ": "-Sección",
+      " -Section ": " -Sección ",
       "above": "enriba",
       "below": "Abaixo",
       "Caption": "Título",
@@ -564,7 +600,41 @@
       "Y Axis": "Eixo Y",
       "Your text here": "O teu texto aquí",
       "Zero Divide": "División por cero",
-      "Green": "Verde"
+      "Green": "Verde",
+      "Office": "Oficina",
+      "Aspect": "Aspecto",
+      "Blue": "Azul",
+      "Blue Green": "Azul verde",
+      "Blue II": "Azul II",
+      "Blue Warm": "Azul cálido",
+      "Book Title": "Título do libro",
+      "Default Paragraph Font": "Fonte de parágrafo predeterminada",
+      "Emphasis": "Énfase",
+      "endnote reference": "Referencia de nota final",
+      "footnote reference": "Referencia de nota a rodapé",
+      "Grayscale": "Escala de grises",
+      "Green Yellow": "Verde amarelo",
+      "Intense Emphasis": "Énfase intenso",
+      "Intense Reference": "Referencia intensa",
+      "Marquee": "Marquesiña",
+      "Median": "Mediana",
+      "No List": "Sen lista",
+      "Office 2007 - 2010": "Office 2007 - 2010",
+      "Office 2013 - 2022": "Office 2013 - 2022",
+      "Orange": "Laranxa",
+      "Orange Red": "Laranxa vermello",
+      "Paper": "Papel",
+      "Red": "Vermello",
+      "Red Orange": "Vermello laranxa",
+      "Red Violet": "Vermello violeta",
+      "Slipstream": "Estela",
+      "Strong": "Forte",
+      "Subtle Emphasis": "Énfase sutil",
+      "Subtle Reference": "Referencia sutil",
+      "Violet": "Violeta",
+      "Violet II": "Violeta II",
+      "Yellow": "Amarelo",
+      "Yellow Orange": "Amarelo laranxa"
     },
     "textAnonymous": "Anónimo",
     "textBuyNow": "Visitar sitio web",
@@ -594,7 +664,22 @@
     "warnNoLicenseUsers": "Alcanzou o límite de usuarios para os editores de %1.<br>Contacte co equipo de vendas de %1 para coñecer os termos de actualización persoal.",
     "warnProcessRightsChange": "Non ten permiso para editar este ficheiro.",
     "textCancel": "Cancelar",
-    "textSaveAsPdf": "Gardar como PDF"
+    "textSaveAsPdf": "Gardar como PDF",
+    "textConvertForm": "Descargue o ficheiro como PDF para gardar o formulario no formato listo para encher.",
+    "textDialogProtectedChangesTracked": "Pode editar este documento, pero rexistraranse todos os cambios",
+    "textDialogProtectedEditComments": "Só pode inserir comentarios neste documento",
+    "textDialogProtectedFillForms": "Só pode encher formularios neste documento",
+    "textDialogProtectedOnlyView": "Só pode ver este documento",
+    "textDocumentProtected": "O documento está protexido. A configuración de edición non está dispoñible",
+    "textDownloadPdf": "Descargar PDF",
+    "tipLicenseExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de conexións simultáneas permitidas pola licenza.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+    "tipLicenseUsersExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de usuarios que a licenza permite para editar documentos.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+    "titleDialogProtectedDocument": "O documento está protexido",
+    "titleLicenseNotActive": "A licenza non está activa",
+    "titleReadOnly": "Modo de só lectura",
+    "txtSignedForm": "Este documento foi asinado e non se pode editar.",
+    "warnLicenseAnonymous": "Acceso denegado para usuarios anónimos.<br>Este documento abrirase só para visualización.",
+    "warnLicenseBefore": "A licenza non está activa.<br>Póñase en contacto co seu administrador."
   },
   "Settings": {
     "advDRMOptions": "Ficheiro protexido",
@@ -717,7 +802,28 @@
     "textClose": "Pechar",
     "textDark": "Escuro",
     "textRemoveFromFavorites": "Eliminar dos Favoritos",
-    "textTheme": "Tema"
+    "textTheme": "Tema",
+    "textHidePassword": "Agochar o contrasinal",
+    "textShowPassword": "Amosar o contrasinal",
+    "textAddToFavorites": "Engadir a Favoritos",
+    "textDialogUnprotect": "Introduza un contrasinal para desprotexer o documento",
+    "textDrawing": "Debuxo",
+    "textEncryptFile": "Cifrar ficheiro",
+    "textExport": "Exportar",
+    "textExportAs": "Exportar como",
+    "textFillingForms": "Cumprimento de formularios",
+    "textHyphenation": "Guionización",
+    "textMobileView": "Vista móbil",
+    "textNoChanges": "Sen cambios (só lectura)",
+    "textPasswordNotMatched": "Os contrasinais non coinciden",
+    "textPasswordWarning": "Se esquece ou perde o contrasinal, non se poderá recuperar.",
+    "textProtectTurnOff": "A protección está desactivada",
+    "textRequirePassword": "Requirir contrasinal",
+    "textTrackedChanges": "Cambios rexistrados",
+    "textTypeEditing": "Tipo de edición",
+    "textTypeEditingWarning": "Permitir só este tipo de edición no documento.",
+    "textVerify": "Verificar",
+    "titleDialogUnprotect": "Desprotexer documento"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Ten cambios sen gardar. Prema en \"Permanecer nesta páxina\" para esperar a que se garde automaticamente. Prema en \"Saír desta páxina\" para descartar todos os cambios non gardados.",
@@ -727,11 +833,18 @@
     "textCloseHistory": "Pechar historial",
     "textOk": "Aceptar",
     "warnEmptyRequiredField": "Encha todos os campos obrigatorios para poder enviar o formulario.",
-    "btnSend": "Enviar"
+    "btnSend": "Enviar",
+    "btnRestartNow": "Reiniciar agora",
+    "textEnterNewFileName": "Introduza un novo nome de ficheiro",
+    "textRenameFile": "Renomear ficheiro",
+    "textSwitchedMobileView": "Cambiouse á vista móbil",
+    "textSwitchedStandardView": "Cambiouse á vista estándar",
+    "textSwitchToDesktop": "Cambiar á versión de escritorio"
   },
   "Draw": {
     "textColor": "Cor",
     "textCustomColor": "Personalizar cor",
-    "textOpacity": "Opacidade"
+    "textOpacity": "Opacidade",
+    "textLineSize": "Tamaño da liña"
   }
 }

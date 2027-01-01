@@ -58,7 +58,10 @@
       "textOk": "Aceptar",
       "textRestore": "Restaurar",
       "textVersion": "Versión",
-      "textVersionHistory": "Historial de versións"
+      "textVersionHistory": "Historial de versións",
+      "textWarningRestoreVersion": "O ficheiro actual gardarase no historial de versións.",
+      "titleWarningRestoreVersion": "Restaurar esta versión?",
+      "txtErrorLoadHistory": "Produciuse un erro ao cargar o historial"
     }
   },
   "ContextMenu": {
@@ -70,7 +73,7 @@
     "menuDeleteTable": "Eliminar táboa",
     "menuEdit": "Editar",
     "menuEditLink": "Editar ligazón",
-    "menuMerge": "Combinar",
+    "menuMerge": "Mesturar",
     "menuMore": "Máis",
     "menuOpenLink": "Abrir ligazón",
     "menuSplit": "Dividir",
@@ -119,7 +122,30 @@
         "X Axis": "Eixo X XAS",
         "Y Axis": "Eixo Y",
         "Your text here": "O teu texto aquí",
-        "Green": "Verde"
+        "Green": "Verde",
+        "Office": "Oficina",
+        "Aspect": "Aspecto",
+        "Blue": "Azul",
+        "Blue Green": "Azul verde",
+        "Blue II": "Azul II",
+        "Blue Warm": "Azul cálido",
+        "Grayscale": "Escala de grises",
+        "Green Yellow": "Verde amarelo",
+        "Marquee": "Marquesiña",
+        "Median": "Mediana",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Laranxa",
+        "Orange Red": "Laranxa vermello",
+        "Paper": "Papel",
+        "Red": "Vermello",
+        "Red Orange": "Vermello laranxa",
+        "Red Violet": "Vermello violeta",
+        "Slipstream": "Estela",
+        "Violet": "Violeta",
+        "Violet II": "Violeta II",
+        "Yellow": "Amarelo",
+        "Yellow Orange": "Amarelo laranxa"
       },
       "textAnonymous": "Anónimo",
       "textBuyNow": "Visitar sitio web",
@@ -149,7 +175,13 @@
       "warnNoLicense": "Alcanzou o límite de conexións simultáneas con %1 editores. Este documento abrirase para as úa visualización. Póñase en contacto co equipo de vendas de %1 para coñecer as condicións de actualización persoal.",
       "warnNoLicenseUsers": "Alcanzou o límite de usuarios para os editores de %1.<br>Contacte co equipo de vendas de %1 para coñecer os termos de actualización persoal.",
       "warnProcessRightsChange": "Non ten permiso para editar o ficheiro.",
-      "textOk": "Aceptar"
+      "textOk": "Aceptar",
+      "tipLicenseExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de conexións simultáneas permitidas pola licenza.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+      "tipLicenseUsersExceeded": "O documento está aberto en modo de só lectura porque se alcanzou o número máximo de usuarios que a licenza permite para editar documentos.<br><br>Ténteo de novo máis tarde ou contacte co propietario do documento se precisa acceso de edición.",
+      "titleLicenseNotActive": "A licenza non está activa",
+      "titleReadOnly": "Modo de só lectura",
+      "warnLicenseAnonymous": "Acceso denegado para usuarios anónimos.<br>Este documento abrirase só para visualización.",
+      "warnLicenseBefore": "A licenza non está activa.<br>Póñase en contacto co seu administrador."
     }
   },
   "Error": {
@@ -195,7 +227,18 @@
     "uploadImageFileCountMessage": "Non hai imaxes subidas.",
     "uploadImageSizeMessage": "A imaxe é demasiado grande. O tamaño máximo é de 25 MB.",
     "errorForceSave": "Ocorreu un erro ao gardar o ficheiro. Utilice a opción 'Descargar como' para gardar o ficheiro no seu computador ou inténtao máis tarde.",
-    "textOk": "Aceptar"
+    "textOk": "Aceptar",
+    "criticalErrorExtTextClose": "Prema 'Aceptar' para pechar o editor.",
+    "errorCopyDisabled": "Por motivos de seguridade, o contido deste documento non se pode copiar.",
+    "errorFileNotAssembled": "Este ficheiro ábrese desde unha copia de seguranza do servidor e non está gardado no almacenamento.<br>Use a opción 'Gardar como...' para gardalo nunha unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto en modo de visualización.<br>O ficheiro está bloqueado para a edición ou os seus dereitos de acceso non permiten editalo.",
+    "errorInconsistentExt": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro non coincide coa extensión do ficheiro.",
+    "errorInconsistentExtDocx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a documentos de texto (p. ex. docx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPdf": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a un dos seguintes formatos: pdf/djvu/xps/oxps, pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtPptx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a presentacións (p. ex. pptx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorInconsistentExtXlsx": "Produciuse un erro ao abrir o ficheiro.<br>O contido do ficheiro corresponde a follas de cálculo (p. ex. xlsx), pero o ficheiro ten unha extensión incoherente: %1.",
+    "errorSaveWatermark": "Este ficheiro contén unha imaxe de marca de auga ligada a outro dominio.<br>Para que sexa visible no PDF, actualice a imaxe da marca de auga para que se ligue desde o mesmo dominio que o seu documento ou cárguea desde o seu computador.",
+    "errorEmailClient": "Non se atopou ningún cliente de correo electrónico"
   },
   "LongActions": {
     "applyChangesTextText": "Cargando datos...",
@@ -227,7 +270,9 @@
     "txtEditingMode": "Establecer o modo de edición...",
     "uploadImageTextText": "Cargando imaxe...",
     "uploadImageTitleText": "Cargando imaxe",
-    "waitText": "Agarde..."
+    "waitText": "Agarde...",
+    "confirmMaxChangesSize": "O tamaño das accións excede o límite establecido para o seu servidor.<br>Prema \"Desfacer\" para cancelar a súa última acción ou prema \"Continuar\" para manter a acción localmente (debe descargar o ficheiro ou copiar o seu contido para asegurarse de que non se perde nada).",
+    "textContinue": "Continuar"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Ten cambios non gardados neste documento. Prema en \"Quedarse nesta páxina\" para esperar ata que se garden automaticamente. Prema en \"Saír desta pa´xina\" para descartar todos os cambios non gardados.",
@@ -235,7 +280,11 @@
     "leaveButtonText": "Saír desta página",
     "stayButtonText": "Quedarse nesta páxina",
     "textCloseHistory": "Pechar historial",
-    "textOk": "Aceptar"
+    "textOk": "Aceptar",
+    "btnRestartNow": "Reiniciar agora",
+    "textEnterNewFileName": "Introduza un novo nome de ficheiro",
+    "textRenameFile": "Renomear ficheiro",
+    "textSwitchToDesktop": "Cambiar á versión de escritorio"
   },
   "View": {
     "Add": {
@@ -277,7 +326,10 @@
       "textSlideNumber": "Número da diapositiva",
       "textTable": "Táboa",
       "textTableSize": "Tamaño da táboa",
-      "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\""
+      "txtNotUrl": "Este campo debe ser unha URL no formato \"http://www.example.com\"",
+      "textDrawing": "Debuxo",
+      "textPasteImageUrl": "Pegar a URL dunha imaxe",
+      "textPictureFromStorage": "Imaxe do almacenamento"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -442,7 +494,18 @@
       "textRotateTextUp": "Xirar texto cara enriba",
       "textTextOrientation": "Orientación do texto",
       "txtHeight": "Altura",
-      "txtWidth": "Largura"
+      "txtWidth": "Largura",
+      "textCapitalization": "Maiúsculas",
+      "textDeleteImage": "Eliminar imaxe",
+      "textDeleteLink": "Eliminar ligazón",
+      "textLtrTextDirection": "De esquerda a dereita",
+      "textMorph": "Transformación",
+      "textMorphLetters": "Letras",
+      "textMorphObjects": "Obxectos",
+      "textPictureFromStorage": "Imaxe do almacenamento",
+      "textResetBackground": "Restablecer fondo",
+      "textRtlTextDirection": "Da dereita á esquerda",
+      "textTextDirection": "Dirección do texto"
     },
     "Settings": {
       "mniSlideStandard": "Estándar (4:3)",
@@ -510,12 +573,14 @@
       "textClose": "Pechar",
       "textDark": "Escuro",
       "textLight": "Claro",
-      "textTheme": "Tema"
+      "textTheme": "Tema",
+      "textLoopSlideshow": "Presentación en bucle"
     }
   },
   "Draw": {
     "textColor": "Cor",
     "textCustomColor": "Personalizar cor",
-    "textOpacity": "Opacidade"
+    "textOpacity": "Opacidade",
+    "textLineSize": "Tamaño da liña"
   }
 }
