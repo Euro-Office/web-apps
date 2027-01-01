@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "הדפס",
   "DE.Views.ApplicationView.txtSearch": "חיפוש",
   "DE.Views.ApplicationView.txtShare": "שיתוף",
-  "DE.Views.ApplicationView.txtTheme": "ממשק נושא"
+  "DE.Views.ApplicationView.txtTheme": "ממשק נושא",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה."
 }

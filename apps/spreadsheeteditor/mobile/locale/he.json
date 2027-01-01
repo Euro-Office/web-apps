@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "חריגה ממגבלת גודל המסמך המרבי.",
     "uploadImageExtMessage": "פורמט תמונה לא ידוע.",
     "uploadImageFileCountMessage": "לא הועלו תמונות.",
-    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט."
+    "uploadImageSizeMessage": "התמונה גדולה מדי. הגודל המרבי הוא 25 מגה בייט.",
+    "errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+    "errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה.",
+    "errorPasteSizeLimit": "ההדבקה גדולה מדי. פתח את קובץ המקור עצמו במקום זאת, או הדבק את הנתונים בחלקים קטנים יותר."
   },
   "LongActions": {
     "advDRMPassword": "סיסמה",
@@ -424,7 +427,9 @@
     "txtEditingMode": "הגדרת מצב עריכה...",
     "uploadImageTextText": "העלאת תמונה...",
     "uploadImageTitleText": "העלאת תמונה",
-    "waitText": "נא להמתין..."
+    "waitText": "נא להמתין...",
+    "confirmLargePaste": "אתה מדביק כ-%1 תאים. פעולה זו תימשך לפחות %2 שניות, והעורך לא יגיב עד לסיומה. במחשבים איטיים יותר החיבור לשרת עלול להתנתק. עבור כמות נתונים גדולה כזו, פתח את קובץ המקור עצמו במקום להדביק את תוכנו.<br>להדביק בכל זאת?",
+    "textPaste": "הדבק"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "אזהרה",
@@ -529,7 +534,8 @@
       "txtNotUrl": "שדה זה אמור להיות כתובת אתר בפורמט \"http://www.example.com\"",
       "txtSorting": "מיון",
       "txtSortSelected": "מיון נבחר",
-      "txtYes": "כן"
+      "txtYes": "כן",
+      "textPictureFromStorage": "תמונה מאחסון"
     },
     "Edit": {
       "notcriticalErrorTitle": "אזהרה",
@@ -737,7 +743,8 @@
       "textYen": "ין",
       "txtNotUrl": "שדה זה אמור להיות כתובת אתר בפורמט \"http://www.example.com\"",
       "txtSortHigh2Low": "מיון הגבוה ביותר לנמוך ביותר",
-      "txtSortLow2High": "מיון מהנמוך לגבוה ביותר"
+      "txtSortLow2High": "מיון מהנמוך לגבוה ביותר",
+      "textPictureFromStorage": "תמונה מאחסון"
     },
     "Settings": {
       "advCSVOptions": "בחירת אפשרויות",

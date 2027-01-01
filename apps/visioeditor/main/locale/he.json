@@ -476,5 +476,9 @@
   "VE.Views.ViewTab.tipFitWidth": "התאמה לרוחב",
   "VE.Views.ViewTab.tipInterfaceTheme": "ערכת נושא של הממשק",
   "VE.Controllers.Main.errorCopyDisabled": "לא ניתן להעתיק את התוכן של המסמך מסיבות אבטחה",
-  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "מחכה למדפסות"
+  "VE.Views.PrintWithPreview.txtWaitingForPrinters": "מחכה למדפסות",
+  "Common.Translation.tipFileLockedBy": "המסמך נעול לעריכה על ידי %1. ניתן לבצע שינויים ולשמור אותם כעותק מקומי מאוחר יותר.",
+  "VE.Controllers.Main.errorFileNotAssembled": "קובץ זה נפתח מעותק גיבוי בשרת ואינו שמור באחסון.<br>השתמש באפשרות 'שמור בשם...' כדי לשמור אותו בכונן.",
+  "VE.Controllers.Main.errorForcedViewMode": "קובץ זה נפתח במצב צפייה.<br>הקובץ נעול לעריכה או שהרשאות הגישה שלך אינן מאפשרות עריכה.",
+  "VE.Views.PrintWithPreview.txtEmptyTable": "אין מה להדפיס כי הדיאגרמה ריקה"
 }
