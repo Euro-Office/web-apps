@@ -69,5 +69,11 @@
   "DE.ApplicationView.txtPrint": "Штампај",
   "DE.ApplicationView.txtSearch": "Претрага",
   "DE.ApplicationView.txtShare": "Подели",
-  "DE.ApplicationController.txtSecurityWarningOpenFile": "Овај документ покушава да отвори дијалог фајла, притисните \"ОК\" да отворите."
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Овај документ покушава да отвори дијалог фајла, притисните \"ОК\" да отворите.",
+  "DE.ApplicationController.errorCopyDisabled": "Због сигурносних разлога, садржај овог документа не може бити копиран.",
+  "DE.ApplicationController.errorFileNotAssembled": "Овај фајл је отворен из резервне копије са сервера и није сачуван у складишту.<br>Користите опцију \"Сачувај као...\" да га сачувате на драјв.",
+  "DE.ApplicationController.errorForcedViewMode": "Овај фајл је отворен у режиму прегледа.<br>Фајл је закључан за уређивање или ваша права приступа не дозвољавају уређивање.",
+  "DE.ApplicationController.txtOpenWarning": "Клик на овај линк може бити штетан за ваш уређај и податке. Да бисте заштитили свој рачунар, кликћите само на хипервезе које долазе из поузданих извора. Ова локација може бити несигурна:<br>%1<br>Да ли сте сигурни да желите да наставите?",
+  "DE.ApplicationController.txtSecurityWarningLink": "Овај документ покушава да се повеже са %1.<br> Ако верујете овом сајту, притисните \"У реду\" док држите тастер Ctrl.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Овај документ покушава да се повеже са %1.<br>Ако верујете овој веб локацији, притисните „OK“."
 }

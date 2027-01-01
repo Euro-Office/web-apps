@@ -53,5 +53,9 @@
   "PE.ApplicationView.txtFullScreen": "Приказ целог екрана",
   "PE.ApplicationView.txtPrint": "Штампај",
   "PE.ApplicationView.txtSearch": "Претрага",
-  "PE.ApplicationView.txtShare": "Подели"
+  "PE.ApplicationView.txtShare": "Подели",
+  "PE.ApplicationController.errorCopyDisabled": "Због сигурносних разлога, садржај овог документа не може бити копиран.",
+  "PE.ApplicationController.errorFileNotAssembled": "Овај фајл је отворен из резервне копије са сервера и није сачуван у складишту.<br>Користите опцију \"Сачувај као...\" да га сачувате на драјв.",
+  "PE.ApplicationController.errorForcedViewMode": "Овај фајл је отворен у режиму прегледа.<br>Фајл је закључан за уређивање или ваша права приступа не дозвољавају уређивање.",
+  "PE.ApplicationController.txtOpenWarning": "Клик на овај линк може бити штетан за ваш уређај и податке. Да бисте заштитили свој рачунар, кликћите само на хипервезе које долазе из поузданих извора. Ова локација може бити несигурна:<br>%1<br>Да ли сте сигурни да желите да наставите?"
 }
