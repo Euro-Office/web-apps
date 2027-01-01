@@ -6,7 +6,8 @@
     "textEmail": "Email",
     "textPoweredBy": "Poháňaný ",
     "textTel": "Tel",
-    "textVersion": "Verzia"
+    "textVersion": "Verzia",
+    "textEditor": "Tabuľkový editor"
   },
   "Common": {
     "Collaboration": {
@@ -54,7 +55,10 @@
       "textOk": "OK",
       "textRestore": "Obnoviť",
       "textVersion": "Verzia",
-      "textVersionHistory": "História verzií"
+      "textVersionHistory": "História verzií",
+      "textWarningRestoreVersion": "Aktuálny súbor sa uloží do histórie verzií.",
+      "titleWarningRestoreVersion": "Obnoviť túto verziu?",
+      "txtErrorLoadHistory": "Načítanie histórie zlyhalo"
     }
   },
   "ContextMenu": {
@@ -83,7 +87,8 @@
     "textDoNotShowAgain": "Nezobrazovať znova",
     "txtWarnUrl": "Kliknutie na tento odkaz môže byť škodlivé pre Vaše zariadenie a Vaše dáta. Toto umiestnenie môže byť nebezpečné:<br>{0}<br>Ste si istý, že chcete pokračovať?",
     "warnMergeLostData": "Iba údaje z ľavej hornej bunky zostanú v zlúčenej bunke.<br>Ste si istý, že chcete pokračovať?",
-    "textOk": "OK"
+    "textOk": "OK",
+    "menuAutofill": "Automatické vyplnenie"
   },
   "Controller": {
     "Main": {
@@ -145,7 +150,65 @@
         "X Axis": "Os X",
         "Y Axis": "Os Y",
         "Years": "Roky",
-        "Your text here": "Tu napíšte svoj text"
+        "Your text here": "Tu napíšte svoj text",
+        "Office": "Kancelária",
+        "Bad": "Zlý/chybný",
+        "Input": "Vstup/vstupná jednotka",
+        "Linked Cell": "Spojená bunka",
+        "Qtr": "Štvrtina",
+        "Quarters": "Štvrtiny",
+        "Total": "Celkovo",
+        "Aspect": "Aspekt",
+        "Blue": "Modrá",
+        "Blue Green": "Modrozelená",
+        "Blue II": "Modrá II",
+        "Blue Warm": "Teplá modrá",
+        "Grayscale": "Odtiene sivej",
+        "Green Yellow": "Zelenožltá",
+        "Marquee": "Marquee",
+        "Median": "Medián",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oranžová",
+        "Orange Red": "Oranžovočervená",
+        "Paper": "Papier",
+        "Red": "Červená",
+        "Red Orange": "Červenooranžová",
+        "Red Violet": "Červenofialová",
+        "Slipstream": "Slipstream",
+        "Violet": "Fialová",
+        "Violet II": "Fialová II",
+        "Yellow": "Žltá",
+        "Yellow Orange": "Žltooranžová",
+        "20% - Accent1": "20 % - zvýraznenie1",
+        "20% - Accent2": "20 % - zvýraznenie2",
+        "20% - Accent3": "20 % - zvýraznenie3",
+        "20% - Accent4": "20 % - zvýraznenie4",
+        "20% - Accent5": "20 % - zvýraznenie5",
+        "20% - Accent6": "20 % - zvýraznenie6",
+        "40% - Accent1": "40 % - zvýraznenie1",
+        "40% - Accent2": "40 % - zvýraznenie2",
+        "40% - Accent3": "40 % - zvýraznenie3",
+        "40% - Accent4": "40 % - zvýraznenie4",
+        "40% - Accent5": "40 % - zvýraznenie5",
+        "40% - Accent6": "40 % - zvýraznenie6",
+        "60% - Accent1": "60 % - zvýraznenie1",
+        "60% - Accent2": "60 % - zvýraznenie2",
+        "60% - Accent3": "60 % - zvýraznenie3",
+        "60% - Accent4": "60 % - zvýraznenie4",
+        "60% - Accent5": "60 % - zvýraznenie5",
+        "60% - Accent6": "60 % - zvýraznenie6",
+        "Accent1": "Zvýraznenie1",
+        "Accent2": "Zvýraznenie2",
+        "Accent3": "Zvýraznenie3",
+        "Accent4": "Zvýraznenie4",
+        "Accent5": "Zvýraznenie5",
+        "Accent6": "Zvýraznenie6",
+        "Clear Filter (Alt+C)": "Vymazať filter (Alt+C)",
+        "Column Labels": "Označenia stĺpcov",
+        "Comma [0]": "Čiarka [0]",
+        "Currency [0]": "Mena [0]",
+        "Multi-Select (Alt+S)": "Viacnásobný výber (Alt+S)"
       },
       "textAnonymous": "Anonymný",
       "textBuyNow": "Navštíviť webovú stránku",
@@ -177,7 +240,12 @@
       "titleReadOnly": "Iba pre čítanie",
       "warnLicenseAnonymous": "Prístup pre anonymného užívateľa zamietnutý.<br>Tento dokument bude otvorený iba v režime čítania.",
       "warnLicenseBefore": "Licencia nie je aktívna.<br>Prosím kontaktujte svojho správcu.",
-      "titleLicenseExp": "Platnosť licencie uplynula"
+      "titleLicenseExp": "Platnosť licencie uplynula",
+      "warnLicenseExp": "Platnosť Vašej licencie skončila.<br>Obnovte si Vašu licenciu a načítajte stránku znova.",
+      "textNoMatches": "Žiadne zhody",
+      "textRequestMacros": "Makro odosiela požiadavku na URL. Chcete povoliť požiadavku na %1?",
+      "textDontUpdate": "Neaktualizovať",
+      "textWarnUpdateExternalData": "Tento zošit obsahuje prepojenia na jeden alebo viac externých zdrojov, ktoré môžu byť nebezpečné. Ak prepojeniam dôverujete, aktualizujte ich a získajte najnovšie údaje."
     }
   },
   "Error": {
@@ -293,7 +361,23 @@
     "textFormulaFilledFirstRowsOtherHaveData": "Vzorec vyplnený iba v prvých {0} riadkoch obsahuje údaje z dôvodu šetrenia pamäte. V tomto hárku je ďalších {1} riadkov s údajmi. Môžete ich vyplniť ručne.",
     "textFormulaFilledFirstRowsOtherIsEmpty": "Vzorec vyplnil iba prvých {0} riadkov, z dôvodu ušetrenia pamäte. Ostatné riadky v tomto hárku neobsahujú údaje.",
     "textInformation": "Informácia",
-    "textOk": "OK"
+    "textOk": "OK",
+    "errorSaveWatermark": "Tento súbor obsahuje vodoznak nad obrázkom odkazujúcim na inú doménu.<br>Ak chcete, aby bol vodoznak nad obrázkom v PDF viditeľný, aktualizujte odkaz tak, aby odkazoval na rovnakú doménu ako Váš dokument, alebo ho nahrajte zo svojho počítača.",
+    "errorToken": "Rámec platnosti zabezpečenia dokumentu nie je správne vytvorený.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "errorTokenExpire": "Rámec platnosti zabezpečenia dokumentu vypršal.<br>Prosím, kontaktujte svojho správcu dokumentového servera.",
+    "errorDeleteRowContainsLockedCell": "Pokúšate sa zmazať riadok, ktorý obsahuje uzamknuté bunky. Uzamknuté bunky môžu byť zmazané, pokiaľ je list zabezpečený.<br>Pre odstránenie uzamknutia bunky, vypnite zabezpečenie listu. Môže byť vyžadované heslo.",
+    "errorPivotGroup": "Vybrané objekty nie je možné zlúčiť",
+    "errorSingleColumnOrRowError": "Umiestnenie odkazu je chybné, pretože bunky nie sú na rovnakom riadku ale stĺpci.<br>Vyberte bunky na rovnakom riadku alebo stĺpci.",
+    "errorCircularReference": "Existuje jeden alebo viac cyklických odkazov, v ktorých vzorec priamo alebo nepriamo odkazuje na vlastnú bunku.<br>Skúste tieto odkazy odstrániť alebo zmeniť, prípadne presunúť vzorce do iných buniek.",
+    "errorDependentsNoFormulas": "Príkaz Sledovať následníkov nenašiel žiadne vzorce, ktoré odkazujú na aktívnu bunku.",
+    "errorFormulaInPivotFieldName": "V zostave kontingenčnej tabuľky nie je možné zadať vzorec ako názov položky alebo poľa.",
+    "errorLabledColumnsPivot": "Ak chcete vytvoriť zostavu kontingenčnej tabuľky, musíte použiť údaje usporiadané ako zoznam s označenými stĺpcami.",
+    "errorMacroUnavailableWarning": "Makro %1 nie je možné spustiť. Makro nemusí byť v tomto zošite k dispozícii alebo môžu byť všetky makrá zakázané.",
+    "errorPasteInPivot": "Túto zmenu nemožno pre vybrané bunky vykonať, pretože by ovplyvnila kontingenčnú tabuľku.<br>Na zmenu zostavy použite zoznam polí.",
+    "errorPasteSizeLimit": "Vkladaný obsah je príliš veľký. Namiesto toho otvorte samotný zdrojový súbor alebo vložte údaje po menších častiach.",
+    "errorPivotFieldNameExists": "Názov poľa kontingenčnej tabuľky už existuje.",
+    "errorPrecedentsNoValidRef": "Príkaz Sledovať predchodcov vyžaduje, aby aktívna bunka obsahovala vzorec s platnými odkazmi.",
+    "errorProtectedRange": "Tento rozsah nie je povolené upravovať."
   },
   "LongActions": {
     "advDRMPassword": "Heslo",
@@ -336,7 +420,10 @@
     "uploadImageTitleText": "Nahrávanie obrázku",
     "waitText": "Prosím čakajte...",
     "textContinue": "Pokračovať",
-    "textUndo": "Krok späť"
+    "textUndo": "Krok späť",
+    "textPaste": "Vložiť",
+    "confirmMaxChangesSize": "Veľkosť akcií prekračuje limit nastavený pre váš server.<br>Stlačením „Späť“ zrušíte poslednú akciu alebo stlačením „Pokračovať“ ponecháte akciu lokálne (aby sa nič nestratilo, musíte si súbor stiahnuť alebo skopírovať jeho obsah).",
+    "confirmLargePaste": "Vkladáte približne %1 buniek. Potrvá to najmenej %2 sekúnd a editor dovtedy nebude reagovať. Na pomalších počítačoch sa môže prerušiť spojenie so serverom. Pri takto veľkých údajoch radšej otvorte samotný zdrojový súbor, namiesto vkladania jeho obsahu.<br>Napriek tomu vložiť?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Upozornenie",
@@ -362,7 +449,8 @@
     "textTabColor": "Farba tabuľky/záložky",
     "textUnhide": "Odkryť",
     "textWarnDeleteSheet": "Pracovný hárok môže obsahovať údaje. Pokračovať v operácii?",
-    "textContinue": "Pokračovať"
+    "textContinue": "Pokračovať",
+    "warnAddSheetCsv": "Formát CSV nepodporuje ukladanie súboru s viacerými hárkami. Uloží sa iba aktívny hárok. Ak chcete zachovať všetky hárky, uložte súbor v inom formáte."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "V tomto dokumente máte neuložené zmeny. Kliknite na „Zostať na tejto stránke“ a počkajte na automatické uloženie. Kliknutím na „Opustiť túto stránku“ zahodíte všetky neuložené zmeny.",
@@ -372,7 +460,9 @@
     "btnRestartNow": "Teraz reštartovať",
     "textEnterNewFileName": "Zadajte nové meno súboru",
     "textRenameFile": "Premenovať súbor",
-    "textSwitchToDesktop": "Prepnúť na desktopový režim"
+    "textSwitchToDesktop": "Prepnúť na desktopový režim",
+    "textOk": "OK",
+    "textCloseHistory": "Zavrieť históriu"
   },
   "View": {
     "Add": {
@@ -436,7 +526,10 @@
       "txtSortSelected": "Zoradiť vybrané",
       "txtYes": "Áno",
       "textDone": "Hotovo",
-      "sCustom": "Vlastný"
+      "sCustom": "Vlastný",
+      "textDrawing": "Kreslenie",
+      "textPasteImageUrl": "Vložte URL adresu obrázka",
+      "textPictureFromStorage": "Obrázok z úložiska"
     },
     "Edit": {
       "notcriticalErrorTitle": "Upozornenie",
@@ -630,7 +723,22 @@
       "textSave": "Uložiť",
       "textStrikethrough": "Preškrtnutie",
       "textSubscript": "Dolný index",
-      "textSuperscript": "Horný index"
+      "textSuperscript": "Horný index",
+      "textArrange": "Upraviť/usporiadať/zarovnať",
+      "textBaseline": "Základná linka/základný",
+      "textSmallCaps": "Malé písmená",
+      "textCapitalization": "Veľké písmená",
+      "textDeleteImage": "Odstrániť obrázok",
+      "textDeleteLink": "Odstrániť odkaz",
+      "textLtrTextDirection": "Zľava doprava",
+      "textPictureFromStorage": "Obrázok z úložiska",
+      "textRtlTextDirection": "Sprava doľava",
+      "textTextDirection": "Smer textu",
+      "textCreateCustomFormat": "Vytvoriť vlastný formát",
+      "textCreateFormat": "Vytvoriť formát",
+      "textCustomFormat": "Vlastný formát",
+      "textCustomFormatWarning": "Vlastný formát čísla zadávajte opatrne. Tabuľkový editor nekontroluje vo vlastných formátoch chyby, ktoré môžu ovplyvniť súbor xlsx.",
+      "textEnterFormat": "Zadajte formát"
     },
     "Settings": {
       "advCSVOptions": "Vybrať možnosti CSV",
@@ -783,12 +891,20 @@
       "textSameAsSystem": "Rovnaké ako systémové",
       "textTheme": "Téma",
       "textVersionHistory": "História verzií",
-      "txtDe": "Nemčina"
+      "txtDe": "Nemčina",
+      "textNoMatches": "Žiadne zhody",
+      "textSheetRtl": "List sprava doľava",
+      "txtSr": "Srbčina (latinka)",
+      "txtSrcyrl": "Srbčina (cyrilika)",
+      "txtZhtw": "Čínština (tradičná)",
+      "warnDownloadCsv": "Formát CSV nepodporuje ukladanie súboru s viacerými hárkami ani žiadne prvky okrem textu.<br>Ak chcete do CSV uložiť iba aktívny hárok, stlačte OK.<br>Ak chcete uložiť celý zošit so všetkými funkciami, kliknite na Zrušiť a vyberte iný formát.",
+      "warnDownloadOds": "Uloženie tohto súboru môže pre obmedzenú podporu formátu spôsobiť stratu niektorých vzorcov, formátovania buniek alebo vložených objektov.<br>Naozaj chcete pokračovať?"
     }
   },
   "Draw": {
     "textColor": "Farba",
     "textCustomColor": "Vlastná farba",
-    "textOpacity": "Priehľadnosť"
+    "textOpacity": "Priehľadnosť",
+    "textLineSize": "Hrúbka čiary"
   }
 }
