@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Teljes képernyő",
   "VE.ApplicationView.txtPrint": "Nyomtatás",
   "VE.ApplicationView.txtSearch": "Keresés",
-  "VE.ApplicationView.txtShare": "Megosztás"
+  "VE.ApplicationView.txtShare": "Megosztás",
+  "VE.ApplicationController.errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+  "VE.ApplicationController.errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
 }

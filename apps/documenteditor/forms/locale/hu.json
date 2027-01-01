@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "Nyomtatás",
   "DE.Views.ApplicationView.txtSearch": "Keresés",
   "DE.Views.ApplicationView.txtShare": "Megosztás",
-  "DE.Views.ApplicationView.txtTheme": "Felhasználói felület témája"
+  "DE.Views.ApplicationView.txtTheme": "Felhasználói felület témája",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
 }

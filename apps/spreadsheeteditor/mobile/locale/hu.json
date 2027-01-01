@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "A maximális dokumentum méret elérve.",
     "uploadImageExtMessage": "Ismeretlen képformátum.",
     "uploadImageFileCountMessage": "Nincs kép feltöltve.",
-    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB."
+    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB.",
+    "errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+    "errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést.",
+    "errorPasteSizeLimit": "A beillesztendő adat túl nagy. Nyissa meg inkább magát a forrásfájlt, vagy illessze be az adatokat kisebb részletekben."
   },
   "LongActions": {
     "advDRMPassword": "Jelszó",
@@ -424,7 +427,9 @@
     "txtEditingMode": "Szerkesztési mód beállítása...",
     "uploadImageTextText": "Kép feltöltése...",
     "uploadImageTitleText": "Kép feltöltése",
-    "waitText": "Kérjük várjon..."
+    "waitText": "Kérjük várjon...",
+    "confirmLargePaste": "Körülbelül %1 cellát illeszt be. Ez legalább %2 másodpercig tart, és addig a szerkesztő nem reagál. Lassabb gépeken megszakadhat a kapcsolat a kiszolgálóval. Ilyen nagy adatmennyiség esetén a tartalom beillesztése helyett nyissa meg magát a forrásfájlt.<br>Mégis beilleszti?",
+    "textPaste": "Beillesztés"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Figyelmeztetés",
@@ -529,7 +534,8 @@
       "txtNotUrl": "Ennek a mezőnek URL formátumúnak kell lennie, pl.: „http://www.pelda.hu”",
       "txtSorting": "Rendezés",
       "txtSortSelected": "Kiválasztottak rendezése",
-      "txtYes": "Igen"
+      "txtYes": "Igen",
+      "textPictureFromStorage": "Kép tárhelyből"
     },
     "Edit": {
       "notcriticalErrorTitle": "Figyelmeztetés",
@@ -737,7 +743,8 @@
       "textYen": "Jen",
       "txtNotUrl": "Ennek a mezőnek URL formátumúnak kell lennie, pl.: „http://www.pelda.hu”",
       "txtSortHigh2Low": "A legnagyobbtól a legkisebbig rendez",
-      "txtSortLow2High": "Legkisebbtől legnagyobbig rendez"
+      "txtSortLow2High": "Legkisebbtől legnagyobbig rendez",
+      "textPictureFromStorage": "Kép tárhelyből"
     },
     "Settings": {
       "advCSVOptions": "Válasszon a CSV beállítások közül",

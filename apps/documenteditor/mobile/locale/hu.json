@@ -67,7 +67,8 @@
     "textTableSize": "Táblázat mérete",
     "textWithBlueLinks": "Kék linkkel",
     "textWithPageNumbers": "Oldalszámokkal",
-    "txtNotUrl": "A mező URL-címének a \"http://www.example.com\" formátumban kell lennie"
+    "txtNotUrl": "A mező URL-címének a \"http://www.example.com\" formátumban kell lennie",
+    "textPictureFromStorage": "Kép tárhelyből"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Szövegtördelés",
     "textYourOption": "Az Ön opciója",
     "txtHeight": "Magasság",
-    "txtWidth": "Szélesség"
+    "txtWidth": "Szélesség",
+    "textPictureFromStorage": "Kép tárhelyből"
   },
   "Error": {
     "convertationTimeoutText": "A átalakítás időkorlátja lejárt.",
@@ -492,7 +494,9 @@
     "uploadDocSizeMessage": "A maximális dokumentum méret elérve.",
     "uploadImageExtMessage": "Ismeretlen képformátum.",
     "uploadImageFileCountMessage": "Nincs kép feltöltve.",
-    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB."
+    "uploadImageSizeMessage": "A kép túl nagy. A maximális méret 25 MB.",
+    "errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+    "errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést."
   },
   "LongActions": {
     "applyChangesTextText": "Adatok betöltése...",
@@ -823,7 +827,9 @@
     "txtDownloadTxt": "TXT letöltése",
     "txtIncorrectPwd": "Érvénytelen jelszó",
     "txtOk": "Rendben",
-    "txtProtected": "A jelszó megadása és a fájl megnyitása után az aktuális fájl jelszava visszaáll"
+    "txtProtected": "A jelszó megadása és a fájl megnyitása után az aktuális fájl jelszava visszaáll",
+    "textHidePassword": "Jelszó elrejtése",
+    "textShowPassword": "Jelszó megjelenítése"
   },
   "Toolbar": {
     "btnRestartNow": "Újraindítás most",

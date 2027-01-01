@@ -467,5 +467,18 @@
   "VE.Views.PrintWithPreview.txtPrintUsingSystemDialog": "Nyomtatás a rendszer párbeszédpanel használatával",
   "VE.Views.PrintWithPreview.txtWaitingForPrinters": "Várakozás a nyomtatókra",
   "VE.Views.ViewTab.textLine": "Vonal",
-  "VE.Views.ViewTab.textTabStyle": "Lap stílus"
+  "VE.Views.ViewTab.textTabStyle": "Lap stílus",
+  "Common.Translation.tipFileLockedBy": "A dokumentumot %1 zárolta szerkesztésre. A módosításokat elvégezheti, és helyi másolatként később is elmentheti.",
+  "Common.Views.ShortcutsEditDialog.txtInputPlaceholder": "Írja be a kívánt parancsikont",
+  "Common.Views.ShortcutsEditDialog.txtNewShortcut": "Új parancsikon",
+  "Common.Views.ShortcutsEditDialog.txtTitle": "Parancsikon szerkesztése",
+  "Common.Views.ShortcutsEditDialog.txtTypeDesiredShortcut": "Írja be a kívánt parancsikont",
+  "VE.Controllers.Main.errorFileNotAssembled": "Ez a fájl a kiszolgáló biztonsági másolatából van megnyitva, és nincs a tárhelyre mentve.<br>A meghajtóra mentéshez használja a „Mentés másként...” lehetőséget.",
+  "VE.Controllers.Main.errorForcedViewMode": "Ez a fájl megtekintési módban van megnyitva.<br>A fájl szerkesztésre zárolt, vagy a hozzáférési jogai nem engedélyezik a szerkesztést.",
+  "VE.Controllers.Search.textReplaceSkipped": "A csere megtörtént. {0} események kihagyásra kerültek.",
+  "VE.Views.FileMenuPanels.DocumentInfo.txtCommon": "Közös",
+  "VE.Views.FileMenuPanels.Settings.strFontRender": "Betűtípus ajánlás",
+  "VE.Views.PrintWithPreview.txtEmptyTable": "Nincs mit nyomtatni, mert a diagram üres",
+  "VE.Views.PrintWithPreview.txtOf": "-ból/ből {0}",
+  "VE.Views.PrintWithPreview.txtPrintSides": "Oldalak nyomtatása"
 }
