@@ -203,5 +203,12 @@
   "DE.Views.ApplicationView.txtSearch": "Cercar",
   "DE.Views.ApplicationView.txtShare": "Compartir",
   "DE.Views.ApplicationView.txtTheme": "Tema de la interfície",
-  "DE.Views.ApplicationView.textMultiplePages": "Diverses pàgines"
+  "DE.Views.ApplicationView.textMultiplePages": "Diverses pàgines",
+  "DE.Controllers.ApplicationController.errorCopyDisabled": "Per motius de seguretat, no es pot copiar el contingut d'aquest document.",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Aquest fitxer s'ha obert des d'una còpia de seguretat del servidor i no s'ha desat a l'emmagatzematge.<br>Utilitza l'opció \"Desa com a...\" per desar-lo en una unitat.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Aquest fitxer s'ha obert en mode de visualització.<br>El fitxer està bloquejat per a l'edició o els teus drets d'accés no permeten editar-lo.",
+  "DE.Controllers.ApplicationController.helpTextFillStatus": "Aquest formulari està preparat per emplenar-lo per rols. Fes clic al botó d'estat per comprovar la fase d'emplenament.",
+  "DE.Controllers.ApplicationController.textSubmitOk": "El formulari PDF s'ha desat a la secció Completat.",
+  "DE.Controllers.ApplicationController.tipLicenseUsersExceeded": "El document s'ha obert en mode només de lectura perquè s'ha arribat al nombre màxim d'usuaris que la llicència permet per editar documents.<br><br>Torna-ho a provar més tard o contacta amb el propietari del document si necessites accés d'edició.",
+  "DE.Controllers.ApplicationController.txtSignedForm": "Aquest document s'ha signat i no es pot editar."
 }
