@@ -143,7 +143,9 @@
         "Y Axis": "Eixo Y",
         "Yellow": "Amarelo",
         "Yellow Orange": "Amarelo alaranjado",
-        "Your text here": "O seu texto aqui"
+        "Your text here": "O seu texto aqui",
+        "Marquee": "Marquee",
+        "Slipstream": "Slipstream"
       },
       "textAnonymous": "Anónimo",
       "textBuyNow": "Visitar site",
@@ -174,10 +176,12 @@
       "warnLicenseExp": "A sua licença caducou. Renove a sua licença e recarregue a página.",
       "warnLicenseLimitedNoAccess": "A licença caducou. Não tem acesso à edição de documentos. Por favor contacte o seu administrador.",
       "warnLicenseLimitedRenewed": "Tem que renovar a sua licença. A edição de documentos está com funcionalidades limitadas.<br>Contacte o administrador para obter acesso total.",
-      "warnNoLicense": "Atingiu o limite de ligações simultâneas aos editores %1. Este documento será aberto no modo de leitura.<br>Contacte a equipa comercial %1 para saber mais sobre os termos de licenciamento.",
+      "warnNoLicense": "Atingiu o limite de ligações simultâneas a %1 editores. Este documento será aberto apenas para visualização. Contacte a %1 equipa de vendas para consultar os termos de atualização para si.",
       "warnNoLicenseUsers": "Atingiu o limite de utilizadores para os editores %1. Contacte a equipa comercial %1 para obter mais informações.",
       "warnProcessRightsChange": "Não tem permissões para editar este ficheiro.",
-      "titleReadOnly": "Modo de Leitura"
+      "titleReadOnly": "Modo de Leitura",
+      "tipLicenseExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de ligações simultâneas permitido pela licença.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+      "tipLicenseUsersExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de utilizadores permitido pela licença para editar documentos.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição."
     }
   },
   "Error": {
@@ -230,7 +234,11 @@
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
     "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB.",
-    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados."
+    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados.",
+    "criticalErrorExtTextClose": "Prima 'OK' para fechar o editor.",
+    "errorFileNotAssembled": "Este ficheiro foi aberto a partir de uma cópia de segurança do servidor e não está guardado no armazenamento.<br>Utilize a opção 'Guardar como...' para o guardar numa unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto no modo de visualização.<br>O ficheiro está bloqueado para edição ou os seus direitos de acesso não permitem a edição.",
+    "errorSaveWatermark": "Este ficheiro contém uma imagem de marca d'água ligada a outro domínio.<br>Para a tornar visível no PDF, atualize a imagem da marca d'água para que seja ligada a partir do mesmo domínio que o documento, ou carregue-a a partir do seu computador."
   },
   "LongActions": {
     "applyChangesTextText": "A carregar dados...",
@@ -274,7 +282,9 @@
     "textCloseHistory": "Fechar histórico",
     "textEnterNewFileName": "Introduza um novo nome para o ficheiro",
     "textRenameFile": "Mudar nome do ficheiro",
-    "textOk": "Ok"
+    "textOk": "Ok",
+    "btnRestartNow": "Reiniciar agora",
+    "textSwitchToDesktop": "Mudar para computador"
   },
   "View": {
     "Add": {
@@ -317,7 +327,9 @@
       "textSlideNumber": "Número do diapositivo",
       "textTable": "Tabela",
       "textTableSize": "Tamanho da tabela",
-      "txtNotUrl": "Este campo deve ser um URL no formato \"http://www.exemplo.com\""
+      "txtNotUrl": "Este campo deve ser um URL no formato \"http://www.exemplo.com\"",
+      "textDrawing": "Desenho",
+      "textPictureFromStorage": "Imagem do armazenamento"
     },
     "Edit": {
       "notcriticalErrorTitle": "Aviso",
@@ -487,7 +499,13 @@
       "textBaseline": "Linha base",
       "textCellSize": "Tamanho da célula",
       "txtHeight": "Altura",
-      "txtWidth": "Largura"
+      "txtWidth": "Largura",
+      "textCapitalization": "Maiúsculas/minúsculas",
+      "textLtrTextDirection": "Da esquerda para a direita",
+      "textPictureFromStorage": "Imagem do armazenamento",
+      "textResetBackground": "Repor fundo",
+      "textRtlTextDirection": "Da direita para a esquerda",
+      "textTextDirection": "Direção do texto"
     },
     "Settings": {
       "mniSlideStandard": "Padrão (4:3)",
@@ -555,12 +573,14 @@
       "textUnitOfMeasurement": "Unidade de medida",
       "textUploaded": "Carregado",
       "textVersion": "Versão",
-      "textVersionHistory": "Histórico de versões"
+      "textVersionHistory": "Histórico de versões",
+      "textLoopSlideshow": "Repetir apresentação de diapositivos"
     }
   },
   "Draw": {
     "textOpacity": "Opacidade",
     "textColor": "Cor",
-    "textCustomColor": "Cor personalizada"
+    "textCustomColor": "Cor personalizada",
+    "textLineSize": "Tamanho da linha"
   }
 }

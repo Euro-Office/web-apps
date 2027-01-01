@@ -5,7 +5,9 @@
     "textBack": "Recuar",
     "textEmail": "Email",
     "textVersion": "Versão",
-    "textPoweredBy": "Disponibilizado por"
+    "textPoweredBy": "Disponibilizado por",
+    "textTel": "Tel",
+    "textEditor": "Visualizador de diagramas"
   },
   "Common": {
     "Collaboration": {
@@ -66,7 +68,10 @@
       "warnLicenseBefore": "Licença inativa.<br>Contacte o administrador de sistemas.",
       "warnLicenseLimitedRenewed": "Tem que renovar a sua licença. A edição de documentos está com funcionalidades limitadas.<br>Contacte o administrador para obter acesso total.",
       "warnNoLicenseUsers": "Atingiu o limite de utilizadores para os editores %1. Contacte a equipa comercial %1 para obter mais informações.",
-      "warnProcessRightsChange": "Não tem permissões para editar este ficheiro."
+      "warnProcessRightsChange": "Não tem permissões para editar este ficheiro.",
+      "tipLicenseExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de ligações simultâneas permitido pela licença.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+      "tipLicenseUsersExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de utilizadores permitido pela licença para editar documentos.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+      "warnNoLicense": "Atingiu o limite de ligações simultâneas a %1 editores. Este documento será aberto apenas para visualização. Contacte a %1 equipa de vendas para consultar os termos de atualização para si."
     }
   },
   "Error": {
@@ -114,7 +119,11 @@
     "unknownErrorText": "Erro desconhecido.",
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
-    "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB."
+    "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB.",
+    "criticalErrorExtTextClose": "Prima 'OK' para fechar o editor.",
+    "errorFileNotAssembled": "Este ficheiro foi aberto a partir de uma cópia de segurança do servidor e não está guardado no armazenamento.<br>Utilize a opção 'Guardar como...' para o guardar numa unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto no modo de visualização.<br>O ficheiro está bloqueado para edição ou os seus direitos de acesso não permitem a edição.",
+    "errorSaveWatermark": "Este ficheiro contém uma imagem de marca d'água ligada a outro domínio.<br>Para a tornar visível no PDF, atualize a imagem da marca d'água para que seja ligada a partir do mesmo domínio que o documento, ou carregue-a a partir do seu computador."
   },
   "LongActions": {
     "downloadTextText": "A descarregar documento...",
@@ -153,7 +162,9 @@
     "textEnterNewFileName": "Introduza o nome para o ficheiro",
     "leaveButtonText": "Sair da página",
     "stayButtonText": "Ficar na página",
-    "textRenameFile": "Mudar nome do ficheiro"
+    "textRenameFile": "Mudar nome do ficheiro",
+    "btnRestartNow": "Reiniciar agora",
+    "textSwitchToDesktop": "Mudar para computador"
   },
   "View": {
     "Edit": {
@@ -199,7 +210,11 @@
       "textSubject": "Assunto",
       "textTheme": "Tema",
       "textTitle": "Título",
-      "textUploaded": "Carregado"
+      "textUploaded": "Carregado",
+      "textTel": "tel:",
+      "textVisioInfo": "Informações do Visualizador de diagramas",
+      "textVisioSettings": "Definições do Visualizador de diagramas",
+      "textVisioTitle": "Título do Visualizador de diagramas"
     }
   }
 }

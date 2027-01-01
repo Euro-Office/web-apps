@@ -65,7 +65,10 @@
     "textTableSize": "Tamanho da tabela",
     "textWithBlueLinks": "Com ligações azuis",
     "textWithPageNumbers": "Com números de página",
-    "txtNotUrl": "Este campo deve ser um URL no formato \"http://www.exemplo.com\""
+    "txtNotUrl": "Este campo deve ser um URL no formato \"http://www.exemplo.com\"",
+    "textDrawing": "Desenho",
+    "textPictureFromStorage": "Imagem do armazenamento",
+    "textRemovePicture": "Remover imagem"
   },
   "Common": {
     "Collaboration": {
@@ -231,7 +234,8 @@
   "Draw": {
     "textColor": "Cor",
     "textCustomColor": "Cor personalizada",
-    "textOpacity": "Opacidade"
+    "textOpacity": "Opacidade",
+    "textLineSize": "Tamanho da linha"
   },
   "Edit": {
     "notcriticalErrorTitle": "Aviso",
@@ -419,7 +423,12 @@
     "textCellSize": "Tamanho de linhas e de colunas",
     "textWrapText": "Moldar texto",
     "txtHeight": "Altura",
-    "txtWidth": "Largura"
+    "txtWidth": "Largura",
+    "textCapitalization": "Maiúsculas/minúsculas",
+    "textLtrTextDirection": "Da esquerda para a direita",
+    "textPictureFromStorage": "Imagem do armazenamento",
+    "textRtlTextDirection": "Da direita para a esquerda",
+    "textTextDirection": "Direção do texto"
   },
   "Error": {
     "convertationTimeoutText": "Excedeu o tempo limite de conversão.",
@@ -481,7 +490,13 @@
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Nenhuma imagem foi carregada.",
     "uploadImageSizeMessage": "A imagem é demasiado grande. O tamanho máximo é de 25 MB.",
-    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados."
+    "errorCopyDisabled": "Por motivos de segurança, os conteúdos deste documento não podem ser copiados.",
+    "criticalErrorExtTextClose": "Prima 'OK' para fechar o editor.",
+    "errorFileNotAssembled": "Este ficheiro foi aberto a partir de uma cópia de segurança do servidor e não está guardado no armazenamento.<br>Utilize a opção 'Guardar como...' para o guardar numa unidade.",
+    "errorForcedViewMode": "Este ficheiro está aberto no modo de visualização.<br>O ficheiro está bloqueado para edição ou os seus direitos de acesso não permitem a edição.",
+    "errorEditProtectedRange": "Não tem permissão para editar esta seleção porque está protegida.",
+    "errorPDFFormsLocked": "Não é possível executar a ação, pois esta causa alterações em formulários bloqueados.",
+    "errorSaveWatermark": "Este ficheiro contém uma imagem de marca d'água ligada a outro domínio.<br>Para a tornar visível no PDF, atualize a imagem da marca d'água para que seja ligada a partir do mesmo domínio que o documento, ou carregue-a a partir do seu computador."
   },
   "LongActions": {
     "applyChangesTextText": "A carregar dados...",
@@ -613,7 +628,19 @@
       "Yellow": "Amarelo",
       "Yellow Orange": "Amarelo alaranjado",
       "Your text here": "O seu texto aqui",
-      "Zero Divide": "Divisão por zero"
+      "Zero Divide": "Divisão por zero",
+      "Default Paragraph Font": "Tipo de letra de parágrafo predefinido",
+      "Emphasis": "Ênfase",
+      "endnote reference": "Referência de nota de fim",
+      "footnote reference": "Referência de nota de rodapé",
+      "Intense Emphasis": "Ênfase intensa",
+      "Intense Reference": "Referência intensa",
+      "Marquee": "Marquee",
+      "No List": "Sem lista",
+      "Slipstream": "Slipstream",
+      "Strong": "Forte",
+      "Subtle Emphasis": "Ênfase subtil",
+      "Subtle Reference": "Referência subtil"
     },
     "textAnonymous": "Anónimo",
     "textBuyNow": "Visitar website",
@@ -655,7 +682,10 @@
     "warnNoLicenseUsers": "Atingiu o limite de %1 editores. Contacte a equipa comercial %1 para obter mais informações.",
     "warnProcessRightsChange": "Não tem autorização para editar este ficheiro.",
     "titleReadOnly": "Modo de Leitura",
-    "txtSignedForm": "Este documento foi assinado e não pode ser editado."
+    "txtSignedForm": "Este documento foi assinado e não pode ser editado.",
+    "tipLicenseExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de ligações simultâneas permitido pela licença.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+    "tipLicenseUsersExceeded": "O documento está aberto em modo de apenas leitura, uma vez que foi atingido o número máximo de utilizadores permitido pela licença para editar documentos.\n\nTente novamente mais tarde ou contacte o proprietário do documento se precisar de acesso para edição.",
+    "textConvertForm": "Descarregue o ficheiro como PDF para guardar o formulário no formato pronto para preenchimento."
   },
   "Settings": {
     "advDRMOptions": "Ficheiro protegido",
@@ -795,7 +825,11 @@
     "txtDownloadTxt": "Descarregar TXT",
     "txtIncorrectPwd": "A palavra-passe está incorreta",
     "txtOk": "OK",
-    "txtProtected": "Assim que introduzir uma palavra-passe e abrir o ficheiro, a palavra-passe atual será reposta"
+    "txtProtected": "Assim que introduzir uma palavra-passe e abrir o ficheiro, a palavra-passe atual será reposta",
+    "textHidePassword": "Ocultar palavra-passe",
+    "textShowPassword": "Mostrar palavra-passe",
+    "textDrawing": "Desenho",
+    "textHyphenation": "Hifenização"
   },
   "Toolbar": {
     "btnSend": "Enviar",
@@ -809,6 +843,8 @@
     "textRenameFile": "Mudar nome do ficheiro",
     "textSwitchedMobileView": "Alterado para vista móvel",
     "textSwitchedStandardView": "Alterado para a vista predefinida",
-    "warnEmptyRequiredField": "Preencha todos os campos obrigatórios para enviar o formulário."
+    "warnEmptyRequiredField": "Preencha todos os campos obrigatórios para enviar o formulário.",
+    "btnRestartNow": "Reiniciar agora",
+    "textSwitchToDesktop": "Mudar para computador"
   }
 }
