@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "Përshtatet me gjerësinë",
   "PDFE.Views.ViewTab.tipHeadings": "Tituj",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Temë e ndërfaqes",
-  "PDFE.Views.ViewTab.tipRecognize": "Redakto tekstin"
+  "PDFE.Views.ViewTab.tipRecognize": "Redakto tekstin",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Ruaj skedarin automatikisht çdo",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuta",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Ruan skedarin aty ku ndodhet, si me Ctrl+S. Vetëm për skedarët Office (docx, xlsx, pptx) dhe PDF; një skedar i ri duhet të ruhet njëherë më parë.",
+  "Common.Translation.tipFileLockedBy": "Dokumenti është i mbyllur për redaktim nga %1. Mund të bëni ndryshime dhe ta ruani si kopje lokale më vonë.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Fshini makrot",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+  "PDFE.Controllers.Main.errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin.",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Shtoni lehtësisht lidhje me një burim të jashtëm ose me një faqe brenda skedarit aktual.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Krijoni & redaktoni lidhje",
+  "PDFE.Views.Toolbar.tipCommentNext": "Te komenti tjetër",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Te komenti i mëparshëm",
+  "PDFE.Views.Toolbar.txtCommentNext": "Komenti tjetër",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Komenti i mëparshëm"
 }

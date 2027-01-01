@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Ekran i plotë",
   "VE.ApplicationView.txtPrint": "Printoni",
   "VE.ApplicationView.txtSearch": "Gjej",
-  "VE.ApplicationView.txtShare": "Shpërndaj"
+  "VE.ApplicationView.txtShare": "Shpërndaj",
+  "VE.ApplicationController.errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+  "VE.ApplicationController.errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
 }

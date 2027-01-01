@@ -242,7 +242,9 @@
     "unknownErrorText": "Gabim i panjohur",
     "uploadImageExtMessage": "Format i panjohur i fotos.",
     "uploadImageFileCountMessage": "Fotot nuk janë ngarkuar.",
-    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB."
+    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB.",
+    "errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+    "errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
   },
   "LongActions": {
     "applyChangesTextText": "Ngarkimi i të dhënave...",
@@ -332,7 +334,8 @@
       "textSlideNumber": "Numri i slajdeve",
       "textTable": "Tabelë",
       "textTableSize": "Madhësia e tabelës",
-      "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\""
+      "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
+      "textPictureFromStorage": "Pikturë nga ruajtja"
     },
     "Edit": {
       "notcriticalErrorTitle": "Paralajmërim",
@@ -507,7 +510,8 @@
       "textZoomOut": "Zmadho jashtë",
       "textZoomRotate": "Zmadho dhe Rrotullo",
       "txtHeight": "Lartësi",
-      "txtWidth": "Gjerësia"
+      "txtWidth": "Gjerësia",
+      "textPictureFromStorage": "Pikturë nga ruajtja"
     },
     "Settings": {
       "mniSlideStandard": "Standardi (4:3)",

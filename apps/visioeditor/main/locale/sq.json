@@ -477,5 +477,8 @@
   "VE.Views.ViewTab.textZoom": "Zmadhoj",
   "VE.Views.ViewTab.tipFitPage": "Përshtatet me faqen",
   "VE.Views.ViewTab.tipFitWidth": "Përshtatet me gjerësinë",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Temë e ndërfaqes"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Temë e ndërfaqes",
+  "Common.Translation.tipFileLockedBy": "Dokumenti është i mbyllur për redaktim nga %1. Mund të bëni ndryshime dhe ta ruani si kopje lokale më vonë.",
+  "VE.Controllers.Main.errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+  "VE.Controllers.Main.errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin."
 }

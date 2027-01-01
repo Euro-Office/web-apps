@@ -380,7 +380,10 @@
     "uploadDocSizeMessage": "Kufiri maksimal i madhësisë së dokumentit është tejkaluar.",
     "uploadImageExtMessage": "Format i panjohur i fotos.",
     "uploadImageFileCountMessage": "Fotot nuk janë ngarkuar.",
-    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB."
+    "uploadImageSizeMessage": "Fotoja është shumë e madhe. Madhësia maksimale është 25MB.",
+    "errorFileNotAssembled": "Ky skedar është hapur nga një kopje rezervë e serverit dhe nuk është ruajtur në hapësirën ruajtëse.<br>Përdorni opsionin 'Ruaj si...' për ta ruajtur në një disk.",
+    "errorForcedViewMode": "Ky skedar është hapur në modalitetin e shikimit.<br>Skedari është i mbyllur për redaktim ose të drejtat tuaja të aksesit nuk lejojnë redaktimin.",
+    "errorPasteSizeLimit": "Kjo ngjitje është shumë e madhe. Hapni vetë skedarin burimor ose ngjitni të dhënat në pjesë më të vogla."
   },
   "LongActions": {
     "advDRMPassword": "Fjalëkalimi",
@@ -424,7 +427,9 @@
     "txtEditingMode": "Vendosni mënyrën e redaktimit",
     "uploadImageTextText": "Fotoja po ngarkohet...",
     "uploadImageTitleText": "Foto po ngarkohet",
-    "waitText": "Ju lutem, prisni..."
+    "waitText": "Ju lutem, prisni...",
+    "textPaste": "Ngjit",
+    "confirmLargePaste": "Po ngjitni rreth %1 qeliza. Kjo do të zgjasë të paktën %2 sekonda dhe redaktori nuk do të përgjigjet derisa të përfundojë. Në kompjuterë më të ngadaltë lidhja me serverin mund të humbasë. Për të dhëna kaq të mëdha, hapni vetë skedarin burimor në vend që të ngjitni përmbajtjen e tij.<br>Të ngjitet gjithsesi?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Paralajmërim",
@@ -529,7 +534,8 @@
       "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
       "txtSorting": "Rendtitjen",
       "txtSortSelected": "Renditja e zgjedhur",
-      "txtYes": "Po"
+      "txtYes": "Po",
+      "textPictureFromStorage": "Pikturë nga ruajtja"
     },
     "Edit": {
       "notcriticalErrorTitle": "Paralajmërim",
@@ -737,7 +743,8 @@
       "textYen": "Jen",
       "txtNotUrl": "Kjo fushë duhet të jetë në formatin URL \"http://www.example.com\"",
       "txtSortHigh2Low": "Rendit më të lartën në më të ultën",
-      "txtSortLow2High": "Rendit më të ultën në më të lartën"
+      "txtSortLow2High": "Rendit më të ultën në më të lartën",
+      "textPictureFromStorage": "Pikturë nga ruajtja"
     },
     "Settings": {
       "advCSVOptions": "Zgjidh opsionin CSV ",
