@@ -67,7 +67,8 @@
     "textRequired": "Required",
     "textPasteImageUrl": "Paste an image URL",
     "textDrawing": "Drawing",
-    "textRemovePicture": "Remove picture"
+    "textRemovePicture": "Remove picture",
+    "textPictureFromStorage": "Hình ảnh từ bộ nhớ"
   },
   "Common": {
     "Collaboration": {
@@ -424,7 +425,8 @@
     "textWrapText": "Wrap Text",
     "textLtrTextDirection": "Left-to-right",
     "textRtlTextDirection": "Right-to-left",
-    "textTextDirection": "Text Direction"
+    "textTextDirection": "Text Direction",
+    "textPictureFromStorage": "Hình ảnh từ bộ nhớ"
   },
   "Error": {
     "convertationTimeoutText": "Đã quá thời gian chờ chuyển đổi.",
@@ -490,7 +492,9 @@
     "errorPDFFormsLocked": "The action cannot be performed as it causes changes in locked forms.",
     "errorEditProtectedRange": "You are not allowed to edit this selection because it is protected.",
     "criticalErrorExtTextClose": "Press 'OK' to close the editor.",
-    "errorCopyDisabled": "For security reasons, the contents of this document cannot be copied."
+    "errorCopyDisabled": "Ví lý do bảo mật, nội dung trong tài liệu này không thể được sao chép.",
+    "errorFileNotAssembled": "Tệp này được mở từ bản sao lưu trên máy chủ và chưa được lưu vào bộ lưu trữ.<br>Hãy dùng tùy chọn 'Lưu dưới dạng...' để lưu tệp vào ổ đĩa.",
+    "errorForcedViewMode": "Tệp này được mở ở chế độ xem.<br>Tệp bị khóa để chỉnh sửa hoặc quyền truy cập của bạn không cho phép chỉnh sửa."
   },
   "LongActions": {
     "applyChangesTextText": "Đang tải dữ liệu...",
@@ -855,7 +859,9 @@
     "textClose": "Close",
     "textDrawing": "Drawing",
     "textHyphenation": "Hyphenation",
-    "textOpenLocation": "Open location"
+    "textOpenLocation": "Open location",
+    "textShowPassword": "Hiện mật khẩu",
+    "textHidePassword": "Ẩn mật khẩu"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "You have unsaved changes. Click 'Stay on this Page' to wait for autosave. Click 'Leave this Page' to discard all the unsaved changes.",

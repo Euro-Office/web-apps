@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Toàn màn hình",
   "PE.ApplicationView.txtPrint": "In",
   "PE.ApplicationView.txtSearch": "Tìm",
-  "PE.ApplicationView.txtShare": "Chia sẻ"
+  "PE.ApplicationView.txtShare": "Chia sẻ",
+  "PE.ApplicationController.errorFileNotAssembled": "Tệp này được mở từ bản sao lưu trên máy chủ và chưa được lưu vào bộ lưu trữ.<br>Hãy dùng tùy chọn 'Lưu dưới dạng...' để lưu tệp vào ổ đĩa.",
+  "PE.ApplicationController.errorForcedViewMode": "Tệp này được mở ở chế độ xem.<br>Tệp bị khóa để chỉnh sửa hoặc quyền truy cập của bạn không cho phép chỉnh sửa."
 }
