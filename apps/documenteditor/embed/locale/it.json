@@ -73,5 +73,7 @@
   "DE.ApplicationView.txtFullScreen": "Schermo intero",
   "DE.ApplicationView.txtPrint": "Stampa",
   "DE.ApplicationView.txtSearch": "Trova",
-  "DE.ApplicationView.txtShare": "Condividi"
+  "DE.ApplicationView.txtShare": "Condividi",
+  "DE.ApplicationController.errorFileNotAssembled": "Questo file è aperto da una copia di backup del server e non è salvato nell'archivio.<br>Usa l'opzione 'Salva come...' per salvarlo su un'unità.",
+  "DE.ApplicationController.errorForcedViewMode": "Questo file è aperto in modalità di visualizzazione.<br>Il file è bloccato per la modifica oppure i tuoi diritti di accesso non consentono la modifica."
 }
