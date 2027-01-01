@@ -2775,7 +2775,7 @@
   "PDFE.Views.Toolbar.mniCapitalizeWords": "Stort begyndelsesbogstav i hvert ord",
   "PDFE.Views.Toolbar.mniInsertSSE": "Indsæt regneark",
   "PDFE.Views.Toolbar.mniLowerCase": "små bogstaver",
-  "PDFE.Views.Toolbar.mniSentenceCase": "Stort begyndelsesbogstav i sætninger.",
+  "PDFE.Views.Toolbar.mniSentenceCase": "Stort begyndelsesbogstav i sætninger",
   "PDFE.Views.Toolbar.mniToggleCase": "Byt om på store og små bogstaver",
   "PDFE.Views.Toolbar.mniUpperCase": "Store bogstaver",
   "PDFE.Views.Toolbar.strMenuNoFill": "Intet fyld",
@@ -3087,5 +3087,12 @@
   "Common.Translation.tipFileLockedBy": "Dokumentet er låst for redigering af %1. Du kan foretage ændringer og gemme det som en lokal kopi senere.",
   "Common.Controllers.Desktop.txtAutoSaveFile": "Gem filen automatisk med",
   "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutters mellemrum",
-  "Common.Controllers.Desktop.tipAutoSaveFile": "Gemmer filen der, hvor den ligger, som med Ctrl+S. Kun til Office-filer (docx, xlsx, pptx) og PDF. En ny fil skal gemmes én gang først."
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Gemmer filen der, hvor den ligger, som med Ctrl+S. Kun til Office-filer (docx, xlsx, pptx) og PDF. En ny fil skal gemmes én gang først.",
+  "PDFE.Views.DocumentHolder.txtExtractError": "De valgte sider kunne ikke udtrækkes.",
+  "PDFE.Views.DocumentHolder.txtExtractFileName": "{0} (side {1})",
+  "PDFE.Views.DocumentHolder.txtExtractNeedReopen": "Nogle af de valgte sider har ændringer, som endnu ikke kan udtrækkes: tekstfelter, figurer eller billeder, der er tilføjet her, redigeret sidetekst, tegnede anmærkninger, bortredigeringer, nye sider eller en ny siderækkefølge. Gem filen, åbn den igen, og udtræk derefter siderne.",
+  "PDFE.Views.DocumentHolder.txtExtractNotPermitted": "Filens rettigheder tillader ikke, at der udtrækkes sider.",
+  "PDFE.Views.DocumentHolder.txtExtractPages": "Udtræk valgte sider…",
+  "PDFE.Views.DocumentHolder.txtExtractPagesTitle": "Udtræk valgte sider",
+  "PDFE.Views.DocumentHolder.txtExtractPasswordProtected": "Filen er beskyttet med adgangskode. Den nye fil ville ikke være beskyttet, så siderne kan ikke udtrækkes."
 }
