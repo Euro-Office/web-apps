@@ -381,7 +381,9 @@
     "criticalErrorExtTextClose": "Tekan 'OK' untuk menutup editor.",
     "errorCopyDisabled": "Demi keamanan, isi dokumen ini tidak dapat disalin.",
     "errorFileNotAssembled": "File ini dibuka dari salinan cadangan server dan tidak disimpan ke penyimpanan.<br>Gunakan opsi 'Simpan sebagai...' untuk menyimpannya ke drive.",
-    "errorForcedViewMode": "File ini dibuka dalam mode tampilan.<br>File dikunci untuk pengeditan atau hak akses Anda tidak mengizinkan pengeditan."
+    "errorForcedViewMode": "File ini dibuka dalam mode tampilan.<br>File dikunci untuk pengeditan atau hak akses Anda tidak mengizinkan pengeditan.",
+    "errorMacroUnavailableWarning": "Tidak dapat menjalankan makro %1. Makro mungkin tidak tersedia di buku kerja ini atau semua makro mungkin dinonaktifkan.",
+    "errorPasteSizeLimit": "Data yang ditempel terlalu besar. Buka file sumbernya sendiri, atau tempel data dalam bagian yang lebih kecil."
   },
   "LongActions": {
     "advDRMPassword": "Kata Sandi",
@@ -426,7 +428,8 @@
     "uploadImageTextText": "Mengunggah gambar...",
     "uploadImageTitleText": "Mengunggah Gambar",
     "waitText": "Silahkan menunggu",
-    "textPaste": "Tempel"
+    "textPaste": "Tempel",
+    "confirmLargePaste": "Anda menempelkan sekitar %1 sel. Ini akan memakan waktu setidaknya %2 detik, dan editor tidak akan merespons hingga selesai. Pada mesin yang lebih lambat, koneksi ke server dapat terputus. Untuk data sebesar ini, buka file sumbernya sendiri alih-alih menempelkan isinya.<br>Tetap tempel?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Peringatan",
