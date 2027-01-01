@@ -479,5 +479,6 @@
   "VE.Views.ViewTab.tipFitWidth": "Potrivire lățime",
   "VE.Views.ViewTab.tipInterfaceTheme": "Tema de interfață",
   "VE.Controllers.Main.errorFileNotAssembled": "Acest fișier este deschis dintr-o copie de rezervă de pe server și nu este salvat în spațiul de stocare.<br>Folosiți opțiunea 'Salvare ca...' pentru a-l salva pe o unitate.",
-  "VE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea."
+  "VE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
+  "Common.Translation.tipFileLockedBy": "Documentul este blocat pentru editare de %1. Îl puteți modifica și salva mai târziu ca o copie locală."
 }

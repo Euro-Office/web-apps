@@ -382,7 +382,8 @@
     "uploadImageFileCountMessage": "Nicio imagine nu a fost încărcată.",
     "uploadImageSizeMessage": "Imaginea este prea mare. Limita de dimensiune este de 25 MB.",
     "errorFileNotAssembled": "Acest fișier este deschis dintr-o copie de rezervă de pe server și nu este salvat în spațiul de stocare.<br>Folosiți opțiunea 'Salvare ca...' pentru a-l salva pe o unitate.",
-    "errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea."
+    "errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
+    "errorPasteSizeLimit": "Conținutul lipit este prea mare. Deschideți direct fișierul sursă sau lipiți datele în porțiuni mai mici."
   },
   "LongActions": {
     "advDRMPassword": "Parola",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Setare modul de editare...",
     "uploadImageTextText": "Încărcarea imaginii...",
     "uploadImageTitleText": "Încărcarea imaginii",
-    "waitText": "Vă rugăm să așteptați..."
+    "waitText": "Vă rugăm să așteptați...",
+    "confirmLargePaste": "Lipiți aproximativ %1 celule. Operația va dura cel puțin %2 secunde, iar editorul nu va răspunde până la finalizarea ei. Pe computerele mai lente, conexiunea la server se poate pierde. Pentru un volum atât de mare de date, deschideți direct fișierul sursă în loc să lipiți conținutul acestuia.<br>Lipiți totuși?",
+    "textPaste": "Lipire"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Avertisment",

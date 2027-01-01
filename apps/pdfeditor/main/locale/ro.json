@@ -3078,5 +3078,14 @@
   "PDFE.Controllers.Main.errorFileNotAssembled": "Acest fișier este deschis dintr-o copie de rezervă de pe server și nu este salvat în spațiul de stocare.<br>Folosiți opțiunea 'Salvare ca...' pentru a-l salva pe o unitate.",
   "PDFE.Controllers.Main.errorForcedViewMode": "Acest fișier este deschis în modul de vizualizare.<br>Fișierul este blocat pentru editare sau drepturile dumneavoastră de acces nu permit editarea.",
   "PDFE.Controllers.Toolbar.helpCreateLink": "Adăugați cu ușurință linkuri către o resursă externă sau către o pagină din fișierul curent.",
-  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Creează și editează linkuri"
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Creează și editează linkuri",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvare automată a fișierului la fiecare",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minute",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Salvează fișierul în locația sa curentă, ca la Ctrl+S. Doar pentru fișiere Office (docx, xlsx, pptx) și PDF; un fișier nou trebuie mai întâi salvat o dată.",
+  "Common.Translation.tipFileLockedBy": "Documentul este blocat pentru editare de %1. Îl puteți modifica și salva mai târziu ca o copie locală.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Ștergere macrocomenzi",
+  "PDFE.Views.Toolbar.tipCommentNext": "La comentariul următor",
+  "PDFE.Views.Toolbar.tipCommentPrev": "La comentariul anterior",
+  "PDFE.Views.Toolbar.txtCommentNext": "Comentariul următor",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Comentariul anterior"
 }
