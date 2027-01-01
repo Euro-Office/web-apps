@@ -87,7 +87,8 @@
     "textDoNotShowAgain": "Niet meer laten zien.",
     "warnMergeLostData": "Alleen de gegevens in de cel linksboven blijven behouden in de samengevoegde cel.<br>Wilt u doorgaan?",
     "textOk": "OK",
-    "txtWarnUrl": "Het klikken op deze link kan schadelijk zijn voor je apparaat en data. Deze locatie kan onveilig zijn:<br>{0}<br>Weet je zeker dat je door wilt gaan?"
+    "txtWarnUrl": "Het klikken op deze link kan schadelijk zijn voor je apparaat en data. Deze locatie kan onveilig zijn:<br>{0}<br>Weet je zeker dat je door wilt gaan?",
+    "menuAutofill": "Automatisch doorvoeren"
   },
   "Controller": {
     "Main": {
@@ -170,7 +171,44 @@
         "Red Violet": "Rood violet",
         "Title": "Titel",
         "Yellow": "Geel",
-        "Yellow Orange": "Geel oranje"
+        "Yellow Orange": "Geel oranje",
+        "Accent": "Accent",
+        "Aspect": "Aspect",
+        "Group": "Groeperen",
+        "Marquee": "Selectiekader",
+        "Office": "Kantoor",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Slipstream": "Slipstreamen",
+        "Tab": "Tab",
+        "Violet": "Violet",
+        "Violet II": "Violet II",
+        "20% - Accent1": "20% - Accent1",
+        "20% - Accent2": "20% - Accent2",
+        "20% - Accent3": "20% - Accent3",
+        "20% - Accent4": "20% - Accent4",
+        "20% - Accent5": "20% - Accent5",
+        "20% - Accent6": "20% - Accent6",
+        "40% - Accent1": "40% - Accent1",
+        "40% - Accent2": "40% - Accent2",
+        "40% - Accent3": "40% - Accent3",
+        "40% - Accent4": "40% - Accent4",
+        "40% - Accent5": "40% - Accent5",
+        "40% - Accent6": "40% - Accent6",
+        "60% - Accent1": "60% - Accent1",
+        "60% - Accent2": "60% - Accent2",
+        "60% - Accent3": "60% - Accent3",
+        "60% - Accent4": "60% - Accent4",
+        "60% - Accent5": "60% - Accent5",
+        "60% - Accent6": "60% - Accent6",
+        "Accent1": "Accent1",
+        "Accent2": "Accent2",
+        "Accent3": "Accent3",
+        "Accent4": "Accent4",
+        "Accent5": "Accent5",
+        "Accent6": "Accent6",
+        "Comma [0]": "Komma [0]",
+        "Currency [0]": "Valuta [0]"
       },
       "textAnonymous": "Anoniem",
       "textBuyNow": "Website bezoeken",
@@ -206,7 +244,8 @@
       "titleReadOnly": "Alleen-lezenmodus",
       "warnLicenseAnonymous": "Toegang geweigerd voor anonieme gebruikers.<br>Dit document zal alleen ter inzage worden geopend.",
       "warnLicenseBefore": "Licentie niet actief.<br>Neem contact op met uw beheerder.",
-      "warnLicenseExp": "Je licentie is verlopen. Gelieve je licentie bij te werken en de pagina te vernieuwen."
+      "warnLicenseExp": "Je licentie is verlopen. Gelieve je licentie bij te werken en de pagina te vernieuwen.",
+      "textWarnUpdateExternalData": "Deze werkmap bevat koppelingen naar een of meer externe bronnen die mogelijk onveilig zijn. Als u de koppelingen vertrouwt, werkt u ze bij om de nieuwste gegevens op te halen."
     }
   },
   "Draw": {
@@ -341,7 +380,10 @@
     "textCancel": "Annuleren",
     "textClose": "Sluiten",
     "textOk": "OK",
-    "uploadDocFileCountMessage": "Geen documenten geüpload."
+    "uploadDocFileCountMessage": "Geen documenten geüpload.",
+    "errorDeleteRowContainsLockedCell": "U probeert een rij te verwijderen welke een beveiligde cel bevat. Beveiligde cellen kunnen niet worden verwijderd terwijl het werkblad is beveiligd.\nOm een beveiligde cel te verwijderen, heft u eerst de beveiliging van het blad op. Er kan hierbij om een wachtwoord worden gevraagd.",
+    "errorLabledColumnsPivot": "Om een draaitabelrapport te maken, moet u gegevens gebruiken die zijn geordend als een lijst met gelabelde kolommen.",
+    "errorPasteSizeLimit": "Deze plakbewerking is te groot. Open in plaats daarvan het bronbestand zelf, of plak de gegevens in kleinere delen."
   },
   "LongActions": {
     "advDRMPassword": "Wachtwoord",
@@ -385,7 +427,9 @@
     "waitText": "Een moment geduld...",
     "textUndo": "Ongedaan maken",
     "confirmMaxChangesSize": "De omvang van de acties overschrijdt de limiet die voor uw server is ingesteld.<br>Druk op \"Ongedaan maken\" om uw laatste actie te annuleren of druk op \"Doorgaan\" om de actie lokaal te bewaren (u moet het bestand downloaden of de inhoud kopiëren om te zorgen dat er niets verloren gaat).",
-    "textContinue": "Doorgaan"
+    "textContinue": "Doorgaan",
+    "textPaste": "Plakken",
+    "confirmLargePaste": "U plakt ongeveer %1 cellen. Dit duurt minstens %2 seconden en de editor reageert pas weer als het klaar is. Op tragere apparaten kan de verbinding met de server verloren gaan. Open voor zulke grote hoeveelheden gegevens liever het bronbestand zelf in plaats van de inhoud te plakken.<br>Toch plakken?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Waarschuwing",
@@ -489,7 +533,9 @@
       "textHeadersTableHint": "Geeft de kolomkoppen voor de tabel of opgegeven tabelkolommen terug",
       "textOk": "OK",
       "textPasteImageUrl": "Plak de URL van een afbeelding",
-      "textTotalsTableHint": "Geeft de totaalrijen voor de tabel of opgegeven tabelkolommen terug"
+      "textTotalsTableHint": "Geeft de totaalrijen voor de tabel of opgegeven tabelkolommen terug",
+      "sCatDatabase": "Database",
+      "textPictureFromStorage": "Afbeelding uit opslag"
     },
     "Edit": {
       "notcriticalErrorTitle": "Waarschuwing",
@@ -691,7 +737,14 @@
       "textRtlTextDirection": "Van rechts naar links",
       "textSmallCaps": "Kleine hoofdletters",
       "textStrikethrough": "Doorhalen",
-      "textTextDirection": "Tekstrichting"
+      "textTextDirection": "Tekstrichting",
+      "textContextTextDirection": "Context",
+      "textSubscript": "Subscript",
+      "textSuperscript": "Superscript",
+      "textPictureFromStorage": "Afbeelding uit opslag",
+      "textCreateCustomFormat": "Aangepaste notatie maken",
+      "textCreateFormat": "Notatie maken",
+      "textEnterFormat": "Notatie invoeren"
     },
     "Settings": {
       "advCSVOptions": "CSV-opties kiezen",
@@ -849,7 +902,9 @@
       "txtSrcyrl": "Servisch (Cyrillisch)",
       "txtZhtw": "Chinees (Traditioneel)",
       "warnDownloadCsv": "De CSV-indeling ondersteunt het opslaan van een bestand met meerdere werkbladen en alle elementen, behalve tekst, niet.<br>Druk op OK om alleen het actieve werkblad als CSV op te slaan.<br>Klik op Annuleren en selecteer een andere indeling om de volledige spreadsheet met alle functies op te slaan.",
-      "warnDownloadOds": "Het opslaan van dit bestand kan leiden tot het verlies van bepaalde formules, celopmaak of ingesloten objecten vanwege beperkte ondersteuning van de indeling.<br>Weet u zeker dat u wilt doorgaan?"
+      "warnDownloadOds": "Het opslaan van dit bestand kan leiden tot het verlies van bepaalde formules, celopmaak of ingesloten objecten vanwege beperkte ondersteuning van de indeling.<br>Weet u zeker dat u wilt doorgaan?",
+      "txtSr": "Servisch (Latijn)",
+      "textSheetRtl": "Blad van rechts naar links"
     }
   }
 }

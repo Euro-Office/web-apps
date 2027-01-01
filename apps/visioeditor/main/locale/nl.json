@@ -479,5 +479,6 @@
   "VE.Views.ViewTab.textZoom": "Zoomen",
   "VE.Views.ViewTab.tipFitPage": "Aan pagina aanpassen",
   "VE.Views.ViewTab.tipFitWidth": "Aan breedte aanpassen",
-  "VE.Views.ViewTab.tipInterfaceTheme": "Thema van de interface"
+  "VE.Views.ViewTab.tipInterfaceTheme": "Thema van de interface",
+  "Common.Translation.tipFileLockedBy": "Het document is vergrendeld voor bewerking door %1. U kunt wijzigingen aanbrengen en het later als lokale kopie opslaan."
 }

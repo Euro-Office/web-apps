@@ -4372,5 +4372,17 @@
   "DE.Views.WatermarkSettingsDialog.textUnderline": "Onderstrepen",
   "DE.Views.WatermarkSettingsDialog.tipFontName": "Lettertype",
   "DE.Views.WatermarkSettingsDialog.tipFontSize": "Tekengrootte",
-  "DE.Views.Toolbar.tipSmartPicker": "Slimme kiezer"
+  "DE.Views.Toolbar.tipSmartPicker": "Slimme kiezer",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Het bestand automatisch opslaan elke",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuten",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Slaat het bestand op de huidige locatie op, zoals met Ctrl+S. Alleen voor Office-bestanden (docx, xlsx, pptx) en PDF; een nieuw bestand moet eerst één keer worden opgeslagen.",
+  "Common.Translation.tipFileLockedBy": "Het document is vergrendeld voor bewerking door %1. U kunt wijzigingen aanbrengen en het later als lokale kopie opslaan.",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "De editor is bezet, waardoor het resultaat van de Assistent niet kon worden ingevoegd. Probeer het opnieuw in te voegen.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Macro's verwijderen",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "Elke link",
+  "Common.Views.SmartPickerMenu.txtNoResults": "Geen suggestie gevonden",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "De Slimme kiezer kon niet worden geopend.",
+  "DE.Views.Statusbar.txtSelectionOf": "{0} van {1}",
+  "DE.Views.ViewTab.textPageless": "Zonder pagina's",
+  "DE.Views.ViewTab.tipPageless": "Het document als één doorlopend vel weergeven"
 }

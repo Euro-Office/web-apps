@@ -334,7 +334,8 @@
       "textTable": "Tabel",
       "textTableSize": "Tabelgrootte",
       "txtNotUrl": "Dit veld moet een URL bevatten in de notatie \"http://www.internet.nl\"",
-      "textDrawing": "Tekenen"
+      "textDrawing": "Tekenen",
+      "textPictureFromStorage": "Afbeelding uit opslag"
     },
     "Edit": {
       "notcriticalErrorTitle": "Waarschuwing",
@@ -508,7 +509,9 @@
       "txtHeight": "Hoogte",
       "textBackground": "Achtergrond",
       "textCapitalization": "Hoofdletters",
-      "txtWidth": "Breedte"
+      "txtWidth": "Breedte",
+      "textMorph": "Morph",
+      "textPictureFromStorage": "Afbeelding uit opslag"
     },
     "Settings": {
       "mniSlideStandard": "Standaard (4:3)",
