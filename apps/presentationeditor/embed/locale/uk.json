@@ -55,5 +55,7 @@
   "PE.ApplicationController.txtNo": "Ні",
   "PE.ApplicationController.txtYes": "Так",
   "PE.ApplicationController.warnLicenseBefore": "Ліцензію не активовано. Сконтактуйте з адміністратором.",
-  "PE.ApplicationView.txtSearch": "Пошук"
+  "PE.ApplicationView.txtSearch": "Пошук",
+  "PE.ApplicationController.txtOpenWarning": "Перехід за цим посиланням може заподіяти шкоду вашому пристрою та даним. Щоб перебувати у безпеці, переходьте тільки за посиланнями з довірених джерел. Це розташтування може бути небезпечне:<br>%1<br>. Справді продовжити?",
+  "PE.ApplicationController.txtPressLink": "Клацніть посилання, щоб відкрити його"
 }

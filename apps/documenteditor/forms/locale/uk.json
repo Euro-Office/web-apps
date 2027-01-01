@@ -200,5 +200,15 @@
   "DE.Views.ApplicationView.textClose": "Закрити файл",
   "DE.Views.ApplicationView.tipRedo": "Повторити",
   "DE.Views.ApplicationView.tipSubmit": "Відправити форму",
-  "DE.Views.ApplicationView.tipUndo": "Скасувати"
+  "DE.Views.ApplicationView.tipUndo": "Скасувати",
+  "DE.Controllers.ApplicationController.savingText": "Збереження",
+  "DE.Controllers.ApplicationController.txtWarnUrl": "Перехід за цим посиланням може нашкодити вашому пристрою та даним.<br>Ви дійсно бажаєте продовжити?",
+  "DE.Controllers.ApplicationController.helpTextFillStatus": "Ця форма готова до заповнення за ролями. Натисніть кнопку стану, щоб перевірити етап заповнення.",
+  "DE.Controllers.ApplicationController.textSubmitOk": "Вашу PDF-форму збережено в розділі \"Завершені\".",
+  "DE.Controllers.ApplicationController.tipLicenseExceeded": "Документ відкрито в режимі лише для читання, оскільки досягнуто максимальної кількості одночасних підключень, дозволеної ліцензією.<br><br>Спробуйте пізніше або зверніться до власника документа, якщо вам потрібен доступ для редагування.",
+  "DE.Controllers.ApplicationController.tipLicenseUsersExceeded": "Документ відкрито в режимі лише для читання, оскільки досягнуто максимальної кількості користувачів, яким ліцензія дозволяє редагувати документи.<br><br>Спробуйте пізніше або зверніться до власника документа, якщо вам потрібен доступ для редагування.",
+  "DE.Controllers.ApplicationController.titleReadOnly": "Режим лише для читання",
+  "DE.Controllers.ApplicationController.txtSignedForm": "Цей документ підписано, і його не можна редагувати.",
+  "DE.Controllers.ApplicationController.warnStartFilling": "Триває заповнення форми.<br>Редагування файлу наразі недоступне.",
+  "DE.Views.ApplicationView.tipFillStatus": "Стан заповнення"
 }
