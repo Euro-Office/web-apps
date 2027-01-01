@@ -2,10 +2,10 @@
   "common.view.modals.txtCopy": "Copiar para a área de transferência",
   "common.view.modals.txtEmbed": "Incorporar",
   "common.view.modals.txtHeight": "Altura",
-  "common.view.modals.txtIncorrectPwd": "A senha está incorreta",
-  "common.view.modals.txtOpenFile": "Inserir a Senha para Abrir o Arquivo",
-  "common.view.modals.txtShare": "Compartilhar link",
-  "common.view.modals.txtTitleProtected": "Arquivo protegido",
+  "common.view.modals.txtIncorrectPwd": "A palavra-passe está incorreta",
+  "common.view.modals.txtOpenFile": "Inserir a palavra-passe para abrir o ficheiro",
+  "common.view.modals.txtShare": "Partilhar ligação",
+  "common.view.modals.txtTitleProtected": "Ficheiro protegido",
   "common.view.modals.txtWidth": "Largura",
   "common.view.SearchBar.textFind": "Localizar",
   "PE.ApplicationController.convertationErrorText": "A conversão falhou.",
@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Tela cheia",
   "PE.ApplicationView.txtPrint": "Imprimir",
   "PE.ApplicationView.txtSearch": "Pesquisar",
-  "PE.ApplicationView.txtShare": "Compartilhar"
+  "PE.ApplicationView.txtShare": "Compartilhar",
+  "PE.ApplicationController.errorFileNotAssembled": "Este arquivo foi aberto a partir de uma cópia de backup do servidor e não está salvo no armazenamento.<br>Use a opção 'Salvar como...' para salvá-lo em uma unidade.",
+  "PE.ApplicationController.errorForcedViewMode": "Este arquivo está aberto no modo de visualização.<br>O arquivo está bloqueado para edição ou seus direitos de acesso não permitem a edição."
 }

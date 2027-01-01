@@ -67,7 +67,8 @@
     "textTableSize": "Tamanho da tabela",
     "textWithBlueLinks": "Com links azuis",
     "textWithPageNumbers": "Com números de página",
-    "txtNotUrl": "Este campo deve ser uma URL no formato \"http://www.example.com\""
+    "txtNotUrl": "Este campo deve ser uma URL no formato \"http://www.example.com\"",
+    "textPictureFromStorage": "Imagem do armazenamento"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Quebrar texto ",
     "textYourOption": "Sua opção",
     "txtHeight": "Altura",
-    "txtWidth": "Largura"
+    "txtWidth": "Largura",
+    "textPictureFromStorage": "Imagem do armazenamento"
   },
   "Error": {
     "convertationTimeoutText": "Tempo limite de conversão excedido.",
@@ -492,7 +494,9 @@
     "uploadDocSizeMessage": "Tamanho máximo do documento excedido.",
     "uploadImageExtMessage": "Formato de imagem desconhecido.",
     "uploadImageFileCountMessage": "Sem imagens carregadas.",
-    "uploadImageSizeMessage": "Tamanho limite máximo da imagem excedido. O tamanho máximo é de 25 MB."
+    "uploadImageSizeMessage": "Tamanho limite máximo da imagem excedido. O tamanho máximo é de 25 MB.",
+    "errorFileNotAssembled": "Este arquivo foi aberto a partir de uma cópia de backup do servidor e não está salvo no armazenamento.<br>Use a opção 'Salvar como...' para salvá-lo em uma unidade.",
+    "errorForcedViewMode": "Este arquivo está aberto no modo de visualização.<br>O arquivo está bloqueado para edição ou seus direitos de acesso não permitem a edição."
   },
   "LongActions": {
     "applyChangesTextText": "Carregando dados...",
@@ -823,7 +827,9 @@
     "txtDownloadTxt": "Baixar TXT",
     "txtIncorrectPwd": "A senha está incorreta",
     "txtOk": "OK",
-    "txtProtected": "Depois de inserir a senha e abrir o arquivo, a senha atual será redefinida"
+    "txtProtected": "Depois de inserir a senha e abrir o arquivo, a senha atual será redefinida",
+    "textHidePassword": "Ocultar palavra-chave",
+    "textShowPassword": "Mostrar senha"
   },
   "Toolbar": {
     "btnRestartNow": "Reiniciar agora",

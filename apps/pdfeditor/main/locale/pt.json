@@ -3074,5 +3074,18 @@
   "PDFE.Views.ViewTab.tipFitToWidth": "Ajustar à Largura",
   "PDFE.Views.ViewTab.tipHeadings": "Títulos",
   "PDFE.Views.ViewTab.tipInterfaceTheme": "Tema de interface",
-  "PDFE.Views.ViewTab.tipRecognize": "Reconhecer página"
+  "PDFE.Views.ViewTab.tipRecognize": "Reconhecer página",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Guardar o ficheiro automaticamente a cada",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minutos",
+  "Common.Controllers.Desktop.tipAutoSaveFile": "Salva o arquivo no local atual, como com Ctrl+S. Somente para arquivos do Office (docx, xlsx, pptx) e PDF; um arquivo novo precisa ser salvo uma vez primeiro.",
+  "Common.Translation.tipFileLockedBy": "O documento está bloqueado para edição por %1. Você pode fazer alterações e salvá-lo como cópia local mais tarde.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Excluir macros",
+  "PDFE.Controllers.Main.errorFileNotAssembled": "Este arquivo foi aberto a partir de uma cópia de backup do servidor e não está salvo no armazenamento.<br>Use a opção 'Salvar como...' para salvá-lo em uma unidade.",
+  "PDFE.Controllers.Main.errorForcedViewMode": "Este arquivo está aberto no modo de visualização.<br>O arquivo está bloqueado para edição ou seus direitos de acesso não permitem a edição.",
+  "PDFE.Controllers.Toolbar.helpCreateLink": "Adicione facilmente links para um recurso externo ou para uma página do arquivo atual.",
+  "PDFE.Controllers.Toolbar.helpCreateLinkHeader": "Criar e editar links",
+  "PDFE.Views.Toolbar.tipCommentNext": "Para o próximo comentário",
+  "PDFE.Views.Toolbar.tipCommentPrev": "Para o comentário anterior",
+  "PDFE.Views.Toolbar.txtCommentNext": "Próximo comentário",
+  "PDFE.Views.Toolbar.txtCommentPrev": "Comentário anterior"
 }
