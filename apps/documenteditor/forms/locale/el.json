@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "Εκτύπωση",
   "DE.Views.ApplicationView.txtSearch": "Εύρεση",
   "DE.Views.ApplicationView.txtShare": "Διαμοιρασμός",
-  "DE.Views.ApplicationView.txtTheme": "Θέμα διεπαφής"
+  "DE.Views.ApplicationView.txtTheme": "Θέμα διεπαφής",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Αυτό το αρχείο άνοιξε από αντίγραφο ασφαλείας του διακομιστή και δεν έχει αποθηκευτεί στον αποθηκευτικό χώρο.<br>Χρησιμοποιήστε την επιλογή «Αποθήκευση ως...» για να το αποθηκεύσετε σε έναν δίσκο.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Αυτό το αρχείο άνοιξε σε λειτουργία προβολής.<br>Το αρχείο είναι κλειδωμένο για επεξεργασία ή τα δικαιώματα πρόσβασής σας δεν επιτρέπουν την επεξεργασία."
 }

@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Πλήρης οθόνη",
   "SSE.ApplicationView.txtPrint": "Εκτύπωση",
   "SSE.ApplicationView.txtSearch": "Εύρεση",
-  "SSE.ApplicationView.txtShare": "Διαμοιρασμός"
+  "SSE.ApplicationView.txtShare": "Διαμοιρασμός",
+  "SSE.ApplicationController.errorFileNotAssembled": "Αυτό το αρχείο άνοιξε από αντίγραφο ασφαλείας του διακομιστή και δεν έχει αποθηκευτεί στον αποθηκευτικό χώρο.<br>Χρησιμοποιήστε την επιλογή «Αποθήκευση ως...» για να το αποθηκεύσετε σε έναν δίσκο.",
+  "SSE.ApplicationController.errorForcedViewMode": "Αυτό το αρχείο άνοιξε σε λειτουργία προβολής.<br>Το αρχείο είναι κλειδωμένο για επεξεργασία ή τα δικαιώματα πρόσβασής σας δεν επιτρέπουν την επεξεργασία."
 }

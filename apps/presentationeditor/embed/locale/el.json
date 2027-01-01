@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtFullScreen": "Πλήρης οθόνη",
   "PE.ApplicationView.txtPrint": "Εκτύπωση",
   "PE.ApplicationView.txtSearch": "Εύρεση",
-  "PE.ApplicationView.txtShare": "Διαμοιρασμός"
+  "PE.ApplicationView.txtShare": "Διαμοιρασμός",
+  "PE.ApplicationController.errorFileNotAssembled": "Αυτό το αρχείο άνοιξε από αντίγραφο ασφαλείας του διακομιστή και δεν έχει αποθηκευτεί στον αποθηκευτικό χώρο.<br>Χρησιμοποιήστε την επιλογή «Αποθήκευση ως...» για να το αποθηκεύσετε σε έναν δίσκο.",
+  "PE.ApplicationController.errorForcedViewMode": "Αυτό το αρχείο άνοιξε σε λειτουργία προβολής.<br>Το αρχείο είναι κλειδωμένο για επεξεργασία ή τα δικαιώματα πρόσβασής σας δεν επιτρέπουν την επεξεργασία."
 }

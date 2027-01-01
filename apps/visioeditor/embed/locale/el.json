@@ -56,5 +56,7 @@
   "VE.ApplicationView.txtFullScreen": "Πλήρης οθόνη",
   "VE.ApplicationView.txtPrint": "Εκτύπωση",
   "VE.ApplicationView.txtSearch": "Εύρεση",
-  "VE.ApplicationView.txtShare": "Διαμοιρασμός"
+  "VE.ApplicationView.txtShare": "Διαμοιρασμός",
+  "VE.ApplicationController.errorFileNotAssembled": "Αυτό το αρχείο άνοιξε από αντίγραφο ασφαλείας του διακομιστή και δεν έχει αποθηκευτεί στον αποθηκευτικό χώρο.<br>Χρησιμοποιήστε την επιλογή «Αποθήκευση ως...» για να το αποθηκεύσετε σε έναν δίσκο.",
+  "VE.ApplicationController.errorForcedViewMode": "Αυτό το αρχείο άνοιξε σε λειτουργία προβολής.<br>Το αρχείο είναι κλειδωμένο για επεξεργασία ή τα δικαιώματα πρόσβασής σας δεν επιτρέπουν την επεξεργασία."
 }
