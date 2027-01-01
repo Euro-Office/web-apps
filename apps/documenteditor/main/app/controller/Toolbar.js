@@ -3735,7 +3735,8 @@ define([
             if (listStyles.menuPicker.store.length > 0 && listStyles.rendered){
                 var styleRec;
                 if (self._state.prstyle) styleRec = listStyles.menuPicker.store.findWhere({title: self._state.prstyle});
-                listStyles.fillComboView((styleRec) ? styleRec : listStyles.menuPicker.store.at(0), true);
+                // the style of the paragraph may not be in the list: then none is selected
+                listStyles.fillComboView((styleRec) ? styleRec : listStyles.menuPicker.store.at(0), !!styleRec);
                 Common.NotificationCenter.trigger('edit:complete', this);
             } else if (listStyles.rendered)
                 listStyles.clearComboView();
@@ -3748,7 +3749,7 @@ define([
             if (listStyles && listStyles.needFillComboView &&  listStyles.menuPicker.store.length > 0 && listStyles.rendered){
                 var styleRec;
                 if (this._state.prstyle) styleRec = listStyles.menuPicker.store.findWhere({title: this._state.prstyle});
-                listStyles.fillComboView((styleRec) ? styleRec : listStyles.menuPicker.store.at(0), true);
+                listStyles.fillComboView((styleRec) ? styleRec : listStyles.menuPicker.store.at(0), !!styleRec);
             }
         },
 
