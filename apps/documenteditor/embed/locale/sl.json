@@ -68,5 +68,12 @@
   "DE.ApplicationView.txtFullScreen": "Celozaslonsko",
   "DE.ApplicationView.txtPrint": "Natisni",
   "DE.ApplicationView.txtSearch": "Iskanje",
-  "DE.ApplicationView.txtShare": "Skupna raba"
+  "DE.ApplicationView.txtShare": "Skupna raba",
+  "DE.ApplicationController.errorCopyDisabled": "Iz varnostnih razlogov vsebine tega dokumenta ni mogoče kopirati.",
+  "DE.ApplicationController.errorFileNotAssembled": "Ta datoteka je odprta iz varnostne kopije na strežniku in ni shranjena v shrambo.<br>Z možnostjo \"Shrani kot...\" jo shranite na pogon.",
+  "DE.ApplicationController.errorForcedViewMode": "Datoteka je odprta v načinu ogleda.<br>Datoteka je zaklenjena za urejanje ali pa vaše pravice dostopa ne dovoljujejo urejanja.",
+  "DE.ApplicationController.txtOpenWarning": "Klik te povezave je lahko škodljiv za vašo napravo in podatke. Za zaščito računalnika kliknite samo povezave iz zaupanja vrednih virov. To mesto je morda nevarno:<br>%1<br>Ali ste prepričani, da želite nadaljevati?",
+  "DE.ApplicationController.txtSecurityWarningLink": "Ta dokument se poskuša povezati s %1.<br>Če zaupate temu spletnemu mestu, pritisnite \"V redu\" in pri tem držite tipko Ctrl.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Ta dokument se poskuša povezati s %1.<br>Če zaupate temu spletnemu mestu, pritisnite \"V redu\".",
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Ta dokument poskuša odpreti pogovorno okno za datoteke. Za odpiranje pritisnite \"V redu\"."
 }

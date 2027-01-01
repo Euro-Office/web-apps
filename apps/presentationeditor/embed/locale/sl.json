@@ -52,5 +52,10 @@
   "PE.ApplicationView.txtSearch": "Iskanje",
   "PE.ApplicationView.txtShare": "Deli",
   "PE.ApplicationController.txtNo": "Ne",
-  "PE.ApplicationController.txtYes": "Da"
+  "PE.ApplicationController.txtYes": "Da",
+  "PE.ApplicationController.errorCopyDisabled": "Iz varnostnih razlogov vsebine tega dokumenta ni mogoče kopirati.",
+  "PE.ApplicationController.errorFileNotAssembled": "Ta datoteka je odprta iz varnostne kopije na strežniku in ni shranjena v shrambo.<br>Z možnostjo \"Shrani kot...\" jo shranite na pogon.",
+  "PE.ApplicationController.errorForcedViewMode": "Datoteka je odprta v načinu ogleda.<br>Datoteka je zaklenjena za urejanje ali pa vaše pravice dostopa ne dovoljujejo urejanja.",
+  "PE.ApplicationController.txtOpenWarning": "Klik te povezave je lahko škodljiv za vašo napravo in podatke. Za zaščito računalnika kliknite samo povezave iz zaupanja vrednih virov. To mesto je morda nevarno:<br>%1<br>Ali ste prepričani, da želite nadaljevati?",
+  "PE.ApplicationController.txtPressLink": "Kliknite povezavo, da jo odprete"
 }
