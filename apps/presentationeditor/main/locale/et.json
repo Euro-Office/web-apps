@@ -950,5 +950,7 @@
   "PE.Views.TextArtSettings.txtBrownPaper": "Pruun paber",
   "PE.Views.Toolbar.textDirRtl": "Paremalt vasakule",
   "PE.Views.Toolbar.textRecentlyUsed": "Hiljuti kasutatud",
-  "PE.Views.Toolbar.tipDateTime": "Lisa praegune kuupäev ja kellaaeg"
+  "PE.Views.Toolbar.tipDateTime": "Lisa praegune kuupäev ja kellaaeg",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvesta fail automaatselt iga",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel"
 }

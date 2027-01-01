@@ -908,5 +908,7 @@
   "PDFE.Views.InsTab.tipInsertVerticalText": "Lisa püstloodis tekstikast",
   "PDFE.Views.InsTab.tipInsertHorizontalText": "Lisa rõhtloodis tekstikast",
   "PDFE.Views.Navigation.txtLarge": "Suur",
-  "PDFE.Views.Navigation.txtMedium": "Keskmine"
+  "PDFE.Views.Navigation.txtMedium": "Keskmine",
+  "Common.Controllers.Desktop.txtAutoSaveFile": "Salvesta fail automaatselt iga",
+  "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "minuti järel"
 }
