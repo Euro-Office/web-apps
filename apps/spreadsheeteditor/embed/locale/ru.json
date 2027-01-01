@@ -55,5 +55,7 @@
   "SSE.ApplicationView.txtFullScreen": "Во весь экран",
   "SSE.ApplicationView.txtPrint": "Печать",
   "SSE.ApplicationView.txtSearch": "Поиск",
-  "SSE.ApplicationView.txtShare": "Поделиться"
+  "SSE.ApplicationView.txtShare": "Поделиться",
+  "SSE.ApplicationController.errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+  "SSE.ApplicationController.errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
 }

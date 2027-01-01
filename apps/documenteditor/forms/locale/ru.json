@@ -208,5 +208,7 @@
   "DE.Views.ApplicationView.txtPrint": "Печать",
   "DE.Views.ApplicationView.txtSearch": "Поиск",
   "DE.Views.ApplicationView.txtShare": "Поделиться",
-  "DE.Views.ApplicationView.txtTheme": "Тема интерфейса"
+  "DE.Views.ApplicationView.txtTheme": "Тема интерфейса",
+  "DE.Controllers.ApplicationController.errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+  "DE.Controllers.ApplicationController.errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
 }

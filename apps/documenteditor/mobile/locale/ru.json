@@ -67,7 +67,8 @@
     "textTableSize": "Размер таблицы",
     "textWithBlueLinks": "С синими ссылками",
     "textWithPageNumbers": "С номерами страниц",
-    "txtNotUrl": "Это поле должно быть URL-адресом в формате \"http://www.example.com\""
+    "txtNotUrl": "Это поле должно быть URL-адресом в формате \"http://www.example.com\"",
+    "textPictureFromStorage": "Изображение из хранилища"
   },
   "Common": {
     "Collaboration": {
@@ -426,7 +427,8 @@
     "textWrapText": "Перенос текста",
     "textYourOption": "Ваш вариант",
     "txtHeight": "Высота",
-    "txtWidth": "Ширина"
+    "txtWidth": "Ширина",
+    "textPictureFromStorage": "Изображение из хранилища"
   },
   "Error": {
     "convertationTimeoutText": "Превышено время ожидания конвертации.",
@@ -492,7 +494,9 @@
     "uploadDocSizeMessage": "Превышен максимальный размер документа.",
     "uploadImageExtMessage": "Неизвестный формат рисунка.",
     "uploadImageFileCountMessage": "Ни одного рисунка не загружено.",
-    "uploadImageSizeMessage": "Слишком большой рисунок. Максимальный размер - 25 MB."
+    "uploadImageSizeMessage": "Слишком большой рисунок. Максимальный размер - 25 MB.",
+    "errorFileNotAssembled": "Этот файл открыт из резервной копии на сервере и не сохранен в хранилище.<br>Используйте опцию 'Сохранить как...', чтобы сохранить его на диск.",
+    "errorForcedViewMode": "Этот файл открыт в режиме просмотра.<br>Файл заблокирован для редактирования, или ваши права доступа не позволяют его редактировать."
   },
   "LongActions": {
     "applyChangesTextText": "Загрузка данных...",
@@ -823,7 +827,9 @@
     "txtDownloadTxt": "Скачать TXT",
     "txtIncorrectPwd": "Неверный пароль",
     "txtOk": "Ok",
-    "txtProtected": "Как только вы введете пароль и откроете файл, текущий пароль к файлу будет сброшен"
+    "txtProtected": "Как только вы введете пароль и откроете файл, текущий пароль к файлу будет сброшен",
+    "textHidePassword": "Скрыть пароль",
+    "textShowPassword": "Показать пароль"
   },
   "Toolbar": {
     "btnRestartNow": "Перезапустить сейчас",
