@@ -50,7 +50,9 @@
       "textRestore": "Atjaunot",
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
-      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi",
+      "textWarningRestoreVersion": "Pašreizējais fails tiks saglabāts versiju vēsturē.",
+      "titleWarningRestoreVersion": "Vai atjaunot šo versiju?"
     },
     "Themes": {
       "dark": "Tumšs",
@@ -85,7 +87,8 @@
     "textDoNotShowAgain": "Nerādīt vēlreiz",
     "textOk": "OK",
     "txtWarnUrl": "Noklikšķinot uz šīs saites var kaitēt jūsu ierīcei un datiem.<br>Vai tiešām vēlaties turpināt?",
-    "warnMergeLostData": "Apvienotajā šūnā paliks tikai dati no augšējās kreisās šūnas. <br>Vai tiešām vēlaties turpināt?"
+    "warnMergeLostData": "Apvienotajā šūnā paliks tikai dati no augšējās kreisās šūnas. <br>Vai tiešām vēlaties turpināt?",
+    "menuAutofill": "Automātiskā aizpilde"
   },
   "Controller": {
     "Main": {
@@ -181,8 +184,68 @@
         "X Axis": "X ass",
         "Y Axis": "Y ass",
         "Years": "Gadi",
-        "Your text here": "Ievadiet savu tekstu"
-      }
+        "Your text here": "Ievadiet savu tekstu",
+        "Office": "Birojs",
+        "Grand Total": "Lielās gala vērtības",
+        "Series": "Sērijas",
+        "Tab": "Cilne",
+        "Aspect": "Aspekts",
+        "Blue Green": "Zilganzaļš",
+        "Blue II": "Zils II",
+        "Blue Warm": "Silti zils",
+        "Grayscale": "Pelēktoņu",
+        "Green Yellow": "Zaļgandzeltens",
+        "Marquee": "Marķīze",
+        "Median": "Mediāna",
+        "Office 2007 - 2010": "Office 2007 - 2010",
+        "Office 2013 - 2022": "Office 2013 - 2022",
+        "Orange": "Oranžs",
+        "Orange Red": "Oranžsarkans",
+        "Paper": "Papīrs",
+        "Red Orange": "Sarkanoranžs",
+        "Red Violet": "Sarkanvioletais",
+        "Slipstream": "Slīdstraume",
+        "Violet": "Violets",
+        "Violet II": "Violets II",
+        "Yellow": "Dzeltens",
+        "Yellow Orange": "Dzeltenoranžs",
+        "20% - Accent1": "20% - Akcents1",
+        "20% - Accent2": "20% - Akcents2",
+        "20% - Accent3": "20% - Akcents3",
+        "20% - Accent4": "20% - Akcents4",
+        "20% - Accent5": "20% - Akcents5",
+        "20% - Accent6": "20% - Akcents6",
+        "40% - Accent1": "40% - Akcents1",
+        "40% - Accent2": "40% - Akcents2",
+        "40% - Accent3": "40% - Akcents3",
+        "40% - Accent4": "40% - Akcents4",
+        "40% - Accent5": "40% - Akcents5",
+        "40% - Accent6": "40% - Akcents6",
+        "60% - Accent1": "60% - Akcents1",
+        "60% - Accent2": "60% - Akcents2",
+        "60% - Accent3": "60% - Akcents3",
+        "60% - Accent4": "60% - Akcents4",
+        "60% - Accent5": "60% - Akcents5",
+        "60% - Accent6": "60% - Akcents6",
+        "Accent1": "Akcents1",
+        "Accent2": "Akcents2",
+        "Accent3": "Akcents3",
+        "Accent4": "Akcents4",
+        "Accent5": "Akcents5",
+        "Accent6": "Akcents6",
+        "Clear Filter (Alt+C)": "Notīrīt filtru (Alt+C)",
+        "Column Labels": "Kolonnu etiķetes",
+        "Comma [0]": "Komats [0]",
+        "Currency [0]": "Valūta [0]",
+        "Multi-Select (Alt+S)": "Daudzkārtēja izvēle (Alt+S)"
+      },
+      "textNoLicenseTitle": "ONLYOFFICE pieslēguma ierobežojums",
+      "tipLicenseExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais vienlaicīgo savienojumu skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+      "tipLicenseUsersExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais dokumentu rediģētāju skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+      "titleLicenseNotActive": "Licence nav aktīva",
+      "titleReadOnly": "Tikai lasīšanas režīms",
+      "warnLicenseAnonymous": "Anonīmiem lietotājiem piekļuve liegta.<br>Šis dokuments tiks atvērts tikai skatīšanai.",
+      "warnLicenseBefore": "Licence nav aktīva.<br>Lūdzu, sazinieties ar administratoru."
     }
   },
   "Error": {
@@ -291,7 +354,30 @@
     "textFillOtherRows": "Aizpildīt citas rindas",
     "textFormulaFilledAllRows": "Ar formulām aizpildītā (-s) {0} rindā (-s) ir dati. Citu tukšu rindu aizpildīšana var aizņemt dažas minūtes.",
     "textFormulaFilledFirstRowsOtherIsEmpty": "Formula aizpildīja tikai pirmo (-ās) {0} rindas pēc atmiņas saglabāšanas iemesla. Citās šīs lapas rindās nav datu.",
-    "textInformation": "Informācija"
+    "textInformation": "Informācija",
+    "uploadDocExtMessage": "Nezināms attēla formāts.",
+    "uploadDocFileCountMessage": "Nav augšupielādēto attēlu.",
+    "uploadDocSizeMessage": "Maksimālais attēla izmērs ir pārsniegts.",
+    "errNoDuplicates": "Nav atrasta vērtību dublikāti.",
+    "errorDeleteRowContainsLockedCell": "Jūs izmēģināt dzēst rindu, kurā ir bloķēta šūna. Bloķētās šūnas nevar izdzēst, kamēr darblapa ir aizsargāta.<br>Lai izdzēstu bloķētu šūnu, noņemiet lapas aizsardzību. Iespējams, jums tiks lūgts ievadīt paroli.",
+    "textFormulaFilledAllRowsWithEmpty": "Formula aizpildīja pirmā (-s) {0} rinda (-s). Citu tukšu rindu aizpildīšana var aizņemt dažas minūtes.",
+    "textFormulaFilledFirstRowsOtherHaveData": "Formula aizpildīja tikai pirmajā (-s) {0} rindā (-s) ir dati pēc atmiņas saglabāšanas iemesla. Šajā lapā ir arī cita (-s) {1} rinda (-s) ar datiem. Jūs varat tos aizpildīt manuāli.",
+    "criticalErrorExtTextClose": "Nospiediet 'OK', lai aizvērtu redaktoru.",
+    "errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+    "errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+    "errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+    "errorSaveWatermark": "Šajā failā ir ūdenszīmes attēls, kas saistīts ar citu domēnu.<br>Lai tas būtu redzams PDF failā, atjauniniet ūdenszīmes attēlu tā, lai tas būtu saistīts no tā paša domēna, kurā ir jūsu dokuments, vai augšupielādējiet to no sava datora.",
+    "errorEmailClient": "Nevarēja atrast e-pasta klientu",
+    "errorCircularReference": "Ir viena vai vairākas cirkulāras atsauces, kurās formula tieši vai netieši atsaucas uz savu šūnu.<br>Mēģiniet noņemt vai mainīt šīs atsauces vai pārvietot formulas uz citām šūnām.",
+    "errorDependentsNoFormulas": "Komanda Izsekot atkarīgās šūnas neatrada nevienu formulu, kas atsaucas uz aktīvo šūnu.",
+    "errorFormulaInPivotFieldName": "Rakurstabulas atskaitē nevar ievadīt formulu vienuma vai lauka nosaukumam.",
+    "errorLabledColumnsPivot": "Lai izveidotu rakurstabulas atskaiti, jāizmanto dati, kas ir sakārtoti kā saraksts ar nosauktām kolonnām.",
+    "errorMacroUnavailableWarning": "Nevar palaist makro %1. Iespējams, makro šajā darbgrāmatā nav pieejams vai visi makro ir atspējoti.",
+    "errorPasteInPivot": "Šo izmaiņu atlasītajām šūnām nevar veikt, jo tā ietekmēs rakurstabulu.<br>Lai mainītu atskaiti, izmantojiet lauku sarakstu.",
+    "errorPasteSizeLimit": "Ielīmējamais apjoms ir pārāk liels. Tā vietā atveriet pašu avota failu vai ielīmējiet datus mazākās daļās.",
+    "errorPivotFieldNameExists": "Rakurstabulas lauka nosaukums jau pastāv.",
+    "errorPrecedentsNoValidRef": "Komandai Izsekot ietekmējošās šūnas nepieciešams, lai aktīvajā šūnā būtu formula ar derīgām atsaucēm.",
+    "errorProtectedRange": "Šo diapazonu nav atļauts rediģēt."
   },
   "LongActions": {
     "advDRMPassword": "Parole",
@@ -335,7 +421,9 @@
     "txtEditingMode": "Uzstāda rediģēšanas režīmu...",
     "uploadImageTextText": "Augšupielādē attēlu...",
     "uploadImageTitleText": "Augšupielādē attēlu",
-    "waitText": "Uzgaidiet..."
+    "waitText": "Uzgaidiet...",
+    "textPaste": "Ielīmēt",
+    "confirmLargePaste": "Jūs ielīmējat aptuveni %1 šūnas. Tas aizņems vismaz %2 sekundes, un redaktors nereaģēs, līdz tas būs pabeigts. Lēnākos datoros savienojums ar serveri var tikt zaudēts. Tik lieliem datiem atveriet pašu avota failu, nevis ielīmējiet tā saturu.<br>Vai tomēr ielīmēt?"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Brīdinājums",
@@ -361,7 +449,8 @@
     "textTabColor": "Cilnes krāsa",
     "textUnhide": "Rādīt",
     "textWarnDeleteSheet": "Varbūt darblapā ir dati. Vai turpināt operāciju?",
-    "textContinue": "Turpināt"
+    "textContinue": "Turpināt",
+    "warnAddSheetCsv": "CSV formāts neatbalsta vairāku lapu faila saglabāšanu. Tiks saglabāta tikai aktīvā lapa. Lai saglabātu visas lapas, lūdzu, saglabājiet failu citā formātā."
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Šajā dokumentā ir nesaglabātas izmaiņas. Noklikšķiniet uz Palikt šajā lapā, lai gaidītu automātisko saglabāšanu. Noklikšķiniet uz 'Pamest lapu', lai atmestu visas nesaglabātās izmaiņas.",
@@ -369,7 +458,11 @@
     "leaveButtonText": "Pamest lapu",
     "stayButtonText": "Palikt šajā lapā",
     "textCloseHistory": "Aizvērt vēsturi",
-    "textOk": "Labi"
+    "textOk": "Labi",
+    "btnRestartNow": "Restartēt tagad",
+    "textEnterNewFileName": "Ievadiet jaunu faila nosaukumu",
+    "textRenameFile": "Pārdēvēt failu",
+    "textSwitchToDesktop": "Pārslēgt uz darbvirsmas versiju"
   },
   "View": {
     "Add": {
@@ -434,7 +527,9 @@
       "txtSortSelected": "Šķirot izvēlēto",
       "txtYes": "Jā",
       "sCatDatabase": "Datu bāze",
-      "sCustom": "Pielāgots"
+      "sCustom": "Pielāgots",
+      "textDrawing": "Zīmējums",
+      "textPictureFromStorage": "Attēls no glabātuves"
     },
     "Edit": {
       "notcriticalErrorTitle": "Brīdinājums",
@@ -634,7 +729,16 @@
       "textLetterSpacing": "Atstarpe",
       "textStrikethrough": "Pārsvītrots",
       "textSubscript": "Apakšraksts",
-      "textSuperscript": "Augšraksts"
+      "textSuperscript": "Augšraksts",
+      "textSmallCaps": "Mazie burti",
+      "textCapitalization": "Lielie burti",
+      "textLtrTextDirection": "No kreisās uz labo",
+      "textPictureFromStorage": "Attēls no glabātuves",
+      "textRtlTextDirection": "No labās uz kreiso",
+      "textTextDirection": "Teksta virziens",
+      "textCreateCustomFormat": "Izveidot pielāgotu formātu",
+      "textCreateFormat": "Izveidot formātu",
+      "textEnterFormat": "Ievadiet formātu"
     },
     "Settings": {
       "advCSVOptions": "Izvēlēties CSV parametrus",
@@ -787,12 +891,20 @@
       "textDark": "Tumšs",
       "textLight": "Gaišs",
       "textTheme": "Tēma",
-      "txtDe": "Vācu"
+      "txtDe": "Vācu",
+      "textSameAsSystem": "Tāpat kā sistēmā",
+      "textSheetRtl": "Lapa no labās uz kreiso",
+      "txtSr": "Serbu (latīņu)",
+      "txtSrcyrl": "Serbu (kirilica)",
+      "txtZhtw": "Ķīniešu (tradicionālā)",
+      "warnDownloadCsv": "CSV formāts neatbalsta vairāku lapu faila un visu elementu, izņemot tekstu, saglabāšanu.<br>Lai saglabātu CSV formātā tikai aktīvo lapu, nospiediet OK.<br>Lai saglabātu visu izklājlapu un visus līdzekļus, noklikšķiniet uz Atcelt un atlasiet citu formātu.",
+      "warnDownloadOds": "Šī faila saglabāšana var izraisīt dažu formulu, šūnu formatējuma vai iegulto objektu zudumu ierobežota formāta atbalsta dēļ.<br>Vai tiešām vēlaties turpināt?"
     }
   },
   "Draw": {
     "textColor": "Krāsa",
     "textCustomColor": "Pielāgota krāsa",
-    "textOpacity": "Necaurredzamība"
+    "textOpacity": "Necaurredzamība",
+    "textLineSize": "Līnijas izmērs"
   }
 }

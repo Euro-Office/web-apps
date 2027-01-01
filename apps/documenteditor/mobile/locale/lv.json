@@ -65,7 +65,10 @@
     "textTableSize": "Tabulas izmērs",
     "textWithBlueLinks": "Ar zilām saitēm",
     "textWithPageNumbers": "Ar lapu numuriem",
-    "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\""
+    "txtNotUrl": "Šim laukam ir jābūt URL formātā \"http://www.example.com\"",
+    "textDrawing": "Zīmējums",
+    "textPictureFromStorage": "Attēls no glabātuves",
+    "textRemovePicture": "Noņemt attēlu"
   },
   "Common": {
     "Collaboration": {
@@ -185,7 +188,9 @@
       "textRestore": "Atjaunot",
       "textVersion": "Versija",
       "textVersionHistory": "Versiju vēsture",
-      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi"
+      "txtErrorLoadHistory": "Neizdevās ielādēt vēsturi",
+      "textWarningRestoreVersion": "Pašreizējais fails tiks saglabāts versiju vēsturē.",
+      "titleWarningRestoreVersion": "Vai atjaunot šo versiju?"
     },
     "Themes": {
       "dark": "Tumšs",
@@ -408,7 +413,16 @@
     "textTextOrientation": "Teksta orientācija",
     "textWrapText": "Aplauzt tekstu",
     "txtHeight": "Augstums",
-    "txtWidth": "Platums"
+    "txtWidth": "Platums",
+    "textCapitalization": "Lielie burti",
+    "textChooseAnOption": "Izvēlieties opciju",
+    "textCustomStyle": "Pielāgots stils",
+    "textEnterYourOption": "Ievadiet savu opciju",
+    "textLtrTextDirection": "No kreisās uz labo",
+    "textPictureFromStorage": "Attēls no glabātuves",
+    "textRtlTextDirection": "No labās uz kreiso",
+    "textTextDirection": "Teksta virziens",
+    "textYourOption": "Jūsu opcija"
   },
   "Error": {
     "convertationTimeoutText": "Konversijas taimauts pārsniegts.",
@@ -465,7 +479,18 @@
     "errorForceSave": "Saglabājot failu, radās kļūda. Izmantojiet opciju 'Lejupielādēt kā', lai saglabātu failu datora cietajā diskā, vai vēlāk mēģiniet vēlreiz.",
     "errorSetPassword": "Nevarēja iestatīt paroli.",
     "errorSubmit": "Neizdevās iesniegt.",
-    "textOk": "Labi"
+    "textOk": "Labi",
+    "uploadDocExtMessage": "Nezināms attēla formāts.",
+    "uploadDocFileCountMessage": "Nav augšupielādēto attēlu.",
+    "uploadDocSizeMessage": "Maksimālais attēla izmērs ir pārsniegts.",
+    "criticalErrorExtTextClose": "Nospiediet 'OK', lai aizvērtu redaktoru.",
+    "errorCompare": "Funkcija Salīdzināt dokumentus nav pieejama koprediģēšanas režīmā.",
+    "errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+    "errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+    "errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+    "errorEditProtectedRange": "Jums nav atļauts rediģēt šo atlasi, jo tā ir aizsargāta.",
+    "errorPDFFormsLocked": "Darbību nevar veikt, jo tā izraisa izmaiņas bloķētās veidlapās.",
+    "errorSaveWatermark": "Šajā failā ir ūdenszīmes attēls, kas saistīts ar citu domēnu.<br>Lai tas būtu redzams PDF failā, atjauniniet ūdenszīmes attēlu tā, lai tas būtu saistīts no tā paša domēna, kurā ir jūsu dokuments, vai augšupielādējiet to no sava datora."
   },
   "LongActions": {
     "applyChangesTextText": "Ielādē datus...",
@@ -503,7 +528,8 @@
     "txtEditingMode": "Uzstāda rediģēšanas režīmu...",
     "uploadImageTextText": "Augšupielādē attēlu...",
     "uploadImageTitleText": "Augšupielādē attēlu",
-    "waitText": "Uzgaidiet..."
+    "waitText": "Uzgaidiet...",
+    "savingText": "Iesniedz"
   },
   "Main": {
     "criticalErrorTitle": "Kļūda",
@@ -576,7 +602,39 @@
       "Zero Divide": "Dalīšana ar nulli",
       "Blue": "Zils",
       "Green": "Zaļš",
-      "Red": "Sarkans"
+      "Red": "Sarkans",
+      "Office": "Birojs",
+      "Aspect": "Aspekts",
+      "Blue Green": "Zilganzaļš",
+      "Blue II": "Zils II",
+      "Blue Warm": "Silti zils",
+      "Book Title": "Grāmatas nosaukums",
+      "Default Paragraph Font": "Rindkopas noklusējuma fonts",
+      "Emphasis": "Izcēlums",
+      "endnote reference": "Beigu vēres atsauce",
+      "footnote reference": "Vēres atsauce",
+      "Grayscale": "Pelēktoņu",
+      "Green Yellow": "Zaļgandzeltens",
+      "Intense Emphasis": "Intensīvs izcēlums",
+      "Intense Reference": "Intensīva atsauce",
+      "Marquee": "Marķīze",
+      "Median": "Mediāna",
+      "No List": "Bez saraksta",
+      "Office 2007 - 2010": "Office 2007 - 2010",
+      "Office 2013 - 2022": "Office 2013 - 2022",
+      "Orange": "Oranžs",
+      "Orange Red": "Oranžsarkans",
+      "Paper": "Papīrs",
+      "Red Orange": "Sarkanoranžs",
+      "Red Violet": "Sarkanvioletais",
+      "Slipstream": "Slīdstraume",
+      "Strong": "Izteikts",
+      "Subtle Emphasis": "Smalks izcēlums",
+      "Subtle Reference": "Smalka atsauce",
+      "Violet": "Violets",
+      "Violet II": "Violets II",
+      "Yellow": "Dzeltens",
+      "Yellow Orange": "Dzeltenoranžs"
     },
     "textAnonymous": "Anonīms",
     "textBuyNow": "Apmeklēt vietni",
@@ -611,7 +669,17 @@
     "warnNoLicenseUsers": "Jūs sasniedzāt %1 redaktoru lietotāju ierobežojumu. Sazinieties ar %1 pārdošanas komandu, lai uzzinātu personīgos jaunināšanas noteikumus.",
     "warnProcessRightsChange": "Jums nav atļaujas rediģēt šo failu.",
     "textCancel": "Atcelt",
-    "textSaveAsPdf": "Saglabāt kā PDF"
+    "textSaveAsPdf": "Saglabāt kā PDF",
+    "textNoLicenseTitle": "ONLYOFFICE pieslēguma ierobežojums",
+    "textConvertForm": "Lejupielādējiet failu kā PDF, lai saglabātu veidlapu aizpildīšanai gatavā formātā.",
+    "textDownloadPdf": "Lejupielādēt PDF",
+    "tipLicenseExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais vienlaicīgo savienojumu skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+    "tipLicenseUsersExceeded": "Dokuments ir atvērts tikai lasīšanas režīmā, jo ir sasniegts licencē atļautais maksimālais dokumentu rediģētāju skaits.<br><br>Lūdzu, mēģiniet vēlāk vēlreiz vai sazinieties ar dokumenta īpašnieku, ja jums nepieciešama rediģēšanas piekļuve.",
+    "titleLicenseNotActive": "Licence nav aktīva",
+    "titleReadOnly": "Tikai lasīšanas režīms",
+    "txtSignedForm": "Šis dokuments ir parakstīts, un to nevar rediģēt.",
+    "warnLicenseAnonymous": "Anonīmiem lietotājiem piekļuve liegta.<br>Šis dokuments tiks atvērts tikai skatīšanai.",
+    "warnLicenseBefore": "Licence nav aktīva.<br>Lūdzu, sazinieties ar administratoru."
   },
   "Settings": {
     "advDRMOptions": "Aizsargāts fails",
@@ -742,7 +810,20 @@
     "textLight": "Gaišs",
     "textRemoveFromFavorites": "Noņemt no izlases",
     "textSameAsSystem": "Tāds pats kā sistēma",
-    "textTheme": "Tēma"
+    "textTheme": "Tēma",
+    "textHidePassword": "Slēpt paroli",
+    "textShowPassword": "Rādīt paroli",
+    "textAddToFavorites": "Pievienot izlasei",
+    "textDrawing": "Zīmējums",
+    "textEncryptFile": "Šifrēt failu",
+    "textExport": "Eksportēt",
+    "textExportAs": "Eksportēt kā",
+    "textHyphenation": "Pārnešana",
+    "textPasswordNotMatched": "Paroles nesakrīt",
+    "textPasswordWarning": "Ja parole tiek aizmirsta vai pazaudēta, to nevar atgūt.",
+    "textProtectTurnOff": "Aizsardzība ir izslēgta",
+    "textRequirePassword": "Pieprasīt paroli",
+    "textTypeEditing": "Rediģēšanas veids"
   },
   "Toolbar": {
     "dlgLeaveMsgText": "Jums ir nesaglabātas izmaiņas. Noklikšķiniet uz Palikt šajā lapā, lai gaidītu automātisko saglabāšanu. Noklikšķiniet uz 'Pamest lapu', lai atmestu visas nesaglabātās izmaiņas.",
@@ -754,11 +835,16 @@
     "textSwitchedMobileView": "Pārslēgts uz mobilo skatu",
     "textSwitchedStandardView": "Pārslēgts uz standarta skatu",
     "warnEmptyRequiredField": "Aizpildiet visus obligātos laukus, lai nosūtītu veidlapu.",
-    "btnSend": "Sūtīt"
+    "btnSend": "Sūtīt",
+    "btnRestartNow": "Restartēt tagad",
+    "textEnterNewFileName": "Ievadiet jaunu faila nosaukumu",
+    "textRenameFile": "Pārdēvēt failu",
+    "textSwitchToDesktop": "Pārslēgt uz darbvirsmas versiju"
   },
   "Draw": {
     "textColor": "Krāsa",
     "textCustomColor": "Pielāgota krāsa",
-    "textOpacity": "Necaurredzamība"
+    "textOpacity": "Necaurredzamība",
+    "textLineSize": "Līnijas izmērs"
   }
 }

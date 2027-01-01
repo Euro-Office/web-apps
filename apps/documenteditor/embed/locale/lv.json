@@ -63,5 +63,17 @@
   "DE.ApplicationController.textCancel": "Atcelt",
   "DE.ApplicationController.textOk": "Labi",
   "DE.ApplicationController.txtNo": "Nē",
-  "DE.ApplicationController.txtYes": "Jā"
+  "DE.ApplicationController.txtYes": "Jā",
+  "DE.ApplicationController.errorCopyDisabled": "Drošības apsvērumu dēļ šī dokumenta saturu nevar kopēt.",
+  "DE.ApplicationController.errorFileNotAssembled": "Šis fails ir atvērts no servera rezerves kopijas un nav saglabāts krātuvē.<br>Izmantojiet opciju 'Saglabāt kā...', lai to saglabātu diskā.",
+  "DE.ApplicationController.errorForcedViewMode": "Šis fails ir atvērts skatīšanas režīmā.<br>Fails ir bloķēts rediģēšanai vai jūsu piekļuves tiesības neļauj to rediģēt.",
+  "DE.ApplicationController.textConvertFormDownload": "Lejupielādējiet failu kā aizpildāmu PDF veidlapu, lai to varētu aizpildīt.",
+  "DE.ApplicationController.textDownloadPdf": "Lejupielādēt PDF",
+  "DE.ApplicationController.titleLicenseNotActive": "Licence nav aktīva",
+  "DE.ApplicationController.txtOpenWarning": "Noklikšķināšana uz šīs saites var kaitēt jūsu ierīcei un datiem. Lai aizsargātu savu datoru, noklikšķiniet tikai uz saitēm no uzticamiem avotiem. Šī atrašanās vieta var būt nedroša:<br>%1<br>Vai tiešām vēlaties turpināt?",
+  "DE.ApplicationController.txtSecurityWarningLink": "Šis dokuments mēģina izveidot savienojumu ar %1.<br>Ja uzticaties šai vietnei, nospiediet \"OK\", turot nospiestu taustiņu Ctrl.",
+  "DE.ApplicationController.txtSecurityWarningLinkOk": "Šis dokuments mēģina izveidot savienojumu ar %1.<br>Ja uzticaties šai vietnei, nospiediet \"OK\".",
+  "DE.ApplicationController.txtSecurityWarningOpenFile": "Šis dokuments mēģina atvērt faila dialoglodziņu, nospiediet \"OK\", lai atvērtu.",
+  "DE.ApplicationController.warnLicenseBefore": "Licence nav aktīva. Lūdzu, sazinieties ar administratoru.",
+  "DE.ApplicationController.warnLicenseExp": "Jūsu licences derīguma termiņš ir beidzies. Lūdzu, atjauniniet licenci un atsvaidziniet lapu."
 }
