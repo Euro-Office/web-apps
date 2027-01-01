@@ -55,5 +55,7 @@
   "PE.ApplicationView.txtPrint": "列印",
   "PE.ApplicationView.txtSearch": "搜尋",
   "PE.ApplicationView.txtShare": "分享",
-  "PE.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
+  "PE.ApplicationController.errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。",
+  "PE.ApplicationController.errorFileNotAssembled": "此檔案是從伺服器備份副本開啟，尚未儲存至儲存空間。<br>請使用「另存新檔...」選項將其儲存至磁碟。",
+  "PE.ApplicationController.errorForcedViewMode": "此檔案以檢視模式開啟。<br>檔案已被鎖定而無法編輯，或您的存取權限不允許編輯。"
 }

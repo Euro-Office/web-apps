@@ -121,7 +121,9 @@
     "uploadImageExtMessage": "圖片格式未知。",
     "uploadImageFileCountMessage": "沒有上傳圖片。",
     "uploadImageSizeMessage": "圖片超出最大大小限制。最大大小為25MB。",
-    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。"
+    "errorCopyDisabled": "出於安全原因，無法複製本文件中的內容。",
+    "errorFileNotAssembled": "此檔案是從伺服器備份副本開啟，尚未儲存至儲存空間。<br>請使用「另存新檔...」選項將其儲存至磁碟。",
+    "errorForcedViewMode": "此檔案以檢視模式開啟。<br>檔案已被鎖定而無法編輯，或您的存取權限不允許編輯。"
   },
   "LongActions": {
     "applyChangesTextText": "加載數據中...",
