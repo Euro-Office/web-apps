@@ -5,7 +5,9 @@
     "textAddress": "Adres",
     "textBack": "Geri",
     "textTel": "Telefon",
-    "textVersion": "Sürüm"
+    "textVersion": "Sürüm",
+    "textPoweredBy": "Tarafından",
+    "textEditor": "Diyagram Görüntüleyici"
   },
   "Common": {
     "Collaboration": {
@@ -27,7 +29,8 @@
   },
   "ContextMenu": {
     "textOk": "Tamam",
-    "menuCancel": "İptal"
+    "menuCancel": "İptal",
+    "txtWarnUrl": "Bu bağlantıyı tıklamak cihazınıza ve verilerinize zarar verebilir.<br>Devam etmek istediğinizden emin misiniz?"
   },
   "Controller": {
     "Main": {
@@ -65,7 +68,10 @@
       "warnLicenseLimitedRenewed": "Lisansın yenilenmesi gerekiyor. Belge düzenleme işlevine sınırlı erişiminiz var.<br>Tam erişim için lütfen yöneticinizle iletişime geçin.",
       "warnNoLicense": "%1 düzenleyiciye eşzamanlı bağlantı sınırına ulaştınız. Bu belge yalnızca görüntüleme için açılacaktır. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
       "warnNoLicenseUsers": "%1 düzenleyici için kullanıcı sınırına ulaştınız. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
-      "warnProcessRightsChange": "Dosyayı düzenleme izniniz yok."
+      "warnProcessRightsChange": "Dosyayı düzenleme izniniz yok.",
+      "tipLicenseExceeded": "Lisansın izin verdiği en fazla eşzamanlı bağlantı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "tipLicenseUsersExceeded": "Lisansın belge düzenlemeye izin verdiği en fazla kullanıcı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "titleReadOnly": "Salt Okunur Mod"
     }
   },
   "Error": {
@@ -112,7 +118,12 @@
     "unknownErrorText": "Bilinmeyen hata.",
     "uploadImageExtMessage": "Bilinmeyen resim formatı.",
     "uploadImageFileCountMessage": "Resim yüklenmedi.",
-    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir."
+    "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir.",
+    "convertationTimeoutText": "Değişim süresi aşıldı.",
+    "criticalErrorExtTextClose": "Düzenleyiciyi kapatmak için 'Tamam'a basın.",
+    "errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+    "errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+    "errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor."
   },
   "LongActions": {
     "applyChangesTextText": "Veri yükleniyor...",
@@ -199,7 +210,11 @@
       "textTel": "Telefon:",
       "textTitle": "Başlık",
       "textUploaded": "Yüklendi",
-      "textVersion": "Sürüm"
+      "textVersion": "Sürüm",
+      "textPoweredBy": "Tarafından",
+      "textVisioInfo": "Diyagram Görüntüleyici Bilgisi",
+      "textVisioSettings": "Diyagram Görüntüleyici Ayarları",
+      "textVisioTitle": "Diyagram Görüntüleyici Başlığı"
     }
   }
 }

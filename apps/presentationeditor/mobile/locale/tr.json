@@ -60,7 +60,7 @@
       "textVersion": "Sürüm",
       "textVersionHistory": "Sürüm Geçmişi",
       "textWarningRestoreVersion": "Mevcut dosya sürüm geçmişine kaydedilecektir.",
-      "titleWarningRestoreVersion": "Bu versiyonu eskiye dönürmek istiyor musun?",
+      "titleWarningRestoreVersion": "Bu versiyonu geriye getirmek istiyor musun?",
       "txtErrorLoadHistory": "Geçmiş yüklemesi başarısız"
     }
   },
@@ -178,7 +178,10 @@
       "warnLicenseLimitedRenewed": "Lisansın yenilenmesi gerekiyor. Belge düzenleme işlevine sınırlı erişiminiz var.<br>Tam erişim için lütfen yöneticinizle iletişime geçin.",
       "warnNoLicense": "%1 düzenleyiciye eşzamanlı bağlantı sınırına ulaştınız. Bu belge yalnızca görüntüleme için açılacaktır. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
       "warnNoLicenseUsers": "%1 düzenleyici için kullanıcı sınırına ulaştınız. Kişisel yükseltme koşulları için %1 satış ekibiyle iletişime geçin.",
-      "warnProcessRightsChange": "Dosyayı düzenleme izniniz yok."
+      "warnProcessRightsChange": "Dosyayı düzenleme izniniz yok.",
+      "tipLicenseExceeded": "Lisansın izin verdiği en fazla eşzamanlı bağlantı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "tipLicenseUsersExceeded": "Lisansın belge düzenlemeye izin verdiği en fazla kullanıcı sayısına ulaşıldığı için belge salt okunur modda açıldı.<br><br>Lütfen daha sonra tekrar deneyin veya düzenleme erişimine ihtiyacınız varsa belge sahibiyle iletişime geçin.",
+      "titleReadOnly": "Salt Okunur Mod"
     }
   },
   "Error": {
@@ -231,7 +234,11 @@
     "uploadImageExtMessage": "Bilinmeyen resim formatı.",
     "uploadImageFileCountMessage": "Resim yüklenmedi.",
     "uploadImageSizeMessage": "Görüntü çok büyük. Maksimum boyut 25 MB'dir.",
-    "errorSaveWatermark": "Bu dosya başka bir etki alanına bağlı bir filigran resmi içeriyor.<br>PDF'de görünür hale getirmek için, filigran resmini belgenizle aynı etki alanından bağlanacak şekilde güncelleyin veya bilgisayarınızdan yükleyin."
+    "errorSaveWatermark": "Bu dosya başka bir etki alanına bağlı bir filigran resmi içeriyor.<br>PDF'de görünür hale getirmek için, filigran resmini belgenizle aynı etki alanından bağlanacak şekilde güncelleyin veya bilgisayarınızdan yükleyin.",
+    "criticalErrorExtTextClose": "Düzenleyiciyi kapatmak için 'Tamam'a basın.",
+    "errorCopyDisabled": "Güvenlik nedeniyle bu belgenin içeriği kopyalanamaz.",
+    "errorFileNotAssembled": "Bu dosya bir sunucu yedek kopyasından açıldı ve depolama alanına kaydedilmedi.<br>Bir sürücüye kaydetmek için 'Farklı kaydet...' seçeneğini kullanın.",
+    "errorForcedViewMode": "Bu dosya görüntüleme modunda açıldı.<br>Dosya düzenlemeye kilitli veya erişim haklarınız düzenlemeye izin vermiyor."
   },
   "LongActions": {
     "applyChangesTextText": "Veri yükleniyor...",
@@ -274,7 +281,7 @@
     "stayButtonText": "Bu Sayfada Kal",
     "textCloseHistory": "Geçmişi kapat",
     "textEnterNewFileName": "Bir dosya ismi girin",
-    "textRenameFile": "Dosyayı yeniden adlandır.",
+    "textRenameFile": "Yeniden Adlandır",
     "btnRestartNow": "Şimdi Yeniden Başlat",
     "textOk": "Tamam",
     "textSwitchToDesktop": "Masaüstüne Geç"
@@ -321,7 +328,8 @@
       "textTable": "Tablo",
       "textTableSize": "Tablo Boyutu",
       "txtNotUrl": "Bu alan, \"http://www.example.com\" biçiminde bir URL olmalıdır.",
-      "textDrawing": "Çizim"
+      "textDrawing": "Çizim",
+      "textPictureFromStorage": "Depolamadan Resim"
     },
     "Edit": {
       "notcriticalErrorTitle": "Uyarı",
@@ -490,7 +498,14 @@
       "textBackground": "Arka Plan",
       "textCellSize": "Hücre boyutu",
       "txtHeight": "Yükseklik",
-      "txtWidth": "Genişlik"
+      "txtWidth": "Genişlik",
+      "textBaseline": "Kenar çizgisi",
+      "textCapitalization": "Büyük Harf Kullanımı",
+      "textLtrTextDirection": "Soldan sağa",
+      "textPictureFromStorage": "Depolamadan Resim",
+      "textResetBackground": "Arka planı sıfırla",
+      "textRtlTextDirection": "Sağdan sola",
+      "textTextDirection": "Metin Yönü"
     },
     "Settings": {
       "mniSlideStandard": "Standart (4:3)",
@@ -558,7 +573,8 @@
       "textUnitOfMeasurement": "Ölçüm birimi",
       "textUploaded": "Yüklendi",
       "textVersion": "Sürüm",
-      "textVersionHistory": "Sürüm Geçmişi"
+      "textVersionHistory": "Sürüm Geçmişi",
+      "textLoopSlideshow": "Slayt gösterisini döngüye al"
     }
   },
   "Draw": {
