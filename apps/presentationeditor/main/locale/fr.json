@@ -3577,5 +3577,11 @@
   "Common.Controllers.Desktop.txtAutoSaveFileMinutes": "Minutes",
   "Common.Controllers.Desktop.tipAutoSaveFile": "Sauvegarde le fichier où il est, avec Ctrl+S. Seulement pour les fichiers Office (docx, xlsx, pptx) et PDF; un nouveau fichier doit d'abord être sauvegardé au moins une fois.",
   "Common.Translation.tipFileLockedBy": "Document est verrouillé pour modification par %1. Vous pouvez le modifier et le sauvegarder en tant que copie locale plus-tard.",
-  "Common.Views.SmartPickerMenu.txtNoResults": "Aucune suggestion trouvée"
+  "Common.Views.SmartPickerMenu.txtNoResults": "Aucune suggestion trouvée",
+  "Common.Utils.AssistantInsert.txtInsertFailed": "L'éditeur est occupé, le résultat de l'Assistant n'a donc pas pu être inséré. Réessayez de l'insérer.",
+  "Common.Views.MacrosDialog.tipMacrosDelete": "Supprimer les macros",
+  "Common.Views.SmartPickerMenu.txtAnyLink": "N'importe quel lien",
+  "Common.Views.SmartPickerMenu.txtOpenFailed": "Le Sélecteur intelligent n'a pas pu s'ouvrir.",
+  "PE.Views.Animation.textAsOneObject": "Comme un seul objet",
+  "PE.Views.Animation.textByParagraph": "Par paragraphe"
 }
