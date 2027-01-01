@@ -495,8 +495,8 @@
     "uploadImageExtMessage": "Unbekanntes Bildformat.",
     "uploadImageFileCountMessage": "Keine Bilder hochgeladen.",
     "uploadImageSizeMessage": "Die maximal zulässige Bildgröße von 25 MB ist überschritten.",
-    "errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Verwenden Sie die Option \"Speichern als...\", um sie auf einem Laufwerk zu speichern.",
-    "errorForcedViewMode": "Diese Datei ist im Ansichtsmodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder Ihre Zugriffsrechte erlauben keine Bearbeitung."
+    "errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Zum Speichern auf einem Laufwerk die Option \"Speichern als …\" verwenden.",
+    "errorForcedViewMode": "Diese Datei ist im Anzeigemodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder die Zugriffsrechte erlauben keine Bearbeitung."
   },
   "LongActions": {
     "applyChangesTextText": "Daten werden geladen...",
@@ -827,7 +827,9 @@
     "txtDownloadTxt": "TXT herunterladen",
     "txtIncorrectPwd": "Passwort ist falsch",
     "txtOk": "OK",
-    "txtProtected": "Wenn Sie das Password eingeben und die Datei öffnen, wird das aktive Password zurückgesetzt"
+    "txtProtected": "Wenn Sie das Password eingeben und die Datei öffnen, wird das aktive Password zurückgesetzt",
+    "textHidePassword": "Passwort ausblenden",
+    "textShowPassword": "Passwort anzeigen"
   },
   "Toolbar": {
     "btnRestartNow": "Jetzt neu starten",

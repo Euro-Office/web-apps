@@ -381,8 +381,9 @@
     "uploadImageExtMessage": "Unbekanntes Bildformat.",
     "uploadImageFileCountMessage": "Keine Bilder hochgeladen.",
     "uploadImageSizeMessage": "Die maximal zulässige Bildgröße von 25 MB ist überschritten.",
-    "errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Verwenden Sie die Option \"Speichern als...\", um sie auf einem Laufwerk zu speichern.",
-    "errorForcedViewMode": "Diese Datei ist im Ansichtsmodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder Ihre Zugriffsrechte erlauben keine Bearbeitung."
+    "errorFileNotAssembled": "Diese Datei wurde aus einer Sicherungskopie auf dem Server geöffnet und ist nicht im Speicher abgelegt.<br>Zum Speichern auf einem Laufwerk die Option \"Speichern als …\" verwenden.",
+    "errorForcedViewMode": "Diese Datei ist im Anzeigemodus geöffnet.<br>Die Datei ist für die Bearbeitung gesperrt oder die Zugriffsrechte erlauben keine Bearbeitung.",
+    "errorPasteSizeLimit": "Die einzufügenden Daten sind zu groß. Stattdessen die Quelldatei selbst öffnen oder die Daten in kleineren Teilen einfügen."
   },
   "LongActions": {
     "advDRMPassword": "Passwort",
@@ -426,7 +427,9 @@
     "txtEditingMode": "Bearbeitungsmodul wird festgelegt...",
     "uploadImageTextText": "Das Bild wird hochgeladen...",
     "uploadImageTitleText": "Bild wird hochgeladen",
-    "waitText": "Bitte warten..."
+    "waitText": "Bitte warten...",
+    "confirmLargePaste": "Es werden etwa %1 Zellen eingefügt. Das dauert mindestens %2 Sekunden, und der Editor reagiert erst danach wieder. Auf langsameren Geräten kann die Verbindung zum Server verloren gehen. Bei so großen Datenmengen besser die Quelldatei selbst öffnen, statt ihren Inhalt einzufügen.<br>Trotzdem einfügen?",
+    "textPaste": "Einfügen"
   },
   "Statusbar": {
     "notcriticalErrorTitle": "Warnung",
